@@ -1,0 +1,27 @@
+SELECT o.id_mesa, o.fecha, o.hora, o.reparto, o.finalizada, o.id_destino, d.calle, d.numero, d.depto, d.ciu_sec_codigo, c.ciu_sec_nombre
+FROM deli_orden o, deli_destino d, ciudad c
+WHERE o.id_cliente=5309 and o.id_mesa<>"" and o.id_destino=d.id_destino and d.ciu_sec_codigo=c.ciu_sec_codigo
+and o.fecha>="2014-04-15" and o.fecha<="2014-04-17"
+and d.ciu_sec_codigo="PUE"
+
+ SELECT producto.id_producto,producto.DESCRIPCION, pedido.cantidad, pedido.preciounit
+        FROM deli_orden 
+        INNER JOIN pedido ON (deli_orden.ID_MESA=pedido.ID_MESA)
+        INNER JOIN producto ON (pedido.ID_PRODUCTO=producto.ID_PRODUCTO)
+        WHERE deli_orden.id_mesa=23113
+        and pedido.id_menuespecial=0 
+        UNION 
+        select p.id_menuespecial,m.descripcion, p.cantidad, p.preciounit from deli_orden d, menu_especial m, pedido_menu_especial p
+        where d.id_mesa=23113
+        and d.id_mesa=p.id_mesa and m.id_menuespecial=p.id_menuespecial 
+       UNION 
+        SELECT ventahist.id_producto,producto.DESCRIPCION, ventahist.cantidad, ventahist.preciounit 
+        FROM deli_orden 
+        INNER JOIN ventahist ON (deli_orden.ID_MESA=ventahist.ID_MESA)
+        INNER JOIN producto ON (ventahist.ID_PRODUCTO=producto.ID_PRODUCTO)
+        WHERE deli_orden.id_mesa=23113
+        and ventahist.id_menuespecial=0 
+        UNION 
+        select v.id_menuespecial,m.descripcion, v.cantidad, v.preciounit from deli_orden d, menu_especial m, venta_menuespecial_hist v 
+        where d.id_mesa=23113
+        and d.id_mesa=v.id_mesa and m.id_menuespecial=v.id_menuespecial 

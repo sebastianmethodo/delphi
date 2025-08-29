@@ -1,0 +1,513 @@
+unit UComprasVentas;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  Db, DBTables, Grids, DBGrids, StdCtrls, Buttons, ExtCtrls, QuickRpt,shared;
+
+type
+  TfrmReporteComprasVentas = class(TForm)
+    grpPrincipal: TGroupBox;
+    lblMes: TLabel;
+    lblAno: TLabel;
+    cboMes: TComboBox;
+    txtAno: TEdit;
+    btnCompras: TBitBtn;
+    btnVentas: TBitBtn;
+    btnCancelar: TBitBtn;
+    QDiaFiscal: TQuery;
+    procedure txtAnoKeyPress(Sender: TObject; var Key: Char);
+    procedure btnComprasClick(Sender: TObject);
+    procedure btnCancelarClick(Sender: TObject);
+    procedure btnVentasClick(Sender: TObject);
+    procedure FormCreate(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+    Function PQuery(var query:TQuery;sql:string;tipo:char;enCasodeError:string):boolean;
+  end;
+
+var
+  frmReporteComprasVentas: TfrmReporteComprasVentas;
+   var  gIVA : integer;
+
+implementation
+
+uses UCompras, UVentas, DmBD;
+
+{$R *.DFM}
+//****************************************************************************//
+procedure TfrmReporteComprasVentas.txtAnoKeyPress(Sender: TObject;
+  var Key: Char);
+begin
+  if not(ord(key)in[48..57,8])then
+     key:=chr(0);
+end;
+//****************************************************************************//
+procedure TfrmReporteComprasVentas.btnComprasClick(Sender: TObject);
+var
+   mes:string;
+   ano:string;
+   sql:string;
+begin
+   if cboMes.Text='' then
+   begin
+      Application.MessageBox('¡Ingrese el mes!','Error',
+      +MB_OK+MB_ICONEXCLAMATION);
+      cboMes.Setfocus;
+      exit;
+   end;
+   if txtAno.Text='' then
+   begin
+      Application.MessageBox('¡Ingrese el año!','Error',
+      +MB_OK+MB_ICONEXCLAMATION);
+      txtAno.Setfocus;
+      exit;
+   end;
+
+   //MES
+   mes:=IntToStr(cboMes.ItemIndex+1);
+
+   //AÑO
+   ano:=trim(txtAno.Text);
+
+   sql:='SELECT '
+            +'factura.FECHA, '
+            +'factura.NFACTURA, '
+            +'ucase(proveedor.NOMBRE) as nombre, '
+            +'proveedor.RUT, '
+            +'proveedor.DV, '
+            +'ROUND(factura.TOTAL,0) as A, '
+            +'ROUND(factura.IMP1,0) as B, '
+            +'ROUND(factura.IMP2,0) as C, '
+            +'ROUND(factura.TOTAL,0)+ROUND(IMP1,0)+ROUND(IMP2,0) as D '
+         +' FROM '
+            +'factura inner join proveedor on '
+            +'factura.ID_PROVEEDOR=proveedor.ID_PROVEEDOR '
+         +' WHERE '
+            +'MONTH(factura.FECHA)="'+mes+'" AND '
+            +'YEAR(factura.FECHA)="'+ano+'" '
+         +' UNION ALL '
+         +' SELECT '
+            +'facturahist.FECHA, '
+            +'facturahist.NFACTURA, '
+            +'ucase(proveedor.NOMBRE) as nombre, '
+            +'proveedor.RUT, '
+            +'proveedor.DV, '
+            +'ROUND(facturahist.TOTAL,0) as A, '
+            +'ROUND(facturahist.IMP1,0) as B, '
+            +'ROUND(facturahist.IMP2,0) as C, '
+            +'ROUND(facturahist.TOTAL,0)+ROUND(IMP1,0)+ROUND(IMP2,0) as D '
+         +' FROM '
+            +'facturahist inner join proveedor on '
+            +'facturahist.ID_PROVEEDOR=proveedor.ID_PROVEEDOR '
+         +' WHERE '
+            +'MONTH(facturahist.FECHA)="'+mes+'" AND '
+            +'YEAR(facturahist.FECHA)="'+ano+'" '
+         +' UNION ALL '
+         +' SELECT'
+         +' `nota_credito`.`NC_FECHA`,'
+         +' `nota_credito`.`NC_NDOCTO`,'
+         +' `proveedor`.`NOMBRE`,'
+         +' `proveedor`.`rut`,'
+         +' `proveedor`.`dv`,'
+         +' ROUND(sum(`detmovart`.`PrecioUnit`* detmovart.`Cant`),0) AS A,'
+         +' ROUND(sum((`detmovart`.`PrecioUnit`* detmovart.`Cant`)*(articulo.`IMPUESTO1`/100)),0) AS `B`,'
+         +' ROUND(sum((`detmovart`.`PrecioUnit`* detmovart.`Cant`)*(articulo.`IMPUESTO2`/100)),0) AS `C`,'
+         +' ROUND(sum(`detmovart`.`PrecioUnit`* detmovart.`Cant`),0)  + ROUND(sum((`detmovart`.`PrecioUnit`* detmovart.`Cant`)*(articulo.`IMPUESTO1`/100)),0) + ROUND(sum((`detmovart`.`PrecioUnit`* detmovart.`Cant`)*(articulo.`IMPUESTO2`/100)),0) AS `D`'
+         +' FROM'
+         +' `detmovart`'
+         +' Inner Join `nota_credito` ON `nota_credito`.`ID_MOV` = `detmovart`.`ID_mov` AND `nota_credito`.`NC_CLASE` = `detmovart`.`id_tipo`'
+         +' Inner Join `articulo` ON `detmovart`.`ID_articulo` = `articulo`.`ID_ARTICULO`'
+         +' Inner Join `proveedor` ON `proveedor`.`id_proveedor` = `nota_credito`.`ID_PROVEEDOR`'
+         +' WHERE'
+         +' (`nota_credito`.`NC_CLASE` =  5 or `nota_credito`.`NC_CLASE` =  6) and'
+         +'  MONTH(nota_credito.NC_FECHA)="'+mes+'" AND'
+         +'   YEAR(nota_credito.NC_FECHA)="'+ano+'"'
+         +' group by'
+         +' `proveedor`.`NOMBRE`,'
+         +' `proveedor`.`rut`,'
+         +' `proveedor`.`dv`,'
+         +' `nota_credito`.`NC_FECHA`,'
+         +' `nota_credito`.`NC_NDOCTO`'
+         +' UNION ALL '
+         +' SELECT'
+         +' `nota_credito_hist`.`NC_FECHA`,'
+         +' `nota_credito_hist`.`NC_NDOCTO`,'
+         +' `proveedor`.`NOMBRE`,'
+         +' `proveedor`.`rut`,'
+         +' `proveedor`.`dv`,'
+         +' ROUND(sum(`detmovart`.`PrecioUnit`* detmovart.`Cant`),0) AS A,'
+         +' ROUND(sum((`detmovart`.`PrecioUnit`* detmovart.`Cant`)*(articulo.`IMPUESTO1`/100)),0) AS `B`,'
+         +' ROUND(sum((`detmovart`.`PrecioUnit`* detmovart.`Cant`)*(articulo.`IMPUESTO2`/100)),0) AS `C`,'
+         +' ROUND(sum(`detmovart`.`PrecioUnit`* detmovart.`Cant`),0)  + ROUND(sum((`detmovart`.`PrecioUnit`* detmovart.`Cant`)*(articulo.`IMPUESTO1`/100)),0) + ROUND(sum((`detmovart`.`PrecioUnit`* detmovart.`Cant`)*(articulo.`IMPUESTO2`/100)),0) AS `D`'
+         +' FROM'
+         +' `detmovart`'
+         +' Inner Join `nota_credito_hist` ON `nota_credito_hist`.`ID_MOV` = `detmovart`.`ID_mov` AND `nota_credito_hist`.`NC_CLASE` = `detmovart`.`id_tipo`'
+         +' Inner Join `articulo` ON `detmovart`.`ID_articulo` = `articulo`.`ID_ARTICULO`'
+         +' Inner Join `proveedor` ON `proveedor`.`id_proveedor` = `nota_credito_hist`.`ID_PROVEEDOR`'
+         +' WHERE'
+         +' (`nota_credito_hist`.`NC_CLASE` =  5 or `nota_credito_hist`.`NC_CLASE` =  6) and'
+         +' (`detmovart`.`id_tipo` =  5 or `detmovart`.`id_tipo` =  6) and'
+         +'  MONTH(nota_credito_hist.NC_FECHA)="'+mes+'" AND'
+         +'   YEAR(nota_credito_hist.NC_FECHA)="'+ano+'"'
+         +' group by'
+         +' `proveedor`.`NOMBRE`,'
+         +' `proveedor`.`rut`,'
+         +' `proveedor`.`dv`,'
+         +' `nota_credito_hist`.`NC_FECHA`,'
+         +' `nota_credito_hist`.`NC_NDOCTO`';
+
+   Application.CreateForm(TfrmCompras, frmCompras);
+   frmCompras.QCompras.SQL.Clear;
+   frmCompras.QCompras.SQL.Add(sql);
+   frmCompras.QCompras.Open;
+   frmCompras.rptCompras.Preview;
+   frmCompras.Destroy;
+end;
+//****************************************************************************//
+procedure TfrmReporteComprasVentas.btnCancelarClick(Sender: TObject);
+begin
+   close;
+end;
+//****************************************************************************//
+procedure TfrmReporteComprasVentas.btnVentasClick(Sender: TObject);
+var
+   sql,s,fecha, filtro_facturas, filtro_boletas, filtro_nota_credito, filtro_nota_debito, ano, mes:string;
+   tot_nulas:real;
+begin
+   if cboMes.Text='' then
+   begin
+      Application.MessageBox('¡Ingrese el mes!','Error',
+      +MB_OK+MB_ICONEXCLAMATION);
+      cboMes.Setfocus;
+      exit;
+   end;
+   if txtAno.Text='' then
+   begin
+      Application.MessageBox('¡Ingrese el año!','Error',
+      +MB_OK+MB_ICONEXCLAMATION);
+      txtAno.Setfocus;
+      exit;
+   end;
+
+   //MES
+   mes:=IntToStr(cboMes.ItemIndex+1);
+
+   //AÑO
+   ano:=trim(txtAno.Text);
+
+   // ---- filtro facturas ---------------
+   sql:='SELECT id_tipodocto FROM tipo_docto WHERE factor=2 ';  // factores:  1 boleta, 2 factura, 3 guia, 4 Nota credito
+   PQuery(ModuloBD.qvacia3,sql,'o','buscando tipos doctos factura');
+
+   filtro_facturas:='';
+   If not ModuloBD.qvacia3.eof then begin
+     filtro_facturas:=' docto_cliente.id_tipodocto in (';
+     while not ModuloBD.qvacia3.eof do begin
+       filtro_facturas:=filtro_facturas + ModuloBD.qvacia3.fieldbyname('id_tipodocto').asstring+',';
+       ModuloBD.qvacia3.next;
+     end;
+     filtro_facturas:=copy(filtro_facturas,1,length(filtro_facturas)-1) + ') ';
+   end else
+     filtro_facturas:=' docto_cliente.id_tipodocto in (2,5,8,11) ';
+
+   // ---- filtro nota_credito ---------------
+   sql:='SELECT id_tipodocto FROM tipo_docto WHERE factor=4 ';  // factores:  1 boleta, 2 factura, 3 guia, 4 Nota credito
+   PQuery(ModuloBD.qvacia3,sql,'o','buscando tipos doctos factura');
+
+   filtro_nota_credito:='';
+   If not ModuloBD.qvacia3.eof then begin
+     filtro_nota_credito:=' docto_cliente.id_tipodocto in (';
+     while not ModuloBD.qvacia3.eof do begin
+       filtro_nota_credito:=filtro_nota_credito + ModuloBD.qvacia3.fieldbyname('id_tipodocto').asstring+',';
+       ModuloBD.qvacia3.next;
+     end;
+     filtro_nota_credito:=copy(filtro_nota_credito,1,length(filtro_nota_credito)-1) + ') ';
+   end else
+     filtro_nota_credito:=' docto_cliente.id_tipodocto in (4) ';
+
+   // ---- filtro nota_debito ---------------
+   sql:='SELECT id_tipodocto FROM tipo_docto WHERE factor=5 ';  // factores:  1 boleta, 2 factura, 3 guia, 4 Nota credito, 5 Nota Debito
+   PQuery(ModuloBD.qvacia3,sql,'o','buscando tipos doctos factura');
+
+   filtro_nota_debito:='';
+   If not ModuloBD.qvacia3.eof then begin
+     filtro_nota_debito:=' docto_cliente.id_tipodocto in (';
+     while not ModuloBD.qvacia3.eof do begin
+       filtro_nota_debito:=filtro_nota_debito + ModuloBD.qvacia3.fieldbyname('id_tipodocto').asstring+',';
+       ModuloBD.qvacia3.next;
+     end;
+     filtro_nota_debito:=copy(filtro_nota_debito,1,length(filtro_nota_debito)-1) + ') ';
+   end else
+     filtro_nota_debito:=' docto_cliente.id_tipodocto in (5) ';
+
+   // ---- filtro boletas ---------------
+   sql:='SELECT id_tipodocto FROM tipo_docto WHERE factor=1 ';  // factores:  1 boleta, 2 factura, 3 guia, 4 Nota credito
+   PQuery(ModuloBD.qvacia3,sql,'o','buscando tipos doctos factura');
+
+   filtro_boletas:='';
+   If not ModuloBD.qvacia3.eof then begin
+     filtro_boletas:=' boletas.ncaja in (';
+     while not ModuloBD.qvacia3.eof do begin
+       filtro_boletas:=filtro_boletas + ModuloBD.qvacia3.fieldbyname('id_tipodocto').asstring+',';
+       ModuloBD.qvacia3.next;
+     end;
+     filtro_boletas:=copy(filtro_boletas,1,length(filtro_boletas)-1) + ') ';
+   end else
+     filtro_boletas:=' boletas.ncaja in (1,4,7,10) ';
+
+
+   sql:='SELECT '
+       +'boletas.DFECHA as FECHA, '
+       +'boletas.TIPO_DOCUMENTO as NOMBREDOC, '
+       +'CAST(boletas.NBOLEINI AS CHAR) as NDOCTO, '
+       +'CAST(boletas.NBOLEFIN AS CHAR) as fin, '
+       +'"                             " as nombre,"                             " as apellidos, '
+       +'"                             " as rut,"                             " as digito, '
+       +'ROUND(boletas.NMONTO/1.19) as neto, '
+       +'ROUND(boletas.NMONTO - (boletas.NMONTO/1.19)) as iv, '
+       +'ROUND(boletas.NMONTO) as tot '
+       +'FROM '
+             +'boletas '
+       +'WHERE ( '
+             + filtro_boletas
+             +') '
+             +'AND '
+             +'MONTH(boletas.DFECHA)="'+mes+'" AND '
+             +'YEAR(boletas.DFECHA)="'+ano+'" '
+       +'UNION ALL '
+       +'SELECT '
+       +'docto_cliente.FECHA, '
+       +'"FACTURA" as NOMBREDOC, '
+       +'docto_cliente.NDOCTO as NDOCTO, '
+       +'docto_cliente.NDOCTO as fin, '
+       +'clientes.NOMBRE, '
+       +'clientes.APELLIDOS, '
+       +'clientes.RUT, '
+       +'clientes.DV, '
+       +'docto_cliente.MONTO / ((19 / 100)+1) AS neto, '
+       +'docto_cliente.MONTO / ((19 / 100)+ 1) * (19 / 100) AS iv, '
+       +'docto_cliente.MONTO AS tot '
+       +'FROM '
+             +'docto_cliente '
+             +'INNER JOIN clientes ON (docto_cliente.id_cliente = clientes.id_cliente) '
+       +'WHERE ( '
+             + filtro_facturas
+             +') '
+             +'AND '
+             +'MONTH(docto_cliente.FECHA)="'+mes+'" AND '
+             +'YEAR(docto_cliente.FECHA)="'+ano+'" AND '
+             +'docto_cliente.estado <> "A" '
+       +'UNION ALL '
+       +'SELECT '
+       +'docto_cliente.FECHA, '
+       +'"N.CREDITO" as NOMBREDOC, '
+       +'docto_cliente.NDOCTO as NDOCTO, '
+       +'docto_cliente.NDOCTO as fin, '
+       +'clientes.NOMBRE, '
+       +'clientes.APELLIDOS, '
+       +'clientes.RUT, '
+       +'clientes.DV, '
+       +'docto_cliente.MONTO / ((19 / 100)+1) *-1 AS neto, '
+       +'docto_cliente.MONTO / ((19 / 100)+ 1) * (19 / 100) *-1 AS iv, '
+       +'docto_cliente.MONTO *-1 AS tot '
+       +'FROM '
+       +'docto_cliente INNER JOIN clientes ON (docto_cliente.id_cliente = clientes.id_cliente) '
+       +'WHERE ( '
+             + filtro_nota_credito
+             +') '
+             +'AND '
+             +'MONTH(docto_cliente.FECHA)="'+mes+'" AND '
+             +'YEAR(docto_cliente.FECHA)="'+ano+'" '
+       +'UNION ALL '
+       +'SELECT '
+       +'docto_cliente.FECHA, '
+       +'"N.DEBITO" as NOMBREDOC, '
+       +'docto_cliente.NDOCTO as NDOCTO, '
+       +'docto_cliente.NDOCTO as fin , '
+       +'clientes.NOMBRE, '
+       +'clientes.APELLIDOS, '
+       +'clientes.RUT, clientes.DV, '
+       +'docto_cliente.MONTO / ((19 / 100)+1) AS neto, '
+       +'docto_cliente.MONTO / ((19 / 100)+ 1) * (19 / 100) AS iv, '
+       +'docto_cliente.MONTO AS tot '
+       +'FROM '
+       +'docto_cliente INNER JOIN clientes ON (docto_cliente.id_cliente = clientes.id_cliente) '
+       +'WHERE ( '
+             + filtro_nota_debito
+             +') '
+             +'AND '
+             +'MONTH(docto_cliente.FECHA)="'+mes+'" AND '
+             +'YEAR(docto_cliente.FECHA)="'+ano+'" '
+       +'ORDER BY  nombredoc,fecha,ndocto';
+
+//query original
+   {sql:='SELECT '
+             +'docto_cliente.FECHA, '
+             +'concat("FACTURA ",docto_cliente.NDOCTO) as NDOCTO, '
+             +'clientes.NOMBRE, '
+             +'clientes.APELLIDOS, '
+             +'clientes.RUT, '
+             +'clientes.DV, '
+             +'docto_cliente.MONTO / (('+IntToStr(gIVA)+' / 100)+1) AS neto, '
+             +'docto_cliente.MONTO / (('+IntToStr(gIVA)+' / 100)+ 1) * ('+IntToStr(gIVA)+' / 100) AS iv, '
+             +'docto_cliente.MONTO AS tot '
+        +'FROM '
+             +'docto_cliente '
+             +'INNER JOIN clientes ON (docto_cliente.id_cliente = clientes.id_cliente) '
+        +'WHERE ( '
+             + filtro_facturas
+             +') '
+             +'AND '
+             +'MONTH(docto_cliente.FECHA)="'+mes+'" AND '
+             +'YEAR(docto_cliente.FECHA)="'+ano+'" '
+        +'UNION ALL '
+        +'SELECT '
+             +'docto_cliente.FECHA, '
+             +'concat("N.CREDITO ",docto_cliente.NDOCTO) as NDOCTO, '
+             +'clientes.NOMBRE, '
+             +'clientes.APELLIDOS, '
+             +'clientes.RUT, '
+             +'clientes.DV, '
+             +'docto_cliente.MONTO / (('+IntToStr(gIVA)+' / 100)+1) *-1 AS neto, '
+             +'docto_cliente.MONTO / (('+IntToStr(gIVA)+' / 100)+ 1) * ('+IntToStr(gIVA)+' / 100) *-1 AS iv, '
+             +'docto_cliente.MONTO *-1 AS tot '
+        +'FROM '
+             +'docto_cliente '
+             +'INNER JOIN clientes ON (docto_cliente.id_cliente = clientes.id_cliente) '
+        +'WHERE ( '
+             + filtro_nota_credito
+             +') '
+             +'AND '
+             +'MONTH(docto_cliente.FECHA)="'+mes+'" AND '
+             +'YEAR(docto_cliente.FECHA)="'+ano+'" '
+        +'UNION ALL '
+        +'SELECT '
+             +'docto_cliente.FECHA, '
+             +'concat("N.DEBITO ",docto_cliente.NDOCTO) as NDOCTO, '
+             +'clientes.NOMBRE, '
+             +'clientes.APELLIDOS, '
+             +'clientes.RUT, '
+             +'clientes.DV, '
+             +'docto_cliente.MONTO / (('+IntToStr(gIVA)+' / 100)+1) AS neto, '
+             +'docto_cliente.MONTO / (('+IntToStr(gIVA)+' / 100)+ 1) * ('+IntToStr(gIVA)+' / 100) AS iv, '
+             +'docto_cliente.MONTO AS tot '
+        +'FROM '
+             +'docto_cliente '
+             +'INNER JOIN clientes ON (docto_cliente.id_cliente = clientes.id_cliente) '
+        +'WHERE ( '
+             + filtro_nota_debito
+             +') '
+             +'AND '
+             +'MONTH(docto_cliente.FECHA)="'+mes+'" AND '
+             +'YEAR(docto_cliente.FECHA)="'+ano+'" '
+        +'UNION ALL '
+        +'SELECT '
+             +'boletas.DFECHA as FECHA, '
+             //+'boletas.tipo_documento as NDOCTO, CONCAT("Nº",boletas.NBOLEINI," a la Nº",boletas.NBOLEFIN) as nombre, '
+             +'CONCAT(boletas.tipo_documento," ",boletas.NBOLEINI,"-",boletas.NBOLEFIN) as NDOCTO, '
+             {+'CONCAT(boletas.tipo_documento," ",if (boletas.NBOLEINI<10,concat("00",boletas.NBOLEINI), '
+             +'if (boletas.NBOLEINI>=10 and boletas.NBOLEINI<100,concat("0",boletas.NBOLEINI),boletas.NBOLEINI)),'
+             +'"-",if (boletas.NBOLEFIN<10,concat("00",boletas.NBOLEFIN),'
+             +'if (boletas.NBOLEFIN>=10 and boletas.NBOLEFIN<100,concat("0",boletas.NBOLEFIN),boletas.NBOLEFIN)) ) as NDOCTO,'
+
+             +'" " as nombre," " as apellidos," " as rut," " as digito, '
+             +'ROUND(boletas.NMONTO/1.'+IntToStr(gIVA)+') as neto, '
+             +'ROUND(boletas.NMONTO - (boletas.NMONTO/1.'+IntToStr(gIVA)+')) as iv, '
+             +'ROUND(boletas.NMONTO) as tot '
+        +'FROM '
+             +'boletas '
+        +'WHERE ( '
+             + filtro_boletas
+             +') '
+             +'AND '
+             +'MONTH(boletas.DFECHA)="'+mes+'" AND '
+             +'YEAR(boletas.DFECHA)="'+ano+'" '
+
+             +'ORDER BY ndocto, fecha';}
+
+   Application.CreateForm(TfrmVentas, frmVentas);
+   frmVentas.QVentas.SQL.Clear;
+   frmVentas.QVentas.SQL.Add(sql);
+   frmVentas.QVentas.Open;
+   frmVentas.rptVentas.Preview;
+   frmVentas.Destroy;
+end;
+//****************************************************************************//
+procedure TfrmReporteComprasVentas.FormCreate(Sender: TObject);
+var
+   sql:string;
+begin
+   //gIVA:=19;
+   //cboMes.ItemIndex:=StrToInt(FormatDateTime('mm',date))-1;
+   //txtAno.Text:=FormatDateTime('yyyy',date);
+   sql:='select MONTH(conf_sistema.DIAFISCAL) as mes,'
+   +'YEAR(conf_sistema.DIAFISCAL) as ano, iva from conf_sistema';
+   PQuery(QDiaFiscal,sql,'o','consulta dia fiscal');
+
+   gIVA:=QDiaFiscal.FieldByName('iva').asinteger;
+   cboMes.ItemIndex:=QDiaFiscal.FieldByName('mes').asinteger-1;
+   txtAno.Text:=QDiaFiscal.FieldByName('ano').asstring;
+end;
+//****************************************************************************//
+Function TfrmReporteComprasVentas.PQuery(var query:TQuery;sql:string;tipo:char;enCasodeError:string):boolean;
+var
+ arch:textfile;
+// q:TQuery;
+begin
+  Query.SQL.Clear;
+  Query.SQL.Add(sql);
+  PQuery:=true;
+  try
+    if tipo='o' then
+      Query.Open;
+    if tipo='e' then
+
+      Query.ExecSQL;
+//    Writeln(arch,'Fecha: '+DateTimeToStr(Now)+' SQL: '+sql);
+  except
+    on E:EDBEngineError do begin
+                                {MessageDlg('El programa ha realizado una operación no válida. Por Favor, notifique a su distribuidor'+chr(VK_RETURN)+
+                                           'NO SE PODRÁ REALIZAR CIERRE', mtWarning, [mbOk], 0);}
+                                AssignFile(arch,'vigilante.txt');
+                                {$i-}
+                                append(arch);
+                                {$i+}
+                                if IOResult<>0 then
+                                    Rewrite(arch);
+                                Writeln(arch,'************************************************');
+                                Writeln(arch,'Fecha: '+DateTimeToStr(Now));
+                                Writeln(arch,'Nombre Query: '+query.name);
+                                Writeln(arch,'Sentencia: '+sql);
+                                Writeln(arch,'');
+                                Writeln(arch,'Mensaje Error: ');
+                                Writeln(arch,E.message);
+                                Writeln(arch,'');
+                                Writeln(arch,'Acción Realizada: '+encasodeerror);
+                                Writeln(arch,'************************************************');
+                                Writeln(arch,'');
+                                CloseFile(arch);
+                                Pquery:=false;
+                               { Query.sql.clear;
+                                Query.sql.add('update Conf_sistema set error=true');
+                                Query.execsql;}
+                               Query.sql.clear;
+                               Query.sql.add('insert into Bitacora (fecha,hora,descripcion) values ('
+                                 +'"'+ DateToStr(date)+'",'
+                                 +'"'+ TimeToStr(time)+'","'
+                                 +   EncasodeError+' '+(sql)+'")');
+                               //showmessage(query.sql.text);
+                               try
+                               Query.execsql;
+                               except
+                               end;
+
+                           end;
+  end;
+
+end;
+//****************************************************************************//
+end.

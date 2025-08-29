@@ -1,0 +1,577 @@
+unit UFrmNewOperador;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  DBCtrls, Db,  StdCtrls, shared, dmbd, DecGral, Buttons, ComCtrls,
+  Data.Win.ADODB, Bde.DBTables;
+
+type
+  TfrmNewOperador = class(TForm)
+    Q_Perfiles: TQuery;
+    DS_Perfiles: TDataSource;
+    DS_CentrosIngresos: TDataSource;
+    DS_Salon: TDataSource;
+    qHuella: TQuery;
+    QNP: TQuery;
+    GroupBox1: TGroupBox;
+    txt_Codigo: TEdit;
+    Label1: TLabel;
+    Label2: TLabel;
+    txt_Nombre: TEdit;
+    Label10: TLabel;
+    email: TEdit;
+    Label3: TLabel;
+    cbx_Perfil: TDBLookupComboBox;
+    Label4: TLabel;
+    txt_Comision: TEdit;
+    Label6: TLabel;
+    cbx_CentroIngreso: TDBLookupComboBox;
+    cbx_Salon: TDBLookupComboBox;
+    Label7: TLabel;
+    chk_reparto: TCheckBox;
+    txt_Login: TEdit;
+    Label8: TLabel;
+    Label9: TLabel;
+    txt_Pass: TEdit;
+    Button1: TButton;
+    Button2: TButton;
+    Label5: TLabel;
+    MRut: TEdit;
+    Label11: TLabel;
+    Edv: TEdit;
+    Label12: TLabel;
+    Edit1: TEdit;
+    qSS_qPerfiles: TADOQuery;
+    qSS_qCentrosIngreso: TADOQuery;
+    qSS_qSalones: TADOQuery;
+    procedure FormCreate(Sender: TObject);
+    procedure FormClose(Sender: TObject; var Action: TCloseAction);
+    procedure txt_ComisionKeyPress(Sender: TObject; var Key: Char);
+    procedure Button2Click(Sender: TObject);
+    procedure Button1Click(Sender: TObject);
+    function Text2BD(S:String):String;
+    procedure txt_NombreExit(Sender: TObject);
+    procedure txt_LoginExit(Sender: TObject);
+    procedure MRutExit(Sender: TObject);
+    procedure Edit1Exit(Sender: TObject);
+    procedure MRutKeyPress(Sender: TObject; var Key: Char);
+    procedure Edit1KeyPress(Sender: TObject; var Key: Char);
+
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  frmNewOperador: TfrmNewOperador;
+
+implementation
+
+uses UFrmMOperador, Main;
+var
+Error_func:boolean;
+
+{$R *.DFM}
+
+function Devuelve (rut:string): string;
+var
+    largo_rut, cantidad_ceros: integer;
+    rut_c_ceros, rut_x: string;
+begin
+   largo_rut:=Length(trim(rut));
+   rut_x:=rut;
+   cantidad_ceros:=9-largo_rut;
+   Case cantidad_ceros of
+      9 :
+          rut_x:='000000000';
+      8 :
+         begin
+           rut_c_ceros:=Trim(rut_x);
+           rut_x:='00000000' + rut_c_ceros;
+         end;
+      7 :
+         begin
+           rut_c_ceros:=trim(rut_x);
+           rut_x:='0000000' + rut_c_ceros;
+         end;
+      6 :
+         begin
+           rut_c_ceros:=trim(rut_x);
+           rut_x:='000000' + rut_c_ceros;
+         end;
+      5 :
+         begin
+           rut_c_ceros:=trim(rut_x);
+           rut_x:='00000' + rut_c_ceros;
+         end;
+      4 :
+         begin
+           rut_c_ceros:=trim(rut_x);
+           rut_x:='0000' + rut_c_ceros;
+         end;
+      3 :
+         begin
+           rut_c_ceros:=trim(rut_x);
+           rut_x:='000' + rut_c_ceros;
+         end;
+      2 :
+         begin
+           rut_c_ceros:=trim(rut_x);
+           rut_x:='00' + rut_c_ceros;
+         end;
+      1 :
+         begin
+           rut_c_ceros:=trim(rut_x);
+           rut_x:='0' + rut_c_ceros;
+         end;
+   end;
+   Devuelve:=Trim(rut_x);
+end;
+
+function Calcula_digito(rut:string):string;
+var
+    suma,c,resto,digito,i: integer;
+    caracter,valor_digito:string;
+
+begin
+    suma:=0;
+    c:=4;
+    for i:=1 to 9 do
+      begin
+        caracter:=copy(trim(rut),i,1);
+        suma:=(strtoint(caracter) * c) + suma;
+        if c=2 then
+           c:=8;
+        c:=c - 1;
+      end;
+    resto:=suma mod 11;
+    digito:=11 - resto;
+    if digito = 10 then
+       Calcula_digito:='K'
+    else
+       if digito = 11 then
+          Calcula_digito:='0'
+       else
+          Calcula_digito:=inttostr(digito);
+
+end;
+
+
+Function ValidaMail(email: String): Boolean;
+   var
+     s: string;
+     ETpos: Integer;
+     i:Integer;
+     n:Integer;
+   begin
+Error_func:=False;
+n:=0;
+For i:=1 to Length(EMail) do
+ begin
+  if EMail[i]= '@' then
+    n:=n+1;
+  end;
+if EMail<>'email@example.com' then
+Begin
+       ETpos := pos('@', EMail);
+     if (ETpos > 3) and (n=1) then
+     begin
+       s := copy(EMail, ETpos + 1, Length(EMail));
+       if (pos('.', s) > 1) and (pos('.', s) < length(s)) then
+         Result := true
+       else
+         Result := false;
+     end
+     else
+       Result := false;
+Application.Title:='Aviso';
+if EMail='' then
+begin
+ if MessageDlg('La casilla Ingresada no es válida'+#13+'No se enviarán las Notas de pedido por mail'+#13+#13+'¿DESEA CORREGIRLA?',mtCustom, [mbYes, mbNo], 0) = mrNo then
+    begin
+          Error_func:=False;
+    end
+   Else
+    begin
+       if (Result=False) then
+          begin
+             Error_func:=True;
+          end;
+    end;
+ End
+ELse
+ begin
+    if (Result=False) then
+          begin
+           ShowMessage('Email NO ES VALIDO');
+           Error_func:=True;
+          end;
+ end;
+end;
+   end;
+
+function TfrmNewOperador.Text2BD(S:String):String;
+var
+  I,Largo:Integer;
+  M:Char;
+  Palabra:String;
+begin
+   Palabra:='';
+   I:=1;
+   Largo:=Length(S);
+   while (I <= Largo) do
+    begin
+      M:=S[I];
+      if ((((Ord(M)>=33) and (Ord(M)<=41) and (Ord(M)<>37)) or ((Ord(M)>=58) and (Ord(M)<=64))) or (((Ord(M)>=91) and (Ord(M)<=96)) or ((M='¿') or (M='¡'))) or
+         (((Ord(M)>=123) and (Ord(M)<=163)) or ((Ord(M)>=166) and (Ord(M)<=208)))) or ((((Ord(M)>=210) and (Ord(M)<=240)) or ((Ord(M)>=242) and (Ord(M)<=254)))) then
+        begin
+           Palabra:=M+Palabra;
+           Delete(S,I,1); //Borra del String S, la Posicion I un caracter
+           Dec(Largo);  //Disminuye el Tamaño(Cifra) del String S
+        end
+       else
+        Inc(I);
+    end;
+
+   Text2BD:=S;
+end;
+
+procedure TfrmNewOperador.FormCreate(Sender: TObject);
+var
+  s:string;
+begin
+
+ if CREA_OPERADOR_NIVEL then
+  begin
+      s:='select id_perfil, nombre from perfil where nivel >= '+IntToStr(Nivel_Operador);
+      qSS_qPerfiles.Close;
+      qSS_qPerfiles.SQL.Clear;
+      qSS_qPerfiles.SQL.Add(s);
+      qSS_qPerfiles.Open;
+  end
+ Else
+  begin
+      s:='select id_perfil, nombre from perfil where nivel > '+IntToStr(Nivel_Operador);
+      qSS_qPerfiles.Close;
+      qSS_qPerfiles.SQL.Clear;
+      qSS_qPerfiles.SQL.Add(s);
+      qSS_qPerfiles.Open;
+  end;
+
+
+  txt_Comision.text:='0';
+  s:='Select comision from conf_sistema';
+  PQueryADO(ModuloBD.qSS_qAdd,s,'o','Rescatando Comision.');
+  If not ModuloBD.qSS_qAdd.Eof then txt_Comision.text:=ModuloBD.qSS_qAdd.fields[0].asstring;
+
+  qSS_qCentrosIngreso.Open;
+
+  qSS_qSalones.open;
+
+  txt_Login.text:='';
+  txt_Pass.text:='ñ' + inttostr(round(random(10000))) + '_';
+
+  txt_codigo.text:='1';
+
+  s:='Select max(id_operador) from operador';
+  PQueryADO(ModuloBD.qSS_qAdd,s,'o','Maximo id operador.');
+
+  If ModuloBD.qSS_qAdd.RecordCount > 0 then
+    txt_codigo.text:=IntToStr(ModuloBD.qSS_qAdd.fields[0].AsInteger + 1);
+
+  ModuloBD.qSS_qAdd.close;
+
+
+
+end;
+
+procedure TfrmNewOperador.MRutExit(Sender: TObject);
+var
+   rut_tmp:string;
+begin
+    rut_tmp:=Devuelve(Trim(MRut.Text));
+    Edv.Text:=Calcula_digito(rut_tmp);
+end;
+
+procedure TfrmNewOperador.MRutKeyPress(Sender: TObject; var Key: Char);
+begin
+If not (key in ['0'..'9',chr(8)]) then key:=chr(0);
+end;
+
+procedure TfrmNewOperador.FormClose(Sender: TObject;
+  var Action: TCloseAction);
+begin
+  qSS_qPerfiles.close;
+  qSS_qCentrosIngreso.close;
+  qSS_qSalones.close;
+end;
+
+procedure TfrmNewOperador.txt_ComisionKeyPress(Sender: TObject; var Key: Char);
+begin
+  If not (key in ['0'..'9',chr(8),chr(46)]) then key:=chr(0);
+
+end;
+
+procedure TfrmNewOperador.Button2Click(Sender: TObject);
+begin
+  close;
+end;
+
+procedure TfrmNewOperador.Edit1Exit(Sender: TObject);
+begin
+
+ if Edit1.Text='k' then
+   Edit1.Text:=UpperCase(Edit1.Text);
+
+if Edit1.Text<>Edv.Text then
+ begin
+   ShowMessage('Rut no valido');
+   MRut.SetFocus;
+   exit;
+ end;
+
+
+end;
+
+procedure TfrmNewOperador.Edit1KeyPress(Sender: TObject; var Key: Char);
+begin
+If not (key in ['0'..'9',chr(8),'K','k']) then key:=chr(0);
+end;
+
+Function ValidaDatos_Operador(): boolean;
+var s:string;
+Begin
+  ValidaDatos_Operador:=true;
+
+  If trim(frmNewOperador.txt_codigo.text) = '' then begin
+    ValidaDatos_Operador := false;
+    showmessage('No hay un Código para el nuevo Operador.');
+    exit;
+  end;
+
+  If trim(frmNewOperador.txt_nombre.text) = '' then begin
+    ValidaDatos_Operador := false;
+    showmessage('Debe ingresar el nombre del Operador.');
+    frmNewOperador.txt_Nombre.SetFocus;
+    exit;
+  end;
+
+  s:='Select count(*) from operador where trim(nombre)='''+trim(frmNewOperador.txt_nombre.Text)+'''';
+  PQueryADO(ModuloBD.qSS_qAdd,s,'o','funcion valida datos.');
+  If ModuloBD.qSS_qAdd.fields[0].asstring <> '0' then begin
+    ValidaDatos_Operador := false;
+    showmessage('El NOMBRE del operador ya existe.');
+    frmNewOperador.txt_nombre.SetFocus;
+    exit;
+  end;
+  ModuloBD.qSS_qAdd.Close;
+
+  If trim(frmNewOperador.cbx_perfil.Text) = '' then begin
+    ValidaDatos_Operador := false;
+    showmessage('Debe Seleccionar algun Perfil.');
+    frmNewOperador.cbx_Perfil.SetFocus;
+    exit;
+  end;
+
+  If trim(frmNewOperador.txt_comision.Text) = '' then begin
+    ValidaDatos_Operador := false;
+    showmessage('Debe indicar la Comisión.');
+    frmNewOperador.txt_Comision.SetFocus;
+    exit;
+  end;
+
+  If trim(frmNewOperador.cbx_CentroIngreso.Text) = '' then begin
+    ValidaDatos_Operador := false;
+    showmessage('Debe Seleccionar un Centro de Ingreso.');
+    frmNewOperador.cbx_CentroIngreso.SetFocus;
+    exit;
+  end;
+
+  If trim(frmNewOperador.cbx_Salon.Text) = '' then begin
+    ValidaDatos_Operador := false;
+    showmessage('Debe Seleccionar algun Salón.');
+    frmNewOperador.cbx_Salon.SetFocus;
+    exit;
+  end;
+
+  If trim(frmNewOperador.txt_login.Text) = '' then begin
+    ValidaDatos_Operador := false;
+    showmessage('Debe Ingresar un LOGIN.');
+    frmNewOperador.txt_login.SetFocus;
+    exit;
+  end;
+
+  s:='Select count(*) from operador where trim(login)='''+trim(frmNewOperador.txt_login.Text)+'''';
+  PQueryADO(ModuloBD.qSS_qAdd,s,'o','funcion valida datos.');
+  If ModuloBD.qSS_qAdd.fields[0].asstring <> '0' then begin
+    ValidaDatos_Operador := false;
+    showmessage('El LOGIN ya existe.');
+    frmNewOperador.txt_login.SetFocus;
+    exit;
+  end;
+  ModuloBD.qSS_qAdd.Close;
+
+  If trim(frmNewOperador.txt_pass.Text) = '' then begin
+    ValidaDatos_Operador := false;
+    showmessage('Debe Ingresar una Password.');
+    frmNewOperador.txt_pass.SetFocus;
+    exit;
+  end;
+
+  s:='Select count(*) from operador where trim(clave)='''+trim(frmNewOperador.txt_Pass.Text)+'''';
+  PQueryADO(ModuloBD.qSS_qAdd,s,'o','funcion valida datos.');
+  If ModuloBD.qSS_qAdd.fields[0].asstring <> '0' then begin
+    ValidaDatos_Operador := false;
+    showmessage('La password ya existe, seleccione otra distinta.');
+    frmNewOperador.txt_pass.SetFocus;
+    exit;
+  end;
+  ModuloBD.qSS_qAdd.Close;
+
+
+end;
+
+
+procedure TfrmNewOperador.Button1Click(Sender: TObject);
+var s1,s, reparte,id_operador:string;
+nivel_operadornew:integer;
+NombreLog,result:string;
+json:TextFile;
+ Buffer: array[0..MAX_COMPUTERNAME_LENGTH] of Char;
+  Size: Cardinal;
+begin
+ s1:='select conex_cloud from conf_sistema';
+   ModuloBD.qSS_QNP.Close;
+   ModuloBD.qSS_QNP.SQL.Clear;
+   ModuloBD.qSS_QNP.SQL.Add(s1);
+   ModuloBD.qSS_QNP.Open;
+
+ if ModuloBD.qSS_QNP.FieldByName('conex_cloud').AsInteger=1 then
+  begin
+    Application.Title:='Aviso';
+    ShowMessage('Conexión cloud reestablecida'+chr(13)+'Debe crear los OPERADORES en la Web.');
+    Exit;
+  end;
+
+
+if MRut.Text='' then
+begin
+  ShowMessage('El rut de ser ingresado');
+  MRut.SetFocus;
+  Exit;
+end;
+
+s1:='select id_perfil,id_privilegio from perfil_privilegio where id_privilegio=241 '
++'and id_perfil='+IntToStr(cbx_perfil.KeyValue)+''
++' or id_privilegio=242 and id_perfil='+IntToStr(cbx_perfil.KeyValue);
+ModuloBD.qSS_QNP.Close;
+ModuloBD.qSS_QNP.SQL.Clear;
+ModuloBD.qSS_QNP.SQL.Add(s1);
+ModuloBD.qSS_QNP.Open;
+
+if not ModuloBD.qSS_QNP.Eof then
+begin
+  s :='select servidor,puerto,usuario,password,seguridad from conf_correo';
+    ModuloBD.qSS_QNP.close;
+    ModuloBD.qSS_QNP.sql.Clear;
+    ModuloBD.qSS_QNP.sql.Add(s);
+    ModuloBD.qSS_QNP.open;
+ if ModuloBD.qSS_QNP.FieldByName('servidor').AsString<>'' then
+   Begin
+ ValidaMail(email.Text);
+if (Error_func=True) then
+  begin
+//    Application.Title:='Advetencia';
+//    showmessage('Formato Correo no es valido.');
+    Exit;
+  end;
+  end
+else
+  begin
+     Application.Title:='Advetencia';
+     Showmessage('No se enviaran las Notas de pedido por mail');
+  end;
+
+end;
+
+  If ValidaDatos_Operador then begin
+    s:='Select max(id_operador) from operador';
+    PQueryADO(ModuloBD.qSS_qAdd,s,'o','Ingresando usuario. sacando el maximo id.');
+    txt_codigo.text:=IntToStr(ModuloBD.qSS_qAdd.fields[0].AsInteger + 1);
+
+    s:='Select nivel from perfil where id_perfil='+floattoStr(cbx_perfil.KeyValue);
+    PQueryADO(ModuloBD.qSS_qAdd,s,'o','Validando Nivel del operador');
+    nivel_operadornew:=ModuloBD.qSS_qAdd.fields[0].AsInteger;
+
+IF (CREA_OPERADOR_NIVEL=false) then
+   begin
+    if (Nivel_Operador=nivel_operadornew) then
+      begin
+        showmessage('No Puede Crear operadores con el mismo nivel.');
+       exit;
+      end
+     else
+      begin
+      end;
+   end;
+
+    If chk_reparto.checked then
+      reparte:='1'
+    else
+      reparte:='0';
+
+    s := 'Insert into operador ';
+    s := s + '(Nombre,Id_Perfil,Clave,Id_Centroingreso,Login,Id_Salon,Comision,Activo,repartidor,subida_cloud,email,rut) ';
+    s := s + 'VALUES (';
+    s := s + ''''+trim(txt_nombre.text)+''','+IntToStr(cbx_perfil.KeyValue)+',';
+    s := s + ''''+trim(txt_pass.text)+''','+IntToStr(cbx_centroingreso.KeyValue)+','''+trim(txt_login.text)+''',';
+     s := s + IntToStr(cbx_salon.KeyValue)+','+trim(txt_comision.text)+',1,'+reparte+',0,'''+email.Text+''','''+MRut.Text+Edit1.Text+''')';
+
+    PQueryADO(ModuloBD.qSS_qAdd,s,'e','Ingresando usuario. insert.');
+    ModuloBD.qSS_qAdd.close;
+
+   FillChar(Buffer,Sizeof(Buffer),0);
+   Size:= Sizeof(Buffer);
+  if GetComputerName(Buffer,Size) then
+    Result:= String(PChar(@Buffer))
+  else
+    Result:= '';
+
+
+    s:='select * from operador where login =' + #39 + mainform.login + #39;
+     PQueryADO(ModuloBD.qSS,s,'o','Ingresando transferencia');
+    id_operador:=ModuloBD.qSS.fieldbyname('id_operador').asstring;
+
+
+   s:='insert into operador_transaccion (id_operador,numero_ip,login,id_tipo_registro,fecha,observacion,hora,turno) values '
+      + '('+id_operador+','
+      +''''+result+''','
+      + '''' + mainform.login + ''','
+      + '62'+','
+      + ''''+ FechaBD(date)+ ''','
+      + ''''+ModuloBD.qSS.fieldbyname('nombre').asstring+' Ingresa operador '+trim(txt_nombre.text)+'  '','
+      + ''''+ TimeToStr(time)+ ''','
+      +'1'+')';
+      PQueryADO(ModuloBD.qSS,s,'e','Nuevo operador');
+
+    FrmMOperador.qSS_operador.close;
+    FrmMOperador.qSS_operador.open;
+
+    close;
+  end;
+end;
+
+procedure TfrmNewOperador.txt_NombreExit(Sender: TObject);
+begin
+    txt_nombre.Text:=trim(text2bd(txt_nombre.Text));
+end;
+
+procedure TfrmNewOperador.txt_LoginExit(Sender: TObject);
+begin
+    txt_login.Text:=trim(text2bd(txt_login.Text));
+end;
+
+end.

@@ -1,0 +1,77 @@
+unit UFrmRptStockDiarioArt;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Data.DB, Data.Win.ADODB, QuickRpt,
+  QRCtrls, Vcl.ExtCtrls;
+
+type
+  TFrmRptStockDiarioArt = class(TForm)
+    RptStockBodega: TQuickRep;
+    QRBand11: TQRBand;
+    QRDBText19: TQRDBText;
+    QRDBText20: TQRDBText;
+    QRDBText21: TQRDBText;
+    QRExpr3: TQRExpr;
+    QRDBText1: TQRDBText;
+    QRBand12: TQRBand;
+    QRLabel28: TQRLabel;
+    QRDBImage3: TQRDBImage;
+    QRDBText22: TQRDBText;
+    QRDBText23: TQRDBText;
+    QRDBText24: TQRDBText;
+    QRLabel38: TQRLabel;
+    QRDBText25: TQRDBText;
+    fecha: TQRLabel;
+    QRBand13: TQRBand;
+    QRLabel61: TQRLabel;
+    QRLabel62: TQRLabel;
+    QRLabel67: TQRLabel;
+    QRLabel1: TQRLabel;
+    QRBand15: TQRBand;
+    QRLabel79: TQRLabel;
+    QRExpr79: TQRExpr;
+    QRBand16: TQRBand;
+    QRLabel80: TQRLabel;
+    QRExpr80: TQRExpr;
+    QRBand17: TQRBand;
+    QRSysData3: TQRSysData;
+    QRLabel81: TQRLabel;
+    QRGroup5: TQRGroup;
+    QRDBText26: TQRDBText;
+    QRLabel77: TQRLabel;
+    ADOQuery1: TADOQuery;
+    ADOTable1: TADOTable;
+    ADOTable1ID_CONF: TAutoIncField;
+    ADOTable1RUT: TWideStringField;
+    ADOTable1NOMBRE: TWideStringField;
+    ADOTable1DIRECCION: TWideStringField;
+    ADOTable1TELEFONO: TWideStringField;
+    ADOTable1FAX: TWideStringField;
+    ADOTable1email: TWideStringField;
+    ADOTable1LOGO: TBlobField;
+    ADOTable1RUTCONTACTO: TWideStringField;
+    ADOTable1CONTACTO: TWideStringField;
+    ADOTable1TEL_CONTACTO: TWideStringField;
+    ADOTable1OBSERVACION: TWideStringField;
+    ADOTable1DIAFISCAL: TDateField;
+    QRLabel2: TQRLabel;
+    QRLabel3: TQRLabel;
+    QRLabel4: TQRLabel;
+    QRLabel5: TQRLabel;
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmRptStockDiarioArt: TFrmRptStockDiarioArt;
+
+implementation
+
+{$R *.dfm}
+
+end.

@@ -1,0 +1,15 @@
+All files included in the archive are Copyright © 1996-2005 BergSoftware (www.BergSoftware.net).
+
+Use and/or distribution of them requires acceptance of the following License Agreement.
+
+BergSoftware Components (GridView, DBGridView, PropertiesView, SheetView, ComponentsCollection, EditorsLibrary) License Agreement
+
+Use and distribution of the component is permitted provided that all of the following terms are accepted: 
+
+The component is provided "as-is," without any express or implied warranty. In no event shall the Author be held liable for any damages arising from the use of the Software.
+
+All redistributions of the component files must be in their original, unmodified form. Distributions of modified versions of the files is not permitted without express written permission of the BergSoftware. All redistributions of the component files must retain all copyright notices and web site addresses that are currently in place, and must include this list of conditions without modification. None of the component files may be redistributed for profit or as part of another software package without express written permission of the BergSoftware. Redistribution of any of the component files in object form (including but not limited to .DCU and .OBJ formats) is strictly prohibited without express written permission of the BergSoftware. 
+
+If you do not agree to all of the above terms, you are not permitted to use the Software in any way, and all copies of it must be deleted from your system(s). 
+
+Copyright © 1996-2005 BergSoftware. All rights reserved

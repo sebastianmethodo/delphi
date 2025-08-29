@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<ProjectSupport>
+  <SupportedProjects>
+    <ProjectName>gridother_run</ProjectName>
+    <ProjectName>properties_run</ProjectName>
+    <ProjectName>gridview_dsgn</ProjectName>
+    <ProjectName>dbgridview_run</ProjectName>
+    <ProjectName>gridview_run</ProjectName>
+    <ProjectName>properties_dsgn</ProjectName>
+    <ProjectName>collection_run</ProjectName>
+    <ProjectName>common_run</ProjectName>
+    <ProjectName>dbgridview_dsgn</ProjectName>
+    <ProjectName>collection_dsgn</ProjectName>
+  </SupportedProjects>
+</ProjectSupport>

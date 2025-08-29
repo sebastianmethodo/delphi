@@ -1,0 +1,106 @@
+unit UFrmBClase_Producto;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  StdCtrls, DBCtrls, Mask, Db,  DmBD, Data.Win.ADODB, Vcl.ExtCtrls, cxGraphics,
+  dxUIAClasses, cxLookAndFeels, cxLookAndFeelPainters, Vcl.Menus, cxButtons;
+
+type
+  TFrmBClase_Producto = class(TForm)
+    GroupBox1: TGroupBox;
+    GroupBox2: TGroupBox;
+    Borrar: TcxButton;
+    Cancelar: TcxButton;
+    Label1: TLabel;
+    Label2: TLabel;
+    Label3: TLabel;
+    Label4: TLabel;
+    Label5: TLabel;
+    Label6: TLabel;
+    DBEdit1: TDBEdit;
+    DBLookupComboBox1: TDBLookupComboBox;
+    Edit1: TEdit;
+    Edit2: TEdit;
+    Edit3: TEdit;
+    DataSource1: TDataSource;
+    DBEdit2: TDBEdit;
+    tSSproducto: TADOTable;
+
+    procedure BorrarClick(Sender: TObject);
+    procedure CancelarClick(Sender: TObject);
+    procedure FormActivate(Sender: TObject);
+    procedure FormClose(Sender: TObject; var Action: TCloseAction);
+    procedure Button2Click(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmBClase_Producto: TFrmBClase_Producto;
+
+implementation
+uses UfrmMClase_producto;
+{$R *.DFM}
+
+procedure TFrmBClase_Producto.BorrarClick(Sender: TObject);
+begin
+tSSProducto.first;
+while (not tSSProducto.eof) do
+  begin
+  tSSProducto.edit;
+  if Productoclaseproducto.value=strtoint(edit1.text)then Productoclaseproducto.value:=strtoint(dbedit1.text);
+  tSSProducto.next;
+  end;
+close;
+end;
+
+procedure TFrmBClase_Producto.CancelarClick(Sender: TObject);
+begin
+frmMClase_producto.tSSclaseprod.Append;
+frmMClase_producto.claseprodid_claseproducto.value:=strtoint(edit1.text);
+frmMClase_producto.claseprodnombre.value:=edit2.text;
+frmMClase_producto.claseproddescripcion.value:=edit3.text;
+frmMClase_producto.tSSclaseprod.post;
+close;
+end;
+
+procedure TFrmBClase_Producto.FormActivate(Sender: TObject);
+begin
+tSSproducto.Open;
+ tSSProducto.first;
+while (not tSSProducto.eof)do
+begin
+ if Productoclaseproducto.value=strtoint(edit1.text) then
+   begin
+   GroupBox2.visible:=true;
+   dbedit1.Visible:=true;
+   dbedit2.visible:=true;
+   dblookupCombobox1.visible:=true;
+   label4.visible:=true;
+   label5.visible:=true;
+   label6.visible:=true;
+   end;
+ tSSProducto.Next;
+end;
+ tSSProducto.first;
+
+end;
+
+
+procedure TFrmBClase_Producto.FormClose(Sender: TObject;
+  var Action: TCloseAction);
+begin
+tSSproducto.close;
+end;
+
+
+procedure TFrmBClase_Producto.Button2Click(Sender: TObject);
+begin
+Application.HelpJump('clase_producto');
+end;
+
+end.

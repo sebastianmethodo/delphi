@@ -1,0 +1,40 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" Content="Time2HELP 1.0; Standard Template">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html;CHARSET=iso-8859-1">
+<TITLE>CreateNode Method</TITLE>
+<Style>Body, TD {font-family: "Verdana"; font-size: 10pt};
+PRE {font-size: 10pt; margin-top: 0; margin-bottom: 0}</Style>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<BASEFONT NAME="verdana" Size="2">
+<TABLE BGCOLOR="#FFFF00" BORDER="0" WIDTH="100%">
+<TR>
+<TD><Font Color="#000000F"><B>CreateNode method</B></Font></TD></TR></Table><P><B>Applies to</B><Br><A HREF="IDH_Class_TIcXMLNode.htm">TIcXMLNode</A><P><B>Declaration</B><Br><Font Face="Courier New"><B>Constructor</B> CreateNode(tagname: <A HREF="IDH_Type_TDOMString.htm">TDOMString</A>; nodeType: Byte;                       owner: <A HREF="IDH_Class_TIcXMLDocument.htm">TIcXMLDocument</A>);</Font>
+<br>
+<Img Src="images/virtual.gif"> <P><B>Description</B><Br>Creates instance of TIcXMLNode with given name, type and owner. TagName must
+    be valid name. Pointers to parent, next and previous nodes are nil.
+<P>
+<TABLE BGCOLOR="#000000" BORDER="0" WIDTH="100%">
+<TR>
+<TD><Font Color="#FFFFFF"><B>Parameters</B></Font></TD></TR></Table>
+<Table BGCOLOR="#EEEEEE" CellSpacing="0" Width="100%">
+<TR>
+<TD><Font Color=Blue>tagName&nbsp;</Font></TD>
+<TD>Name of node.</TD></TR>
+<TR>
+<TD><Font Color=Blue>nodetype&nbsp;</Font></TD>
+<TD>Type of node.</TD></TR>
+<TR>
+<TD><Font Color=Blue>owner&nbsp;</Font></TD>
+<TD>Document to which belongs node.
+</TD></TR></Table>
+<P>
+<TABLE BGCOLOR="#000000" BORDER="0" WIDTH="100%">
+<TR>
+<TD><Font Color="#FFFFFF"><B>Raises</B></Font></TD></TR></Table>
+<Table BGCOLOR="#EEEEEE" CellSpacing="0" Width="100%">
+<TR>
+<TD><Font Color=Blue>TDOMException&nbsp;</Font></TD>
+<TD>When name is not valid. </TD></TR></Table>

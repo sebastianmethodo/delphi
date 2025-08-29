@@ -1,0 +1,51 @@
+KnightHawk Enterprises Buttons:
+
+Thanks for trying this collection of components.  Be sure to unzip the KnightBn.zip file with the directories option on (/d).  There should be three directories made once the zip file is exploded.
+
+\D2 contains files needed to install the components in Delphi 2.
+\D3 contains the package needed to install the components in Delphi 3.
+\Help contains the help files for the components.
+
+Unfortunately, there is now support for Delphi 1 with these components.
+
+
+----------------------------
+
+Installation for Delphi 2:
+
+- Save a backup copy of the component library (complib.dcl) before installing any new components.
+- Click "Install Components" from the Options menu.
+- Click the Add button and enter, or browse for, the full path and file name to the \D1, \D2, file: WrapBtns.dcu
+- Click OK and the component library will re-compile adding the new components.
+
+
+Installation for Delphi 3:
+
+- Click "Install Packages" from the Component menu.
+- Click the Add button and enter, or browse for, the full path and file name to the \D3 file: KnightButtons.dpl.
+- Click OK and the component library will re-compile adding the new components.
+
+
+----------------------------
+
+Components included:
+
+The following components should appear on the designated tabs after installing.
+
+- Additional: TWrapButton, TWrapCheckBox, & TWrapRadioButton
+- Data Controls: TDBWrapCheckBox
+
+These components make the most of the Win32 button classes.  Properties for auto sizing and word wrapping are available for all components listed.  In addition, the checkboxes and radiobuttons have a property to make the control button-like.  Try it, you'll see.
+
+
+----------------------------
+
+To register these components contact me via e-mail: knighthk@ezy.net
+The current price for registration is $49 US.
+I will have an address for you to send the fee soon.
+
+I hope you enjoy it.
+
+Matthew Sollars
+KnightHawk Enterprises
+http://www.ezy.net/~ventaur

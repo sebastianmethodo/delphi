@@ -1,0 +1,66 @@
+unit UVentas;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  Db, DBTables, QuickRpt, ExtCtrls, QRCtrls;
+
+type
+  TfrmVentas = class(TForm)
+    QVentas: TQuery;
+    DVentas: TDataSource;
+    rptVentas: TQuickRep;
+    QRBand2: TQRBand;
+    QRBand4: TQRBand;
+    QRLabel2: TQRLabel;
+    QRLabel3: TQRLabel;
+    QRLabel4: TQRLabel;
+    QRLabel5: TQRLabel;
+    QRLabel6: TQRLabel;
+    QRLabel7: TQRLabel;
+    QRLabel8: TQRLabel;
+    QRSysData4: TQRSysData;
+    QRShape3: TQRShape;
+    QRLabel1: TQRLabel;
+    QRBand1: TQRBand;
+    QRLabel10: TQRLabel;
+    QRSumaTotal: TQRExpr;
+    QRSumaIVA: TQRExpr;
+    QRSumaNeto: TQRExpr;
+    QRLabel11: TQRLabel;
+    QRLabel12: TQRLabel;
+    QRLabel13: TQRLabel;
+    QRShape1: TQRShape;
+    QRShape4: TQRShape;
+    QRBand3: TQRBand;
+    QRDBText1: TQRDBText;
+    QRDBText2: TQRDBText;
+    QRDBText3: TQRDBText;
+    QRDBText5: TQRDBText;
+    QRDBText6: TQRDBText;
+    QRDBText7: TQRDBText;
+    QRDBImage1: TQRDBImage;
+    QRDBText13: TQRDBText;
+    QRDBText14: TQRDBText;
+    QRDBText15: TQRDBText;
+    QRDBText16: TQRDBText;
+    QRDBText4: TQRDBText;
+    QRDBText8: TQRDBText;
+    QRShape2: TQRShape;
+    QRDBText9: TQRDBText;
+    QRDBText10: TQRDBText;
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  frmVentas: TfrmVentas;
+
+implementation
+
+{$R *.DFM}
+
+end.

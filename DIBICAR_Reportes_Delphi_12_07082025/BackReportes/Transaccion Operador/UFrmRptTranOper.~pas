@@ -1,0 +1,81 @@
+unit UFrmRptTranOper;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  StdCtrls, ExtCtrls, quickrpt, DBTables, Qrctrls, Db, Grids, DBGrids;
+
+type
+  TFrmRptTranOper = class(TForm)
+    QuickRep1: TQuickRep;
+    Table1: TTable;
+    Table1Id_Conf: TAutoIncField;
+    Table1Rut: TStringField;
+    Table1Nombre: TStringField;
+    Table1Direccion: TStringField;
+    Table1Telefono: TStringField;
+    Table1Fax: TStringField;
+    Table1Email: TStringField;
+    Table1Logo: TGraphicField;
+    Table1RutContacto: TStringField;
+    Table1Contacto: TStringField;
+    Table1Tel_contacto: TStringField;
+    Table1Observacion: TStringField;
+    Table1DiaFiscal: TDateField;
+    QRBand1: TQRBand;
+    QRLabel1: TQRLabel;
+    QRDBImage1: TQRDBImage;
+    QRDBText5: TQRDBText;
+    QRDBText6: TQRDBText;
+    QRDBText7: TQRDBText;
+    QRDBText8: TQRDBText;
+    QRLabel7: TQRLabel;
+    QTransaccion: TQuery;
+    QRBand3: TQRBand;
+    QRSysData4: TQRSysData;
+    QRLabel6: TQRLabel;
+    QRLabel19: TQRLabel;
+    QRSysData1: TQRSysData;
+    QRLabel2: TQRLabel;
+    QRLabel3: TQRLabel;
+    QRLabel4: TQRLabel;
+    QRLabel5: TQRLabel;
+    QRLabel9: TQRLabel;
+    QRBand2: TQRBand;
+    QRDBText2: TQRDBText;
+    QRDBText3: TQRDBText;
+    QRDBText1: TQRDBText;
+    QRDBText4: TQRDBText;
+    QRDBText9: TQRDBText;
+    QRLabel8: TQRLabel;
+    QRDBText10: TQRDBText;
+    QRLabel10: TQRLabel;
+    QRL_Turno: TQRLabel;
+    procedure FormActivate(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmRptTranOper: TFrmRptTranOper;
+
+implementation
+
+uses UFrmFiltroTransOper;
+
+{$R *.DFM}
+
+
+
+
+
+procedure TFrmRptTranOper.FormActivate(Sender: TObject);
+begin
+   QRLabel8.Font.Color:=clWhite;
+   QRDBText10.Font.Color:=clWhite;
+end;
+
+end.

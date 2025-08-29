@@ -1,0 +1,917 @@
+unit UObjetos;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  StdCtrls, ExtCtrls, Buttons, Grids, Printers, Db, DBTables,DecGral,UFrmReport,
+  SHELLAPI,uFrmTipoDocto;
+
+type
+
+ TSalirBtn = class(TBitBtn)
+ private
+   procedure Click;override;
+ public
+ end;
+
+
+ TPagarSillaBtn = class(TBitBtn)
+ private
+     procedure Click;override;
+ public
+ end;
+
+ TRePgBtn = class(TBitBtn)
+ private
+     procedure Click;override;
+ public
+ end;
+ TAvPgBtn = class(TBitBtn)
+ private
+     procedure Click;override;
+ public
+ end;
+
+ TEgresoCajaBtn = class(TBitBtn)
+ private
+     procedure Click;override;
+ public
+ end;
+
+ TCuadraturaBtn = class(TBitBtn)
+ private
+     procedure Click;override;
+ public
+ end;
+
+ TEliminaProdBtn = class(TBitBtn)
+ private
+     procedure Click;override;
+ public
+ end;
+ TShowPantallaBtn = class(TBitBtn)
+ private
+     procedure Click;override;
+ public
+  pantalla:string;
+ end;
+
+ TSetSillaBtn = class(TBitBtn)
+ private
+     procedure Click;override;
+ public
+ end;
+
+ TPrintCuentaBtn = class(TBitBtn)
+ private
+     procedure Click;override;
+ public
+ end;
+
+ TPrintCuentaSBtn = class(TBitBtn)
+ private
+     procedure Click;override;
+ public
+ end;
+
+ TSeparaSillaBtn = class(TBitBtn)
+ private
+     procedure Click;override;
+ public
+ end;
+
+ TSetCorrelativoBtn = class(TBitBtn)
+ private
+     procedure Click;override;
+ public
+     id_TipoDocto:integer;
+ end;
+
+ TShutdownBtn = class(TBitBtn)
+ private
+     procedure Click;override;
+ public
+ end;
+ TPagarMesaBtn = class(TBitBtn)
+ private
+     procedure Click;override;
+ public
+    id_TipoDocto:integer;
+ end;
+
+Procedure CreaCuadraturaBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile,Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+Procedure CreaShowPantallaBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile,Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+Procedure CreaEliminaProdBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile,Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+Procedure CreaSetSillaBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile,Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+Procedure CreaPrintCuentaBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile,Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+Procedure CreaPrintCuentaSBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile,Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+Procedure CreaSeparaSillaBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile,Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+Procedure CreaSetCorrelativoBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile,Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+Procedure ShutdownBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile,Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+Procedure CreaEGresoCajaBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile,Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+Procedure CreaPagarSillaBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile,Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+Procedure CreaRePgBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile,Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+Procedure CreaAvPgBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile,Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+Procedure CreaSalirBtn(ObjPadre:TWinControl;nombre,Etiqueta:string;
+          Ancho,Alto,Fila,Col:integer;Valor:integer;BitmapFile,Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+Procedure CreaPagarMesaBtn(ObjPadre:TWinControl;nombre,Etiqueta:string;
+          Ancho,Alto,Fila,Col:integer;Valor:integer;BitmapFile,Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+
+
+function ExecuteFile(const FileName, Params, DefaultDir: string;
+  ShowCmd: Integer): THandle;
+implementation
+
+uses Operacion, login, DmBD, UFrmLayout, UFrmAutorReq, UFrmMsgPanel,
+  UFrmSetInvitados,UFrmSetCorrelativo;
+
+procedure TPagarMesaBtn.Click;
+var i:integer;
+begin
+ inherited Click;
+ if (Accion=aSalir) then exit;
+ Tipo_Docto:=Caption;
+
+ if (CerrarMesa=1) then
+ Case id_TipoDocto of
+ GUIA:   Begin
+         SetTotalesMesa(id_TipoDocto);
+         PrintCuenta;
+         end;
+ FACTURA:
+         Begin
+         //Accion:=aFactura;
+         SetTotalesMesa(id_TipoDocto);
+         PrintCuenta;
+         //FrmTipoDocto.show;
+         end;
+ 1:
+      begin
+         SetTotalesMesa(id_TipoDocto);
+         if (FrmOperacion.LblConsumo.caption='0') then exit;
+         PrintCuenta;
+          for i:=0 to Printer.printers.count-1 do begin
+             if (StrComp(pchar(Printer.printers[i]),'Boleta on LPT1:')=0) then BEGIN
+                 Printer.printerindex:=i;
+            end;
+          end;
+         GetDiaFiscal;
+         PrintIdx:=0;
+         PrintHeight:=1;
+         Printer.BeginDoc;
+         Printer.canvas.font.name:='20 cpi';
+         Printer.canvas.font.name:='20 cpi';
+         Printer.Canvas.TextOut(0, 15,'                 CONSUMO');
+         Printer.Canvas.TextOut(0, 21,'                 '+FrmOperacion.LblConsumo.caption );
+         PrintIdx:=PrintIdx+1;
+         Printer.Canvas.TextOut(0, 23,'             '+ DiaFiscal);
+         PrintIdx:=PrintIdx+1;
+
+         Printer.EndDoc;
+
+      end;
+ end;
+
+ Accion:=aSALIR;
+end;
+
+procedure TCuadraturaBtn.Click;
+var Ingresos,Egresos,Descuentos,Venta:real;
+     Invitados:integer;
+begin
+   Descuentos:=0;
+   Ingresos:=0;
+   Egresos:=0;
+   Invitados:=0;
+   Venta:=0;
+   with ModuloBD.qventa do begin
+    sql.clear;
+    //INGRESOS
+    sql.add('select tipo_pago,monto from fpago_mesa f,  tipo_pago t '
+           +'where f.id_tipoPago=t.id_tipoPago and (t.factor=1 or '
+           +'t.factor=2 or t.factor=3) '
+           +' order by tipo_pago');
+    open;
+    while not eof do begin
+      Ingresos:=Ingresos+fieldbyname('monto').asFloat;
+      next;
+    end;
+
+   end;
+   //DESCUENTOS
+   with ModuloBD.qventa do begin
+    close;
+    sql.clear;
+    {sql.add('SELECT tipo_pago, sum(monto) FROM  FPago_mesa '
+                 +'where monto<=0  group by FPago_mesa.tipo_pago');}
+    sql.add('select tipo_pago,monto from fpago_mesa f,  tipo_pago t'
+           +' where f.id_tipoPago=t.id_tipoPago and t.factor=5'
+           +' order by tipo_pago');
+
+    open;
+    while not eof do begin
+      Descuentos:=Descuentos+fieldbyname('monto').asFloat;
+      next;
+    end;
+    active:=true;
+   end;
+   //EGRESOS
+   with ModuloBD.qventa do begin
+    close;
+    sql.clear;
+    {sql.add('SELECT tipo_pago, sum(monto) FROM  FPago_mesa '
+                 +'where monto<=0  group by FPago_mesa.tipo_pago');}
+    sql.add('select tipo_pago,monto from fpago_mesa f,  tipo_pago t'
+           +' where f.id_tipoPago=t.id_tipoPago and t.factor=4'
+           +' order by tipo_pago');
+
+    open;
+    while not eof do begin
+      Egresos:=Egresos+fieldbyname('monto').asFloat;
+      next;
+    end;
+    active:=true;
+   end;
+
+   //TOTAL CAJA
+   with ModuloBD.qVenta do Begin
+    sql.clear;
+    sql.add('select Sum(precioUnit*cantidad) Venta from pedido');
+    open;
+    Venta:=fieldbyname('venta').ASFloat;
+    close;
+   end;
+   //INVITADOS
+   with ModuloBD.qVenta do Begin
+    sql.clear;
+    sql.add('select Sum(invitados) Invitados from Mesa');
+    open;
+    Invitados:=fieldbyname('Invitados').asInteger;
+    close;
+   end;
+   LimpiaGrilla(FrmReport.sgResumen);
+   if ((venta=0) or (invitados=0)) then begin
+      showmessage('No se han generado transacciones aún');
+      exit;
+   end;
+   AgregaItemReporte('TOTAL CAJA:',Ingresos-Egresos);
+   AgregaItemReporte('TOTAL VENTA:',Venta);
+   AgregaItemReporte('TOTAL DESCUENTOS:',Descuentos);
+   AgregaItemReporte('TOTAL EGRESOS:',Egresos);
+   AgregaItemReporte('TOTAL INVITADOS:',Invitados);
+   AgregaItemReporte('CONSUMO PROMEDIO:',Venta/Invitados);
+   AgregaItemReporte('PORCENTAJE DESCUENTO:',-1*Descuentos*100/Venta);
+   AgregaItemReporte('INGRESO VENTA:',Venta+Descuentos);
+   AgregaItemReporte('INGRESO CAJA:',Ingresos);
+   AgregaItemReporte('TOTAL POR PAGAR:',Venta-Ingresos+Descuentos);
+
+
+
+   FrmReport.caption:='REPORTE DE CUADRATURA';
+   FrmReport.showmodal;
+
+
+end;
+
+procedure TSeparaSillaBtn.Click;
+var nsilla,i,j:integer;
+begin
+inherited Click;
+If (Accion <>-1) then exit;
+  for i:=0 to FrmOperacion.GSplit.rowcount-1 do begin
+    for j:=0 to FrmOperacion.GSplit.colcount-1 do
+      FrmOperacion.GSplit.cells[j,i]:='';
+  end;
+  FrmOperacion.GSplit.rowcount:=2;
+
+if (FrmOperacion.GSplit.visible) then  begin
+  FrmOperacion.gSplit.visible:=false;
+  FrmOperacion.FormActivate(FrmOperacion.GSplit);
+  exit;
+end;
+
+FrmOperacion.GSplit.visible:=true;
+FrmOperacion.GSplit.bringtofront;
+with FrmOperacion.qsplit do begin
+   sql.clear;
+   sql.add('Select nsilla,cantidad,descripcion, id_producto '
+   +' from Pedido P, Producto Prod where P.Id_Producto=Prod.Id_producto and p.id_mesa='+IntToStr(MesaActiva.id)
+       +'order by nsilla');
+   open;
+   while not eof do begin
+     nsilla:=fieldbyname('nsilla').asInteger;
+     FrmOperacion.gSplit.cells[nsilla-1,0]:='Silla: '+IntToStr(nsilla);
+     FrmOperacion.gSplit.cols[nsilla-1].
+          add(format('%d %-100s %d',[fieldbyname('cantidad').asInteger,
+              fieldbyname('Descripcion').asString,
+              fieldbyname('id_producto').asInteger]));
+     FrmOperacion.gSplit.RowCount:=FrmOperacion.gSplit.RowCount+1;
+     FrmOperacion.gSplit.colcount:=nsilla;
+     next;
+   end;
+   close;
+end;
+for j:=0 to FrmOperacion.gSplit.colcount-1 do
+     FrmOperacion.gSplit.cells[j,0]:='Silla: '+IntToStr(j+1);
+
+end;
+
+procedure TShowPantallaBtn.Click;
+var i:integer;
+begin
+    inherited Click;
+    If (Accion <>-1) then exit;
+    FrmOperacion.paOperacion.SendToBack;
+    Showpantalla(parent.name,false);
+    showPantalla(Pantalla,true);
+end;
+
+procedure TShutdownBtn.Click;
+var result:integer;
+Begin
+    inherited Click;
+    if MessageDlg('Está seguro que desea apagar el Punto de Venta?'
+    ,mtConfirmation, [mbYes, mbNo], 0) = mrYes then
+    begin
+       result:=executefile('shutdown.exe','','',SW_HIDE);
+       application.terminate;
+    end;
+
+end;
+
+procedure TSetCorrelativoBtn.click;
+Var ndoc:integer;
+Begin
+    inherited Click;
+    FrmSetCorrelativo.id_tipoDocto:=id_TipoDocto;
+    ndoc:=FrmSetCorrelativo.showmodal;
+
+    with ModuloBd.qvacia do begin
+      sql.clear;
+      sql.add('update Tipo_Docto set correlativo="'
+             + IntToStr(Ndoc) +'"'
+             +' where id_tipodocto ='+ IntToStr(id_tipodocto));
+      execsql;
+    end;
+end;
+
+
+procedure TPrintCuentaBtn.Click;
+var i,j,lines:integer;
+begin
+    inherited Click;
+    //showmessage('aqui');
+    {lines:=0;
+    If (Accion <>-1) then exit;
+    Printer.Printerindex:=-1;
+    PrintEncabezado;
+    PrintIdx:=11;
+    Printer.canvas.font.name:=Printer.fonts[0];
+    //Solo se imprimen precio<>0
+    if (Pedido[0].precio<>0) then begin
+    Printer.Canvas.TextOut(0, PrintIdx*PrintHeight,
+      Format('%3d %-20.20s  $%6.0f',[Pedido[0].Cantidad,Pedido[0].Nombre,Pedido[0].Precio]));
+      PrintIdx:=PrintIdx+1;
+    end;
+    for i:=1 to LbProdIdx-1 do begin
+      if (Pedido[i].precio<>0) then begin
+        Printer.Canvas.TextOut(0, PrintIdx*PrintHeight,
+        Format('%3d %-20.20s  $%6.0f',[Pedido[i].Cantidad,Pedido[i].Nombre,Pedido[i].Precio]));
+        lines:=lines+1;
+        PrintIdx:=PrintIdx+1;
+      end;
+    end;
+    PrintPiePagina(StrToFloat(FrmOperacion.LblConsumo.caption));}
+    PrintCuenta;
+end;
+
+procedure TPrintCuentaSBtn.Click;
+var i:integer;
+    consumosilla:real;
+begin
+    inherited Click;
+    If (Accion <>-1) then exit;
+    if ((FrmOperacion.LblConsumo.caption='0') or (lbProdIdx=0))then exit;
+    Printer.Printerindex:=-1;
+    PrintEncabezado;
+    PrintIdx:=11;
+    Printer.canvas.font.name:=Printer.fonts[0];
+    if (Pedido[0].precio<>0) then begin
+    Printer.Canvas.TextOut(0, PrintIdx*PrintHeight,
+      Format('%3d %-20.20s    %6.0f',[Pedido[0].Cantidad,Pedido[0].Nombre,Pedido[0].Precio]));
+      PrintIdx:=PrintIdx+1;
+    ConsumoSilla:=Pedido[0].Precio;
+    end;
+    for i:=1 to LbProdIdx-1 do begin
+      if (Pedido[i].nsilla <> Pedido[i-1].nsilla) then begin
+         PrintPiePagina(ConsumoSilla);
+         ConsumoSilla:=0;
+         PrintEncabezado;
+         PrintIdx:=11;
+      end;
+      if (Pedido[i].precio<>0) then begin
+      Printer.Canvas.TextOut(0, PrintIdx*PrintHeight,
+          Format('%3d %-20.20s    %6.0f',[Pedido[i].Cantidad,Pedido[i].Nombre,Pedido[i].Precio]));
+      PrintIdx:=PrintIdx+1;
+      ConsumoSilla:=ConsumoSilla+Pedido[i].Precio;
+      end;
+    end;
+    PrintPiePagina(ConsumoSilla);
+end;
+
+
+procedure TSetSillaBtn.Click;
+var j:integer;
+begin
+  inherited Click;
+  If (Accion <>-1) then exit;
+  if (FrmOperacion.EInput.text='') then
+    FrmOperacion.LbLNSilla.caption:=IntToStr(StrToInt(FrmOperacion.LbLNSilla.caption)+1)
+  else
+  begin
+    FrmOperacion.LbLNSilla.caption:=FrmOperacion.Einput.text;
+    FrmOperacion.EInput.text:='';
+  end;
+  FrmOperacion.GSplit.colcount:=StrToInt(FrmOperacion.LbLNSilla.caption);
+  for j:=0 to FrmOperacion.gSplit.colcount-1 do begin
+    FrmOperacion.gSplit.cells[j,0]:='Silla: '+IntToStr(j+1);
+  end;
+end;
+
+
+procedure TEliminaProdBtn.Click;
+var i,j,k,l,cantidad:integer;
+     selected:boolean;
+     id_pedido:String;
+begin
+ inherited Click;
+ selected:=false;
+ If (Accion <>-1) then exit;
+If (Operador.privilegio[ELIMINAR_PRODUCTO]) then
+   j:=0
+else
+   j:=LbProdIdx;
+i:=j;
+k:=FrmOperacion.ProdLb.Items.Count-1;
+while  (i<=k) do
+begin
+     if (FrmOperacion.ProdLb.Selected[i]) then
+     begin
+     Selected:=true;
+     //FrmOperacion.ProdLb.Items.delete(i);
+     if (i>=LbProdIdx) then begin //Productos sin Enviar
+       Subtotal:=Subtotal-Pedido[i].precio;
+       FrmOperacion.LblConsumo.Caption  :=FloatToStr(Subtotal);
+       FrmOperacion.ProdLb.Items.delete(i);
+       for l:=i to k do
+            Pedido[l]:=Pedido[l+1];
+       i:=i-1;
+       k:=k-1;
+     end
+     else
+      begin
+       with ModuloBD.QueryPedido do
+       begin
+        //ELIMINAR SOLO UN PRODUCTOS CUANDO HAY DOS O MAS
+        //if (pedido[i].cantidad >1) then
+        Case Pedido[i].ClaseProducto of
+        DESCUENTO:
+         begin
+          Sql.clear;
+          Sql.add('delete from FPago_mesa where Id_mesa='+IntToStr(MesaActiva.id)+
+                  ' and Monto='+FloatToStr(Pedido[i].Precio)
+                 +' and Tipo_Pago="'+Pedido[i].Nombre+'"'
+                  );
+          ExecSql;
+          //FrmOperacion.lbldescuento.caption:=
+          FrmOperacion.ProdLb.Items.delete(i);
+          pedido[i].precio:=pedido[i].precio*-1;
+          LbProdIdx:=LbProdIdx-1;
+          Subtotal:=Subtotal+(Pedido[i].precio);
+          FrmOperacion.LblConsumo.Caption  :=FloatToStr(Subtotal);
+
+
+          //REGISTRO ELIMINACION DE DESCUENTO
+          LogTransaccion(Operador.id,12,'M:'+FrmOperacion.LblNMesa.caption
+               +' D:'+Pedido[i].nombre);
+         end;
+        else //NO ES DESCUENTO
+         begin
+          //PEDIDOS AGRUPADOS POR SILLA==> SELECCIONAR SUBCONJUNTO
+          Sql.clear;
+          sql.add('Select Id_pedido,cantidad from Pedido where id_mesa= '+IntToStr(MesaActiva.id)
+          +'and nsilla='+IntToStr(Pedido[i].nsilla)+' and Id_producto='
+          +IntToStr(Pedido[i].id));
+          open;
+          id_pedido:=fieldbyname('id_pedido').asString;
+          cantidad:= fieldbyname('cantidad').asInteger;
+          close;
+          //ACTUALIZO BD PEDIDOS
+          if cantidad>1 then begin
+             sql.clear;
+             Sql.add('update Pedido set cantidad='
+                    +IntToStr(cantidad-1)
+                    +' where id_pedido=' + id_pedido);
+             ExecSql;
+          end
+          else begin
+           Sql.clear;
+           Sql.add('delete from  Pedido '
+                    +' where id_pedido='+id_pedido);
+           ExecSql;
+          end;
+          //ACTUALIZA LISTA DE PRODUCTOS
+          if (pedido[i].cantidad >1) then begin
+             FrmOperacion.Prodlb.Items[i]:=
+                Format('%3d %-30.30s %s %8.0f %4d',
+                [Pedido[i].cantidad-1,
+                 Pedido[i].Nombre,
+                 'E',
+                 Pedido[i].Precio-Pedido[i].Precio/Pedido[i].cantidad,
+                 Pedido[i].nsilla
+                 ]
+                 );
+             pedido[i].precio:=Pedido[i].Precio-Pedido[i].Precio/Pedido[i].cantidad;
+             pedido[i].cantidad:=pedido[i].cantidad-1;
+             Subtotal:=Subtotal-(Pedido[i].precio/Pedido[i].cantidad);
+             FrmOperacion.LblConsumo.Caption  :=FloatToStr(Subtotal);
+             LogTransaccion(Operador.id,11,'M:'+FrmOperacion.LblNMesa.caption
+               +' P:'+Pedido[i].nombre);
+          end
+          else begin //ELIMINACIÓN DE PRODUCTOS EN FORMA INDIVIDUAL
+           LbProdIdx:=LbProdIdx-1;
+           LogTransaccion(Operador.id,11,'M:'+FrmOperacion.LblNMesa.caption
+               +' P:'+Pedido[i].nombre);
+           FrmOperacion.ProdLb.Items.delete(i);
+           //ACTUALIZA CONSUMO
+           Subtotal:=Subtotal-(Pedido[i].precio);
+           FrmOperacion.LblConsumo.Caption  :=FloatToStr(Subtotal);
+           //MOVIENDO PRODUCTO HACIA ARRIBA
+           for l:=i to k do
+            Pedido[l]:=Pedido[l+1];
+           i:=i-1;
+           k:=k-1;
+           end;
+
+         end;
+        end;
+       end;
+      end;
+
+     end;
+     i:=i+1;
+end;
+if ((not selected)and (k>=lbProdIdx)) then begin//SOLO SE BORRA EL ULTIMO
+ Subtotal:=Subtotal-Pedido[k].precio;
+ FrmOperacion.LblConsumo.Caption  :=FloatToStr(Subtotal);
+ FrmOperacion.ProdLb.Items.delete(k);
+ k:=k-1;
+end;
+end;
+
+Procedure CreaCuadraturaBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile,Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+var p: ^TCuadraturaBtn;
+begin
+   New(p);
+   p^:=TCuadraturaBtn.create(application);
+   p^.parent:=ObjPadre;
+   SetPropBtn(P^,nombre,Descripcion,
+    Ancho,Alto,Fila,Col,Valor,
+    BitmapFile,Bitmaplayout,Fontname,fontStyle,fontcolor,fontsize);
+
+end;
+
+Procedure CreaSeparaSillaBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile,Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+var p: ^TSeparaSillaBtn;
+begin
+   New(p);
+   p^:=TSeparaSillaBtn.create(application);
+   p^.parent:=ObjPadre;
+   SetPropBtn(P^,nombre,Descripcion,
+    Ancho,Alto,Fila,Col,Valor,
+    BitmapFile,Bitmaplayout,Fontname,fontStyle,fontcolor,fontsize);
+
+end;
+
+
+Procedure CreaShowPantallaBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile,Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+var p: ^TShowpantallaBtn;
+    Pantalla:String;
+begin
+   New(p);
+   p^:=TShowPantallaBtn.create(application);
+   p^.parent:=ObjPadre;
+   with Modulobd.query1 do begin
+      sql.clear;
+       sql.add('Select nombre from pantalla where id_Pantalla='
+                +IntToStr(Valor));
+       open;
+       pantalla:=fieldbyname('nombre').asString;
+       close;
+   end;
+   p^.pantalla:=pantalla;
+   SetPropBtn(P^,nombre,Descripcion,
+    Ancho,Alto,Fila,Col,Valor,
+    BitmapFile,Bitmaplayout,Fontname,fontStyle,fontcolor,fontsize);
+
+end;
+
+Procedure CreaEliminaProdBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile,Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+var p: ^TEliminaProdBtn;
+begin
+   New(p);
+   p^:=TEliminaProdBtn.create(application);
+   p^.parent:=ObjPadre;
+   SetPropBtn(P^,nombre,Descripcion,
+    Ancho,Alto,Fila,Col,Valor,
+    BitmapFile,Bitmaplayout,Fontname,fontStyle,fontcolor,fontsize);
+
+end;
+
+Procedure CreaPrintCuentaBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile,Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+var p: ^TPrintCuentaBtn;
+begin
+   New(p);
+   p^:=TPrintCuentaBtn.create(application);
+   p^.parent:=ObjPadre;
+   SetPropBtn(P^,nombre,Descripcion,
+    Ancho,Alto,Fila,Col,Valor,
+    BitmapFile,Bitmaplayout,Fontname,fontStyle,fontcolor,fontsize);
+
+end;
+
+Procedure CreaPrintCuentaSBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile,Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+var p: ^TPrintCuentaSBtn;
+begin
+   New(p);
+   p^:=TPrintCuentaSBtn.create(application);
+   p^.parent:=ObjPadre;
+   SetPropBtn(P^,nombre,Descripcion,
+    Ancho,Alto,Fila,Col,Valor,
+    BitmapFile,Bitmaplayout,Fontname,fontStyle,fontcolor,fontsize);
+
+end;
+
+Procedure CreaSetSillaBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile,Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+var p: ^TSetSillaBtn;
+begin
+   New(p);
+   p^:=TSetSillaBtn.create(application);
+   p^.parent:=ObjPadre;
+   SetPropBtn(P^,nombre,Descripcion,
+    Ancho,Alto,Fila,Col,Valor,
+    BitmapFile,Bitmaplayout,Fontname,fontStyle,fontcolor,fontsize);
+
+end;
+
+Procedure CreaSetCorrelativoBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile,Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+var p: ^TSetCorrelativoBtn;
+begin
+   New(p);
+   p^:=TSetCorrelativoBtn.create(application);
+   p^.parent:=ObjPadre;
+   p^.id_tipoDocto:=Valor;
+   SetPropBtn(P^,nombre,Descripcion,
+    Ancho,Alto,Fila,Col,Valor,
+    BitmapFile,Bitmaplayout,Fontname,fontStyle,fontcolor,fontsize);
+
+end;
+
+Procedure ShutdownBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile,Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+var p: ^TShutdownBtn;
+begin
+   New(p);
+   p^:=TShutdownBtn.create(application);
+   p^.parent:=ObjPadre;
+   SetPropBtn(P^,nombre,Descripcion,
+    Ancho,Alto,Fila,Col,Valor,
+    BitmapFile,Bitmaplayout,Fontname,fontStyle,fontcolor,fontsize);
+
+end;
+
+function ExecuteFile(const FileName, Params, DefaultDir: string;
+  ShowCmd: Integer): THandle;
+var
+  zFileName, zParams, zDir: array[0..79] of Char;
+begin
+  Result := ShellExecute(Application.MainForm.Handle, nil,
+    StrPCopy(zFileName, FileName), StrPCopy(zParams, Params),
+    StrPCopy(zDir, DefaultDir), ShowCmd);
+end;
+
+procedure TEgresoCajaBtn.Click;
+var
+ StringList:TStringList;
+ isOK:boolean;
+begin
+ inherited Click;
+ isOK:=false;
+ NombreGlobal:=Caption;
+ If (Accion <>-1) then exit;
+ if Operador.Privilegio[DESCUENTOS] then isOK:=true
+ else
+    if (AutoReq(DESCUENTOS)=1) then
+            isOK:=true
+    else isOK:=false;
+ if (isOK) then begin
+   if (FrmOperacion.Einput.text<>'') then
+        PSetEgresoCaja(caption+ ' '+ FrmOPeracion.Einput.text)
+   else begin
+      FrmOperacion.caption:='INGRESE MONTO EGRESO';
+      Accion:=aMONTOEGRESO;
+
+   end;
+ end;
+end;
+
+Procedure CreaEGresoCajaBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile,Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+var p: ^TEgresoCajaBtn;
+begin
+   New(p);
+   p^:=TEGresoCajaBtn.create(application);
+   p^.parent:=ObjPadre;
+   SetPropBtn(P^,nombre,Descripcion,
+    Ancho,Alto,Fila,Col,Valor,
+    BitmapFile,Bitmaplayout,Fontname,fontStyle,fontcolor,fontsize);
+
+end;
+
+procedure TPagarSillaBtn.Click;
+var
+ P,S: PChar;
+ id_operador,HApertura,id_Mesa:string;
+ silla,Nmesa,i:integer;
+ id_producto:string;
+begin
+ inherited Click;
+  //SELECCIONO SILLA A CERRAR
+  if (not FrmOperacion.gSplit.visible) then exit;
+
+  s:=Pchar(FrmOperacion.gSplit.cells[dCol,0]);
+  P := StrScan(S, ' ');
+  silla:=StrToInt(P);
+  with ModuloBD.QSilla do Begin
+   Nmesa:=StrToInt(FrmOperacion.LblNMesa.caption+'00'+IntToStr(Silla));
+   //OpAbrirMesa(Nmesa);
+   sql.Clear;
+   sql.add('select * from Mesa where id_mesa='
+    +FrmOperacion.lblId_mesa.caption);
+   open;
+   id_operador:=fieldbyname('Creador').asString;
+   HApertura:=fieldbyname('Abierta').asString;
+   close;
+   Sql.Clear;
+   Sql.Add('select max(id_mesa) as mesas from mesa');
+   open;
+   id_Mesa:=IntToStr(Fieldbyname('mesas').AsInteger+1);
+   close;
+   sql.Clear;
+   sql.add('Insert into Mesa (Id_mesa,Numero,Creador,invitados,Abierta) values ('
+      +id_Mesa+','
+      +IntToStr(NMesa)+','
+      +id_operador+','
+      +'1,'
+      +'"'+HApertura+'")'
+      );
+   execsql;
+   for i:=1 to FrmOperacion.gsplit.cols[Silla].count do begin
+     if (FrmOperacion.gsplit.cells[Silla-1,i]<>'') then begin
+          s:=Pchar(FrmOperacion.gSplit.cells[Silla-1,i]);
+          P := StrRScan(S, ' ');
+          id_producto:=P;
+        sql.clear;
+        sql.add('update Pedido set id_mesa='+id_mesa+' where '
+          +'id_producto='+id_producto+' and '
+          +'id_mesa='+FrmOperacion.lblId_mesa.caption+' and '
+          +'nsilla='+IntToStr(silla)
+          );
+        execsql;
+
+     end;
+   end;
+  end;
+  MesaActiva.Numero:=NMesa;
+  FrmOperacion.gSplit.visible:=false;
+  FrmOperacion.FormActivate(FrmLogin.BtnApagar);
+end;
+
+Procedure CreaPagarSillaBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile,Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+var p: ^TPagarSillaBtn;
+begin
+   New(p);
+   p^:=TPagarSillaBtn.create(application);
+   p^.parent:=ObjPadre;
+   SetPropBtn(P^,nombre,Descripcion,
+    Ancho,Alto,Fila,Col,Valor,
+    BitmapFile,Bitmaplayout,Fontname,fontStyle,fontcolor,fontsize);
+
+end;
+
+procedure TRePgBtn.Click;
+begin
+ inherited Click;
+ if ( (ProdIdx1 = nil) or (ProdIdx2 = nil)) then exit;
+ OrdenarProd(ProdIdx1,ProdIdx2,-1);
+end;
+
+procedure TAvPgBtn.Click;
+begin
+ inherited Click;
+ if ( (ProdIdx1 = nil) or (ProdIdx2 = nil)) then exit;
+ OrdenarProd(ProdIdx1,ProdIdx2,1);
+end;
+
+Procedure CreaRePgBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile,Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+var p: ^TRePgBtn;
+begin
+   New(p);
+   p^:=TRePgBtn.create(application);
+   p^.parent:=ObjPadre;
+   SetPropBtn(P^,nombre,Descripcion,
+    Ancho,Alto,Fila,Col,Valor,
+    BitmapFile,Bitmaplayout,Fontname,fontStyle,fontcolor,fontsize);
+end;
+
+Procedure CreaAvPgBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile,Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+var p: ^TAvPgBtn;
+begin
+   New(p);
+   p^:=TAvPgBtn.create(application);
+   p^.parent:=ObjPadre;
+   SetPropBtn(P^,nombre,Descripcion,
+    Ancho,Alto,Fila,Col,Valor,
+    BitmapFile,Bitmaplayout,Fontname,fontStyle,fontcolor,fontsize);
+end;
+
+procedure TSalirBtn.Click;
+begin
+ inherited Click;
+ LimpiaListaPagos;
+ FrmLogin.show;
+ FrmOperacion.hide;
+ FrmOperacion.Pagos.visible:=false;
+ FrmOperacion.PaPrincipal.visible:=true;
+ indentacion:='';
+{ if (familias) then
+   OcultarFam
+ else
+   OcultarProd;
+ MostrarFamilias;}
+ ShowPantalla(parent.name,false);
+
+end;
+Procedure CreaSalirBtn(ObjPadre:TWinControl;nombre,Etiqueta:string;
+          Ancho,Alto,Fila,Col:integer;Valor:integer;BitmapFile,Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+var p: ^TSalirBtn;
+begin
+   New(p);
+   p^:=TSalirBtn.create(application);
+   p^.parent:=ObjPadre;
+   SetPropBtn(P^,nombre,Etiqueta,
+    Ancho,Alto,Fila,Col,Valor,
+    BitmapFile,Bitmaplayout,Fontname,fontStyle,fontcolor,fontsize);
+
+end;
+Procedure CreaPagarMesaBtn(ObjPadre:TWinControl;nombre,Etiqueta:string;
+          Ancho,Alto,Fila,Col:integer;Valor:integer;BitmapFile,Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+var p: ^TPagarMesaBtn;
+begin
+   New(p);
+   p^:=TPagarMesaBtn.create(application);
+   p^.parent:=ObjPadre;
+   p^.id_TipoDocto:=Valor;
+   SetPropBtn(P^,nombre,Etiqueta,
+    Ancho,Alto,Fila,Col,Valor,
+    BitmapFile,Bitmaplayout,Fontname,fontStyle,fontcolor,fontsize);
+
+end;
+
+
+end.

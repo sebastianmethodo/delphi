@@ -1,0 +1,33 @@
+unit UUFrmSolicituPedido;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Data.DB, Bde.DBTables, Vcl.DBCtrls,
+  Vcl.StdCtrls;
+
+type
+  TUFrmSolicituPedido = class(TForm)
+    DBLookupComboBox1: TDBLookupComboBox;
+    borigen: TQuery;
+    DBLookupComboBox2: TDBLookupComboBox;
+    origen: TDataSource;
+    bdestino: TQuery;
+    destino: TDataSource;
+    Label1: TLabel;
+    Label2: TLabel;
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  UFrmSolicituPedido: TUFrmSolicituPedido;
+
+implementation
+
+{$R *.dfm}
+
+end.

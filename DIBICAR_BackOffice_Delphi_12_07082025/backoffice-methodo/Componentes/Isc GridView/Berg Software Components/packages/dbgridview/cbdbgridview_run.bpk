@@ -1,0 +1,190 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<!-- C++Builder XML Project -->
+<PROJECT>
+  <MACROS>
+    <VERSION value="BCB.06.00"/>
+    <PROJECT value="cbdbgridview_run.bpl"/>
+    <OBJFILES value="cbdbgridview_run.obj ..\..\source\dbgridview\DBColumns.obj 
+      ..\..\source\dbgridview\DBGridView.obj"/>
+    <RESFILES value="cbdbgridview_run.res ..\..\source\dbgridview\DBGridView.dcr"/>
+    <IDLFILES value=""/>
+    <IDLGENFILES value=""/>
+    <DEFFILE value=""/>
+    <RESDEPEN value="$(RESFILES)"/>
+    <LIBFILES value=""/>
+    <LIBRARIES value=""/>
+    <SPARELIBS value="rtl.lib"/>
+    <PACKAGES value="rtl.bpi vcl.bpi cbcommon_run.bpi cbgridview_run.bpi dbrtl.bpi vcljpg.bpi"/>
+    <PATHCPP value=".;"/>
+    <PATHPAS value=".;..\..\source\dbgridview;..\..\source\dbgridview"/>
+    <PATHRC value=".;"/>
+    <PATHASM value=".;"/>
+    <DEBUGLIBPATH value="$(BCB)\lib\debug"/>
+    <RELEASELIBPATH value="$(BCB)\lib\release"/>
+    <LINKER value="ilink32"/>
+    <USERDEFINES value="_DEBUG;STRICT;NO_WIN32_LEAN_AND_MEAN"/>
+    <SYSDEFINES value="_RTLDLL;NO_STRICT;USEPACKAGES"/>
+    <MAINSOURCE value="cbdbgridview_run.cpp"/>
+    <INCLUDEPATH value="$(BCB)\include;$(BCB)\include\vcl;..\..\source\dbgridview"/>
+    <LIBPATH value="$(BCB)\Projects\Lib;$(BCB)\lib\obj;$(BCB)\lib;..\..\source\dbgridview;..\..\source\gridview;..\..\source;..\..\lib"/>
+    <WARNINGS value="-w-par"/>
+    <OTHERFILES value=""/>
+  </MACROS>
+  <OPTIONS>
+    <IDLCFLAGS value="-I$(BCB)\include -I$(BCB)\include\vcl -I..\..\source\dbgridview 
+      -src_suffix cpp -D_DEBUG -DSTRICT -DNO_WIN32_LEAN_AND_MEAN -boa"/>
+    <CFLAG1 value="-Od -H=gridvw -Hc -Vx -Ve -X- -r- -a8 -b- -k -y -v -vi- -c -tWM"/>
+    <PFLAGS value="-$YD -$W -$O- -$A8 -v -JPHNE -M"/>
+    <RFLAGS value=""/>
+    <AFLAGS value="/mx /w2 /zd"/>
+    <LFLAGS value="-l..\..\lib -D&quot;BergSoftware DBGridView [Run]&quot; -aa -Tpp -x -Gn -Gl -Gi -v"/>
+    <OTHERFILES value=""/>
+  </OPTIONS>
+  <LINKER>
+    <ALLOBJ value="c0pkg32.obj $(PACKAGES) Memmgr.Lib sysinit.obj $(OBJFILES)"/>
+    <ALLRES value="$(RESFILES)"/>
+    <ALLLIB value="$(LIBFILES) $(LIBRARIES) import32.lib cp32mti.lib"/>
+    <OTHERFILES value=""/>
+  </LINKER>
+  <FILELIST>
+      <FILE FILENAME="cbdbgridview_run.res" FORMNAME="" UNITNAME="cbdbgridview_run.res" CONTAINERID="ResTool" DESIGNCLASS="" LOCALCOMMAND=""/>
+      <FILE FILENAME="cbdbgridview_run.cpp" FORMNAME="" UNITNAME="cbdbgridview_run" CONTAINERID="CCompiler" DESIGNCLASS="" LOCALCOMMAND=""/>
+      <FILE FILENAME="..\..\source\dbgridview\DBColumns.pas" FORMNAME="" UNITNAME="DBColumns" CONTAINERID="PascalCompiler" DESIGNCLASS="" LOCALCOMMAND=""/>
+      <FILE FILENAME="..\..\source\dbgridview\DBGridView.pas" FORMNAME="" UNITNAME="DBGridView" CONTAINERID="PascalCompiler" DESIGNCLASS="" LOCALCOMMAND=""/>
+      <FILE FILENAME="..\..\source\dbgridview\DBGridView.dcr" FORMNAME="" UNITNAME="" CONTAINERID="DcrTool" DESIGNCLASS="" LOCALCOMMAND=""/>
+      <FILE FILENAME="..\gridview\rtl.bpi" FORMNAME="" UNITNAME="rtl" CONTAINERID="BPITool" DESIGNCLASS="" LOCALCOMMAND=""/>
+      <FILE FILENAME="..\gridview\vcl.bpi" FORMNAME="" UNITNAME="vcl" CONTAINERID="BPITool" DESIGNCLASS="" LOCALCOMMAND=""/>
+      <FILE FILENAME="..\gridview\cbcommon_run.bpi" FORMNAME="" UNITNAME="cbcommon_run" CONTAINERID="BPITool" DESIGNCLASS="" LOCALCOMMAND=""/>
+      <FILE FILENAME="..\gridview\cbgridview_run.bpi" FORMNAME="" UNITNAME="cbgridview_run" CONTAINERID="BPITool" DESIGNCLASS="" LOCALCOMMAND=""/>
+      <FILE FILENAME="..\gridview\dbrtl.bpi" FORMNAME="" UNITNAME="dbrtl" CONTAINERID="BPITool" DESIGNCLASS="" LOCALCOMMAND=""/>
+      <FILE FILENAME="..\gridview\vcljpg.bpi" FORMNAME="" UNITNAME="vcljpg" CONTAINERID="BPITool" DESIGNCLASS="" LOCALCOMMAND=""/>
+  </FILELIST>
+  <BUILDTOOLS>
+  </BUILDTOOLS>
+
+  <IDEOPTIONS>
+[Version Info]
+IncludeVerInfo=1
+AutoIncBuild=0
+MajorVer=1
+MinorVer=0
+Release=0
+Build=0
+Debug=0
+PreRelease=0
+Special=0
+Private=0
+DLL=0
+Locale=1033
+CodePage=1252
+
+[Version Info Keys]
+CompanyName=
+FileDescription=
+FileVersion=1.0.0.0
+InternalName=
+LegalCopyright=
+LegalTrademarks=
+OriginalFilename=
+ProductName=
+ProductVersion=1.0.0.0
+Comments=
+
+[Excluded Packages]
+C:\PROGRA~1\Borland\CBUILD~1\Projects\Bpl\cbdbgridview_run.bpl=BergSoftware DBGridView [Run]
+c:\program files\borland\cbuilder6\Projects\Bpl\cbdbgridview_dsgn.bpl=BergSoftware DBGridView (Design)
+c:\program files\borland\cbuilder6\Projects\Bpl\cbproperties_run.bpl=BergSoftware PropertiesView [Run]
+c:\program files\borland\cbuilder6\Projects\Bpl\cbproperties_dsgn.bpl=BergSoftware PropertiesView (Design)
+C:\Program Files\Borland\CBuilder6\Projects\Bpl\NexusDB107dv61.bpl=NexusDB 1.07 - designtime - VCL61
+
+[HistoryLists\hlIncludePath]
+Count=13
+Item0=$(BCB)\include;$(BCB)\include\vcl;..\..\source\dbgridview
+Item1=..\..\source\dbgridview;$(BCB)\include;$(BCB)\include\vcl
+Item2=$(BCB)\include;$(BCB)\include\vcl
+Item3=$(BCB)\include;$(BCB)\include\vcl;..\..\source\dbgridview;..\..\source
+Item4=..\..\source\dbgridview;..\gridview;..\..\source\gridview;$(BCB)\include;$(BCB)\include\vcl;..\source
+Item5=..\gridview;..\..\source\gridview;$(BCB)\include;$(BCB)\include\vcl;..\source
+Item6=..\gridview;..\..\source\gridview;$(BCB)\include;$(BCB)\include\vcl;C:\Components\Berg\source
+Item7=..\..\source\gridview;$(BCB)\include;$(BCB)\include\vcl;C:\Components\Berg\source
+Item8=$(BCB)\include;$(BCB)\include\vcl;C:\Components\Berg\source
+Item9=..\..\source\gridview;$(BCB)\include;$(BCB)\include\vcl
+Item10=..\..\source\gridview;..\..\..\bcb\components;$(BCB)\include;$(BCB)\include\vcl
+Item11=..\..\Bin;$(BCB)\include;$(BCB)\include\vcl
+Item12=$(BCB)\source\toolsapi;$(BCB)\include;$(BCB)\include\vcl
+
+[HistoryLists\hlLibraryPath]
+Count=15
+Item0=$(BCB)\Projects\Lib;$(BCB)\lib\obj;$(BCB)\lib;..\..\source\dbgridview;..\..\source\gridview;..\..\source;..\..\lib
+Item1=..\..\lib\bcb;$(BCB)\Projects\Lib;$(BCB)\lib\obj;$(BCB)\lib;..\..\source\dbgridview;..\..\source\gridview;..\..\source
+Item2=$(BCB)\Projects\Lib;$(BCB)\lib\obj;$(BCB)\lib;..\..\source\dbgridview;..\..\source\gridview;..\..\source
+Item3=$(BCB)\lib\obj;$(BCB)\lib;..\..\source\dbgridview;..\..\source\gridview;..\..\source
+Item4=..\..\source\dbgridview;..\gridview;..\..\source\gridview;$(BCB)\Projects\Lib;$(BCB)\lib\obj;$(BCB)\lib;C:\Components\Berg\source
+Item5=..\gridview;..\..\source\gridview;$(BCB)\Projects\Lib;$(BCB)\lib\obj;$(BCB)\lib;C:\Components\Berg\source
+Item6=..\..\source\gridview;$(BCB)\Projects\Lib;$(BCB)\lib\obj;$(BCB)\lib;C:\Components\Berg\source
+Item7=..\..\source\gridview;..;$(BCB)\Projects\Lib;$(BCB)\lib\obj;$(BCB)\lib
+Item8=..\..\source\gridview;..\;$(BCB)\Projects\Lib;$(BCB)\lib\obj;$(BCB)\lib
+Item9=..\..\source\gridview;..\;..\..\..\bcb\components;$(BCB)\Projects\Lib;$(BCB)\lib\obj;$(BCB)\lib
+Item10=$(BCB)\Projects\Lib;$(BCB)\lib\obj;$(BCB)\lib
+Item11=..\thememanager;$(BCB)\Projects\Lib;..\..\Bin;$(BCB)\lib\obj;$(BCB)\lib
+Item12=..\..\Bin;$(BCB)\lib\obj;$(BCB)\lib
+Item13=$(BCB)\lib\obj;$(BCB)\lib
+Item14=$(BCB)\source\toolsapi;$(BCB)\lib\obj;$(BCB)\lib
+
+[HistoryLists\hlDebugSourcePath]
+Count=1
+Item0=$(BCB)\source\vcl
+
+[HistoryLists\hlConditionals]
+Count=3
+Item0=_DEBUG;STRICT;NO_WIN32_LEAN_AND_MEAN
+Item1=_DEBUG;NO_WIN32_LEAN_AND_MEAN
+Item2=_DEBUG
+
+[HistoryLists\hlFinalOutputDir]
+Count=5
+Item0=..\..\lib\
+Item1=..\..\lib
+Item2=.\
+Item3=$(BCB)\components\minitab\
+Item4=$(BCB)\components\minitab
+
+[HistoryLists\hIBPIOutputDir]
+Count=5
+Item0=..\..\lib
+Item1=..\..\lib\bcb
+Item2=.
+Item3=.\
+Item4=$(BCB)\components\minitab
+
+[Debugging]
+DebugSourceDirs=$(BCB)\source\vcl
+
+[Parameters]
+RunParams=
+Launcher=
+UseLauncher=0
+DebugCWD=
+HostApplication=
+RemoteHost=
+RemotePath=
+RemoteLauncher=
+RemoteCWD=
+RemoteDebug=0
+
+[Compiler]
+ShowInfoMsgs=0
+LinkDebugVcl=0
+LinkCGLIB=0
+
+[CORBA]
+AddServerUnit=1
+AddClientUnit=1
+PrecompiledHeaders=1
+
+[Linker]
+LibPrefix=
+LibSuffix=
+LibVersion=
+  </IDEOPTIONS>
+</PROJECT>

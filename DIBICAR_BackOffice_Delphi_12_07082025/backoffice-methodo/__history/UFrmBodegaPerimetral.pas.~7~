@@ -1,0 +1,138 @@
+unit UFrmBodegaPerimetral;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, StrUtils,Math, Vcl.ExtCtrls,cxGridExportLink,
+  FireDAC.Stan.Intf, FireDAC.Stan.Option, FireDAC.Stan.Param,
+  FireDAC.Stan.Error, FireDAC.DatS, FireDAC.Phys.Intf, FireDAC.DApt.Intf,
+  FireDAC.Stan.Async, FireDAC.DApt, Data.DB, FireDAC.Comp.DataSet,
+  FireDAC.Comp.Client, cxGraphics, dxUIAClasses, cxControls, cxLookAndFeels,
+  cxLookAndFeelPainters, dxSkinsCore, dxSkinOffice2019DarkGray, cxStyles,
+  cxCustomData, cxFilter, cxData, cxDataStorage, cxEdit, cxNavigator,
+  dxDateRanges, dxScrollbarAnnotations, cxDBData, cxButtonEdit, cxTextEdit,
+  cxCurrencyEdit, cxGridLevel, cxGridCustomTableView, cxGridTableView,
+  cxGridDBTableView, cxClasses, cxGridCustomView, cxGrid, Vcl.Menus,
+  Vcl.StdCtrls, cxButtons, dxPSGlbl, dxPSUtl, dxPSEngn, dxPrnPg, dxBkgnd,
+  dxWrap, dxPrnDev, dxPSCompsProvider, dxPSFillPatterns, dxPSEdgePatterns,
+  dxPSPDFExportCore, dxPSPDFExport, cxDrawTextUtils, dxPSPrVwStd, dxPSPrVwAdv,
+  dxPSPrVwRibbon, dxPScxPageControlProducer, dxPScxGridLnk,
+  dxPScxGridLayoutViewLnk, dxPScxEditorProducers, dxPScxExtEditorProducers,
+  dxPSCore, dxPScxCommon, dxShellDialogs;
+
+type
+  TFrmBodegaPerimetral = class(TForm)
+    Panel1: TPanel;
+    Panel2: TPanel;
+    QryBodegaPeri: TFDQuery;
+    DataSource1: TDataSource;
+    cxGrid1: TcxGrid;
+    cxGrid1DBTableView1: TcxGridDBTableView;
+    cxGrid1DBTableView1Column1: TcxGridDBColumn;
+    cxGrid1DBTableView1Color1: TcxGridDBColumn;
+    cxGrid1DBTableView1fechaemision: TcxGridDBColumn;
+    cxGrid1DBTableView1rutproveedor: TcxGridDBColumn;
+    cxGrid1DBTableView1razonsocialproveedor: TcxGridDBColumn;
+    cxGrid1DBTableView1tipodocumento: TcxGridDBColumn;
+    cxGrid1DBTableView1folio: TcxGridDBColumn;
+    cxGrid1DBTableView1sucursalpropia: TcxGridDBColumn;
+    cxGrid1DBTableView1montoneto: TcxGridDBColumn;
+    cxGrid1DBTableView1iva: TcxGridDBColumn;
+    cxGrid1DBTableView1ila: TcxGridDBColumn;
+    cxGrid1DBTableView1descuentomonto: TcxGridDBColumn;
+    cxGrid1DBTableView1descuentoporcentaje: TcxGridDBColumn;
+    cxGrid1DBTableView1recargosmonto: TcxGridDBColumn;
+    cxGrid1DBTableView1recargosporcentaje: TcxGridDBColumn;
+    cxGrid1DBTableView1montoflete: TcxGridDBColumn;
+    cxGrid1DBTableView1montototal: TcxGridDBColumn;
+    cxGrid1DBTableView1formapago: TcxGridDBColumn;
+    cxGrid1DBTableView1estado: TcxGridDBColumn;
+    cxGrid1DBTableView1ID: TcxGridDBColumn;
+    cxGrid1DBTableView1borrado: TcxGridDBColumn;
+    cxGrid1DBTableView1nrodoc: TcxGridDBColumn;
+    cxGrid1DBTableView1idfactura: TcxGridDBColumn;
+    cxGrid1Level1: TcxGridLevel;
+    btnobtenerdatos: TcxButton;
+    dxComponentPrinter1: TdxComponentPrinter;
+    dxComponentPrinter1Link1: TdxGridReportLink;
+    btnimprimir: TcxButton;
+    btnexportxls: TcxButton;
+    ArchivoSeleccion: TdxSaveFileDialog;
+    procedure btnimprimirClick(Sender: TObject);
+    procedure btnexportxlsClick(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmBodegaPerimetral: TFrmBodegaPerimetral;
+
+implementation
+
+{$R *.dfm}
+
+uses DmBD, DecGral, Shared;
+
+procedure TFrmBodegaPerimetral.btnexportxlsClick(Sender: TObject);
+var
+  Archivo: widestring;
+  Hora, Fecha: string;
+begin
+
+  try
+
+    Hora := Copy(TimeToStr(Time), 1, 8);
+
+    DateTimeToString(Fecha, 'yyyymmdd', Date);
+
+    Archivo := 'BodegaPerim_' + AnsiReplaceStr(Fecha, '/', '') +
+      AnsiReplaceStr(Hora, ':', '') + '.xls';
+
+    ArchivoSeleccion.FileName := Archivo;
+
+    ArchivoSeleccion.InitialDir := ExtractFilePath(ParamStr(0)) + 'export\';
+
+    ArchivoSeleccion.Filter := 'All files (*.xls)|*.xls';
+
+    if ArchivoSeleccion.Execute then
+    begin
+
+      Archivo := ArchivoSeleccion.FileName;
+
+      if Archivo <> '' then
+      begin
+
+        ExportGridToExcel(Archivo, cxGrid1, True, True, True, 'xls');
+
+        ShowMessage
+          ('Exportacion Existosa!!!. El archivo lo puede encontrar en la siguiente ubicacion: "'
+          + Archivo + '"');
+
+      end
+      else
+        ShowMessage('Debe indicar nombre de archivo');
+
+    end;
+
+  finally
+
+  end;
+end;
+
+procedure TFrmBodegaPerimetral.btnimprimirClick(Sender: TObject);
+begin
+
+  FormatSettings.ShortDateFormat := 'DD/MM/YYYY';
+
+  FormatSettings.LongDateFormat := 'DD/MM/YYYY';
+
+  dxComponentPrinter1Link1.ReportTitle.text := 'BODEGAS PERIMETRALES - ' +
+    DateToStr(Date) + ' - ' + TimeToStr(Time);
+
+  dxComponentPrinter1.Preview(True, nil);
+end;
+
+end.

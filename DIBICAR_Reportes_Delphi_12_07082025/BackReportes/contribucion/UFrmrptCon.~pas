@@ -1,0 +1,108 @@
+unit UFrmrptCon;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  Qrctrls, Db, DBTables, quickrpt, ExtCtrls, gtXportIntf, gtQRXportIntf,
+  gtCstPlnEng, gtCstPDFEng, gtExPDFEng, gtPDFEng, gtClasses3, gtCstDocEng,
+  gtCstSpdEng, gtCstXLSEng, gtExXLSEng, gtXLSEng;
+
+type
+  TFrmRptCon = class(TForm)
+    QuickRep1: TQuickRep;
+    Query1: TQuery;
+    QRGroup2: TQRGroup;
+    QHeader: TQRGroup;
+    Table1: TTable;
+    Table1Id_Conf: TAutoIncField;
+    Table1Rut: TStringField;
+    Table1Nombre: TStringField;
+    Table1Direccion: TStringField;
+    Table1Telefono: TStringField;
+    Table1Fax: TStringField;
+    Table1Email: TStringField;
+    Table1Logo: TGraphicField;
+    Table1RutContacto: TStringField;
+    Table1Contacto: TStringField;
+    Table1Tel_contacto: TStringField;
+    Table1Observacion: TStringField;
+    Table1DiaFiscal: TDateField;
+    QRBand1: TQRBand;
+    QRLabel1: TQRLabel;
+    QRDBImage1: TQRDBImage;
+    QRDBText5: TQRDBText;
+    QRDBText6: TQRDBText;
+    QRDBText7: TQRDBText;
+    QRDBText8: TQRDBText;
+    QRLabel7: TQRLabel;
+    QRLabel19: TQRLabel;
+    QRSysData1: TQRSysData;
+    QRBand3: TQRBand;
+    fecha: TQRLabel;
+    QRGroup3: TQRGroup;
+    QRGroup1: TQRGroup;
+    QRGroup4: TQRGroup;
+    QRBand4: TQRBand;
+    QRDBText2: TQRDBText;
+    QRExpr3: TQRExpr;
+    QRLabel2: TQRLabel;
+    QRLabel3: TQRLabel;
+    QRLabel4: TQRLabel;
+    QRLabel5: TQRLabel;
+    QRDBText4: TQRDBText;
+    QRDBText3: TQRDBText;
+    QRExpr4: TQRExpr;
+    QRExpr5: TQRExpr;
+    Query2: TQuery;
+    QRExpr1: TQRExpr;
+    QRSubDetail1: TQRSubDetail;
+    QRExpr6: TQRExpr;
+    QRLabel8: TQRLabel;
+    QRLabel9: TQRLabel;
+    QRExpr9: TQRExpr;
+    QRLabel10: TQRLabel;
+    QRLabel11: TQRLabel;
+    QRExpr10: TQRExpr;
+    QRLabel12: TQRLabel;
+    QRDBText1: TQRDBText;
+    QRLabel13: TQRLabel;
+    QRLabel14: TQRLabel;
+    QRLabel15: TQRLabel;
+    QRLabel16: TQRLabel;
+    QRExpr13: TQRExpr;
+    QRExpr14: TQRExpr;
+    QRBand2: TQRBand;
+    TotalPorcentaje: TQRExpr;
+    QRLabel6: TQRLabel;
+    QRExpr2: TQRExpr;
+    QRExpr7: TQRExpr;
+    gtExcelEngine1: TgtExcelEngine;
+    gtPDFEngine1: TgtPDFEngine;
+    gtQRExportInterface1: TgtQRExportInterface;
+    gtQRExportInterface2: TgtQRExportInterface;
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmRptCon: TFrmRptCon;
+
+implementation
+
+{$R *.DFM}
+
+
+
+
+
+
+
+
+
+
+
+
+end.

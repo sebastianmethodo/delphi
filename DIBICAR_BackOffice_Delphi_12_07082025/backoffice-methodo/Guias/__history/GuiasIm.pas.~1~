@@ -1,0 +1,31 @@
+unit GuiasIm;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, QuickRpt, QRCtrls, Data.DB,
+  Bde.DBTables, Vcl.ExtCtrls;
+
+type
+  TForm3 = class(TForm)
+    QuickRep1: TQuickRep;
+    Table1: TTable;
+    QRBand1: TQRBand;
+    QRDBText1: TQRDBText;
+    QRDBText2: TQRDBText;
+    QRDBText3: TQRDBText;
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  Form3: TForm3;
+
+implementation
+
+{$R *.dfm}
+
+end.

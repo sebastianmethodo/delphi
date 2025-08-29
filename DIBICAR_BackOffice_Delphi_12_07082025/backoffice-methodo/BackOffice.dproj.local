@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<BorlandProject>
+	<Transactions>
+    <Transaction>1899/12/30 00:00:00.000.225,C:\BackOffice_Carabineros\backoffice-methodo\UFrmBodegaPerimetral.dfm=C:\BackOffice_Carabineros\backoffice-methodo\Unit3.dfm</Transaction>
+    <Transaction>1899/12/30 00:00:00.000.855,=C:\BackOffice_Carabineros\backoffice-methodo\Bodega Perimetral\UFrmBodegaPerimetral.pas</Transaction>
+    <Transaction>1899/12/30 00:00:00.000.388,C:\Codigo SQLSERVER\DIBICAR_BackOffice_Delphi_11\backoffice-methodo\Unit3.dfm=C:\Codigo SQLSERVER\DIBICAR_BackOffice_Delphi_11\backoffice-methodo\UFrmNuevasGuias.dfm</Transaction>
+    <Transaction>1899/12/30 00:00:00.000.450,=C:\BackOffice_Carabineros\backoffice-methodo\UFrmMArticulosFD.pas</Transaction>
+    <Transaction>1899/12/30 00:00:00.000.225,C:\BackOffice_Carabineros\backoffice-methodo\UFrmBodegaPerimetral.pas=C:\BackOffice_Carabineros\backoffice-methodo\Unit3.pas</Transaction>
+    <Transaction>1899/12/30 00:00:00.000.305,C:\BackOffice_Carabineros\backoffice-methodo\UFrmBodegaPerimetral.pas=</Transaction>
+    <Transaction>1899/12/30 00:00:00.000.388,=C:\BackOffice_Fach\backoffice-methodo\BackOffice.dxSettings.pas</Transaction>
+    <Transaction>1899/12/30 00:00:00.000.437,=C:\Codigo SQLSERVER\DIBICAR_BackOffice_Delphi_11\backoffice-methodo\UFormRestauraPreciosFam.pas</Transaction>
+    <Transaction>1899/12/30 00:00:00.000.227,=C:\BackOffice_Carabineros\backoffice-methodo\Unit3.pas</Transaction>
+    <Transaction>1899/12/30 00:00:00.000.137,C:\Codigo SQLSERVER\DIBICAR_BackOffice_Delphi_11\backoffice-methodo\Unit3.dfm=C:\Codigo SQLSERVER\DIBICAR_BackOffice_Delphi_11\backoffice-methodo\UFrmNuevoUnidades.dfm</Transaction>
+    <Transaction>1899/12/30 00:00:00.000.643,C:\Codigo SQLSERVER\DIBICAR_BackOffice_Delphi_11\backoffice-methodo\Unit3.dfm=C:\Codigo SQLSERVER\DIBICAR_BackOffice_Delphi_11\backoffice-methodo\UFrmNuevoTipoCarta.dfm</Transaction>
+    <Transaction>1899/12/30 00:00:00.000.048,=C:\BackOffice_Carabineros\backoffice-methodo\FuncionesGenericasMethodo.pas</Transaction>
+    <Transaction>1899/12/30 00:00:00.000.450,=C:\Codigo SQLSERVER\DIBICAR_BackOffice_Delphi_11\backoffice-methodo\Bodega Perimetral\UFormFiltroDatosPerim.pas</Transaction>
+    <Transaction>1899/12/30 00:00:00.000.137,C:\Codigo SQLSERVER\DIBICAR_BackOffice_Delphi_11\backoffice-methodo\Unit3.pas=C:\Codigo SQLSERVER\DIBICAR_BackOffice_Delphi_11\backoffice-methodo\UFrmNuevoUnidades.pas</Transaction>
+    <Transaction>1899/12/30 00:00:00.000.387,=C:\Codigo SQLSERVER\DIBICAR_BackOffice_Delphi_11\backoffice-methodo\Unit3.pas</Transaction>
+    <Transaction>1899/12/30 00:00:00.000.823,=C:\Codigo SQLSERVER\DIBICAR_BackOffice_Delphi_11\backoffice-methodo\Unit3.pas</Transaction>
+    <Transaction>1899/12/30 00:00:00.000.423,C:\Codigo SQLSERVER\DIBICAR_BackOffice_Delphi_11\backoffice-methodo\UFrmNuevoArtOC.pas=C:\Codigo SQLSERVER\DIBICAR_BackOffice_Delphi_11\backoffice-methodo\Unit3.pas</Transaction>
+    <Transaction>1899/12/30 00:00:00.000.423,C:\Codigo SQLSERVER\DIBICAR_BackOffice_Delphi_11\backoffice-methodo\UFrmNuevoArtOC.dfm=C:\Codigo SQLSERVER\DIBICAR_BackOffice_Delphi_11\backoffice-methodo\Unit3.dfm</Transaction>
+    <Transaction>1899/12/30 00:00:00.000.061,=C:\Codigo SQLSERVER\DIBICAR_BackOffice_Delphi_11\backoffice-methodo\Unit3.pas</Transaction>
+    <Transaction>1899/12/30 00:00:00.000.571,=C:\Codigo SQLSERVER\DIBICAR_BackOffice_Delphi_11\backoffice-methodo\Unit3.pas</Transaction>
+    <Transaction>1899/12/30 00:00:00.000.798,=C:\Codigo SQLSERVER\DIBICAR_BackOffice_Delphi_11\backoffice-methodo\UFormMConfMargenes.pas</Transaction>
+    <Transaction>1899/12/30 00:00:00.000.531,=C:\Codigo SQLSERVER\DIBICAR_BackOffice_Delphi_11\backoffice-methodo\UFrmAuditaMargenFamilia.pas</Transaction>
+    <Transaction>1899/12/30 00:00:00.000.388,C:\Codigo SQLSERVER\DIBICAR_BackOffice_Delphi_11\backoffice-methodo\Unit3.pas=C:\Codigo SQLSERVER\DIBICAR_BackOffice_Delphi_11\backoffice-methodo\UFrmNuevasGuias.pas</Transaction>
+    <Transaction>1899/12/30 00:00:00.000.791,=C:\Codigo SQLSERVER\DIBICAR_BackOffice_Delphi_11\backoffice-methodo\Unit3.pas</Transaction>
+    <Transaction>1899/12/30 00:00:00.000.643,C:\Codigo SQLSERVER\DIBICAR_BackOffice_Delphi_11\backoffice-methodo\Unit3.pas=C:\Codigo SQLSERVER\DIBICAR_BackOffice_Delphi_11\backoffice-methodo\UFrmNuevoTipoCarta.pas</Transaction>
+  </Transactions>
+</BorlandProject>

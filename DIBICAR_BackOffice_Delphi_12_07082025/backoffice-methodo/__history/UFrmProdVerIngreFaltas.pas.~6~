@@ -1,0 +1,237 @@
+unit UFrmProdVerIngreFaltas;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  StdCtrls, Grids, DBGrids, Db, Buttons, ExtCtrls, DBTables, DmBD, shared,
+  Data.Win.ADODB, FireDAC.Stan.Intf, FireDAC.Stan.Option, FireDAC.Stan.Param,
+  FireDAC.Stan.Error, FireDAC.DatS, FireDAC.Phys.Intf, FireDAC.DApt.Intf,
+  FireDAC.Comp.DataSet, FireDAC.Comp.Client;
+
+type
+  TFrmProdVerIngreFalta = class(TForm)
+    Panel1: TPanel;
+    Editar: TBitBtn;
+    DataSource1: TDataSource;
+    BtnSalir: TBitBtn;
+    DBGrid1: TDBGrid;
+    MemIngreFalta: TFDMemTable;
+    MemIngreFaltacodart: TIntegerField;
+    MemIngreFaltanombreart: TStringField;
+    MemIngreFaltacantidadfalta: TFloatField;
+    procedure EditarClick(Sender: TObject);
+    procedure FormShow(Sender: TObject);
+    procedure DBGrid1DblClick(Sender: TObject);
+    procedure EPatronChange(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmProdVerIngreFalta: TFrmProdVerIngreFalta;
+
+implementation
+
+{$R *.DFM}
+
+
+procedure TFrmProdVerIngreFalta.EditarClick(Sender: TObject);
+var
+  s: String;
+begin
+  // BY HSB
+  s := 'select codigo,valor,activo from parametro where codigo=244';
+  ModuloBD.qSS_Query1.Close;
+  ModuloBD.qSS_Query1.SQL.Clear;
+  ModuloBD.qSS_Query1.SQL.add(s);
+  ModuloBD.qSS_Query1.Open;
+
+  if ModuloBD.qSS_Query1.FieldByName('valor').AsInteger = 1 then
+  begin
+
+    s := 'select conex_cloud from conf_sistema';
+    ModuloBD.qSS_Query3.Close;
+    ModuloBD.qSS_Query3.SQL.Clear;
+    ModuloBD.qSS_Query3.SQL.add(s);
+    ModuloBD.qSS_Query3.Open;
+
+    if ModuloBD.qSS_Query3.FieldByName('conex_cloud').AsInteger = 1 then
+    begin
+      // Application.Title := 'Aviso';
+      // ShowMessage('Conexión cloud reestablecida' + chr(13) +
+      // 'Debe crear los ARTÍCULOS desde la Web.');
+      Application.Title := 'Aviso';
+      ShowMessage
+        ('La Gestión de Asistencia Funcionarios debe ser por el Cloud.');
+      Exit;
+    end;
+
+  end;
+  Application.CreateForm(TfrmeAsistenciaFuncio, frmeAsistenciaFuncio);
+  { configura los checkbox de los dias }
+  frmeAsistenciaFuncio.validar := False;
+  if (qSS_Q1.FieldByName('lun').Value = 1) then
+    frmeAsistenciaFuncio.ckLun.Checked := true;
+  if (qSS_Q1.FieldByName('mar').Value = 1) then
+    frmeAsistenciaFuncio.ckMar.Checked := true;
+  if (qSS_Q1.FieldByName('mie').Value = 1) then
+    frmeAsistenciaFuncio.ckMie.Checked := true;
+  if (qSS_Q1.FieldByName('jue').Value = 1) then
+    frmeAsistenciaFuncio.ckJue.Checked := true;
+  if (qSS_Q1.FieldByName('vie').Value = 1) then
+    frmeAsistenciaFuncio.ckVie.Checked := true;
+  if (qSS_Q1.FieldByName('sab').Value = 1) then
+    frmeAsistenciaFuncio.ckSab.Checked := true;
+  if (qSS_Q1.FieldByName('dom').Value = 1) then
+    frmeAsistenciaFuncio.ckDom.Checked := true;
+
+  frmeAsistenciaFuncio.validar := true;
+
+  if (qSS_Q1.FieldByName('HIPOCALORICO').Value = 1) then
+    frmeAsistenciaFuncio.rgdieta.ItemIndex := 0;
+
+  if (qSS_Q1.FieldByName('NORMAL').Value = 1) then
+    frmeAsistenciaFuncio.rgdieta.ItemIndex := 1;
+  if (qSS_Q1.FieldByName('ADMINISTRATIVO').Value = 1) then
+    frmeAsistenciaFuncio.rgtipo.ItemIndex := 0;
+  if (qSS_Q1.FieldByName('OPERATIVO').Value = 1) then
+    frmeAsistenciaFuncio.rgtipo.ItemIndex := 1;
+
+  frmeAsistenciaFuncio.Nuevo := False;
+  frmeAsistenciaFuncio.QryCentroCosto.Close;
+  frmeAsistenciaFuncio.QryCentroCosto.SQL.text :=
+    'select * from centro_costo where activo=1 order by nombre';
+  frmeAsistenciaFuncio.QryCentroCosto.Open;
+  frmeAsistenciaFuncio.cbcentrocosto.KeyValue := qSS_Q1ID_CENTROCOSTO.Value;
+
+  frmeAsistenciaFuncio.txt_id.text := qSS_Q1ID_RANCHO_DIAS.AsString;
+  frmeAsistenciaFuncio.cbfuncionario.KeyValue := qSS_Q1ID_CLIENTE.AsInteger;
+  // frmeAsistenciaFuncio.hinicio.time := qSS_Q1Horainicio.Asdatetime;
+  // frmeAsistenciaFuncio.hfin.time := qSS_Q1Horafin.Asdatetime;
+  frmeAsistenciaFuncio.ShowModal;
+  frmeAsistenciaFuncio.Destroy;
+end;
+
+procedure TFrmProdVerIngreFalta.EPatronChange(Sender: TObject);
+begin
+  if EPatron.text = '' then
+  begin
+    qSS_Q1.SQL.Clear;
+    qSS_Q1.SQL.add
+      ('SELECT dbo.rancho_dias.ID_RANCHO_DIAS,  dbo.rancho_dias.RUT, dbo.rancho_dias.ID_CLIENTE,'
+      + 'dbo.rancho_dias.DOM, dbo.rancho_dias.LUN,  dbo.rancho_dias.MAR,  dbo.rancho_dias.MIE,'
+      + 'dbo.rancho_dias.HIPOCALORICO, dbo.rancho_dias.NORMAL,  dbo.rancho_dias.ADMINISTRATIVO,  dbo.rancho_dias.OPERATIVO,'
+      + 'dbo.rancho_dias.JUE, dbo.rancho_dias.VIE, dbo.rancho_dias.SAB, dbo.clientes.NOMBRE, '
+      + 'dbo.clientes.APELLIDOS,  dbo.clientes.DERECHO_RANCHO,dbo.centro_costo.ID_CENTROCOSTO,'
+      + 'dbo.centro_costo.NOMBRE AS departamento  FROM  dbo.rancho_dias ' +
+      ' LEFT OUTER JOIN dbo.clientes ON (dbo.rancho_dias.ID_CLIENTE = dbo.clientes.id_cliente)'
+      + ' LEFT OUTER JOIN dbo.centro_costo ON (dbo.clientes.id_centrocosto = dbo.centro_costo.ID_CENTROCOSTO)'
+      + ' where dbo.clientes.DERECHO_RANCHO=1');
+
+    qSS_Q1.Open;
+    Exit;
+  end;
+
+  if RadioButton1.Checked then
+  begin
+
+    qSS_Q1.SQL.Clear;
+    qSS_Q1.SQL.add
+      ('SELECT dbo.rancho_dias.ID_RANCHO_DIAS,  dbo.rancho_dias.RUT, dbo.rancho_dias.ID_CLIENTE,'
+      + 'dbo.rancho_dias.DOM, dbo.rancho_dias.LUN,  dbo.rancho_dias.MAR,  dbo.rancho_dias.MIE,'
+      + 'dbo.rancho_dias.HIPOCALORICO, dbo.rancho_dias.NORMAL,  dbo.rancho_dias.ADMINISTRATIVO,  dbo.rancho_dias.OPERATIVO,'
+      + 'dbo.rancho_dias.JUE, dbo.rancho_dias.VIE, dbo.rancho_dias.SAB, dbo.clientes.NOMBRE, '
+      + 'dbo.clientes.APELLIDOS,  dbo.clientes.DERECHO_RANCHO,dbo.centro_costo.ID_CENTROCOSTO,'
+      + ' dbo.centro_costo.NOMBRE AS departamento  FROM  dbo.rancho_dias ' +
+      ' LEFT OUTER JOIN dbo.clientes ON (dbo.rancho_dias.ID_CLIENTE = dbo.clientes.id_cliente)'
+      + ' LEFT OUTER JOIN dbo.centro_costo ON (dbo.clientes.id_centrocosto = dbo.centro_costo.ID_CENTROCOSTO)'
+      + ' WHERE dbo.rancho_dias.ID_RANCHO_DIAS=' + trim(EPatron.text) +
+      ' and dbo.clientes.DERECHO_RANCHO=1');
+
+    qSS_Q1.Open;
+  end;
+  if RadioButton2.Checked then
+  begin
+
+    qSS_Q1.SQL.Clear;
+    qSS_Q1.SQL.add
+      ('SELECT dbo.rancho_dias.ID_RANCHO_DIAS,  dbo.rancho_dias.RUT, dbo.rancho_dias.ID_CLIENTE,'
+      + 'dbo.rancho_dias.DOM, dbo.rancho_dias.LUN,  dbo.rancho_dias.MAR,  dbo.rancho_dias.MIE,'
+      + 'dbo.rancho_dias.HIPOCALORICO, dbo.rancho_dias.NORMAL,  dbo.rancho_dias.ADMINISTRATIVO,  dbo.rancho_dias.OPERATIVO,'
+      + 'dbo.rancho_dias.JUE, dbo.rancho_dias.VIE, dbo.rancho_dias.SAB, dbo.clientes.NOMBRE, '
+      + 'dbo.clientes.APELLIDOS,  dbo.clientes.DERECHO_RANCHO,dbo.centro_costo.ID_CENTROCOSTO,'
+      + ' dbo.centro_costo.NOMBRE AS departamento  FROM  dbo.rancho_dias ' +
+      ' LEFT OUTER JOIN dbo.clientes ON (dbo.rancho_dias.ID_CLIENTE = dbo.clientes.id_cliente)'
+      + ' LEFT OUTER JOIN dbo.centro_costo ON (dbo.clientes.id_centrocosto = dbo.centro_costo.ID_CENTROCOSTO)'
+      + ' WHERE dbo.clientes.NOMBRE like ' + quotedstr('%' + trim(EPatron.text)
+      + '%') + ' and dbo.clientes.DERECHO_RANCHO=1');
+
+    qSS_Q1.Open;
+  end;
+
+  if RadioButton3.Checked then
+  begin
+
+    qSS_Q1.SQL.Clear;
+    qSS_Q1.SQL.add
+      ('SELECT dbo.rancho_dias.ID_RANCHO_DIAS,  dbo.rancho_dias.RUT, dbo.rancho_dias.ID_CLIENTE,'
+      + 'dbo.rancho_dias.DOM, dbo.rancho_dias.LUN,  dbo.rancho_dias.MAR,  dbo.rancho_dias.MIE,'
+      + 'dbo.rancho_dias.HIPOCALORICO, dbo.rancho_dias.NORMAL,  dbo.rancho_dias.ADMINISTRATIVO,  dbo.rancho_dias.OPERATIVO,'
+      + 'dbo.rancho_dias.JUE, dbo.rancho_dias.VIE, dbo.rancho_dias.SAB, dbo.clientes.NOMBRE, '
+      + 'dbo.clientes.APELLIDOS,  dbo.clientes.DERECHO_RANCHO,dbo.centro_costo.ID_CENTROCOSTO,'
+      + ' dbo.centro_costo.NOMBRE AS departamento  FROM  dbo.rancho_dias ' +
+      ' LEFT OUTER JOIN dbo.clientes ON (dbo.rancho_dias.ID_CLIENTE = dbo.clientes.id_cliente)'
+      + ' LEFT OUTER JOIN dbo.centro_costo ON (dbo.clientes.id_centrocosto = dbo.centro_costo.ID_CENTROCOSTO)'
+      + ' WHERE dbo.rancho_dias.RUT like ' + quotedstr('%' + trim(EPatron.text)
+      + '%') + ' and dbo.clientes.DERECHO_RANCHO=1');
+
+    qSS_Q1.Open;
+  end;
+
+  if RadioButton4.Checked then
+  begin
+
+    qSS_Q1.SQL.Clear;
+    qSS_Q1.SQL.add
+      ('SELECT dbo.rancho_dias.ID_RANCHO_DIAS,  dbo.rancho_dias.RUT, dbo.rancho_dias.ID_CLIENTE,'
+      + 'dbo.rancho_dias.DOM, dbo.rancho_dias.LUN,  dbo.rancho_dias.MAR,  dbo.rancho_dias.MIE,'
+      + 'dbo.rancho_dias.HIPOCALORICO, dbo.rancho_dias.NORMAL,  dbo.rancho_dias.ADMINISTRATIVO,  dbo.rancho_dias.OPERATIVO,'
+      + 'dbo.rancho_dias.JUE, dbo.rancho_dias.VIE, dbo.rancho_dias.SAB, dbo.clientes.NOMBRE, '
+      + 'dbo.clientes.APELLIDOS,  dbo.clientes.DERECHO_RANCHO,dbo.centro_costo.ID_CENTROCOSTO,'
+      + ' dbo.centro_costo.NOMBRE AS departamento  FROM  dbo.rancho_dias ' +
+      ' LEFT OUTER JOIN dbo.clientes ON (dbo.rancho_dias.ID_CLIENTE = dbo.clientes.id_cliente)'
+      + ' LEFT OUTER JOIN dbo.centro_costo ON (dbo.clientes.id_centrocosto = dbo.centro_costo.ID_CENTROCOSTO)'
+      + ' WHERE dbo.centro_costo.NOMBRE like ' +
+      quotedstr('%' + trim(EPatron.text) + '%') +
+      ' and dbo.clientes.DERECHO_RANCHO=1');
+
+    qSS_Q1.Open;
+  end;
+
+end;
+
+procedure TFrmProdVerIngreFalta.FormShow(Sender: TObject);
+begin
+  qSS_Q1.SQL.Clear;
+  qSS_Q1.SQL.add
+    ('SELECT dbo.rancho_dias.ID_RANCHO_DIAS,  dbo.rancho_dias.RUT, dbo.rancho_dias.ID_CLIENTE,'
+    + 'dbo.rancho_dias.DOM, dbo.rancho_dias.LUN,  dbo.rancho_dias.MAR,  dbo.rancho_dias.MIE,'
+    + 'dbo.rancho_dias.HIPOCALORICO, dbo.rancho_dias.NORMAL,  dbo.rancho_dias.ADMINISTRATIVO,  dbo.rancho_dias.OPERATIVO,'
+    + 'dbo.rancho_dias.JUE, dbo.rancho_dias.VIE, dbo.rancho_dias.SAB, dbo.clientes.NOMBRE, '
+    + 'dbo.clientes.APELLIDOS,  dbo.clientes.DERECHO_RANCHO,dbo.centro_costo.ID_CENTROCOSTO,'
+    + ' dbo.centro_costo.NOMBRE AS departamento  FROM  dbo.rancho_dias ' +
+    ' LEFT OUTER JOIN dbo.clientes ON (dbo.rancho_dias.ID_CLIENTE = dbo.clientes.id_cliente)'
+    + ' LEFT OUTER JOIN dbo.centro_costo ON (dbo.clientes.id_centrocosto = dbo.centro_costo.ID_CENTROCOSTO)'
+    + ' where dbo.clientes.DERECHO_RANCHO=1');
+  qSS_Q1.Open;
+end;
+
+procedure TFrmProdVerIngreFalta.DBGrid1DblClick(Sender: TObject);
+begin
+  EditarClick(Sender);
+end;
+
+end.

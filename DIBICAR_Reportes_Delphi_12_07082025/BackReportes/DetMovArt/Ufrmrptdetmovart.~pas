@@ -1,0 +1,102 @@
+unit Ufrmrptdetmovart;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  Db, DBTables, Qrctrls, QuickRpt, ExtCtrls;
+
+type
+  TFrmRptDetMovArt = class(TForm)
+    Table1: TTable;
+    Table1Id_Conf: TAutoIncField;
+    Table1Rut: TStringField;
+    Table1Nombre: TStringField;
+    Table1Direccion: TStringField;
+    Table1Telefono: TStringField;
+    Table1Fax: TStringField;
+    Table1Email: TStringField;
+    Table1Logo: TGraphicField;
+    Table1RutContacto: TStringField;
+    Table1Contacto: TStringField;
+    Table1Tel_contacto: TStringField;
+    Table1Observacion: TStringField;
+    Table1DiaFiscal: TDateField;
+    Query1: TQuery;
+    QR: TQuickRep;
+    QRBand4: TQRBand;
+    QRExpr12: TQRExpr;
+    QRExpr13: TQRExpr;
+    QRExpr16: TQRExpr;
+    QRExpr17: TQRExpr;
+    QRBand1: TQRBand;
+    QRLabel1: TQRLabel;
+    QRDBImage1: TQRDBImage;
+    QRDBText7: TQRDBText;
+    QRDBText8: TQRDBText;
+    QRDBText9: TQRDBText;
+    QRDBText10: TQRDBText;
+    fecha: TQRLabel;
+    QRBand2: TQRBand;
+    QRLabel8: TQRLabel;
+    QRSysData2: TQRSysData;
+    QRSysData3: TQRSysData;
+    QRSysData4: TQRSysData;
+    Pag: TQRLabel;
+    QRExpr1: TQRExpr;
+    QRExpr2: TQRExpr;
+    QRExpr3: TQRExpr;
+    QRExpr5: TQRExpr;
+    QRExpr6: TQRExpr;
+    QRBand3: TQRBand;
+    QRExpr7: TQRExpr;
+    QRExpr8: TQRExpr;
+    ga: TQRGroup;
+    fga: TQRBand;
+    QRGroup1: TQRGroup;
+    QRGroup2: TQRGroup;
+    QRExpr9: TQRExpr;
+    QRExpr11: TQRExpr;
+    QRExpr14: TQRExpr;
+    fgma: TQRBand;
+    fgm: TQRBand;
+    QRLabel13: TQRLabel;
+    QRLabel14: TQRLabel;
+    QRLabel4: TQRLabel;
+    QRLabel5: TQRLabel;
+    QRLabel6: TQRLabel;
+    QRLabel7: TQRLabel;
+    QRLabel9: TQRLabel;
+    QRLabel10: TQRLabel;
+    QRLabel11: TQRLabel;
+    QRLabel12: TQRLabel;
+    QRLabel2: TQRLabel;
+    QRExpr19: TQRExpr;
+    QRExpr20: TQRExpr;
+    QRExpr21: TQRExpr;
+    QRLabel3: TQRLabel;
+    lbod: TQRLabel;
+    QRExpr10: TQRExpr;
+    QRExpr15: TQRExpr;
+    fl: TQRLabel;
+    QRExpr4: TQRExpr;
+    QRLabel15: TQRLabel;
+    QRExpr18: TQRExpr;
+    QRLabel16: TQRLabel;
+    QRExpr22: TQRExpr;
+    QRLabel17: TQRLabel;
+    QRExpr23: TQRExpr;
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmRptDetMovArt: TFrmRptDetMovArt;
+
+implementation
+
+{$R *.DFM}
+
+end.

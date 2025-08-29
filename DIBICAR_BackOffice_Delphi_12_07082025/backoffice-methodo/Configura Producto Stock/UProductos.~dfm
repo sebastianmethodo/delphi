@@ -1,0 +1,506 @@
+object frmProductos: TfrmProductos
+  Left = 202
+  Top = 132
+  BorderIcons = [biSystemMenu, biMinimize]
+  BorderStyle = bsDialog
+  Caption = 'Detalle de familia (productos)'
+  ClientHeight = 456
+  ClientWidth = 521
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'MS Sans Serif'
+  Font.Style = []
+  OldCreateOrder = False
+  Position = poScreenCenter
+  OnActivate = FormActivate
+  OnShow = FormShow
+  PixelsPerInch = 96
+  TextHeight = 13
+  object grpProducto: TGroupBox
+    Left = 8
+    Top = 8
+    Width = 505
+    Height = 65
+    TabOrder = 0
+    object lblIDProducto: TLabel
+      Left = 8
+      Top = 19
+      Width = 46
+      Height = 13
+      Caption = 'ID Familia'
+    end
+    object lblNombre: TLabel
+      Left = 8
+      Top = 43
+      Width = 37
+      Height = 13
+      Caption = 'Nombre'
+    end
+    object txtID: TEdit
+      Left = 72
+      Top = 16
+      Width = 41
+      Height = 21
+      Color = clWhite
+      Enabled = False
+      TabOrder = 0
+    end
+    object txtNombre: TEdit
+      Left = 72
+      Top = 40
+      Width = 161
+      Height = 21
+      Color = clWhite
+      Enabled = False
+      TabOrder = 1
+    end
+  end
+  object G: TStringAlignGrid
+    Left = 8
+    Top = 80
+    Width = 505
+    Height = 225
+    ColCount = 7
+    RowCount = 4
+    Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRowSelect]
+    ScrollBars = ssVertical
+    TabOrder = 1
+    OnClick = GClick
+    ColWidths = (
+      64
+      64
+      64
+      64
+      64
+      64
+      64)
+    RowHeights = (
+      24
+      26
+      25
+      24)
+    PropCell = ()
+    PropCol = ()
+    PropRow = ()
+    PropFixedCol = ()
+    PropFixedRow = ()
+  end
+  object grpEdicion: TGroupBox
+    Left = 8
+    Top = 312
+    Width = 505
+    Height = 97
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -11
+    Font.Name = 'MS Sans Serif'
+    Font.Style = [fsBold]
+    ParentFont = False
+    TabOrder = 2
+    object btnAumentar: TBitBtn
+      Left = 144
+      Top = 16
+      Width = 105
+      Height = 33
+      Caption = 'Aumentar Stock'
+      Enabled = False
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'MS Sans Serif'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 1
+      OnClick = btnAumentarClick
+      NumGlyphs = 2
+    end
+    object btnIniciar: TBitBtn
+      Left = 32
+      Top = 16
+      Width = 105
+      Height = 33
+      Caption = 'Iniciar Stock'
+      Enabled = False
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'MS Sans Serif'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 0
+      OnClick = btnIniciarClick
+      NumGlyphs = 2
+    end
+    object btnEliminar: TBitBtn
+      Left = 144
+      Top = 56
+      Width = 105
+      Height = 33
+      Cancel = True
+      Caption = 'Eliminar'
+      Enabled = False
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'MS Sans Serif'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 5
+      OnClick = btnEliminarClick
+      Glyph.Data = {
+        DE010000424DDE01000000000000760000002800000024000000120000000100
+        0400000000006801000000000000000000001000000000000000000000000000
+        80000080000000808000800000008000800080800000C0C0C000808080000000
+        FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00333333333333
+        333333333333333333333333000033338833333333333333333F333333333333
+        0000333911833333983333333388F333333F3333000033391118333911833333
+        38F38F333F88F33300003339111183911118333338F338F3F8338F3300003333
+        911118111118333338F3338F833338F3000033333911111111833333338F3338
+        3333F8330000333333911111183333333338F333333F83330000333333311111
+        8333333333338F3333383333000033333339111183333333333338F333833333
+        00003333339111118333333333333833338F3333000033333911181118333333
+        33338333338F333300003333911183911183333333383338F338F33300003333
+        9118333911183333338F33838F338F33000033333913333391113333338FF833
+        38F338F300003333333333333919333333388333338FFF830000333333333333
+        3333333333333333333888330000333333333333333333333333333333333333
+        0000}
+      NumGlyphs = 2
+    end
+    object btnDisminuir: TBitBtn
+      Left = 256
+      Top = 16
+      Width = 105
+      Height = 33
+      Caption = 'Disminuir Stock'
+      Enabled = False
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'MS Sans Serif'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 2
+      OnClick = btnDisminuirClick
+      NumGlyphs = 2
+    end
+    object btnMinimo: TBitBtn
+      Left = 368
+      Top = 16
+      Width = 105
+      Height = 33
+      Caption = 'Stock M'#237'nimo'
+      Enabled = False
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'MS Sans Serif'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 3
+      OnClick = btnMinimoClick
+      NumGlyphs = 2
+    end
+    object btnAgregar: TBitBtn
+      Left = 32
+      Top = 56
+      Width = 105
+      Height = 33
+      Caption = 'Agregar producto'
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'MS Sans Serif'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 4
+      OnClick = btnAgregarClick
+      NumGlyphs = 2
+    end
+    object btn_liar: TBitBtn
+      Left = 368
+      Top = 56
+      Width = 105
+      Height = 33
+      Caption = 'Liar'
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'MS Sans Serif'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 6
+      OnClick = btn_liarClick
+      NumGlyphs = 2
+    end
+  end
+  object btnCerrar: TBitBtn
+    Left = 408
+    Top = 416
+    Width = 105
+    Height = 33
+    Cancel = True
+    Caption = 'Cerrar'
+    TabOrder = 3
+    OnClick = btnCerrarClick
+    Glyph.Data = {
+      76010000424D7601000000000000760000002800000020000000100000000100
+      04000000000000010000120B0000120B00001000000000000000000000000000
+      800000800000008080008000000080008000808000007F7F7F00BFBFBF000000
+      FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00330000000000
+      03333377777777777F333301BBBBBBBB033333773F3333337F3333011BBBBBBB
+      0333337F73F333337F33330111BBBBBB0333337F373F33337F333301110BBBBB
+      0333337F337F33337F333301110BBBBB0333337F337F33337F333301110BBBBB
+      0333337F337F33337F333301110BBBBB0333337F337F33337F333301110BBBBB
+      0333337F337F33337F333301110BBBBB0333337F337FF3337F33330111B0BBBB
+      0333337F337733337F333301110BBBBB0333337F337F33337F333301110BBBBB
+      0333337F3F7F33337F333301E10BBBBB0333337F7F7F33337F333301EE0BBBBB
+      0333337F777FFFFF7F3333000000000003333377777777777333}
+    NumGlyphs = 2
+  end
+  object grpProductos: TGroupBox
+    Left = 40
+    Top = 168
+    Width = 441
+    Height = 89
+    Caption = 'Seleccione producto'
+    Color = clSilver
+    ParentColor = False
+    TabOrder = 4
+    Visible = False
+    object cboProductos: TDBLookupComboBox
+      Left = 8
+      Top = 32
+      Width = 225
+      Height = 21
+      KeyField = 'id_producto'
+      ListField = 'descripcion'
+      ListSource = DProductos
+      TabOrder = 0
+    end
+    object btnAceptar: TBitBtn
+      Left = 248
+      Top = 29
+      Width = 89
+      Height = 25
+      Caption = 'Aceptar'
+      TabOrder = 1
+      OnClick = btnAceptarClick
+      Glyph.Data = {
+        DE010000424DDE01000000000000760000002800000024000000120000000100
+        0400000000006801000000000000000000001000000000000000000000000000
+        80000080000000808000800000008000800080800000C0C0C000808080000000
+        FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00333333333333
+        3333333333333333333333330000333333333333333333333333F33333333333
+        00003333344333333333333333388F3333333333000033334224333333333333
+        338338F3333333330000333422224333333333333833338F3333333300003342
+        222224333333333383333338F3333333000034222A22224333333338F338F333
+        8F33333300003222A3A2224333333338F3838F338F33333300003A2A333A2224
+        33333338F83338F338F33333000033A33333A222433333338333338F338F3333
+        0000333333333A222433333333333338F338F33300003333333333A222433333
+        333333338F338F33000033333333333A222433333333333338F338F300003333
+        33333333A222433333333333338F338F00003333333333333A22433333333333
+        3338F38F000033333333333333A223333333333333338F830000333333333333
+        333A333333333333333338330000333333333333333333333333333333333333
+        0000}
+      NumGlyphs = 2
+    end
+    object btnCancelar: TBitBtn
+      Left = 344
+      Top = 29
+      Width = 89
+      Height = 25
+      Cancel = True
+      Caption = 'Cancelar'
+      TabOrder = 2
+      OnClick = btnCancelarClick
+      Glyph.Data = {
+        DE010000424DDE01000000000000760000002800000024000000120000000100
+        0400000000006801000000000000000000001000000000000000000000000000
+        80000080000000808000800000008000800080800000C0C0C000808080000000
+        FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00333333333333
+        3333333333333FFFFF333333000033333388888833333333333F888888FFF333
+        000033338811111188333333338833FFF388FF33000033381119999111833333
+        38F338888F338FF30000339119933331111833338F388333383338F300003391
+        13333381111833338F8F3333833F38F3000039118333381119118338F38F3338
+        33F8F38F000039183333811193918338F8F333833F838F8F0000391833381119
+        33918338F8F33833F8338F8F000039183381119333918338F8F3833F83338F8F
+        000039183811193333918338F8F833F83333838F000039118111933339118338
+        F3833F83333833830000339111193333391833338F33F8333FF838F300003391
+        11833338111833338F338FFFF883F83300003339111888811183333338FF3888
+        83FF83330000333399111111993333333388FFFFFF8833330000333333999999
+        3333333333338888883333330000333333333333333333333333333333333333
+        0000}
+      NumGlyphs = 2
+    end
+  end
+  object pnl_link: TPanel
+    Left = 32
+    Top = 34
+    Width = 462
+    Height = 353
+    TabOrder = 5
+    object GroupBox1: TGroupBox
+      Left = 5
+      Top = 3
+      Width = 452
+      Height = 345
+      TabOrder = 0
+      object Label1: TLabel
+        Left = 16
+        Top = 24
+        Width = 154
+        Height = 13
+        Caption = 'Seleccione producto a Liar'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -11
+        Font.Name = 'MS Sans Serif'
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object Label2: TLabel
+        Left = 16
+        Top = 304
+        Width = 169
+        Height = 33
+        AutoSize = False
+        Caption = 
+          '(*) Los productos liados llevan el mismo stock en el Punto de ve' +
+          'ntas.'
+        WordWrap = True
+      end
+      object cbx_prod_liar: TDBLookupComboBox
+        Left = 16
+        Top = 40
+        Width = 265
+        Height = 21
+        KeyField = 'id_producto'
+        ListField = 'descripcion'
+        ListSource = D1
+        TabOrder = 0
+      end
+      object Button1: TButton
+        Left = 288
+        Top = 35
+        Width = 73
+        Height = 28
+        Caption = #222
+        Font.Charset = SYMBOL_CHARSET
+        Font.Color = clGreen
+        Font.Height = -29
+        Font.Name = 'Wingdings'
+        Font.Style = [fsBold]
+        ParentFont = False
+        TabOrder = 1
+        OnClick = Button1Click
+      end
+      object Button2: TButton
+        Left = 368
+        Top = 72
+        Width = 73
+        Height = 29
+        Caption = #251
+        Font.Charset = SYMBOL_CHARSET
+        Font.Color = clMaroon
+        Font.Height = -35
+        Font.Name = 'Wingdings'
+        Font.Style = [fsBold]
+        ParentFont = False
+        TabOrder = 2
+        OnClick = Button2Click
+      end
+      object sg_liar: TStringAlignGrid
+        Left = 16
+        Top = 72
+        Width = 345
+        Height = 225
+        ColCount = 2
+        FixedCols = 0
+        TabOrder = 3
+        ColWidths = (
+          284
+          41)
+        PropCell = ()
+        PropCol = ()
+        PropRow = ()
+        PropFixedCol = ()
+        PropFixedRow = ()
+      end
+      object Button3: TButton
+        Left = 272
+        Top = 304
+        Width = 89
+        Height = 33
+        Caption = 'Cerrar'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -11
+        Font.Name = 'MS Sans Serif'
+        Font.Style = [fsBold]
+        ParentFont = False
+        TabOrder = 4
+        OnClick = Button3Click
+      end
+    end
+  end
+  object QProductoStock: TQuery
+    Active = True
+    AutoCalcFields = False
+    DatabaseName = 'bdpos'
+    SQL.Strings = (
+      'SELECT '
+      '  producto.ID_FAMILIA,'
+      '  producto_stock.ID_PRODUCTO, '
+      '  producto.DESCRIPCION as "Descripci'#243'n",'
+      '  producto_stock.STOCKINI as "Stock Inicial",'
+      '  producto_stock.STOCKACTUAL as "Stock Actual",'
+      '  producto_stock.STOCKMIN as "Stock M'#237'nimo"'
+      'FROM'
+      '  producto'
+      
+        '  INNER JOIN producto_stock ON (producto.ID_PRODUCTO = producto_' +
+        'stock.ID_PRODUCTO)'
+      
+        '  INNER JOIN familia ON (producto.ID_FAMILIA = familia.ID_FAMILI' +
+        'A)'
+      'ORDER BY'
+      '  producto.DESCRIPCION')
+    Left = 240
+    Top = 32
+  end
+  object QProductos: TQuery
+    DatabaseName = 'bdpos'
+    SQL.Strings = (
+      
+        'select id_familia,id_producto,descripcion FROM producto where ac' +
+        'tivo=1'
+      'order by descripcion asc')
+    Left = 232
+    Top = 224
+  end
+  object DProductos: TDataSource
+    DataSet = QProductos
+    Left = 200
+    Top = 224
+  end
+  object QProductoExiste: TQuery
+    DatabaseName = 'bdpos'
+    Left = 120
+    Top = 368
+  end
+  object Q1: TQuery
+    Active = True
+    DatabaseName = 'bdpos'
+    SQL.Strings = (
+      'select descripcion, id_producto from producto')
+    Left = 208
+    Top = 96
+  end
+  object D1: TDataSource
+    DataSet = Q1
+    Left = 176
+    Top = 96
+  end
+end

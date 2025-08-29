@@ -1,0 +1,104 @@
+unit UFrmBgrupart;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  StdCtrls, DBCtrls, Mask, Db, DBTables, DmBD, Data.Win.ADODB;
+
+type
+  TFrmBgrupart = class(TForm)
+    GroupBox1: TGroupBox;
+    GroupBox2: TGroupBox;
+    Borrar: TButton;
+    Cancelar: TButton;
+    Label1: TLabel;
+    Label2: TLabel;
+    Label3: TLabel;
+    Label4: TLabel;
+    Label5: TLabel;
+    Label6: TLabel;
+    DBEdit1: TDBEdit;
+    DBEdit2: TDBEdit;
+    DBLookupComboBox1: TDBLookupComboBox;
+    Edit1: TEdit;
+    Edit2: TEdit;
+    Edit3: TEdit;
+    DataSource1: TDataSource;
+    Button2: TButton;
+    tSSarticulo: TADOTable;
+    procedure BorrarClick(Sender: TObject);
+    procedure CancelarClick(Sender: TObject);
+    procedure FormActivate(Sender: TObject);
+    procedure FormClose(Sender: TObject; var Action: TCloseAction);
+    procedure Button2Click(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmBgrupart: TFrmBgrupart;
+
+implementation
+uses UFrmMGrupoArt;
+{$R *.DFM}
+
+procedure TFrmBgrupart.BorrarClick(Sender: TObject);
+begin
+tSSarticulo.first;
+while (not tSSarticulo.eof) do
+  begin
+  tSSarticulo.edit;
+  if tSSarticuloid_grupo.value=strtoint(edit1.text)then tSSarticuloid_grupo.value:=strtoint(dbedit1.text);
+  tSSarticulo.next;
+  end;
+close;
+end;
+
+procedure TFrmBgrupart.CancelarClick(Sender: TObject);
+begin
+frmmgrupoart.tSSgrupart.Append;
+frmmgrupoart.tSSgrupartid_grupo.value:=strtoint(edit1.text);
+frmmgrupoart.tSSgrupartnombre.value:=edit2.text;
+frmmgrupoart.tSSgrupartdescripcion.value:=edit3.text;
+frmmgrupoart.tSSgrupart.post;
+close;
+end;
+
+procedure TFrmBgrupart.FormActivate(Sender: TObject);
+begin
+tSSarticulo.open;
+ tSSarticulo.first;
+while (not tSSarticulo.eof)do
+begin
+ if articuloid_grupo.value=strtoint(edit1.text) then
+   begin
+   GroupBox2.visible:=true;
+   dbedit1.Visible:=true;
+   dbedit2.visible:=true;
+   dblookupCombobox1.visible:=true;
+   label4.visible:=true;
+   label5.visible:=true;
+   label6.visible:=true;
+   end;
+ tSSarticulo.Next;
+end;
+ tSSarticulo.first;
+
+end;
+
+procedure TFrmBgrupart.FormClose(Sender: TObject;
+  var Action: TCloseAction);
+begin
+tSSarticulo.close;
+end;
+
+
+procedure TFrmBgrupart.Button2Click(Sender: TObject);
+begin
+Application.HelpJump('grupos_art_culos');
+end;
+
+end.

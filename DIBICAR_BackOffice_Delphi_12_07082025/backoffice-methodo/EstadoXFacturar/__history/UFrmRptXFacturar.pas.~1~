@@ -1,0 +1,64 @@
+unit UFrmRptXFacturar;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, QRCtrls, QuickRpt, Vcl.ExtCtrls;
+
+type
+  TFrmRptXFacturar = class(TForm)
+    QuickRep1: TQuickRep;
+    QRBand1: TQRBand;
+    QRLabel2: TQRLabel;
+    QRDBImage1: TQRDBImage;
+    QRDBText6: TQRDBText;
+    QRDBText7: TQRDBText;
+    QRDBText8: TQRDBText;
+    QRDBText9: TQRDBText;
+    QRLabel14: TQRLabel;
+    QRBand3: TQRBand;
+    QRDBText1: TQRDBText;
+    QRDBText4: TQRDBText;
+    QRDBText5: TQRDBText;
+    QRDBText2: TQRDBText;
+    QRDBText3: TQRDBText;
+    QRDBText10: TQRDBText;
+    QRBand4: TQRBand;
+    QRLabel16: TQRLabel;
+    QRExpr1: TQRExpr;
+    QRGroup1: TQRGroup;
+    QRLabel12: TQRLabel;
+    QRLabel13: TQRLabel;
+    QRLabel15: TQRLabel;
+    lblfiltro1: TQRLabel;
+    QRLabel10: TQRLabel;
+    QRLabel21: TQRLabel;
+    QRLabel4: TQRLabel;
+    QRBand2: TQRBand;
+    QRBand5: TQRBand;
+    QRSysData3: TQRSysData;
+    Pnumber: TQRSysData;
+    QRLabel1: TQRLabel;
+    QRLabel3: TQRLabel;
+    QRSysData1: TQRSysData;
+    QRLabel27: TQRLabel;
+    QRLabel38: TQRLabel;
+    QRLabel37: TQRLabel;
+    QRLabel34: TQRLabel;
+    QRLabel35: TQRLabel;
+    QRLabel36: TQRLabel;
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmRptXFacturar: TFrmRptXFacturar;
+
+implementation
+
+{$R *.dfm}
+
+end.

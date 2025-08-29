@@ -1,0 +1,164 @@
+unit UFrmRptComprobanteEgreso;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  Db, DBTables, QuickRpt, QRCtrls, ExtCtrls, DmBD, Data.Win.ADODB;
+
+type
+  TFrmRptComEgreso = class(TForm)
+    RPT1: TQuickRep;
+    QRBand1: TQRBand;
+    QRLabel1: TQRLabel;
+    QRLabel2: TQRLabel;
+    QRDBImage1: TQRDBImage;
+    QRDBText8: TQRDBText;
+    QRDBText9: TQRDBText;
+    QRDBText10: TQRDBText;
+    QRDBText11: TQRDBText;
+    Table1: TTable;
+    Table1Id_Conf: TAutoIncField;
+    Table1Rut: TStringField;
+    Table1Nombre: TStringField;
+    Table1Direccion: TStringField;
+    Table1Telefono: TStringField;
+    Table1Fax: TStringField;
+    Table1Email: TStringField;
+    Table1Logo: TGraphicField;
+    Table1RutContacto: TStringField;
+    Table1Contacto: TStringField;
+    Table1Tel_contacto: TStringField;
+    Table1Observacion: TStringField;
+    Table1DiaFiscal: TDateField;
+    Q1: TQuery;
+    PageFooterBand1: TQRBand;
+    QRBand2: TQRBand;
+    QRDBText1: TQRDBText;
+    QRDBText2: TQRDBText;
+    QRDBText3: TQRDBText;
+    QRDBText4: TQRDBText;
+    QRDBText5: TQRDBText;
+    QRGroup1: TQRGroup;
+    QRLabel3: TQRLabel;
+    QRLabel4: TQRLabel;
+    QRLabel5: TQRLabel;
+    QRLabel6: TQRLabel;
+    QRLabel7: TQRLabel;
+    QRDBText6: TQRDBText;
+    QRShape1: TQRShape;
+    QRBand5: TQRBand;
+    QRLabel9: TQRLabel;
+    QRExpr2: TQRExpr;
+    QRBand3: TQRBand;
+    QRSysData2: TQRSysData;
+    QRLabel20: TQRLabel;
+    QRSysData3: TQRSysData;
+    QRLabel21: TQRLabel;
+    QRSysData4: TQRSysData;
+    QRShape2: TQRShape;
+    QRLabel10: TQRLabel;
+    QRLabel8: TQRLabel;
+    QRShape3: TQRShape;
+    QRLabel11: TQRLabel;
+    Q1id_factura: TIntegerField;
+    Q1id_proveedor: TIntegerField;
+    Q1total_a_pagar: TFloatField;
+    Q1estado: TStringField;
+    Q1nombre: TStringField;
+    Q1rut: TIntegerField;
+    Q1dv: TStringField;
+    Q1nfactura: TStringField;
+    Q1fecha_vencimiento: TDateField;
+    Table1sincronizador: TIntegerField;
+    Table1COMISION: TFloatField;
+    Table1ERROR: TStringField;
+    Table1IMP: TFloatField;
+    Table1PIE1: TStringField;
+    Table1PIE2: TStringField;
+    Table1PIE3: TStringField;
+    Table1PIE4: TStringField;
+    Table1PIE5: TStringField;
+    Table1PIE6: TStringField;
+    Table1PIE7: TStringField;
+    Table1PIE8: TStringField;
+    Table1PIE9: TStringField;
+    Table1PIE10: TStringField;
+    Table1CUENTACIERRE: TIntegerField;
+    Table1BD: TIntegerField;
+    Table1version: TIntegerField;
+    Table1codigo: TStringField;
+    Table1w: TIntegerField;
+    Table1costeo: TIntegerField;
+    Table1arqueo: TIntegerField;
+    Table1IVA: TFloatField;
+    Table1nservidor: TStringField;
+    Table1id_local: TIntegerField;
+    Table1glosa_convenio: TStringField;
+    Table1pie_adicional: TMemoField;
+    Table1FOLIO: TIntegerField;
+    Table1CIERRE_INICIADO: TIntegerField;
+    Table1cierre_turno: TIntegerField;
+    Table1cierre_diario: TIntegerField;
+    Table1PRECIERRE: TIntegerField;
+    Table1NOMBRE_CLIENTE: TStringField;
+    Table1RUT_CLIENTE: TIntegerField;
+    Table1DV_CLIENTE: TStringField;
+    Table1VALOR_TIPO_CAMBIO: TFloatField;
+    Table1FOLIO_MONITOR: TIntegerField;
+    Table1COMUNA: TStringField;
+    Table1CIUDAD: TStringField;
+    Table1ACTIVIDAD_ECONOMICA: TStringField;
+    Table1ID_LOCAL_SII: TIntegerField;
+    Table1RUT_DOCTO_ELECTRONICO: TIntegerField;
+    Table1DV_DOCTO_ELECTRONICO: TStringField;
+    Table1NOMBRE_DOCTO_ELECTRONICO: TStringField;
+    Table1GIRO_DOCTO_ELECTRONICO: TStringField;
+    Table1CARPETA_DOCTO_ELECTRONICO: TStringField;
+    Table1OFICINA_SII_DOCTO_ELECTRONICO: TStringField;
+    Table1RESOLUCION_SII: TStringField;
+    Table1URL_CONSULTA_BOLETA: TStringField;
+    Table1URL_SERVICIO_SCOTIAPESOS: TStringField;
+    Table1CASA_MATRIZ_DTE: TStringField;
+    Table1CALLE_CASA_MATRIZ_DTE: TStringField;
+    Table1COMUNA_CASA_MATRIZ_DTE: TStringField;
+    Table1CIUDAD_CASA_MATRIZ_DTE: TStringField;
+    Table1URL_FACTURACION_ACEPTA: TStringField;
+    Table1URL_ECOMMERCE: TStringField;
+    Table1URL_SERVIDOR_IMPRESION: TStringField;
+    Table1PUERTO_SERVIDOR_IMPRESION: TStringField;
+    Table1URL_SERVIDOR_SUBE_CLOUD: TStringField;
+    Q1banco: TStringField;
+    Q1TIPOPAGO: TStringField;
+    Q1numero_cuenta: TStringField;
+    Q1numero_documento: TStringField;
+    Q1fecha_pago: TDateField;
+    Q1COMENTARIO: TStringField;
+    QRDBText7: TQRDBText;
+    QRLabel12: TQRLabel;
+    QRLabel13: TQRLabel;
+    QRLabel14: TQRLabel;
+    QRDBText12: TQRDBText;
+    QRDBText13: TQRDBText;
+    QRDBText14: TQRDBText;
+    QRDBText15: TQRDBText;
+    QRLabel15: TQRLabel;
+    QRDBText16: TQRDBText;
+    QRLabel16: TQRLabel;
+    QRDBText17: TQRDBText;
+    Q1END: TStringField;
+    ADOQuery1: TADOQuery;
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmRptComEgreso: TFrmRptComEgreso;
+
+implementation
+
+{$R *.DFM}
+
+end.

@@ -1,0 +1,613 @@
+unit UFrmFiltroFacturaD;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  StdCtrls, Grids, DBGrids, Db, DBTables, ExtCtrls, DBCtrls, Calendar,
+  Mask, ComCtrls,shared,decgral;
+
+type
+  TFrmFiltroFacturaD = class(TForm)
+    Button1: TButton;
+    Panel3: TPanel;
+    Button2: TButton;
+    Factura: TTable;
+    DataSource1: TDataSource;
+    Label1: TLabel;
+    Label2: TLabel;
+    Panel4: TPanel;
+    Desde: TDateTimePicker;
+    hasta: TDateTimePicker;
+    CheckBox3: TCheckBox;
+    CheckBox4: TCheckBox;
+    Panel5: TPanel;
+    CheckBox5: TCheckBox;
+    Label7: TLabel;
+    Guia: TTable;
+    D_Orden: TTable;
+    D_F_R: TTable;
+    D_Factura: TTable;
+    DataSource4: TDataSource;
+    GuiaId_guia: TIntegerField;
+    GuiaNGuia: TStringField;
+    GuiaId_orden: TIntegerField;
+    GuiaFecha: TDateField;
+    GuiaEstado: TStringField;
+    GuiaId_factura: TIntegerField;
+    D_F_RId_Factura: TIntegerField;
+    D_F_RId_articulo: TIntegerField;
+    D_F_RCantidad: TFloatField;
+    D_F_RPrecio: TCurrencyField;
+    D_FacturaId_Factura: TIntegerField;
+    D_FacturaId_articulo: TIntegerField;
+    D_FacturaCantidad: TFloatField;
+    D_FacturaPrecio: TCurrencyField;
+    FacturaId_factura: TIntegerField;
+    FacturaNFactura: TStringField;
+    FacturaId_proveedor: TIntegerField;
+    FacturaFecha: TDateField;
+    FacturaTotal: TCurrencyField;
+    FacturaObservacion: TStringField;
+    FacturaObservacionUsuario: TStringField;
+    Query1: TQuery;
+    ProgressBar1: TProgressBar;
+    Ayuda: TButton;
+    QProvee: TQuery;
+    Query1Id_guia: TIntegerField;
+    Query1NGuia: TStringField;
+    Query1Id_orden: TIntegerField;
+    Query1Fecha: TDateField;
+    Query1Estado: TStringField;
+    Query1Id_factura: TIntegerField;
+    Query1ID_modifica: TIntegerField;
+    Query1ID_guia_1: TIntegerField;
+    Query1ID_Proveedor: TIntegerField;
+    Query1Id_articulo: TIntegerField;
+    Query1Nombre: TStringField;
+    Query1Pinicial: TStringField;
+    Query1Pfinal: TStringField;
+    Query1Cinicial: TStringField;
+    Query1Cfinal: TStringField;
+    Query1Ucompra: TStringField;
+    Query1Marca: TIntegerField;
+    Query1Fecha_1: TStringField;
+    Query1Id_orden_1: TIntegerField;
+    Query1Id_articulo_1: TIntegerField;
+    Query1Cantidad: TFloatField;
+    Query1Precio: TFloatField;
+    D_OrdenId_orden: TIntegerField;
+    D_OrdenId_articulo: TIntegerField;
+    D_OrdenCantidad: TFloatField;
+    D_OrdenPrecio: TFloatField;
+    Tprovee: TTable;
+    TproveeID_Proveedor: TAutoIncField;
+    TproveeRut: TIntegerField;
+    TproveeDv: TStringField;
+    TproveeNombre: TStringField;
+    TproveeGiro: TStringField;
+    TproveeDireccion: TStringField;
+    TproveeComuna: TStringField;
+    TproveeCiudad: TStringField;
+    TproveeTelefono_Op1: TStringField;
+    TproveeTelefono_Op2: TStringField;
+    TproveeFecha_ingreso: TStringField;
+    TproveeFecha_mod: TDateField;
+    Panel2: TPanel;
+    CheckBox2: TCheckBox;
+    Panel1: TPanel;
+    CheckBox1: TCheckBox;
+    ComboBox1: TComboBox;
+    Provee: TDBLookupComboBox;
+    Dprovee: TDataSource;
+    ComboBox2: TComboBox;
+    rb_creacion: TRadioButton;
+    rb_factura: TRadioButton;
+    GroupBox2: TGroupBox;
+    rb_orden1: TRadioButton;
+    rb_orden2: TRadioButton;
+    rb_orden3: TRadioButton;
+    rb_orden4: TRadioButton;
+    Panel6: TPanel;
+    chk_clasificacion: TCheckBox;
+    DS_clasificacion: TDataSource;
+    QClasificacion: TQuery;
+    cbx_clasificacion: TDBLookupComboBox;
+    Panel7: TPanel;
+    chkFechaVcmto: TCheckBox;
+    Label3: TLabel;
+    Label4: TLabel;
+    VcmtoDesde: TDateTimePicker;
+    VcmtoHasta: TDateTimePicker;
+    procedure Button1Click(Sender: TObject);
+    procedure Button2Click(Sender: TObject);
+    procedure checkbox1Click(Sender: TObject);
+    procedure checkbox3Click(Sender: TObject);
+    procedure checkbox4Click(Sender: TObject);
+    procedure CheckBox5Click(Sender: TObject);
+    procedure FormActivate(Sender: TObject);
+    procedure CheckBox4MouseDown(Sender: TObject; Button: TMouseButton;
+      Shift: TShiftState; X, Y: Integer);
+    procedure CheckBox1MouseDown(Sender: TObject; Button: TMouseButton;
+      Shift: TShiftState; X, Y: Integer);
+    procedure CheckBox2MouseDown(Sender: TObject; Button: TMouseButton;
+      Shift: TShiftState; X, Y: Integer);
+    procedure CheckBox5MouseDown(Sender: TObject; Button: TMouseButton;
+      Shift: TShiftState; X, Y: Integer);
+    procedure CheckBox3MouseDown(Sender: TObject; Button: TMouseButton;
+      Shift: TShiftState; X, Y: Integer);
+    procedure RBHistoricosClick(Sender: TObject);
+    procedure RBActualesClick(Sender: TObject);
+    procedure preparatmp;
+    procedure FormClose(Sender: TObject; var Action: TCloseAction);
+    procedure AyudaClick(Sender: TObject);
+    procedure FormShow(Sender: TObject);
+    procedure FormCreate(Sender: TObject);
+    procedure chk_clasificacionClick(Sender: TObject);
+    procedure chkFechaVcmtoClick(Sender: TObject);
+    procedure hastaExit(Sender: TObject);
+    procedure VcmtoHastaExit(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmFiltroFacturaD: TFrmFiltroFacturaD;
+  d:integer;
+
+implementation
+
+uses UFrmRptFacturaD,UFrmAyuda;
+
+
+{$R *.DFM}
+
+procedure TFrmFiltroFacturaD.Button1Click(Sender: TObject);
+var
+  check1,check2,check3,check5,check6,estado,tipopago,orden: string;
+  s:string;
+  FiltroFechaVcmto:string;
+begin
+    FrmRptFacturaD.Table1.open;
+    check1:='';
+    check2:='';
+    check3:='';
+    check5:='';
+    check6:='';
+    estado:='';
+    tipopago:='';
+    FiltroFechaVcmto:='';
+    FrmRptFacturaD.Fecha.Caption:='';
+    if (checkbox3.checked=true) then
+     begin
+       If rb_factura.checked then
+         check3:=' and f.fecha>="'+fechaBD(desde.date)+'" and f.fecha<="'+fechaBD(hasta.date)+'" '
+       else
+         check3:=' and f.fecha_sistema>="'+fechaBD(desde.date)+'" and f.fecha_sistema<="'+fechaBD(hasta.date)+'" ';
+
+       FrmRptFacturaD.fecha.caption:='Desde: '+FechaCh(desde.date)+' - Hasta: '+FechaCh(hasta.date);
+     end;
+    if (checkbox5.checked=true) then
+      begin
+        check5:=' and p.id_proveedor='+IntToStr(provee.KeyValue);
+
+      end;
+
+    if (checkbox1.checked=true) and (ComboBox1.Text<> '') then
+      begin
+          if ComboBox1.Text='Pagadas' then
+              Check1:=' and f.Pagado=1'
+          else
+              Check1:=' and f.Pagado=0';
+      end;
+
+    if ((checkbox2.checked=true) and (ComboBox2.Text<> '')) and (ComboBox1.Text='Pagadas') then
+      begin
+        if ComboBox2.Text='Administrativo' then
+          Check1:=' and f.TipoPago="A" '
+        else
+          Check1:=' and f.TipoPago="C" ';
+      end;
+
+    if chk_clasificacion.Checked then begin
+       if cbx_clasificacion.Text = '' then
+          check6:=''
+       else begin
+          check6:=' and id_clasificacioncompra = '+IntToStr(cbx_clasificacion.keyValue);
+          FrmRptFacturaD.cl_compra.caption:='CLASIFICACION DE LA COMPRA: '+cbx_clasificacion.Text;
+       end;
+    end;
+
+
+    if chkFechaVcmto.Checked then
+         FiltroFechaVcmto:=' and f.fecha_vencimiento >= "'+fechaBD(VcmtoDesde.DateTime)+'" and f.fecha_vencimiento <= "'+FechaBD(VcmtoHasta.DateTime)+'" ';
+
+      //-----orden----
+
+    orden:='';
+    If rb_orden1.Checked then orden:=' ORDER BY nfactura'
+    else if rb_orden2.Checked then orden:=' ORDER BY fecha,nfactura'
+    else if rb_orden3.Checked then orden:=' ORDER BY fecha_sistema,nfactura'
+    else if rb_orden4.Checked then orden:=' ORDER BY Proveedor,fecha,nfactura';
+
+    //--------------
+    FrmRptFacturaD.query1.close;
+    FrmRptFacturaD.Query1.SQL.Clear;
+
+    If (motorBD=BDMYSQL) then
+      FrmRptFacturaD.Query1.SQL.Add('SELECT '
+       +'   p.Nombre Proveedor,p.rut,p.dv,f.id_factura, '
+       +' (f.total) as total_neto,(f.imp1) as Imp_1,(f.imp2) as Imp_2,f.recargo_monto, '
+       +' (f.nfactura+0) as nfactura,f.id_mov,f.fecha,f.fecha_sistema,f.pagado,f.fecha_vencimiento,f.tipopago, '
+       +'   df.id_articulo, a.nombre, df.cantidad, df.precio Unitario, (df.precio*df.cantidad) Neto, df.imp1, df.imp2, (df.precio*df.cantidad)+df.imp1+df.imp2 Total, df.desc_monto as Descuento, df.recargo_monto as Recargo  '
+       +' FROM '
+       +'   factura f,detalle_factura df, articulo a, proveedor p '
+       +' Where '
+       +'   f.id_factura=df.id_factura and '
+       +'   f.id_proveedor=p.id_proveedor and '
+       +'   df.id_articulo=a.id_articulo '
+       + check1 + check2 + check3 + check5 + check6
+       + FiltroFechaVcmto
+       +' UNION ALL '
+       +' SELECT '
+       +'   p.Nombre Proveedor,p.rut,p.dv,f.id_factura, '
+       +' (f.total) as total_neto,(f.imp1) as Imp_1,(f.imp2) as Imp_2,f.recargo_monto, '
+       +' (f.nfactura+0) as nfactura,f.id_mov,f.fecha,f.fecha_sistema,f.pagado,f.fecha_vencimiento,f.tipopago, '
+       +'   df.id_articulo, a.nombre, df.cantidad, df.precio Unitario, (df.precio*df.cantidad) Neto, df.imp1, df.imp2, (df.precio*df.cantidad)+df.imp1+df.imp2 Total, df.desc_monto as Descuento, df.recargo_monto as Recargo '
+       +' FROM '
+       +'   facturahist f,detalle_facturahist df, articulo a, proveedor p '
+       +' Where '
+       +'   f.id_factura=df.id_factura and '
+       +'   f.id_proveedor=p.id_proveedor and '
+       +'   df.id_articulo=a.id_articulo '
+       + check1 + check2 + check3 + check5 + check6
+       + FiltroFechaVcmto
+       + orden);
+
+
+    s:=FrmRptFacturaD.Query1.SQL.Text;
+
+    FrmRptFacturaD.query1.open;
+    D_F_R.close;
+    D_F_R.open;
+    if (not FrmRptFacturaD.query1.eof)then begin
+      showreport(FrmRptFacturaD.quickrep1);
+    end
+    else
+      showmessage ('No hay Datos Disponibles!!!');
+
+    FrmRptFacturaD.query1.close;
+    FrmRptFacturaD.Table1.close;
+    Button1.Visible:=true;
+    Button2.Visible:=true;
+    ProgressBar1.Position:=0;
+end;
+
+procedure TFrmFiltroFacturaD.Button2Click(Sender: TObject);
+begin
+  FrmRptFacturaD.Table1.Close;
+  Close;
+end;
+
+procedure TFrmFiltroFacturaD.checkbox1Click(Sender: TObject);
+begin
+  if d=0 then
+    checkbox4.checked:=false;
+end;
+
+procedure TFrmFiltroFacturaD.checkbox3Click(Sender: TObject);
+begin
+    if d=0 then
+     begin
+        if checkbox3.checked=true then
+          begin
+             desde.enabled:=true;
+             hasta.enabled:=true;
+          end
+        else
+          begin
+             desde.enabled:=false;
+             hasta.enabled:=false;
+          end;
+        checkbox4.checked:=false;
+     end;
+end;
+
+procedure TFrmFiltroFacturaD.checkbox4Click(Sender: TObject);
+begin
+  if d=4 then
+   begin
+    desde.enabled:=false;
+    hasta.enabled:=false;
+    checkbox3.checked:=false;
+    checkbox5.checked:=false;
+   end;
+end;
+
+procedure TFrmFiltroFacturaD.CheckBox5Click(Sender: TObject);
+begin
+  if d=0 then
+   begin
+      if checkbox5.checked=true then
+        provee.Enabled:=true
+      else
+        provee.Enabled:=false;
+      checkbox4.checked:=false;
+   end;
+end;
+
+function buscarfac(id: integer):integer;
+begin
+  FrmFiltroFacturaD.Guia.First;
+  while ((not FrmFiltroFacturaD.guia.eof)and(FrmFiltroFacturaD.guiaid_orden.value<>id)) do
+    FrmFiltroFacturaD.guia.next;
+  buscarfac:=FrmFiltroFacturaD.guiaid_factura.value;
+end;
+
+procedure TFrmFiltroFacturaD.FormActivate(Sender: TObject);
+begin
+    d:=4;
+    ProgressBar1.Position:=0;
+    FrmRptFacturaD.Table1.open;
+    ShortDateFormat:='DD/MM/YYYY';
+    //desde.date:=FrmRptFacturaD.Table1diafiscal.value;
+    //hasta.date:=FrmRptFacturaD.Table1diafiscal.value;
+    factura.open;
+    D_Orden.open;
+    D_F_R.open;
+    Guia.open;
+    D_Factura.open;
+end;
+
+procedure TFrmFiltroFacturaD.preparatmp;
+begin
+   D_F_R.First;
+   ProgressBar1.max:=D_F_R.RecordCount+D_Orden.RecordCount+D_Factura.RecordCount;
+   while (not D_F_R.EOF)do
+   begin
+    D_F_R.delete;
+    ProgressBar1.StepIt;
+   end;
+   {actura.first;
+   D_orden.First;
+    //AGREGANDO DETALLE DE ORDENES
+    while (not D_orden.EOF)do
+     begin
+     ProgressBar1.StepIt;
+     query1.close;
+     query1.Params[0].asinteger:=D_ordenid_orden.value;
+     query1.open;
+     query1.Filter:='id_articulo='+D_ordenid_articulo.asstring;
+     query1.Filtered:=true;
+     D_F_R.append;
+     if query1.EOF then
+        begin
+             D_F_Rid_articulo.value:=D_ordenid_articulo.value;
+             D_F_Rcantidad.value:=D_ordencantidad.value;
+             D_F_Rprecio.value:=D_ordenprecio.value;
+             D_F_Rid_factura.value:=buscarfac(D_ordenid_orden.value);
+        end else
+        begin
+             query1.Last;
+             D_F_Rid_articulo.value:=query1id_articulo.value;
+             D_F_Rcantidad.value:=strtofloat(query1cfinal.value);
+             D_F_Rprecio.value:=strtofloat(query1pfinal.value);
+             D_F_Rid_factura.value:=query1id_factura.Value;
+        end;
+     D_F_R.post;
+     D_orden.next;
+     end;}
+    //AGREGANDO DETALLE DE FACTURAS
+{ TODO : Separar detalle facturas para ordenes de compra }
+    D_factura.first;
+    while (not D_factura.EOF)do
+     begin
+     ProgressBar1.StepIt;
+     D_F_R.append;
+     D_F_Rid_articulo.value:=D_Facturaid_articulo.value;
+     D_F_Rcantidad.value:=D_Facturacantidad.value;
+     D_F_Rprecio.value:=D_Facturaprecio.value;
+     D_F_Rid_factura.value:=D_Facturaid_Factura.value;
+     D_F_R.post;
+     D_Factura.next;
+     end;
+end;
+
+procedure TFrmFiltroFacturaD.CheckBox4MouseDown(Sender: TObject;
+  Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
+begin
+  d:=4;
+end;
+
+procedure TFrmFiltroFacturaD.CheckBox1MouseDown(Sender: TObject;
+  Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
+begin
+  d:=0;
+end;
+
+procedure TFrmFiltroFacturaD.CheckBox2MouseDown(Sender: TObject;
+  Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
+begin
+  d:=0;
+end;
+
+procedure TFrmFiltroFacturaD.CheckBox5MouseDown(Sender: TObject;
+  Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
+begin
+  d:=0;
+end;
+
+procedure TFrmFiltroFacturaD.CheckBox3MouseDown(Sender: TObject;
+  Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
+begin
+  d:=0;
+end;
+
+procedure TFrmFiltroFacturaD.RBHistoricosClick(Sender: TObject);
+begin
+    guia.close;
+    guia.TableName:='guiahist';
+    guia.Open;
+    D_FaCTURA.close;
+    D_FaCTURA.TableName:='Detalle_Facturahist';
+    D_FaCTURA.Open;
+    d_orden.close;
+    d_orden.TableName:='detalle_ordenhist';
+    d_orden.Open;
+    factura.close;
+    factura.TableName:='facturahist';
+    factura.Open;
+
+    FrmRptFacturaD.Query1.SQL.Clear;
+    {FrmRptFacturaD.Query1.SQL.Add('SELECT   P.id_proveedor,P.nombre as Proveedor,'
+    +'  f.id_factura,a.nombre,'
+    +'  d.cantidad,d.precio,F.fecha,P.rut,P.dv,F.nfactura,'
+    +'  a.id_articulo,F.total'
+    +' FROM FacturaHist F,  Proveedor P ,'
+    +'  Articulo A, Det_Fact_Rep D'
+    +' WHERE ( P.id_proveedor = F.id_proveedor )'
+    +'  AND  ( D.Id_Factura = F.Id_Factura )'
+    +'  AND ( A.Id_articulo = D.Id_articulo )'
+    +' order by id_proveedor,id_factura');}
+
+    FrmRptFacturaD.Query1.SQL.Add(lowercase('Select * From FacturaHist F,  Proveedor P ,  Detalle_facturaHist D ,Articulo A '
+                                 +' Where ( P.id_proveedor = F.id_proveedor )'
+                                 +' and ( D.Id_Factura = F.Id_Factura )'
+                                 +' and  ( A.Id_articulo = D.Id_articulo )'
+                                 +'Order By p.id_proveedor,f.id_factura'));
+//    showmessage(FrmRptFacturaD.Query1.text);
+
+    FrmRptFacturaD.Query1.open;
+end;
+
+
+procedure TFrmFiltroFacturaD.RBActualesClick(Sender: TObject);
+begin
+{    guia.close;
+    guia.TableName:='guia';
+    guia.Open;
+    D_FaCTURA.close;
+    D_FaCTURA.TableName:='Detalle_Factura';
+    D_FaCTURA.Open;
+    d_orden.close;
+    d_orden.TableName:='detalle_orden';
+    d_orden.Open;
+    factura.close;
+    factura.TableName:='factura';
+    factura.Open;
+
+    FrmRptFacturaD.Query1.SQL.Clear;
+    FrmRptFacturaD.Query1.SQL.Add(lowercase('Select * From Factura F,  Proveedor P ,  Detalle_factura D ,Articulo A '
+                                 +' Where ( P.id_proveedor = F.id_proveedor )'
+                                 +' and ( D.Id_Factura = F.Id_Factura )'
+                                 +' and  ( A.Id_articulo = D.Id_articulo )'
+                                 +'Order By p.id_proveedor,f.id_factura'));
+
+    FrmRptFacturaD.Query1.Close;
+    FrmRptFacturaD.Query1.open;  }
+end;
+
+procedure TFrmFiltroFacturaD.FormClose(Sender: TObject;
+  var Action: TCloseAction);
+begin
+  factura.close;
+  D_Orden.close;
+  D_F_R.close;
+  Guia.close;
+  D_Factura.close;
+end;
+
+
+procedure TFrmFiltroFacturaD.AyudaClick(Sender: TObject);
+begin
+  //Application.HelpJump('Reporte_Facturas');
+  Application.CreateForm(TFrmAyuda,FrmAyuda);
+  FrmAyuda.ShowModal;
+  FrmAyuda.Destroy;  
+end;
+
+procedure TFrmFiltroFacturaD.FormShow(Sender: TObject);
+begin
+//  desde.date:=FrmRptFacturaD.Table1diafiscal.value;
+//  hasta.date:=FrmRptFacturaD.Table1diafiscal.value;
+
+  Application.CreateForm(tFrmRptFacturaD,FrmRptFacturaD);
+end;
+
+procedure TFrmFiltroFacturaD.FormCreate(Sender: TObject);
+begin
+    desde.date:=date;
+    hasta.date:=date;
+    VcmtoDesde.DateTime:=Date;
+    VcmtoHasta.DateTime:=Date;
+end;
+
+procedure TFrmFiltroFacturaD.chk_clasificacionClick(Sender: TObject);
+begin
+     if chk_clasificacion.Checked then
+        cbx_clasificacion.Enabled:=true
+     else
+        cbx_clasificacion.Enabled:=false
+end;
+
+procedure TFrmFiltroFacturaD.chkFechaVcmtoClick(Sender: TObject);
+begin
+  if chkFechaVcmto.Checked then begin
+      VcmtoDesde.Enabled:=True;
+      VcmtoHasta.Enabled:=True;
+  end
+  else begin
+      VcmtoDesde.Enabled:=False;
+      VcmtoHasta.Enabled:=False;
+  end;
+end;
+
+procedure TFrmFiltroFacturaD.hastaExit(Sender: TObject);
+Var
+   fecha1,fecha2:string;
+   dia1,dia2:TDateTime;
+begin
+   DateSeparator := '-';
+   ShortDateFormat:='yyyy-mm-dd';
+
+   Fecha1:=DateToStr(desde.DateTime);
+   Fecha2:=DateToStr(hasta.DateTime);
+   dia1:=EncodeDate(strtoint(copy(Fecha1,1,4)),
+                                    strtoint(copy(Fecha1,6,2)),
+                                    strtoint(copy(Fecha1,9,2)));
+   dia2:=EncodeDate(strtoint(copy(Fecha2,1,4)),
+                                    strtoint(copy(Fecha2,6,2)),
+                                    strtoint(copy(Fecha2,9,2)));
+
+   if dia2<dia1 then begin
+       ShowMessage('La segunda fecha debe ser mayor que la primera');
+       Hasta.SetFocus;
+   end;
+end;
+
+procedure TFrmFiltroFacturaD.VcmtoHastaExit(Sender: TObject);
+Var
+   fecha1,fecha2:string;
+   dia1,dia2:TDateTime;
+begin
+   DateSeparator := '-';
+   ShortDateFormat:='yyyy-mm-dd';
+
+   Fecha1:=DateToStr(VcmtoDesde.DateTime);
+   Fecha2:=DateToStr(VcmtoHasta.DateTime);
+   dia1:=EncodeDate(strtoint(copy(Fecha1,1,4)),
+                                    strtoint(copy(Fecha1,6,2)),
+                                    strtoint(copy(Fecha1,9,2)));
+   dia2:=EncodeDate(strtoint(copy(Fecha2,1,4)),
+                                    strtoint(copy(Fecha2,6,2)),
+                                    strtoint(copy(Fecha2,9,2)));
+
+   if dia2<dia1 then begin
+       ShowMessage('La segunda fecha debe ser mayor que la primera');
+       Hasta.SetFocus;
+   end;
+end;
+
+end.

@@ -1,0 +1,103 @@
+object FrmNuevoUnidades: TFrmNuevoUnidades
+  Left = 0
+  Top = 0
+  Caption = 'Unidades'
+  ClientHeight = 253
+  ClientWidth = 333
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -12
+  Font.Name = 'Segoe UI'
+  Font.Style = []
+  Position = poMainFormCenter
+  TextHeight = 15
+  object Label1: TLabel
+    Left = 49
+    Top = 35
+    Width = 47
+    Height = 16
+    Caption = 'C'#243'digo:'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -13
+    Font.Name = 'MS Sans Serif'
+    Font.Style = []
+    ParentFont = False
+  end
+  object Label2: TLabel
+    Left = 49
+    Top = 64
+    Width = 52
+    Height = 16
+    Caption = 'Nombre:'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -13
+    Font.Name = 'MS Sans Serif'
+    Font.Style = []
+    ParentFont = False
+  end
+  object Label3: TLabel
+    Left = 49
+    Top = 96
+    Width = 72
+    Height = 16
+    Caption = 'Abreviatura:'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -13
+    Font.Name = 'MS Sans Serif'
+    Font.Style = []
+    ParentFont = False
+  end
+  object txt_Codigo: TEdit
+    Left = 128
+    Top = 33
+    Width = 145
+    Height = 23
+    ReadOnly = True
+    TabOrder = 0
+  end
+  object txt_Nombre: TEdit
+    Left = 128
+    Top = 62
+    Width = 145
+    Height = 23
+    TabOrder = 1
+  end
+  object txt_Abrev: TEdit
+    Left = 127
+    Top = 94
+    Width = 145
+    Height = 23
+    TabOrder = 2
+  end
+  object chk_activo: TCheckBox
+    Left = 49
+    Top = 136
+    Width = 77
+    Height = 17
+    Caption = 'Activo'
+    Checked = True
+    State = cbChecked
+    TabOrder = 3
+  end
+  object cxButton1: TcxButton
+    Left = 50
+    Top = 184
+    Width = 102
+    Height = 33
+    Caption = 'Grabar'
+    TabOrder = 4
+    OnClick = cxButton1Click
+  end
+  object cxButton2: TcxButton
+    Left = 170
+    Top = 184
+    Width = 102
+    Height = 34
+    Caption = 'Cancelar'
+    TabOrder = 5
+  end
+end

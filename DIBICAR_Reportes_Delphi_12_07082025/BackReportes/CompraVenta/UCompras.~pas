@@ -1,0 +1,85 @@
+unit UCompras;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  ExtCtrls, QuickRpt, Db, DBTables, QRCtrls, ComCtrls;
+
+type
+  TfrmCompras = class(TForm)
+    rptCompras: TQuickRep;
+    QCompras: TQuery;
+    DCompras: TDataSource;
+    QRBand1: TQRBand;
+    QRBand3: TQRBand;
+    QRDBText1: TQRDBText;
+    QRDBText2: TQRDBText;
+    QRDBText3: TQRDBText;
+    QRDBText4: TQRDBText;
+    cTotal: TQRDBText;
+    QRDBText7: TQRDBText;
+    QRDBText8: TQRDBText;
+    QRLabel1: TQRLabel;
+    QRDBText5: TQRDBText;
+    QRBand2: TQRBand;
+    QRLabel2: TQRLabel;
+    QRLabel3: TQRLabel;
+    QRLabel4: TQRLabel;
+    QRLabel5: TQRLabel;
+    QRLabel6: TQRLabel;
+    QRLabel7: TQRLabel;
+    QRLabel8: TQRLabel;
+    QRDBText9: TQRDBText;
+    QRShape1: TQRShape;
+    QRBand4: TQRBand;
+    QRSumaNeto: TQRExpr;
+    QRSumaIVA: TQRExpr;
+    QRSumaTotal: TQRExpr;
+    QRLabel9: TQRLabel;
+    QRLabel10: TQRLabel;
+    QRLabel11: TQRLabel;
+    QRLabel12: TQRLabel;
+    QRShape3: TQRShape;
+    QRShape4: TQRShape;
+    QRBand5: TQRBand;
+    QRSysData2: TQRSysData;
+    QRShape2: TQRShape;
+    QRDBText6: TQRDBText;
+    QRLabel13: TQRLabel;
+    QRLabel14: TQRLabel;
+    QRExpr1: TQRExpr;
+    QRDBImage1: TQRDBImage;
+    QRDBText13: TQRDBText;
+    QRDBText14: TQRDBText;
+    QRDBText15: TQRDBText;
+    QRDBText16: TQRDBText;
+    Table1: TTable;
+    Table1Id_Conf: TAutoIncField;
+    Table1Rut: TStringField;
+    Table1Nombre: TStringField;
+    Table1Direccion: TStringField;
+    Table1Telefono: TStringField;
+    Table1Fax: TStringField;
+    Table1Email: TStringField;
+    Table1Logo: TGraphicField;
+    Table1RutContacto: TStringField;
+    Table1Contacto: TStringField;
+    Table1Tel_contacto: TStringField;
+    Table1Observacion: TStringField;
+    Table1DiaFiscal: TDateField;
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  frmCompras: TfrmCompras;
+
+implementation
+
+{$R *.DFM}
+
+
+end.

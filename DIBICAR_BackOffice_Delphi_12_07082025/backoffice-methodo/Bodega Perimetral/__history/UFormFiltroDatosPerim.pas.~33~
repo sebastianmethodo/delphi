@@ -1,0 +1,141 @@
+unit UFormFiltroDatosPerim;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants,
+  System.Classes, Vcl.Graphics,    cxFilter,cxData,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.ExtCtrls, cxGraphics, dxUIAClasses,
+  cxControls, cxLookAndFeels, cxLookAndFeelPainters, cxFilterControl, Vcl.Menus,
+  Vcl.StdCtrls, cxButtons, cxCalendar, cxTimeEdit, cxSpinEdit, cxCalc,
+  cxDBFilterControl, cxCurrencyEdit, cxTextEdit, cxDBLookupComboBox,
+  FireDAC.Stan.Intf, FireDAC.Stan.Option, FireDAC.Stan.Param,
+  FireDAC.Stan.Error, FireDAC.DatS, FireDAC.Phys.Intf, FireDAC.DApt.Intf,
+  FireDAC.Stan.Async, FireDAC.DApt, Data.DB, FireDAC.Comp.DataSet,
+  FireDAC.Comp.Client;
+
+type
+  TFrmFiltrarDatosPerim = class(TForm)
+    Panel1: TPanel;
+    btnsalir: TcxButton;
+    BTNACEPTA: TcxButton;
+    cxDBFilterControl1: TcxDBFilterControl;
+    QryBodega: TFDQuery;
+    DataSource1: TDataSource;
+    QryBodegaID_BODEGA: TIntegerField;
+    QryBodegaNOMBRE: TWideStringField;
+    QryBodegaDESCRIPCION: TWideStringField;
+    QryBodegaEXTERNA: TIntegerField;
+    QryBodegaID_CLIENTE: TIntegerField;
+    QryBodegaID_LOCAL: TIntegerField;
+    QryBodegaMERMA: TIntegerField;
+    QryBodegaBODEGA_SOFTLAND: TWideStringField;
+    QryBodegaFBH_ID: TIntegerField;
+    QryBodegaSUBIDA_CLOUD: TIntegerField;
+    QryBodegaELIMINADO: TIntegerField;
+    QryBodegaCENTRALIZADO: TIntegerField;
+    QryBodegaID_COMISION: TStringField;
+    QryBodegaACTIVO: TIntegerField;
+    QryArticulos: TFDQuery;
+    DataSource2: TDataSource;
+    QryArticulosID_ARTICULO: TFDAutoIncField;
+    QryArticulosNOMBRE: TWideStringField;
+    QryArticulosprecio: TBCDField;
+    QryArticulosSINICIAL: TSingleField;
+    QryArticulosSMIN: TSingleField;
+    QryArticulosSMAX: TSingleField;
+    QryArticulosID_BODEGA: TIntegerField;
+    QryArticulosID_GRUPO: TIntegerField;
+    QryArticulosDESCRIPCION: TWideStringField;
+    QryArticulosSFINAL: TSingleField;
+    QryArticulosPERIODO: TIntegerField;
+    QryArticulosMARCA: TIntegerField;
+    QryArticulosIMPUESTO1: TSingleField;
+    QryArticulosIMPUESTO2: TSingleField;
+    QryArticulosactivo: TIntegerField;
+    QryArticulosULTPRECIO: TSingleField;
+    QryArticulosID_RECETA: TIntegerField;
+    QryArticuloscostoini: TBCDField;
+    QryArticuloscostoini_anterior: TBCDField;
+    QryArticulosid_artpadre: TIntegerField;
+    QryArticulosCODIGO_BARRA_UCOMPRA: TWideStringField;
+    QryArticulosCODIGO_BARRA_UINVENTARIO: TWideStringField;
+    QryArticulosDIAS_REFRIGERADO: TIntegerField;
+    QryArticulosDIAS_DESCONGELACION: TIntegerField;
+    QryArticulosDIAS_CONGELACION: TIntegerField;
+    QryArticulosDIAS_SECO: TIntegerField;
+    QryArticuloscodigo_softland: TWideStringField;
+    QryArticulosflete: TBCDField;
+    QryArticulosTRANSFORMADO: TIntegerField;
+    QryArticulosreduce_imp: TIntegerField;
+    QryArticulosSUBIDA_CLOUD: TIntegerField;
+    QryArticulosELIMINADO: TIntegerField;
+    QryArticulosDIAS_VENCIMIENTO: TIntegerField;
+    QryArticulosFECHA_CREACION: TDateField;
+    QryArticulosCENTRALIZADO: TIntegerField;
+    QryArticulosID_COMISION: TStringField;
+    DataSource3: TDataSource;
+    QryUnidad: TFDQuery;
+    QryUnidadID_UNIDAD: TIntegerField;
+    QryUnidadNOMBRE: TWideStringField;
+    QryUnidadABREV: TWideStringField;
+    QryUnidadSUBIDA_CLOUD: TIntegerField;
+    QryUnidadELIMINADO: TIntegerField;
+    QryUnidadACTIVO: TIntegerField;
+    QryUnidadID_COMISION: TStringField;
+    QryUnidadCENTRALIZADO: TIntegerField;
+    procedure BTNACEPTAClick(Sender: TObject);
+    procedure FormShow(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmFiltrarDatosPerim: TFrmFiltrarDatosPerim;
+
+implementation
+
+uses
+  UFrmBodegaPerimetral;
+
+{$R *.dfm}
+
+procedure TFrmFiltrarDatosPerim.BTNACEPTAClick(Sender: TObject);
+
+begin
+  try
+
+
+    FrmBodegaPerimetral.QryBodegaPeri.DisableControls;
+    FrmBodegaPerimetral.QryBodegaPeri.Filtered := False;
+    FrmBodegaPerimetral.QryBodegaPeri.Filter := cxDBFilterControl1.FilterText;
+    FrmBodegaPerimetral.QryBodegaPeri.Filtered := True;
+
+    FrmBodegaPerimetral.cxGrid1DBTableView1.DataController.Filter.FilterText :=
+      cxDBFilterControl1.FilterText;
+
+    FrmBodegaPerimetral.cxGrid1DBTableView1.DataController.Filter.Root.AddItem(FrmBodegaPerimetral.cxGrid1DBTableView1NomBodega,
+    foEqual,cxDBFilterControl1.FilterText,'');
+
+    FrmBodegaPerimetral.cxGrid1DBTableView1.DataController.Filter.
+      Active := True;
+
+
+  finally
+    FrmBodegaPerimetral.QryBodegaPeri.EnableControls;
+  end;
+end;
+
+procedure TFrmFiltrarDatosPerim.FormShow(Sender: TObject);
+begin
+
+  QryBodega.Close;
+  QryBodega.Open;
+  QryArticulos.Close;
+  QryArticulos.Open;
+
+end;
+
+end.

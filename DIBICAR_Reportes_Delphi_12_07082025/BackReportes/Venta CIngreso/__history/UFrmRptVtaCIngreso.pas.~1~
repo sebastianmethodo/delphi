@@ -1,0 +1,123 @@
+unit UFrmRptVtaCIngreso;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  quickrpt, Db, DBTables, ExtCtrls, Qrctrls, Grids, DBGrids, QRExport,
+  QRWebFilt;
+
+type
+  TFrmRptVtaCIngreso = class(TForm)
+    q1: TQuery;
+    qr1: TQuickRep;
+    QRBand2: TQRBand;
+    QRLabel3: TQRLabel;
+    QRDBImage2: TQRDBImage;
+    QRDBText2: TQRDBText;
+    QRDBText3: TQRDBText;
+    QRDBText4: TQRDBText;
+    QRDBText9: TQRDBText;
+    fecha: TQRLabel;
+    gf: TQRBand;
+    QRExpr8: TQRExpr;
+    QRLabel5: TQRLabel;
+    gh: TQRGroup;
+    QRExpr6: TQRExpr;
+    d: TQRBand;
+    QRExpr7: TQRExpr;
+    QRExpr9: TQRExpr;
+    Query1: TQuery;
+    Query2: TQuery;
+    qrc: TQRCompositeReport;
+    Table1: TTable;
+    Table1Logo: TGraphicField;
+    Table1DiaFiscal: TDateField;
+    Table1Id_Conf: TAutoIncField;
+    Table1Rut: TStringField;
+    Table1Nombre: TStringField;
+    Table1Direccion: TStringField;
+    Table1Telefono: TStringField;
+    Table1Fax: TStringField;
+    Table1Email: TStringField;
+    Table1RutContacto: TStringField;
+    Table1Contacto: TStringField;
+    Table1Tel_contacto: TStringField;
+    Table1Observacion: TStringField;
+    procedure qrCAddReports(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmRptVtaCIngreso: TFrmRptVtaCIngreso;
+  total: longint;
+implementation
+  uses UfrmFiltroVtaOp, UFrmRptCostoCIngreso;
+{$R *.DFM}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+procedure TFrmRptVtaCIngreso.qrCAddReports(Sender: TObject);
+begin
+qrC.Reports.add(qr1);
+qrC.Reports.add(FrmRptCostoCIngreso.qr3);
+end;
+
+end.

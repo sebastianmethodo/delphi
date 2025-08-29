@@ -1,0 +1,37 @@
+unit UFrmGrafVtaOp;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  StdCtrls, TeEngine, Series, Db, DBTables, ExtCtrls, TeeProcs, Chart,
+  DBChart,quickrpt, QRCtrls, QrTee, VclTee.TeeGDIPlus;
+
+type
+  TFrmGrafVtaop = class(TForm)
+    Query1: TQuery;
+    QRope: TQuickRep;
+    QRBand1: TQRBand;
+    QRChart2: TQRChart;
+    QRDBChart2: TQRDBChart;
+    PieSeries1: TPieSeries;
+    QRBand2: TQRBand;
+    QRLabel1: TQRLabel;
+    Label1: TQRLabel;
+    Label2: TQRLabel;
+    Label3: TQRLabel;
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmGrafVtaop: TFrmGrafVtaop;
+
+implementation
+
+{$R *.DFM}
+
+
+end.

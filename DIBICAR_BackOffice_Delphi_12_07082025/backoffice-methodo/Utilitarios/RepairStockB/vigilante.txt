@@ -1,0 +1,51 @@
+************************************************
+Fecha: 01-03-2007 22:42:52
+Nombre Query: QStock
+Sentencia: Update rptstockper set costounit=1350 where id_articulo=40 and id_periodo=9
+
+Mensaje Error: 
+Invalid field name.
+[MySQL][ODBC 3.51 Driver][mysqld-4.0.18-nt]Unknown column 'costounit' in 'field list'
+
+Acción Realizada: Factura Mov
+************************************************
+
+************************************************
+Fecha: 05-03-2007 20:09:25
+Nombre Query: QStock
+Sentencia: Update rptstockper set costo=1350 where id_articulo=40 and id_periodo=
+
+Mensaje Error: 
+General SQL error.
+[MySQL][ODBC 3.51 Driver][mysqld-4.0.18-nt]You have an error in your SQL syntax.  Check the manual that corresponds to your
+MySQL server version for the right syntax to use near '' at line 1
+
+Acción Realizada: Factura Mov
+************************************************
+
+************************************************
+Fecha: 05-03-2007 20:09:37
+Nombre Query: QStock
+Sentencia: Update rptstockper set costo=1350 where id_articulo=40 and id_periodo=
+
+Mensaje Error: 
+General SQL error.
+[MySQL][ODBC 3.51 Driver][mysqld-4.0.18-nt]You have an error in your SQL syntax.  Check the manual that corresponds to your
+MySQL server version for the right syntax to use near '' at line 1
+
+Acción Realizada: Factura Mov
+************************************************
+
+************************************************
+Fecha: 05-03-2007 20:11:55
+Nombre Query: QStock
+Sentencia: SELECT COSTOUNIT FROM DETMOVART WHERE ID_ARTICULO=+ ORDER BY ID_DETMOVART DESC LIMIT 1
+
+Mensaje Error: 
+General SQL error.
+[MySQL][ODBC 3.51 Driver][mysqld-4.0.18-nt]You have an error in your SQL syntax.  Check the manual that corresponds to your
+MySQL server version for the right syntax to use near '+ ORDER BY ID_DETMOVART DESC LIMIT 1' at line 1
+
+Acción Realizada: Factura Mov
+************************************************
+

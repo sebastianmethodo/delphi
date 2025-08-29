@@ -1,0 +1,110 @@
+unit UFrmClasificacionCompraNueva;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.StdCtrls, Data.DB, Bde.DBTables;
+
+type
+  TFrmClasificacionCompraNueva = class(TForm)
+    Codigo: TLabel;
+    Cod_clasificacion: TEdit;
+    Descripcion: TLabel;
+    clas_descripcion: TEdit;
+    Button1: TButton;
+    Button2: TButton;
+    txt_estado: TEdit;
+    procedure Button1Click(Sender: TObject);
+    procedure Button2Click(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmClasificacionCompraNueva: TFrmClasificacionCompraNueva;
+
+implementation
+
+{$R *.dfm}
+uses
+UFrmClasificacionCompra, DmBD;
+
+procedure TFrmClasificacionCompraNueva.Button1Click(Sender: TObject);
+var
+sql,mensaje:String;
+begin
+ if Cod_clasificacion.Text='' then
+   begin
+     Application.Title:='Aviso';
+     ShowMessage('Ocurrio un error vuleva a intentarlo');
+     exit;
+   end;
+
+ if clas_descripcion.Text='' then
+  begin
+   ShowMessage('Debe ingresar Clasificacion');
+   exit;
+  end;
+
+  sql:='select descripcion from clasificacion_compra where descripcion="'+UpperCase(clas_descripcion.Text)+'" and id_clasificacioncompra<>"'+Cod_clasificacion.Text+'"';
+     ModuloBD.qSS_Q_IdClasificacion.Close;
+     ModuloBD.qSS_Q_IdClasificacion.SQL.Clear;
+     ModuloBD.qSS_Q_IdClasificacion.SQL.Add(sql);
+     ModuloBD.qSS_Q_IdClasificacion.Open;
+
+     if not ModuloBD.qSS_Q_IdClasificacion.Eof then
+       begin
+           Application.Title:='Advertencia';
+           ShowMessage('La clasificacion ya existe');
+           clas_descripcion.Text:='Nueva Clasificacion';
+           clas_descripcion.SetFocus;
+           exit;
+       end;
+
+
+
+
+if txt_estado.Text='Nuevo' then
+begin
+
+sql:='Insert into clasificacion_compra (id_clasificacioncompra,descripcion) '
+     +' values ("'+Cod_clasificacion.text+'","'+UpperCase(clas_descripcion.Text)+'")';
+     Q_IdClasificacion.Close;
+     Q_IdClasificacion.SQL.Clear;
+     Q_IdClasificacion.SQL.Add(sql);
+     mensaje:='Se agrego la nueva clasificación';
+end;
+
+if txt_estado.Text='Edita' then
+begin
+sql:='update clasificacion_compra set descripcion="'+UpperCase(clas_descripcion.text)+'" '
+       +'where id_clasificacioncompra="'+Cod_clasificacion.Text+'"';
+     Q_IdClasificacion.Close;
+     Q_IdClasificacion.SQL.Clear;
+     Q_IdClasificacion.SQL.Add(sql);
+     mensaje:='Ha sido modificada';
+end;
+
+try
+  Q_Idclasificacion.ExecSQL;
+  Application.Title:='Aviso';
+  ShowMessage(mensaje);
+  FrmClasificacionCompra.Q_Clasificacion.Close;
+  FrmClasificacionCompra.Q_Clasificacion.Open;
+  close;
+ except
+   ShowMessage('Ocurrio Un error');
+   exit;
+   close;
+end;
+end;
+
+procedure TFrmClasificacionCompraNueva.Button2Click(Sender: TObject);
+begin
+  close;
+end;
+
+end.

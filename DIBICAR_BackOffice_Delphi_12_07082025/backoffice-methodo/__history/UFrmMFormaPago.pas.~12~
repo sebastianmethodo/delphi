@@ -1,0 +1,271 @@
+unit UFrmMFormaPago;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  StdCtrls, DBCtrls, Buttons, ExtCtrls, Menus, Grids, Db, Data.Win.ADODB,
+   DBGrids, UfrmFormapago, sndkey32, DmBD, shared, Vcl.Imaging.pngimage;
+
+type
+  TFrmMFormapago = class(TForm)
+    MainMenu1: TMainMenu;
+    Menu1: TMenuItem;
+    Nuevo1: TMenuItem;
+    Editar1: TMenuItem;
+    Borrar1: TMenuItem;
+    N1: TMenuItem;
+    Salir1: TMenuItem;
+    Panel1: TPanel;
+    BtnSalir: TBitBtn;
+    Editar: TBitBtn;
+    Nuevo: TBitBtn;
+    Borrar: TBitBtn;
+    DBGrid1: TDBGrid;
+    DataSource1: TDataSource;
+    GroupBox1: TGroupBox;
+    RadioButton1: TRadioButton;
+    RadioButton2: TRadioButton;    
+    GroupBox2: TGroupBox;
+    EPatron: TEdit;
+    Ayuda1: TMenuItem;
+    Image1: TImage;
+    tSSTPago: TADOTable;
+    TPagoId_TipoPago: TIntegerField;
+    TPagoDescripcion: TStringField;
+    TPagoNombre: TStringField;
+    TPagoValor: TFloatField;
+    TPagoPrioridad: TIntegerField;
+    TPagoFactor: TSmallintField;
+    TPagoId_propina: TIntegerField;
+    TPagovalor1: TFloatField;
+    TPagoPROPINA_LIBRE: TIntegerField;
+    procedure BtnSalirClick(Sender: TObject);
+    procedure FormClose(Sender: TObject; var Action: TCloseAction);
+    procedure EditarClick(Sender: TObject);
+    procedure NuevoClick(Sender: TObject);
+    procedure BorrarClick(Sender: TObject);
+    procedure EPatronExit(Sender: TObject);
+    procedure RadioButton1Click(Sender: TObject);
+    procedure RadioButton2Click(Sender: TObject);
+    procedure FormActivate(Sender: TObject);
+    procedure EPatronKeyDown(Sender: TObject; var Key: Word;
+      Shift: TShiftState);
+    procedure DBGrid1KeyPress(Sender: TObject; var Key: Char);
+    procedure Ayuda1Click(Sender: TObject);
+    procedure SetRadioButtons(activos:boolean);
+    procedure Image1Click(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmMFormapago: TFrmMFormapago;
+  prioridad,factor:integer;
+  valor:real;
+
+implementation
+
+{$R *.DFM}
+
+procedure TfrmMFormapago.SetRadioButtons(activos:boolean);
+begin
+  FrmFormaPago.RadioButton1.Enabled:=activos;
+  FrmFormaPago.RadioButton2.Enabled:=activos;
+  FrmFormaPago.RadioButton3.Enabled:=activos;
+  FrmFormaPago.RadioButton4.Enabled:=activos;
+  FrmFormaPago.RadioButton5.Enabled:=activos;
+  FrmFormaPago.RadioButton6.Enabled:=activos;
+  FrmFormaPago.RadioButton7.Enabled:=activos;
+  FrmFormaPago.RadioButton8.Enabled:=activos;
+  FrmFormaPago.RadioButton10.Enabled:=activos;
+end;
+
+procedure TFrmMFormapago.BtnSalirClick(Sender: TObject);
+begin
+close;
+end;
+
+procedure TFrmMFormapago.FormClose(Sender: TObject; var Action: TCloseAction);
+begin
+  Action := caFree;
+  tSSTPago.close;
+end;
+
+procedure TFrmMFormapago.Image1Click(Sender: TObject);
+var
+s:String;
+begin
+  if MessageDlg('¿DESEA SINCRONIZAR LAS FORMAS DE PAGO ?',mtCustom, [mbYes, mbNo], 0) = mrNo then
+        begin
+          exit;
+       end;
+  s:='Update tipo_pago set subida_cloud=0';
+  ModuloBD.qSS_QAct.Close;
+  ModuloBD.qSS_QAct.SQL.Clear;
+  ModuloBD.qSS_QAct.SQL.Add(s);
+  ModuloBD.qSS_QAct.ExecSQL;
+
+  Application.Title:='Aviso';
+  ShowMessage('Actualización finalizada');
+end;
+
+procedure TFrmMFormapago.EditarClick(Sender: TObject);
+begin
+
+if  TPagoId_TipoPago.value<>0 then
+begin
+  Application.CreateForm(TfrmFormapago,frmFormapago);
+  FrmFormaPago.ESTA_EDITANDO:=true;
+  SetRadioButtons(false); // Deshabilitados
+
+  //FrmMFormapago.TPagoId_TipoPago.Value:=FPAGO_ANTERIOR;
+
+  frmFormapago.Caption:='Editar Forma de Pago';
+  frmMFormapago.tSSTPago.edit;
+     frmFormapago.RadioButton1.Checked:=false;
+     frmFormapago.RadioButton2.Checked:=false;
+     frmFormapago.RadioButton3.Checked:=false;
+     frmFormapago.RadioButton4.Checked:=false;
+     frmFormapago.RadioButton5.Checked:=false;
+     frmFormapago.RadioButton6.Checked:=false;
+     frmFormapago.RadioButton7.Checked:=false;
+     frmFormapago.RadioButton8.Checked:=false;
+     frmFormapago.RadioButton9.Checked:=false;
+     FrmFormaPago.RadioButton10.Checked:=false;
+  if (TPagoId_TipoPago.Value>=1000)and(TPagoId_TipoPago.Value<=1999) then
+     begin
+       frmFormapago.RadioButton1.Checked:=true;
+     end;
+  if (TPagoId_TipoPago.Value>=2000)and(TPagoId_TipoPago.Value<=2999) then
+     begin
+       frmFormapago.RadioButton4.Checked:=true;
+     end;
+  if (TPagoId_TipoPago.Value>=3000)and(TPagoId_TipoPago.Value<=3999) then
+     begin
+       frmFormapago.RadioButton5.Checked:=true;
+     end;
+  if (TPagoId_TipoPago.Value>=4000)and(TPagoId_TipoPago.Value<=4999) then
+     begin
+       frmFormapago.RadioButton6.Checked:=true;
+     end;
+  if (TPagoId_TipoPago.Value>=5000)and(TPagoId_TipoPago.Value<=5999) then
+     begin
+       frmFormapago.RadioButton7.Checked:=true;
+     end;
+  if (TPagoId_TipoPago.Value>=6000)and(TPagoId_TipoPago.Value<=6999) then
+     begin
+       frmFormapago.RadioButton2.Checked:=true;
+     end;
+  if (TPagoId_TipoPago.Value>=7000)and(TPagoId_TipoPago.Value<=7999) then
+     begin
+       if TPagoPropina_Libre.Value = 0 then
+          frmFormapago.RadioButton3.Checked:=true
+       else
+          FrmFormapago.RadioButton10.Checked:=true;
+     end;
+  if (TPagoId_TipoPago.Value>=8000)and(TPagoId_TipoPago.Value<=8999) then
+     begin
+       frmFormapago.RadioButton8.Checked:=true;
+     end;
+  if (TPagoId_TipoPago.Value>=9000)and(TPagoId_TipoPago.Value<=9999) then
+     begin
+       frmFormapago.RadioButton9.Checked:=true;
+      end;
+
+
+  frmFormapago.showmodal;
+  frmFormapago.Destroy;
+end else
+Showmessage('No Hay Formas de Pago Para Editar!!!');
+end;
+
+procedure TFrmMFormapago.NuevoClick(Sender: TObject);
+begin
+
+tSSTPago.Append;
+Application.CreateForm(TfrmFormapago,frmFormapago);
+FrmFormaPago.ESTA_EDITANDO:=false;
+SetRadioButtons(true); // habilitados
+
+frmFormapago.Caption:='Agregar Forma de Pago';
+ModuloBD.qSS_Query1.SQL.clear;
+ModuloBD.qSS_Query1.SQL.Add('select max(id_tipopago) as mayor '+
+'from tipo_pago '+
+'where id_tipopago>=1000 and '+
+'id_tipopago<=1999');
+ModuloBD.qSS_query1.open;
+if (ModuloBD.qSS_Query1.FieldByName('mayor').asinteger<1000) then TPagoId_TipoPago.Value:=1000 else
+TPagoId_TipoPago.Value:=ModuloBD.qSS_Query1.FieldByName('mayor').asinteger+1;
+frmFormapago.ShowModal;
+frmFormapago.Destroy;
+end;
+
+procedure TFrmMFormapago.BorrarClick(Sender: TObject);
+Var ok:boolean;
+begin
+  ok:=true;
+  if MessageDlg('Esta Ud. seguro de borrar este registro???',mtConfirmation,[mbYes,mbNo],0)= mrYes then Begin
+    PQueryADO(ModuloBD.qSS,'SELECT count(id_tipopago) as cuantos FROM fpago_mesa WHERE id_tipopago='+TpagoId_TipoPago.AsString,'o','Eliminando FormaPago');
+    If not ModuloBD.qSS.Eof then
+      If ModuloBD.qSS.FieldByName('cuantos').asString <> '0' then ok:=false;
+
+    PQueryADO(ModuloBD.qSS,'SELECT count(id_tipopago) as cuantos FROM fpago_mesahist WHERE id_tipopago='+TpagoId_TipoPago.AsString,'o','Eliminando FormaPago');
+    If not ModuloBD.qSS.Eof then
+      If ModuloBD.qSS.FieldByName('cuantos').asString <> '0' then ok:=false;
+
+    If ok then
+      tSSTpago.delete
+    else
+      ShowMessage('No se puede Eliminar esta Forma de Pago,'+chr(13)+'pues tiene ventas relacionadas.');
+  end;
+
+end;
+
+procedure TFrmMFormapago.EPatronExit(Sender: TObject);
+begin
+tSSTpago.Filter:='Nombre='+chr(39)+Epatron.Text+'*'+chr(39);
+tSSTpago.Filtered:=true;
+if (tSSTpago.eof) then
+  begin
+  tSSTpago.Filtered:=false;
+  epatron.text:='';
+  end;
+end;
+
+procedure TFrmMFormapago.RadioButton1Click(Sender: TObject);
+begin
+tSSTpago.IndexFieldNames:='id_TipoPago';
+end;
+
+procedure TFrmMFormapago.RadioButton2Click(Sender: TObject);
+begin
+tSSTpago.IndexFieldNames:='Descripcion';
+end;
+
+
+procedure TFrmMFormapago.FormActivate(Sender: TObject);
+begin
+tSSTPago.Open;
+end;
+
+procedure TFrmMFormapago.EPatronKeyDown(Sender: TObject; var Key: Word;
+  Shift: TShiftState);
+begin
+if (Key = VK_RETURN) then
+   DBGrid1.SetFocus;
+end;
+
+procedure TFrmMFormapago.DBGrid1KeyPress(Sender: TObject; var Key: Char);
+begin
+if key=chr(13) then FrmMFormapago.EditarClick(Sender);
+end;
+
+procedure TFrmMFormapago.Ayuda1Click(Sender: TObject);
+begin
+Application.HelpJump('ejemplo');
+end;
+
+end.

@@ -1,0 +1,188 @@
+unit UFormMCotizacion;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  StdCtrls, Buttons, ExtCtrls, Grids, DBGrids, Db, DBTables,Sndkey32, Menus,
+  Data.Win.ADODB;
+
+type
+  TFormMCotizacion = class(TForm)
+    DBGrid1: TDBGrid;
+    Panel1: TPanel;
+    Editar: TBitBtn;
+    Nuevo: TBitBtn;
+    Borrar: TBitBtn;
+    BtnSalir: TBitBtn;
+    GroupBox1: TGroupBox;
+    EBus: TEdit;
+    DCotizacion: TDataSource;
+    RadioGroup1: TRadioGroup;
+    RadioButton1: TRadioButton;
+    RadioButton2: TRadioButton;
+    Menu: TMainMenu;
+    Nuevo1: TMenuItem;
+    Nuevo2: TMenuItem;
+    Editar1: TMenuItem;
+    Borrar1: TMenuItem;
+    Ayuda1: TMenuItem;
+    N1: TMenuItem;
+    Salir2: TMenuItem;
+    qSS_QCotizacion: TADOQuery;
+    QCotizacionId_cotizacion: TIntegerField;
+    QCotizacionNcotizacion: TIntegerField;
+    QCotizacionid_proveedor: TIntegerField;
+    QCotizacionFecha: TDateField;
+    QCotizacionTotal: TCurrencyField;
+    QCotizacionDuracion: TDateField;
+    QCotizacionid_proveedor_1: TIntegerField;
+    QCotizacionNombre: TStringField;
+    QCotizacionGiro: TStringField;
+    QCotizacionDireccion: TStringField;
+    QCotizacionComuna: TStringField;
+    QCotizacionCiudad: TStringField;
+    QCotizacionTelefono_Op1: TStringField;
+    QCotizacionTelefono_Op2: TStringField;
+    QCotizacionFecha_ingreso: TStringField;
+    QCotizacionFecha_mod: TDateField;
+    QCotizacionRut: TIntegerField;
+    QCotizacionDv: TStringField;
+    procedure NuevoClick(Sender: TObject);
+    procedure EditarClick(Sender: TObject);
+    procedure FormActivate(Sender: TObject);
+    procedure BorrarClick(Sender: TObject);
+    procedure BtnSalirClick(Sender: TObject);
+    procedure EBusExit(Sender: TObject);
+    procedure EBusChange(Sender: TObject);
+    procedure RadioButton1Click(Sender: TObject);
+    procedure RadioButton2Click(Sender: TObject);
+    procedure EBusKeyDown(Sender: TObject; var Key: Word;
+      Shift: TShiftState);
+    procedure DBGrid1KeyDown(Sender: TObject; var Key: Word;
+      Shift: TShiftState);
+    procedure Ayuda1Click(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FormMCotizacion: TFormMCotizacion;
+
+implementation
+
+uses UFormDetalleCotizacion, UFormCotizacion, DmBD;
+
+{$R *.DFM}
+
+
+procedure TFormMCotizacion.NuevoClick(Sender: TObject);
+begin
+     FormCotizacion.showmodal;
+     qSS_QCotizacion.close;
+     qSS_QCotizacion.open;
+end;
+
+procedure TFormMCotizacion.EditarClick(Sender: TObject);
+begin
+     if  QCotizacionid_cotizacion.AsString < '0' then
+      begin
+        showmessage('No hay cotizaciones para editar');
+        exit;
+      end;
+
+         FormDetalleCotizacion.ShowModal;
+
+
+end;
+
+procedure TFormMCotizacion.FormActivate(Sender: TObject);
+begin
+     QCotizacion.close;
+     QCotizacion.open;
+end;
+
+procedure TFormMCotizacion.BorrarClick(Sender: TObject);
+begin
+     if MessageDlg('¿Borrar Registro ?',mtConfirmation, [mbYes, mbNo], 0) = mrYes then
+     begin
+          if DBGrid1.Fields[0].asString < '0' then
+          begin
+               exit;
+          end;
+     QBorra.sql.Clear;
+     QBorra.sql.Add('delete from cotizacion where id_cotizacion ='
+     + QCotizacionId_cotizacion.AsString);
+     QBorra.ExecSQL;
+     QBorra.sql.Clear;
+     QBorra.sql.Add('delete from detalle_cotizacion where id_cotizacion ='
+     + QCotizacionId_cotizacion.AsString);
+     QBorra.ExecSQL;
+     QCotizacion.close;
+     QCotizacion.open;
+     end;
+end;
+
+procedure TFormMCotizacion.BtnSalirClick(Sender: TObject);
+begin
+     QCotizacion.close;
+     QBorra.close;
+     ModalResult:=1;
+end;
+
+procedure TFormMCotizacion.EBusExit(Sender: TObject);
+begin
+     QCotizacion.Filter:= 'nombre=' + #39 + EBus.Text + '*' +  #39;
+     if EBus.Text='' then
+     begin
+          QCotizacion.Filter:='';
+     end;
+
+end;
+
+procedure TFormMCotizacion.EBusChange(Sender: TObject);
+begin
+     QCotizacion.Filter:= 'nombre=' + #39 + EBus.Text + '*' +  #39;
+     //if QCotizacion.RecordCount = 0 then
+        //QCotizacion.Filter:='';
+end;
+
+procedure TFormMCotizacion.RadioButton1Click(Sender: TObject);
+begin
+     QCotizacion.sql.Clear;
+     QCotizacion.sql.Add('select * from cotizacion c, proveedor p where c.id_proveedor=p.id_proveedor order by p.nombre,c.ncotizacion');
+     QCotizacion.open;
+end;
+
+procedure TFormMCotizacion.RadioButton2Click(Sender: TObject);
+begin
+     QCotizacion.sql.Clear;
+     QCotizacion.sql.Add('select * from cotizacion c, proveedor p where c.id_proveedor=p.id_proveedor order by c.ncotizacion,p.nombre');
+     QCotizacion.open;
+end;
+
+procedure TFormMCotizacion.EBusKeyDown(Sender: TObject; var Key: Word;
+  Shift: TShiftState);
+begin
+if (Key = VK_RETURN) then
+   DBGrid1.SetFocus;
+end;
+
+procedure TFormMCotizacion.DBGrid1KeyDown(Sender: TObject; var Key: Word;
+  Shift: TShiftState);
+begin
+     if (Key = VK_RETURN) then
+     begin
+          FormDetalleCotizacion.ShowModal;
+     end;
+end;
+
+
+procedure TFormMCotizacion.Ayuda1Click(Sender: TObject);
+begin
+Application.HelpJump('ejemplo');
+end;
+
+end.

@@ -1,0 +1,55 @@
+unit RptProductoSinReceta;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, QuickRpt, QRCtrls, Vcl.ExtCtrls,
+  Data.DB, Bde.DBTables, Data.Win.ADODB;
+
+type
+  TUfrmRptProductoSinReceta = class(TForm)
+    QuickRep1: TQuickRep;
+    QRBand1: TQRBand;
+    QRLabel8: TQRLabel;
+    QRDBImage1: TQRDBImage;
+    QRBand5: TQRBand;
+    QRSysData1: TQRSysData;
+    QRLabel17: TQRLabel;
+    QRSysData2: TQRSysData;
+    QRLabel14: TQRLabel;
+    Query1: TQuery;
+    Query1id_producto: TIntegerField;
+    Query1descripcion: TStringField;
+    Query1precio1: TFloatField;
+    Query1descripcion_1: TStringField;
+    Query1NOMBRE: TStringField;
+    QRBand2: TQRBand;
+    QRDBText7: TQRDBText;
+    QRDBText8: TQRDBText;
+    QRDBText9: TQRDBText;
+    QRDBText14: TQRDBText;
+    QRDBText1: TQRDBText;
+    QRLabel3: TQRLabel;
+    QRLabel4: TQRLabel;
+    QRLabel5: TQRLabel;
+    QRLabel1: TQRLabel;
+    QRLabel2: TQRLabel;
+    Table1: TTable;
+    QRDBText2: TQRDBText;
+    QRDBText3: TQRDBText;
+    ADOQuery1: TADOQuery;
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  UfrmRptProductoSinReceta: TUfrmRptProductoSinReceta;
+
+implementation
+
+{$R *.dfm}
+
+end.

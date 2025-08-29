@@ -1,0 +1,278 @@
+unit UFrmTomaInv;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  StdCtrls, Grids, DBGrids, Db, DBTables,UFrmRptTomaInv, ExtCtrls, DBCtrls, Calendar,
+  Mask, ComCtrls,shared;
+
+type
+  TFrmFiltroTomainv = class(TForm)
+    Button1: TButton;
+    Panel2: TPanel;
+    Button2: TButton;
+    DataSource2: TDataSource;
+    bodega: TDBLookupComboBox;
+    Panel4: TPanel;
+    Label6: TLabel;
+    CheckBox2: TCheckBox;
+    CheckBox4: TCheckBox;
+    GroupBox1: TGroupBox;
+    RadioButton1: TRadioButton;
+    RadioButton2: TRadioButton;
+    RadioButton3: TRadioButton;
+    Hola: TButton;
+    Panel1: TPanel;
+    chkarticulo: TCheckBox;
+    Panel3: TPanel;
+    chkProveedor: TCheckBox;
+    cbarticulo: TDBLookupComboBox;
+    Darticulo: TDataSource;
+    Qarticulo: TQuery;
+    Dprov: TDataSource;
+    Qprov: TQuery;
+    cbProveedor: TDBLookupComboBox;
+    Panel6: TPanel;
+    chk_activos: TCheckBox;
+    Panel5: TPanel;
+    chk_grupo: TCheckBox;
+    cbx_grupo: TDBLookupComboBox;
+    QGrupo: TQuery;
+    DS_Grupo: TDataSource;
+    Q_bodega: TQuery;
+    procedure Button1Click(Sender: TObject);
+    procedure Button2Click(Sender: TObject);
+    procedure checkbox2Click(Sender: TObject);
+    procedure checkbox4Click(Sender: TObject);
+    procedure FormActivate(Sender: TObject);
+    procedure CheckBox4MouseDown(Sender: TObject; Button: TMouseButton;
+      Shift: TShiftState; X, Y: Integer);
+    procedure FormClose(Sender: TObject; var Action: TCloseAction);
+    procedure HolaClick(Sender: TObject);
+    procedure FormCreate(Sender: TObject);
+    procedure chkarticuloClick(Sender: TObject);
+    procedure chkProveedorClick(Sender: TObject);
+    procedure chk_grupoClick(Sender: TObject);
+    procedure chk_activosClick(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmFiltroTomainv: TFrmFiltroTomainv;
+  d:integer;
+implementation
+
+uses DmBD,UFrmAyuda;
+
+
+{$R *.DFM}
+
+procedure TFrmFiltroTomainv.Button1Click(Sender: TObject);
+var
+flart,s,flidbod, FiltroActivo, Orden, id_proveedor, art_prov, FiltroGrupo: string;
+begin
+
+  Application.Createform(TFrmRptTomInv,FrmRptTomInv);
+
+  flart:='';
+  flidBod:='';
+  FiltroActivo := '';
+  Orden:='';
+  art_prov:='';
+  FrmRptTominv.sfiltro.caption:='';
+  FrmRptTominv.sfiltro2.caption:='';
+  FrmRptTominv.sfiltroactivo.caption:='';
+
+  if (checkbox2.checked=true) then begin //BODEGA PARTICULAR
+    flidbod:=' and b.id_bodega='+inttostr(bodega.KeyValue);
+    FrmRptTominv.sfiltro.caption:='BODEGA: '+BODEGA.TEXT;
+  end;
+
+  if (chk_grupo.checked) then begin //GRUPO PARTICULAR
+    FiltroGrupo:=' and a.id_grupo='+inttostr(cbx_grupo.KeyValue);
+    FrmRptTominv.sfiltro.caption:=FrmRptTominv.sfiltro.caption + '  GRUPO: '+cbx_grupo.Text;
+  end;
+
+  if (chkarticulo.checked=true) then begin //articulo PARTICULAR
+    if trim(cbarticulo.text)<>'' then begin
+      s:='select id_articulo from articulo where nombre="'+ cbarticulo.text+'"';
+      PQuery(ModuloBD.qvacia3,s,'o','TomaInventario:seleccionando el articulo');
+      flart:=' and a.id_articulo='+ModuloBD.qvacia3.fieldbyname('id_articulo').asstring;
+    end;
+  end;
+
+  if radiobutton1.Checked then Orden:=' order by s.id_bodega,g.nombre,secuencia';
+  if radiobutton2.Checked then Orden:=' order by s.id_bodega,g.nombre,a.nombre';
+  if radiobutton3.Checked then Orden:=' order by s.id_bodega,a.id_articulo';
+
+  If (chkProveedor.checked) then begin
+
+    If trim(cbproveedor.text)<>'' then begin
+
+      s:='select id_proveedor from Proveedor where nombre="'+ cbProveedor.text+'"';
+      PQuery(ModuloBD.qvacia3,s,'o','TomaInventario:seleccionando el proveedor');
+      id_proveedor:=ModuloBD.qvacia3.fieldbyname('id_proveedor').asstring;
+      FrmRptTominv.sfiltro2.caption:='PROVEEDOR: '+cbProveedor.TEXT;
+
+      art_prov := ' and (';
+      s:='select distinct(id_articulo) from artprov where id_proveedor = '+id_proveedor;
+      PQuery(ModuloBD.qvacia3,s,'o','TomaInventario:seleccionando el proveedor');
+
+      while not ModuloBD.qvacia3.eof do begin
+        If trim(ModuloBD.qvacia3.Fields[0].AsString) <> '' then
+          art_prov := art_prov + ' a.id_articulo='+trim(ModuloBD.qvacia3.Fields[0].AsString)+' OR  ';
+
+        ModuloBD.qvacia3.next;
+      end;
+
+      art_prov:=art_prov + ' a.id_articulo=9999) ';
+
+      If art_prov=' and ( a.id_articulo=9999) ' then art_prov:='';
+
+    end;
+  end;
+
+  If chk_activos.Checked then
+    filtroActivo:=''
+  else
+    filtroActivo:=' and a.activo=1 ';
+
+  FrmRptTomInv.Query1.SQL.Clear;
+  FrmRptTomInv.Query1.SQL.add('select * from Articulo a, conversion_unid c, '
+  +'unidad u, Grupo_articulos g,Stock_Bodega s,Bodega b where '
+  +'a.id_articulo=c.id_articulo and s.id_bodega=b.id_bodega and '
+  +'u.id_unidad=c.id_unid_inventario '
+  +'and g.id_grupo=a.id_grupo and s.id_articulo=a.id_articulo and b.id_bodega <> 0 '
+  +'and b.merma <> 1 and b.externa = 0 '
+  + art_prov
+  + flart
+  + flidbod
+  + FiltroActivo
+  + FiltroGrupo
+  + Orden);
+
+  //showmessage(FrmRptTomInv.Query1.sql.text);
+  FrmRptTomInv.Query1.open;
+  FrmRptTomInv.Query2.open;
+  FrmRptTomInv.sistema.Open;
+
+  if FrmRptTomInv.Query1.EOF then
+    showmessage('No hay Datos Disponibles!!!')
+  else
+    FrmRpttominv.quickrep1.preview;
+
+  FrmRptTomInv.Query1.close;
+  FrmRptTomInv.Query2.close;
+  FrmRptTomInv.sistema.close;
+end;
+
+ procedure TFrmFiltroTomainv.Button2Click(Sender: TObject);
+begin
+close;
+end;
+
+procedure TFrmFiltroTomainv.checkbox2Click(Sender: TObject);
+begin
+  If CheckBox2.checked then begin
+    Bodega.enabled:=true;
+  end else begin
+    Bodega.enabled:=false;
+  end;
+end;
+
+procedure TFrmFiltroTomainv.checkbox4Click(Sender: TObject);
+begin
+if d=4 then begin
+bodega.Enabled:=false;
+checkbox2.checked:=false;
+chk_grupo.Checked:=false;
+
+end;
+end;
+
+
+
+procedure TFrmFiltroTomainv.FormActivate(Sender: TObject);
+begin
+d:=4;
+//bodegas.open;
+chkarticuloClick(sender);
+end;
+
+procedure TFrmFiltroTomainv.CheckBox4MouseDown(Sender: TObject;
+  Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
+begin
+d:=4;
+end;
+
+procedure TFrmFiltroTomainv.FormClose(Sender: TObject;
+  var Action: TCloseAction);
+begin
+//bodegas.close;
+end;
+
+
+procedure TFrmFiltroTomainv.HolaClick(Sender: TObject);
+begin
+//Application.HelpJump('stock');
+  Application.CreateForm(TFrmAyuda,FrmAyuda);
+  FrmAyuda.ShowModal;
+  FrmAyuda.Destroy;
+end;
+
+procedure TFrmFiltroTomainv.FormCreate(Sender: TObject);
+begin
+  //llenarcombo(cbarticulo,'articulo order by nombre','nombre');
+  //rbActivosClick(sender);
+  //llenarcombo(cbProveedor,'proveedor order by nombre','nombre');
+  //llenarcombo(bodega,'bodega order by nombre','nombre');
+end;
+
+procedure TFrmFiltroTomainv.chkarticuloClick(Sender: TObject);
+begin
+  If chkarticulo.checked then begin
+    cbarticulo.enabled:=true;
+  end else begin
+    cbarticulo.enabled:=false;
+  end;
+end;
+
+procedure TFrmFiltroTomainv.chkProveedorClick(Sender: TObject);
+begin
+  If chkProveedor.checked then begin
+    cbProveedor.enabled:=true;
+  end else begin
+    cbProveedor.enabled:=false;
+  end;
+
+end;
+
+procedure TFrmFiltroTomainv.chk_grupoClick(Sender: TObject);
+begin
+  If Chk_grupo.checked then begin
+    cbx_grupo.enabled:=true;
+  end else begin
+    cbx_grupo.enabled:=false;
+  end;
+end;
+
+procedure TFrmFiltroTomainv.chk_activosClick(Sender: TObject);
+begin
+  if chk_activos.Checked then begin
+    Qarticulo.Close;
+    Qarticulo.sql.clear;
+    Qarticulo.sql.add('select id_articulo,nombre from articulo order by nombre');
+    Qarticulo.Open;
+  end else begin
+    Qarticulo.Close;
+    Qarticulo.sql.clear;
+    Qarticulo.sql.add('select id_articulo,nombre from articulo where activo=1 order by nombre');
+    Qarticulo.Open;
+  end;
+end;
+
+end.

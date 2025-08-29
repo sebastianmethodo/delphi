@@ -1,0 +1,80 @@
+unit frm_agrega;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.StdCtrls, Data.DB, Bde.DBTables,
+  DB, DBTables, StdCtrls, Controls, Classes;
+
+type
+  Tfrmagrega = class(TForm)
+    Label1: TLabel;
+    Button1: TButton;
+    Button2: TButton;
+    txt_nombre: TEdit;
+    txt_login: TEdit;
+    Query1: TQuery;
+    Button3: TButton;
+    Label2: TLabel;
+    Label3: TLabel;
+    Txt_Password: TEdit;
+    procedure Button1Click(Sender: TObject);
+    procedure Button2Click(Sender: TObject);
+    procedure Button3Click(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  frmagrega: Tfrmagrega;
+
+implementation
+
+{$R *.dfm}
+
+procedure Tfrmagrega.Button1Click(Sender: TObject);
+var
+s:string;
+begin
+if (txt_nombre.Text = '') or (txt_login.Text = '') or (txt_password.Text = '')  then
+begin
+  showmessage('Debe ingresar los datos del formulario');
+  exit;
+end;
+s:='insert into cocinero (nombre,login,clave) values ('
+    +'"'+txt_nombre.Text+'", '
+    +'"'+txt_login.Text+'"),'
+    +'"'+Txt_Password.Text+'")';
+
+showmessage('Registro ingresado correctamente !');
+query1.Close;
+query1.SQL.Clear;
+query1.SQL.Add(s);
+query1.ExecSQL;
+
+txt_nombre.Text:='';
+txt_login.Text:='';
+txt_nombre.SetFocus;
+
+end;
+
+procedure Tfrmagrega.Button2Click(Sender: TObject);
+begin
+    txt_nombre.Text:='';
+    txt_login.Text:='';
+    Txt_Password.Text:='';
+end;
+
+procedure Tfrmagrega.Button3Click(Sender: TObject);
+begin
+  TXT_NOMBRE.Text:='';
+  txt_login.Text:='';
+  Txt_Password.Text:='';
+  frm_agrega.frmagrega.Close;
+
+end;
+
+end.

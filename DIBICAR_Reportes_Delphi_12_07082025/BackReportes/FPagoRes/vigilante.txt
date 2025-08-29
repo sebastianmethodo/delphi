@@ -1,0 +1,777 @@
+*****************************************************************
+Fecha: 09/22/2002 22:18:55
+Nombre Query: qVacia
+Sentencia: update RptFpagoRes set sodehxo= where fecha="")
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: where
+Line Number: 1
+
+Acción Realizada: FPagoRes:Cheque
+************************************************
+
+************************************************
+Fecha: 09/22/2002 22:19:40
+Nombre Query: qVacia
+Sentencia: update RptFpagoRes set descto= where fecha="")
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: where
+Line Number: 1
+
+Acción Realizada: FPagoRes:Cheque
+************************************************
+
+************************************************
+Fecha: 09/22/2002 22:20:28
+Nombre Query: qVacia
+Sentencia: update RptFpagoRes set sodehxo= where fecha="")
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: where
+Line Number: 1
+
+Acción Realizada: FPagoRes:Cheque
+************************************************
+
+************************************************
+Fecha: 09/22/2002 22:20:46
+Nombre Query: qVacia
+Sentencia: update RptFpagoRes set descto= where fecha="")
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: where
+Line Number: 1
+
+Acción Realizada: FPagoRes:Cheque
+************************************************
+
+************************************************
+Fecha: 09/22/2002 22:26:01
+Nombre Query: qVacia1
+Sentencia: insert into RptFpagoRes (fecha,Efectivo) values ("",)
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: )
+Line Number: 1
+
+Acción Realizada: FPagoRes:Efectivo
+************************************************
+
+************************************************
+Fecha: 09/22/2002 22:27:02
+Nombre Query: qVacia1
+Sentencia: insert into RptFpagoRes (fecha,Efectivo) values ("",)
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: )
+Line Number: 1
+
+Acción Realizada: FPagoRes:Efectivo
+************************************************
+
+************************************************
+Fecha: 09/22/2002 22:32:19
+Nombre Query: qVacia1
+Sentencia: update RptFpagoRes set Cheque=15900 where fecha="06/04/2002")
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: )
+Line Number: 1
+
+Acción Realizada: FPagoRes:Efectivo
+************************************************
+
+************************************************
+Fecha: 09/22/2002 22:32:20
+Nombre Query: qVacia1
+Sentencia: update RptFpagoRes set Cheque=4992 where fecha="06/05/2002")
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: )
+Line Number: 1
+
+Acción Realizada: FPagoRes:Efectivo
+************************************************
+
+************************************************
+Fecha: 09/22/2002 22:32:20
+Nombre Query: qVacia1
+Sentencia: update RptFpagoRes set Cheque=6900 where fecha="06/07/2002")
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: )
+Line Number: 1
+
+Acción Realizada: FPagoRes:Efectivo
+************************************************
+
+************************************************
+Fecha: 09/22/2002 22:32:20
+Nombre Query: qVacia1
+Sentencia: update RptFpagoRes set Cheque=11100 where fecha="06/10/2002")
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: )
+Line Number: 1
+
+Acción Realizada: FPagoRes:Efectivo
+************************************************
+
+************************************************
+Fecha: 09/22/2002 22:32:21
+Nombre Query: qVacia1
+Sentencia: update RptFpagoRes set Cheque=30150 where fecha="06/11/2002")
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: )
+Line Number: 1
+
+Acción Realizada: FPagoRes:Efectivo
+************************************************
+
+************************************************
+Fecha: 09/22/2002 22:32:21
+Nombre Query: qVacia1
+Sentencia: update RptFpagoRes set Cheque=37350 where fecha="06/12/2002")
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: )
+Line Number: 1
+
+Acción Realizada: FPagoRes:Efectivo
+************************************************
+
+************************************************
+Fecha: 09/22/2002 22:32:22
+Nombre Query: qVacia1
+Sentencia: update RptFpagoRes set Cheque=16250 where fecha="06/13/2002")
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: )
+Line Number: 1
+
+Acción Realizada: FPagoRes:Efectivo
+************************************************
+
+************************************************
+Fecha: 09/22/2002 22:32:22
+Nombre Query: qVacia1
+Sentencia: update RptFpagoRes set Cheque=4100 where fecha="06/14/2002")
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: )
+Line Number: 1
+
+Acción Realizada: FPagoRes:Efectivo
+************************************************
+
+************************************************
+Fecha: 09/22/2002 22:32:23
+Nombre Query: qVacia1
+Sentencia: update RptFpagoRes set Cheque=2700 where fecha="06/17/2002")
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: )
+Line Number: 1
+
+Acción Realizada: FPagoRes:Efectivo
+************************************************
+
+************************************************
+Fecha: 09/22/2002 22:32:23
+Nombre Query: qVacia1
+Sentencia: update RptFpagoRes set Cheque=12200 where fecha="06/18/2002")
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: )
+Line Number: 1
+
+Acción Realizada: FPagoRes:Efectivo
+************************************************
+
+************************************************
+Fecha: 09/22/2002 22:32:24
+Nombre Query: qVacia1
+Sentencia: update RptFpagoRes set Cheque=10950 where fecha="06/19/2002")
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: )
+Line Number: 1
+
+Acción Realizada: FPagoRes:Efectivo
+************************************************
+
+************************************************
+Fecha: 09/22/2002 22:32:24
+Nombre Query: qVacia1
+Sentencia: update RptFpagoRes set Cheque=43950 where fecha="06/20/2002")
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: )
+Line Number: 1
+
+Acción Realizada: FPagoRes:Efectivo
+************************************************
+
+************************************************
+Fecha: 09/22/2002 22:32:24
+Nombre Query: qVacia1
+Sentencia: update RptFpagoRes set Cheque=13742 where fecha="06/21/2002")
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: )
+Line Number: 1
+
+Acción Realizada: FPagoRes:Efectivo
+************************************************
+
+************************************************
+Fecha: 09/22/2002 22:32:24
+Nombre Query: qVacia1
+Sentencia: update RptFpagoRes set Cheque=8000 where fecha="06/24/2002")
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: )
+Line Number: 1
+
+Acción Realizada: FPagoRes:Efectivo
+************************************************
+
+************************************************
+Fecha: 09/22/2002 22:32:25
+Nombre Query: qVacia1
+Sentencia: update RptFpagoRes set Cheque=34200 where fecha="06/25/2002")
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: )
+Line Number: 1
+
+Acción Realizada: FPagoRes:Efectivo
+************************************************
+
+************************************************
+Fecha: 09/22/2002 22:32:39
+Nombre Query: qVacia1
+Sentencia: update RptFpagoRes set Cheque=8100 where fecha="06/26/2002")
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: )
+Line Number: 1
+
+Acción Realizada: FPagoRes:Efectivo
+************************************************
+
+************************************************
+Fecha: 09/22/2002 22:32:40
+Nombre Query: qVacia1
+Sentencia: update RptFpagoRes set Cheque=68700 where fecha="06/27/2002")
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: )
+Line Number: 1
+
+Acción Realizada: FPagoRes:Efectivo
+************************************************
+
+************************************************
+Fecha: 09/22/2002 22:32:40
+Nombre Query: qVacia1
+Sentencia: update RptFpagoRes set Cheque=23150 where fecha="06/28/2002")
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: )
+Line Number: 1
+
+Acción Realizada: FPagoRes:Efectivo
+************************************************
+
+************************************************
+Fecha: 09/22/2002 22:32:40
+Nombre Query: qVacia1
+Sentencia: update RptFpagoRes set Cheque=41700 where fecha="07/01/2002")
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: )
+Line Number: 1
+
+Acción Realizada: FPagoRes:Efectivo
+************************************************
+
+************************************************
+Fecha: 09/22/2002 22:32:42
+Nombre Query: qVacia1
+Sentencia: update RptFpagoRes set Cheque=20550 where fecha="07/03/2002")
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: )
+Line Number: 1
+
+Acción Realizada: FPagoRes:Efectivo
+************************************************
+
+************************************************
+Fecha: 09/22/2002 22:32:44
+Nombre Query: qVacia1
+Sentencia: update RptFpagoRes set Cheque=8600 where fecha="07/05/2002")
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: )
+Line Number: 1
+
+Acción Realizada: FPagoRes:Efectivo
+************************************************
+
+************************************************
+Fecha: 09/22/2002 22:32:44
+Nombre Query: qVacia1
+Sentencia: update RptFpagoRes set Cheque=5300 where fecha="07/08/2002")
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: )
+Line Number: 1
+
+Acción Realizada: FPagoRes:Efectivo
+************************************************
+
+************************************************
+Fecha: 09/22/2002 22:32:44
+Nombre Query: qVacia1
+Sentencia: update RptFpagoRes set Cheque=12100 where fecha="07/09/2002")
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: )
+Line Number: 1
+
+Acción Realizada: FPagoRes:Efectivo
+************************************************
+
+************************************************
+Fecha: 09/22/2002 22:32:44
+Nombre Query: qVacia1
+Sentencia: update RptFpagoRes set Cheque=8290 where fecha="07/10/2002")
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: )
+Line Number: 1
+
+Acción Realizada: FPagoRes:Efectivo
+************************************************
+
+************************************************
+Fecha: 09/22/2002 22:32:44
+Nombre Query: qVacia1
+Sentencia: update RptFpagoRes set Cheque=5700 where fecha="07/11/2002")
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: )
+Line Number: 1
+
+Acción Realizada: FPagoRes:Efectivo
+************************************************
+
+************************************************
+Fecha: 09/22/2002 22:32:45
+Nombre Query: qVacia1
+Sentencia: update RptFpagoRes set Cheque=30300 where fecha="07/12/2002")
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: )
+Line Number: 1
+
+Acción Realizada: FPagoRes:Efectivo
+************************************************
+
+************************************************
+Fecha: 09/22/2002 22:32:45
+Nombre Query: qVacia1
+Sentencia: update RptFpagoRes set Cheque=9900 where fecha="07/15/2002")
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: )
+Line Number: 1
+
+Acción Realizada: FPagoRes:Efectivo
+************************************************
+
+************************************************
+Fecha: 09/22/2002 22:32:45
+Nombre Query: qVacia1
+Sentencia: update RptFpagoRes set Cheque=18800 where fecha="07/16/2002")
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: )
+Line Number: 1
+
+Acción Realizada: FPagoRes:Efectivo
+************************************************
+
+************************************************
+Fecha: 09/22/2002 22:32:45
+Nombre Query: qVacia1
+Sentencia: update RptFpagoRes set Cheque=22700 where fecha="07/17/2002")
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: )
+Line Number: 1
+
+Acción Realizada: FPagoRes:Efectivo
+************************************************
+
+************************************************
+Fecha: 09/22/2002 22:32:45
+Nombre Query: qVacia1
+Sentencia: update RptFpagoRes set Cheque=4800 where fecha="07/18/2002")
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: )
+Line Number: 1
+
+Acción Realizada: FPagoRes:Efectivo
+************************************************
+
+************************************************
+Fecha: 09/22/2002 22:32:45
+Nombre Query: qVacia1
+Sentencia: update RptFpagoRes set Cheque=54350 where fecha="07/22/2002")
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: )
+Line Number: 1
+
+Acción Realizada: FPagoRes:Efectivo
+************************************************
+
+************************************************
+Fecha: 09/22/2002 22:32:45
+Nombre Query: qVacia1
+Sentencia: update RptFpagoRes set Cheque=7950 where fecha="07/23/2002")
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: )
+Line Number: 1
+
+Acción Realizada: FPagoRes:Efectivo
+************************************************
+
+************************************************
+Fecha: 09/22/2002 22:32:45
+Nombre Query: qVacia1
+Sentencia: update RptFpagoRes set Cheque=26300 where fecha="07/24/2002")
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: )
+Line Number: 1
+
+Acción Realizada: FPagoRes:Efectivo
+************************************************
+
+************************************************
+Fecha: 09/22/2002 22:32:45
+Nombre Query: qVacia1
+Sentencia: update RptFpagoRes set Cheque=43200 where fecha="07/25/2002")
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: )
+Line Number: 1
+
+Acción Realizada: FPagoRes:Efectivo
+************************************************
+
+************************************************
+Fecha: 09/22/2002 22:32:45
+Nombre Query: qVacia1
+Sentencia: update RptFpagoRes set Cheque=5400 where fecha="07/26/2002")
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: )
+Line Number: 1
+
+Acción Realizada: FPagoRes:Efectivo
+************************************************
+
+************************************************
+Fecha: 09/22/2002 22:32:45
+Nombre Query: qVacia1
+Sentencia: update RptFpagoRes set Cheque=2450 where fecha="07/29/2002")
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: )
+Line Number: 1
+
+Acción Realizada: FPagoRes:Efectivo
+************************************************
+
+************************************************
+Fecha: 09/22/2002 22:32:46
+Nombre Query: qVacia1
+Sentencia: update RptFpagoRes set Cheque=18150 where fecha="07/30/2002")
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: )
+Line Number: 1
+
+Acción Realizada: FPagoRes:Efectivo
+************************************************
+
+************************************************
+Fecha: 09/22/2002 22:32:46
+Nombre Query: qVacia1
+Sentencia: update RptFpagoRes set Cheque=16250 where fecha="07/31/2002")
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: )
+Line Number: 1
+
+Acción Realizada: FPagoRes:Efectivo
+************************************************
+
+************************************************
+Fecha: 09/22/2002 22:32:46
+Nombre Query: qVacia1
+Sentencia: update RptFpagoRes set Cheque=17800 where fecha="08/01/2002")
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: )
+Line Number: 1
+
+Acción Realizada: FPagoRes:Efectivo
+************************************************
+
+************************************************
+Fecha: 09/22/2002 22:32:46
+Nombre Query: qVacia1
+Sentencia: update RptFpagoRes set Cheque=16650 where fecha="08/02/2002")
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: )
+Line Number: 1
+
+Acción Realizada: FPagoRes:Efectivo
+************************************************
+
+************************************************
+Fecha: 09/22/2002 22:32:46
+Nombre Query: qVacia1
+Sentencia: update RptFpagoRes set Cheque=11800 where fecha="08/05/2002")
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: )
+Line Number: 1
+
+Acción Realizada: FPagoRes:Efectivo
+************************************************
+
+************************************************
+Fecha: 09/30/2002 23:13:40
+Nombre Query: qVacia
+Sentencia: Select fecha,id_turno,sum(monto) as monto from Fpago_MesaHist fp, mesaHist m fp.id_mesa=m.id_mesa where fecha>="09/02/2002" and fecha<="09/30/2002" and id_tipoPago=1000 group  by fecha,id_turno
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: fp.id_mesa=m.id_mesa
+Line Number: 1
+
+Acción Realizada: FPagoRes:Efectivo
+************************************************
+
+************************************************
+Fecha: 09/30/2002 23:15:05
+Nombre Query: qVacia
+Sentencia: Select fecha,id_turno,sum(monto) as monto from Fpago_MesaHist fp, mesaHist m where  fp.id_mesa=m.id_mesa where fecha>="09/02/2002" and fecha<="09/30/2002" and id_tipoPago=1000 group  by fecha,id_turno
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: where
+Line Number: 1
+
+Acción Realizada: FPagoRes:Efectivo
+************************************************
+
+************************************************
+Fecha: 09/30/2002 23:18:36
+Nombre Query: qVacia
+Sentencia: Select fecha,id_turno,sum(monto) as monto from Fpago_MesaHist fp, mesaHist m fp.id_mesa=m.id_mesa where fecha>="09/03/2002" and fecha<="09/30/2002" and id_tipoPago=1000 group  by fecha,id_turno
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: fp.id_mesa=m.id_mesa
+Line Number: 1
+
+Acción Realizada: FPagoRes:Efectivo
+************************************************
+
+************************************************
+Fecha: 10/02/2002 01:59:21
+Nombre Query: qVacia
+Sentencia: Select fecha,id_turno,sum(monto) as monto from Fpago_MesaHist fp, mesaHist m where fp.id_mesa=m.id_mesa and fecha>="09/17/2002" and fecha<="10/02/2002" and id_tipoPago=1000 group  by fecha,id_turno
+
+Mensaje Error: 
+Invalid field name.
+id_turno
+
+Acción Realizada: FPagoRes:Efectivo
+************************************************
+
+************************************************
+Fecha: 10/02/2002 02:00:21
+Nombre Query: qVacia1
+Sentencia: insert into RptFpagoRes (fecha,id_turno,Efectivo) values ("09/09/2002",,720885)
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: ,720885)
+Line Number: 1
+
+Acción Realizada: FPagoRes:Efectivo
+************************************************
+
+************************************************
+Fecha: 10/02/2002 02:00:24
+Nombre Query: qVacia1
+Sentencia: insert into RptFpagoRes (fecha,id_turno,Efectivo) values ("09/11/2002",,1309745)
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: ,1309745)
+Line Number: 1
+
+Acción Realizada: FPagoRes:Efectivo
+************************************************
+
+************************************************
+Fecha: 10/02/2002 02:00:30
+Nombre Query: qVacia1
+Sentencia: insert into RptFpagoRes (fecha,id_turno,Efectivo) values ("09/12/2002",,708029)
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: ,708029)
+Line Number: 1
+
+Acción Realizada: FPagoRes:Efectivo
+************************************************
+
+************************************************
+Fecha: 10/02/2002 02:00:32
+Nombre Query: qVacia1
+Sentencia: insert into RptFpagoRes (fecha,id_turno,Efectivo) values ("09/13/2002",,727040)
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: ,727040)
+Line Number: 1
+
+Acción Realizada: FPagoRes:Efectivo
+************************************************
+
+************************************************
+Fecha: 10/02/2002 02:00:34
+Nombre Query: qVacia1
+Sentencia: insert into RptFpagoRes (fecha,id_turno,Efectivo) values ("09/16/2002",,702930)
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: ,702930)
+Line Number: 1
+
+Acción Realizada: FPagoRes:Efectivo
+************************************************
+
+************************************************
+Fecha: 10/02/2002 02:00:37
+Nombre Query: qVacia1
+Sentencia: insert into RptFpagoRes (fecha,id_turno,Efectivo) values ("09/17/2002",,286890)
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: ,286890)
+Line Number: 1
+
+Acción Realizada: FPagoRes:Efectivo
+************************************************
+
+************************************************
+Fecha: 10/02/2002 02:00:40
+Nombre Query: qVacia1
+Sentencia: insert into RptFpagoRes (fecha,id_turno,Efectivo) values ("09/20/2002",,196700)
+
+Mensaje Error: 
+Invalid use of keyword.
+Token: ,196700)
+Line Number: 1
+
+Acción Realizada: FPagoRes:Efectivo
+************************************************
+
+************************************************
+Fecha: 10/02/2002 02:04:18
+Nombre Query: qVacia1
+Sentencia: insert into RptFpagoRes (fecha,id_turno,Efectivo) values ("09/09/2002",1,719086)
+
+Mensaje Error: 
+Invalid field name.
+id_turno
+
+Acción Realizada: FPagoRes:Efectivo
+************************************************
+
+************************************************
+Fecha: 10/02/2002 02:06:07
+Nombre Query: qVacia1
+Sentencia: insert into RptFpagoRes (fecha,id_turno,Efectivo) values ("09/02/2002",1,747609)
+
+Mensaje Error: 
+Invalid field name.
+id_turno
+
+Acción Realizada: FPagoRes:Efectivo
+************************************************
+

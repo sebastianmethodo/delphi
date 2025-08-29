@@ -1,0 +1,29 @@
+2022-03-15 - 10:10:04
+Proceso: ObtieneFolio
+API: /Comision/correlativoCiereCaja/?id_comision=E0047272-7D5D-4FA1-8D39-97263202DCB1
+EIdUnknownProtocol
+Unknown Protocol
+
+--------------------------------------------------------------------------------------
+2022-03-15 - 11:04:33
+Proceso: ObtieneFolio
+API: /Comision/correlativoCiereCaja/?id_comision=E0047272-7D5D-4FA1-8D39-97263202DCB1
+EIdUnknownProtocol
+Unknown Protocol
+
+--------------------------------------------------------------------------------------
+2022-03-15 - 11:26:50
+Proceso: ObtieneFolio
+API: http://172.16.2.46/funcionarios/Comision/correlativoCiereCaja/?id_comision=E0047272-7D5D-4FA1-8D39-97263202DCB1
+{"success":1,"correlativo":28}
+--------------------------------------------------------------------------------------
+2022-03-15 - 14:47:58
+Proceso: ObtieneFolio
+API: http://172.16.2.46/funcionarios/Comision/correlativoCiereCaja/?id_comision=E0047272-7D5D-4FA1-8D39-97263202DCB1
+{"success":1,"correlativo":29}
+--------------------------------------------------------------------------------------
+2022-03-15 - 16:34:50
+Proceso: ObtieneFolio
+API: http://172.16.2.46/funcionarios/Comision/correlativoCiereCaja/?id_comision=E0047272-7D5D-4FA1-8D39-97263202DCB1
+{"success":1,"correlativo":30}
+--------------------------------------------------------------------------------------

@@ -1,0 +1,259 @@
+unit UFormCambioguia;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs, shared,
+  Db, DBTables, StdCtrls, Data.Win.ADODB;
+
+type
+  TFormCambioguia = class(TForm)
+    GroupBox1: TGroupBox;
+    Articulo: TLabel;
+    Prov: TLabel;
+    Label1: TLabel;
+    Label2: TLabel;
+    Label3: TLabel;
+    Label4: TLabel;
+    Label5: TLabel;
+    Pinicial: TEdit;
+    CInicial: TEdit;
+    Unidad: TEdit;
+    Pfinal: TEdit;
+    Cfinal: TEdit;
+    BAceptar: TButton;
+    BCancelar: TButton;
+    Button1: TButton;
+    qSS_Qbusca: TADOQuery;
+    qSS_Qlee: TADOQuery;
+    QbuscaID_modifica: TIntegerField;
+    QbuscaID_guia: TIntegerField;
+    QbuscaID_Proveedor: TIntegerField;
+    QbuscaId_articulo: TIntegerField;
+    QbuscaNombre: TStringField;
+    QbuscaPinicial: TStringField;
+    QbuscaPfinal: TStringField;
+    QbuscaCinicial: TStringField;
+    QbuscaCfinal: TStringField;
+    QbuscaUcompra: TStringField;
+    QbuscaMarca: TIntegerField;
+    QbuscaFecha: TStringField;
+    QleeNombre: TStringField;
+    procedure BCancelarClick(Sender: TObject);
+    procedure FormActivate(Sender: TObject);
+    procedure BAceptarClick(Sender: TObject);
+    procedure Button1Click(Sender: TObject);
+    procedure PfinalExit(Sender: TObject);
+    procedure CfinalExit(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FormCambioguia: TFormCambioguia;
+
+implementation
+
+uses UFormEdGuia, DmBD;
+
+{$R *.DFM}
+
+procedure TFormCambioguia.BCancelarClick(Sender: TObject);
+begin
+     Modalresult:=1;
+     ModuloBD.qSS_QInserta.close;
+     qSS_Qlee.close;
+     qSS_Qbusca.close;
+end;
+
+procedure TFormCambioguia.FormActivate(Sender: TObject);
+begin
+     qSS_Qlee.SQL.Clear;
+     qSS_qlee.sql.Add('Select * from proveedor where id_proveedor='
+     + FormEdGuia.QguiaId_proveedor.AsString );
+     qSS_qlee.open;
+     articulo.Caption:= FormEdGuia.Qguianombre.AsString;
+     prov.Caption:= 'Proveedor ' + qleeNombre.AsString;
+     qSS_qbusca.close;
+     qSS_qbusca.parameters[0].Value:=FormEdGuia.QguiaId_articulo.AsInteger;
+     qSS_qbusca.parameters[1].Value:=FormEdGuia.qguiaid_guia.AsInteger;
+     qSS_qbusca.parameters[2].Value:=FormEdGuia.QguiaId_proveedor.AsInteger;
+     qSS_qbusca.open;
+     if qSS_qbusca.RecordCount > 0 then
+     begin
+          qSS_qbusca.Last;
+          pinicial.Text:=qbuscapfinal.AsString;
+          Pfinal.Text:=qbuscapfinal.AsString;
+          cinicial.Text:=qbuscacfinal.AsString;
+          cfinal.Text:=qbuscacfinal.AsString;
+          pinicial.Enabled:=false;
+          cinicial.Enabled:=false;
+     end
+     else
+     begin
+          Pinicial.Text:= FormEdGuia.QguiaPrecio.AsString;
+          pinicial.Enabled:=false;
+          cinicial.Text:=FormEdGuia.QguiaCantidad.AsString;
+          cinicial.Enabled:=false;
+          Pfinal.Text:=FormEdGuia.QguiaPrecio.AsString;
+          cfinal.Text:=FormEdGuia.QguiaCantidad.AsString;
+     end;
+
+     unidad.Text:=FormEdGuia.QguiaUnidad.AsString;
+     unidad.Enabled:=false;
+
+end;
+
+procedure TFormCambioguia.BAceptarClick(Sender: TObject);
+var
+coma,EUnidad,id_bodega,s,invxcompra:string;
+i,code:integer;
+Can,Prec:Real;
+begin
+       Coma:=char(39);
+       if cfinal.Text = '0' then
+       begin
+            cfinal.Text:= cinicial.Text;
+       end;
+       if cfinal.Text='' then
+       begin
+          cfinal.Text:=cinicial.Text;
+       end;
+
+       if (StrToFloat(Cfinal.Text) = StrToFloat(CInicial.Text))
+       and (StrTofloat(Pfinal.Text)=StrToFloat(Pinicial.Text)) then
+       begin
+            ModalResult:=1;
+            exit;
+       end;
+        Val(Cfinal.Text,Can,Code);
+       if (Code <> 0) or (Can<0) then
+        begin
+          ShowMessage('Ingrese Sólo Números en Cantidad, mayores que cero');
+          Cfinal.Text:=CInicial.Text;
+          Cfinal.SetFocus;
+        end
+       else
+        begin
+           Val(Pfinal.Text,Prec,Code);
+           if (Code <> 0) or (Prec<0) then
+            begin
+              ShowMessage('Ingrese Sólo Números en Precio, mayores que cero');
+              Pfinal.Text:=PInicial.Text;
+              Pfinal.SetFocus;
+            end
+           else
+             begin
+                 Coma:=char(39);
+                 ModuloBD.qSS_qinserta.sql.Clear;
+                 ModuloBD.qSS_Qinserta.sql.Add('Insert into Modguia(id_Guia,Id_proveedor,'
+                 + 'id_articulo,nombre,Pinicial,pfinal,cinicial,cfinal,ucompra,fecha) values('
+                 +  FormEdGuia.Qguiaid_guia.Text  + ','
+                 + FormEdGuia.QguiaId_proveedor.AsString           + ','
+                 + FormEdGuia.QguiaId_articulo.AsString          + ','
+                 + coma + FormEdGuia.Qguianombre.AsString + coma + ','
+                 + coma + Pinicial.Text                   + coma + ','
+                 + coma + Pfinal.Text                     + coma + ','
+                 + coma + Cinicial.Text                   + coma + ','
+                 + coma + Cfinal.Text                     + coma + ','
+                 + coma + unidad.Text                     + coma + ','
+                 + coma + datetostr(date)                 + coma + ')');
+                 ModuloBD.qSS_qinserta.ExecSQL;
+                 ModuloBD.qSS_qinserta.sql.Clear;
+                 ModuloBD.qSS_Qinserta.sql.Add('update guia set estado = '+ coma + 'M' + coma
+                 + ' where id_guia = ' + FormEdGuia.Qguiaid_guia.AsString);
+                 ModuloBD.qSS_qinserta.ExecSQL;
+
+                 s:='Select id_bodega from articulo where id_articulo ='+ formedguia.QguiaId_articulo.AsString;
+                 PQueryADO(modulobd.qSS,s,'o','Actualizando StockBodega (Modulo Cambio Guia):');
+                 id_bodega:=modulobd.qSS.fieldbyname('id_bodega').asstring;
+
+                 s:='Select invxcompra from conversion_unid where id_articulo ='+ formedguia.QguiaId_articulo.AsString;
+                 PQueryADO(modulobd.qSS,s,'o','Actualizando StockBodega (Modulo Cambio Guia):');
+                 invxcompra:=modulobd.qSS.fieldbyname('invxcompra').asstring;
+
+                 ModuloBD.qSS_qinserta.sql.Clear;
+                 ModuloBD.qSS_qinserta.sql.Add('Update stock_bodega set cantidad = cantidad + (('
+                 + CFinal.Text  + ' - ' + cInicial.Text + ') * '+invxcompra+')'
+                 + ' where id_articulo =' + formedguia.QguiaId_articulo.AsString
+                 + ' and id_bodega='+id_bodega);
+                 ModuloBD.qSS_qinserta.ExecSQL;
+
+
+                 formedguia.qSS_Qguia.close;
+                 formedguia.qSS_Qguia.Open;
+                 FormEdGuia.qSS_Qmod.close;
+                 FormEdGuia.qSS_Qmod.open;
+                 Pfinal.Clear;
+                 Cfinal.Clear;
+                 modalresult:=1;
+                 ModuloBD.qSS_QInserta.close;
+                 qSS_Qlee.close;
+                 qSS_Qbusca.close;
+             end;
+        end;
+end;
+
+procedure TFormCambioguia.Button1Click(Sender: TObject);
+begin
+Application.HelpJump('guia_despacho');
+end;
+
+procedure TFormCambioguia.PfinalExit(Sender: TObject);
+var
+Code:Integer;
+i:real;
+begin
+   if (Pfinal.Text<>'') then
+    begin
+       Val(Pfinal.Text,i,Code);
+       if (Code = 0) and (Pfinal.Text<>'') then
+        begin
+           if (i < 0) then
+             begin
+               ShowMessage('Ingrese Números Mayores que Cero');
+               Pfinal.Text:='';
+               Pfinal.SetFocus;
+             end;
+        end
+       else
+        if (Code <> 0) and (Pfinal.Text<>'') then
+         begin
+           ShowMessage('Ingrese Sólo Números, y Sin coma');
+           Pfinal.Clear;
+           Pfinal.SetFocus;
+         end;
+    end;
+end;
+
+procedure TFormCambioguia.CfinalExit(Sender: TObject);
+var
+Code:Integer;
+i:real;
+begin
+   if (Cfinal.Text<>'') then
+    begin
+       Val(Cfinal.Text,i,Code);
+       if (Code = 0) and (Cfinal.Text<>'') then
+        begin
+           if (i < 0) then
+             begin
+               ShowMessage('Ingrese Números Mayores que Cero');
+               Cfinal.Text:='';
+               Cfinal.SetFocus;
+             end;
+        end
+       else
+        if (Code <> 0) and (Cfinal.Text<>'') then
+         begin
+           ShowMessage('Ingrese Sólo Números, y Sin coma');
+           Cfinal.Clear;
+           Cfinal.SetFocus;
+         end;
+    end;
+end;
+
+
+end.

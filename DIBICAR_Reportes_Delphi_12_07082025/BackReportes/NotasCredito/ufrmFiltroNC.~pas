@@ -1,0 +1,164 @@
+unit ufrmFiltroNC;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  StdCtrls, ComCtrls, Db, DBTables, DBCtrls;
+
+type
+  TFrmFiltroNotaCredito = class(TForm)
+    GroupBox1: TGroupBox;
+    Label1: TLabel;
+    Label2: TLabel;
+    cbx_Desde: TDateTimePicker;
+    cbx_Hasta: TDateTimePicker;
+    chk_Fecha: TCheckBox;
+    btn_Aceptar: TButton;
+    btn_Salir: TButton;
+    aaa: TGroupBox;
+    chk_Proveedor: TCheckBox;
+    cbx_proveedor: TDBLookupComboBox;
+    QProveedor: TQuery;
+    DataSource1: TDataSource;
+    GroupBox2: TGroupBox;
+    chk_articulo: TCheckBox;
+    cbx_Articulo: TDBLookupComboBox;
+    DataSource2: TDataSource;
+    QArticulo: TQuery;
+    procedure btn_SalirClick(Sender: TObject);
+    procedure btn_AceptarClick(Sender: TObject);
+    procedure chk_ProveedorClick(Sender: TObject);
+    procedure FormShow(Sender: TObject);
+    procedure chk_FechaClick(Sender: TObject);
+    procedure FormCreate(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmFiltroNotaCredito: TFrmFiltroNotaCredito;
+
+implementation
+
+uses ufrmRptNc,shared;
+
+
+{$R *.DFM}
+
+procedure TFrmFiltroNotaCredito.btn_SalirClick(Sender: TObject);
+begin
+  close;
+end;
+
+procedure TFrmFiltroNotaCredito.btn_AceptarClick(Sender: TObject);
+var query : string;
+begin
+  application.CreateForm(TFrmRptNotaCredito,FrmRptNotaCredito);
+
+  query:=' select n.id_notacredito, n.id_proveedor, p.nombre as NombreProv, n.nc_ndocto, n.nc_fecha, '
+         +' d.id_articulo,d.dnc_preciounit, (d.dnc_cantidad * cu.invxcompra) as cantidad, a.nombre, u.abrev '
+         +' from nota_credito n, detalle_nc d, articulo a, proveedor p, conversion_unid cu, unidad u '
+         +' where n.id_notacredito=d.id_notacredito and '
+         +' a.id_articulo=d.id_articulo and d.id_articulo=cu.id_articulo and '
+         +' cu.id_unid_inventario=u.id_unidad and '
+         +' n.id_proveedor=p.id_proveedor and '
+         +' (n.nc_clase=5 or n.nc_clase=6)';
+
+  If (motorBD=BDPARADOX) then
+    ShortDateFormat:='mm/dd/yyyy'
+  else
+    ShortDateFormat:='yyyy-mm-dd';
+
+  FrmRptNotaCredito.Filtro1.Caption:='';
+  FrmRptNotaCredito.Filtro2.Caption:='';
+
+  If chk_fecha.Checked then begin
+    query:=query + ' AND n.nc_fecha between "'+DateToStr(cbx_desde.date)+'" AND "'+DateToStr(cbx_hasta.date)+'"';
+    FrmRptNotaCredito.Filtro1.Caption:='Fecha desde el '+DateToStr(cbx_desde.date)+'  hasta el '+DateToStr(cbx_hasta.date);
+  end;
+
+  If chk_proveedor.Checked then begin
+    query:=query + ' AND n.id_proveedor = '+ IntToStr(cbx_proveedor.KeyValue);
+    FrmRptNotaCredito.Filtro2.Caption:='Proveedor: '+cbx_proveedor.Text;
+  end;
+
+  {If chk_Articulo.Checked then
+    query:=query + ' AND d.id_articulo = '+ IntToStr(cbx_Articulo.KeyValue);}
+
+  //historicos
+
+  query:=query + ' union all select n.id_notacredito, n.id_proveedor, p.nombre as NombreProv, n.nc_ndocto, '
+               + ' n.nc_fecha, d.id_articulo,d.dnc_preciounit, (d.dnc_cantidad * cu.invxcompra) as cantidad, a.nombre, u.abrev '
+               +' from nota_credito_hist n, detalle_nc_hist d, articulo a, proveedor p, conversion_unid cu, unidad u '
+               +' where n.id_notacredito=d.id_notacredito and '
+               +' a.id_articulo=d.id_articulo and d.id_articulo=cu.id_articulo and '
+               +' cu.id_unid_inventario=u.id_unidad and '
+               +' n.id_proveedor=p.id_proveedor and '
+               +' (n.nc_clase=5 or n.nc_clase=6)';
+
+  If (motorBD=BDPARADOX) then
+    ShortDateFormat:='mm/dd/yyyy'
+  else
+    ShortDateFormat:='yyyy-mm-dd';
+
+  FrmRptNotaCredito.Filtro1.Caption:='';
+  FrmRptNotaCredito.Filtro2.Caption:='';
+
+  If chk_fecha.Checked then begin
+    query:=query + ' AND n.nc_fecha between "'+DateToStr(cbx_desde.date)+'" AND "'+DateToStr(cbx_hasta.date)+'"';
+    FrmRptNotaCredito.Filtro1.Caption:='Fecha desde el '+DateToStr(cbx_desde.date)+'  hasta el '+DateToStr(cbx_hasta.date);
+  end;
+
+  If chk_proveedor.Checked then begin
+    query:=query + ' AND n.id_proveedor = '+ IntToStr(cbx_proveedor.KeyValue);
+    FrmRptNotaCredito.Filtro2.Caption:='Proveedor: '+cbx_proveedor.Text;
+  end;
+
+  FrmRptNotaCredito.Q1.SQL.clear;
+  FrmRptNotaCredito.Q1.SQL.add(query);
+  FrmRptNotaCredito.Q1.open;
+//  FrmRptNotaCredito.showmodal;
+  FrmRptNotaCredito.RPT1.preview;
+
+  FrmRptNotaCredito.destroy;
+end;
+
+procedure TFrmFiltroNotaCredito.chk_ProveedorClick(Sender: TObject);
+begin
+  If chk_Proveedor.Checked then begin
+    cbx_proveedor.Enabled:=true;
+  end else
+    cbx_proveedor.Enabled:=false;
+
+
+end;
+
+procedure TFrmFiltroNotaCredito.FormShow(Sender: TObject);
+begin
+  cbx_proveedor.Enabled:=false;
+  cbx_desde.Enabled:=false;
+  cbx_hasta.Enabled:=false;
+
+end;
+
+procedure TFrmFiltroNotaCredito.chk_FechaClick(Sender: TObject);
+begin
+  If chk_fecha.Checked then begin
+    cbx_desde.Enabled:=true;
+    cbx_hasta.Enabled:=true;
+  end else begin
+    cbx_desde.Enabled:=false;
+    cbx_hasta.Enabled:=false;
+  end;
+end;
+
+procedure TFrmFiltroNotaCredito.FormCreate(Sender: TObject);
+begin
+  cbx_desde.DateTime:=date;
+  cbx_hasta.datetime:=date;
+end;
+
+end.

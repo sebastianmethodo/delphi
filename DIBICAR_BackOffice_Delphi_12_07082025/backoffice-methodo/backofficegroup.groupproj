@@ -1,0 +1,36 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{74004158-320B-41D8-A549-D33E968067BC}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="BackOffice.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="BackOffice">
+        <MSBuild Projects="BackOffice.dproj"/>
+    </Target>
+    <Target Name="BackOffice:Clean">
+        <MSBuild Projects="BackOffice.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="BackOffice:Make">
+        <MSBuild Projects="BackOffice.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="BackOffice"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="BackOffice:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="BackOffice:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

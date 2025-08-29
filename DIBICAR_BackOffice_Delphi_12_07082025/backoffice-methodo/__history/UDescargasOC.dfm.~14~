@@ -1,0 +1,142 @@
+object FrmDescargasOC: TFrmDescargasOC
+  Left = 0
+  Top = 0
+  BorderIcons = [biSystemMenu, biMinimize]
+  BorderStyle = bsSingle
+  Caption = 'Descargas OC'
+  ClientHeight = 514
+  ClientWidth = 837
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  OldCreateOrder = False
+  Position = poDesktopCenter
+  OnClose = FormClose
+  PixelsPerInch = 96
+  TextHeight = 13
+  object Panel1: TPanel
+    Left = 0
+    Top = 0
+    Width = 837
+    Height = 65
+    Align = alTop
+    TabOrder = 0
+    object btnlistararchivo: TButton
+      Left = 7
+      Top = 6
+      Width = 131
+      Height = 49
+      Caption = 'Listar Archivos '
+      TabOrder = 0
+      OnClick = btnlistararchivoClick
+    end
+    object btnverarchivo: TButton
+      Left = 144
+      Top = 6
+      Width = 131
+      Height = 49
+      Caption = 'Ver Archivo '
+      TabOrder = 1
+      OnClick = btnverarchivoClick
+    end
+  end
+  object DBGrid1: TDBGrid
+    Left = 0
+    Top = 65
+    Width = 837
+    Height = 449
+    Align = alClient
+    DataSource = DataSource1
+    TabOrder = 1
+    TitleFont.Charset = DEFAULT_CHARSET
+    TitleFont.Color = clWindowText
+    TitleFont.Height = -11
+    TitleFont.Name = 'Tahoma'
+    TitleFont.Style = []
+    OnDblClick = DBGrid1DblClick
+    Columns = <
+      item
+        Expanded = False
+        FieldName = 'fecha'
+        ReadOnly = True
+        Title.Caption = 'FECHA'
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'hora'
+        ReadOnly = True
+        Title.Caption = 'HORA'
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'archivo'
+        ReadOnly = True
+        Title.Caption = 'ARCHIVO'
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'uri'
+        ReadOnly = True
+        Title.Caption = 'URI'
+        Visible = False
+      end>
+  end
+  object RESTClient: TRESTClient
+    Accept = 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'
+    BaseURL = 'http://127.0.0.1:8080'
+    Params = <>
+    HandleRedirects = True
+    Left = 633
+    Top = 16
+  end
+  object RESTRequest: TRESTRequest
+    Client = RESTClient
+    Params = <>
+    Resource = 'employees'
+    Response = RESTResponse
+    SynchronizedEvents = False
+    Left = 689
+    Top = 16
+  end
+  object RESTResponse: TRESTResponse
+    Left = 753
+    Top = 16
+  end
+  object MemFiles: TFDMemTable
+    FetchOptions.AssignedValues = [evMode]
+    FetchOptions.Mode = fmAll
+    ResourceOptions.AssignedValues = [rvSilentMode]
+    ResourceOptions.SilentMode = True
+    UpdateOptions.AssignedValues = [uvCheckRequired]
+    UpdateOptions.CheckRequired = False
+    AutoCommitUpdates = False
+    Left = 328
+    Top = 112
+    object MemFilesfecha: TDateField
+      FieldName = 'fecha'
+    end
+    object MemFileshora: TStringField
+      FieldName = 'hora'
+      Size = 8
+    end
+    object MemFilesarchivo: TStringField
+      FieldName = 'archivo'
+      Size = 200
+    end
+    object MemFilesuri: TStringField
+      FieldName = 'uri'
+      Size = 200
+    end
+  end
+  object DataSource1: TDataSource
+    DataSet = MemFiles
+    Left = 384
+    Top = 120
+  end
+end

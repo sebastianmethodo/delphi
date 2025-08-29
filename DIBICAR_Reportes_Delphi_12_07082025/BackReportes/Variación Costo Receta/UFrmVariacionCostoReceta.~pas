@@ -1,0 +1,142 @@
+unit UFrmVariacionCostoReceta;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
+  Dialogs, DB, DBTables, ComCtrls, StdCtrls, DBCtrls, ExtCtrls,ufrmutilitarios;
+
+type
+  TFrmFiltroVarCostoReceta = class(TForm)
+    Button1: TButton;
+    Panel2: TPanel;
+    Label4: TLabel;
+    receta: TDBLookupComboBox;
+    ChkReceta: TCheckBox;
+    Button2: TButton;
+    Panel4: TPanel;
+    Label6: TLabel;
+    ChkTodos: TCheckBox;
+    GroupBox1: TGroupBox;
+    OrdenIdReceta: TRadioButton;
+    OrdenNombre: TRadioButton;
+    Hola: TButton;
+    ProgressBar1: TProgressBar;
+    DataSource1: TDataSource;
+    TblReceta: TTable;
+    StatusBar1: TStatusBar;
+    TblRecetaID_RECETA: TIntegerField;
+    TblRecetaNOMBRE: TStringField;
+    TblRecetaVARIACION_COSTO: TFloatField;
+    TblRecetaCOSTO_INICIAL: TFloatField;
+    procedure Button2Click(Sender: TObject);
+    procedure ChkRecetaClick(Sender: TObject);
+    procedure ChkTodosClick(Sender: TObject);
+    procedure Button1Click(Sender: TObject);
+    procedure FormActivate(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmFiltroVarCostoReceta: TFrmFiltroVarCostoReceta;
+
+implementation
+
+uses UFrmRptVariacionCostoReceta;
+
+{$R *.dfm}
+
+procedure TFrmFiltroVarCostoReceta.Button2Click(Sender: TObject);
+begin
+   Close;
+end;
+
+procedure TFrmFiltroVarCostoReceta.ChkRecetaClick(Sender: TObject);
+begin
+   if ChkReceta.Checked then begin
+       ChkTodos.Checked:=False;
+       TblReceta.Active:=True;
+       Receta.Enabled:=True;
+   end
+   else begin
+       TblReceta.Active:=False;
+       Receta.Enabled:=False;
+   end;
+       
+
+end;
+
+procedure TFrmFiltroVarCostoReceta.ChkTodosClick(Sender: TObject);
+begin
+  if ChkTodos.Checked then begin
+       ChkReceta.Checked:=False;
+       TblReceta.Active:=False;
+       Receta.Enabled:=False;
+  end;
+end;
+
+procedure TFrmFiltroVarCostoReceta.Button1Click(Sender: TObject);
+var
+   s, orden, FiltroReceta : string;
+begin
+
+   FiltroReceta:='';
+   Orden:='';
+   if Not(ChkReceta.Checked) and Not(ChkTodos.Checked) then begin
+       ShowMessage('Debe seleccionar algún criterio de busqueda');
+       Exit;
+   end;
+
+   if ChkReceta.Checked then begin
+      ActualizarCostoReceta(IntToStr(receta.KeyValue));
+      FiltroReceta:=' and r.id_receta = '+IntToStr(receta.KeyValue);
+   end
+   else begin
+       StatusBar1.Visible:=True;
+       StatusBar1.SimpleText:='ACTUALIZANDO LOS COSTOS DE LA RECETA... ESPERE UN MOMENTO!!!';
+       TblReceta.Active:=True;
+       TblReceta.First;
+       While not(TblReceta.Eof) do begin
+          ActualizarCostoReceta(IntToStr(TblRecetaId_Receta.AsInteger));
+          TblReceta.Next;
+       end;
+   end;      
+
+   if OrdenIdReceta.Checked then
+      Orden:=' order by r.id_receta'
+   else
+      Orden:=' order by "NomReceta"';
+
+   s:='select r.id_receta, r.nombre as "NomReceta", r.costoporcion, r.variacion_costo, r.costo_inicial,'
+       +'i.id_articulo, i.costo, i.unidad, i.cantidad, v.costo_articulo, a.nombre as "NomArticulo" '
+       +' from receta r, receta_ingrediente i, variacion_receta v, articulo a '
+       +' where r.id_receta = i.id_receta and r.id_receta = v.id_receta '
+       +' and i.id_articulo = v.id_articulo and v.id_articulo = a.id_articulo '
+       +' and r.costoporcion > (r.costo_inicial * (r.variacion_costo + 1)) '
+       +' and i.costo <> v.costo_articulo '
+       +FiltroReceta
+       +Orden;
+
+   Application.CreateForm(TFrmRptVariacionCostoReceta,FrmRptVariacionCostoReceta);
+   FrmRptVariacionCostoReceta.Query1.Close;
+   FrmRptVariacionCostoReceta.Query1.SQL.Clear;
+   FrmRptVariacionCostoReceta.Query1.SQL.Add(s);
+   FrmRptVariacionCostoReceta.Query1.Open;
+
+   if FrmRptVariacionCostoReceta.Query1.Eof then
+      Showmessage('No existen datos para mostrar')
+   else
+      FrmRptVariacionCostoReceta.QuickRep1.Preview;
+
+
+end;
+
+procedure TFrmFiltroVarCostoReceta.FormActivate(Sender: TObject);
+begin
+     StatusBar1.Visible:=False;
+end;
+
+end.

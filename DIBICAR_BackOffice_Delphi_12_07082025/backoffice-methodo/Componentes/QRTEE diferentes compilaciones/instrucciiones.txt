@@ -1,0 +1,2 @@
+pruebe copiando estas diferentes versiones de qrtee.dcu en borland/delphi/lib
+

@@ -1,0 +1,8 @@
+select v.id_mesa,v.id_operador, v.id_producto, v.desc_prod, v.preciounit, o.nombre, v.fecha,sum(v.cantidad) as tot_prod, sum(v.cantidad*v.preciounit) as total
+from ventahist v, operador o
+where v.fecha>="2011-10-01" and v.fecha <="2011-10-10" and v.id_operador=o.id_operador
+group by v.fecha, v.id_operador
+order by v.fecha, v.desc_prod
+
+
+insert into privilegio values(186,"Venta Operador por Producto",9,"Venta Operador por Producto")

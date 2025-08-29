@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<BorlandProject>
+	<PersonalityInfo>
+		<Option>
+			<Option Name="Personality">Default.Personality</Option>
+			<Option Name="ProjectType"></Option>
+			<Option Name="Version">1.0</Option>
+			<Option Name="GUID">{BCBD461B-90D2-446A-886F-1D06A88F58CF}</Option>
+		</Option>
+	</PersonalityInfo>
+	<Default.Personality>  <Projects>
+      <Projects Name="common_run.bpl">common_run.bdsproj</Projects>
+      <Projects Name="collection_run.bpl">collection\collection_run.bdsproj</Projects>
+      <Projects Name="collection_dsgn.bpl">collection\collection_dsgn.bdsproj</Projects>
+      <Projects Name="gridview_run.bpl">gridview\gridview_run.bdsproj</Projects>
+      <Projects Name="gridview_dsgn.bpl">gridview\gridview_dsgn.bdsproj</Projects>
+      <Projects Name="gridother_run.bpl">gridview\gridother_run.bdsproj</Projects>
+      <Projects Name="dbgridview_run.bpl">dbgridview\dbgridview_run.bdsproj</Projects>
+      <Projects Name="dbgridview_dsgn.bpl">dbgridview\dbgridview_dsgn.bdsproj</Projects>
+      <Projects Name="properties_run.bpl">properties\properties_run.bdsproj</Projects>
+      <Projects Name="properties_dsgn.bpl">properties\properties_dsgn.bdsproj</Projects>
+      <Projects Name="Targets">common_run.bpl collection_run.bpl collection_dsgn.bpl gridview_run.bpl gridview_dsgn.bpl gridother_run.bpl dbgridview_run.bpl dbgridview_dsgn.bpl properties_run.bpl properties_dsgn.bpl</Projects>
+    </Projects>
+    <Dependencies/>
+  </Default.Personality>
+</BorlandProject>

@@ -1,0 +1,319 @@
+object FrmMenuComidaChina: TFrmMenuComidaChina
+  Left = 319
+  Top = 144
+  Caption = 'Administrador Menu'
+  ClientHeight = 415
+  ClientWidth = 475
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'MS Sans Serif'
+  Font.Style = []
+  Position = poMainFormCenter
+  TextHeight = 13
+  object Panel1: TPanel
+    Left = 1
+    Top = 5
+    Width = 456
+    Height = 63
+    BevelOuter = bvLowered
+    TabOrder = 0
+    object Editar: TBitBtn
+      Left = 63
+      Top = 15
+      Width = 33
+      Height = 33
+      Hint = 'Haga click para Consulta de Familia'
+      Glyph.Data = {
+        76010000424D7601000000000000760000002800000020000000100000000100
+        04000000000000010000120B0000120B00001000000000000000000000000000
+        800000800000008080008000000080008000808000007F7F7F00BFBFBF000000
+        FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00333333000000
+        000033333377777777773333330FFFFFFFF03FF3FF7FF33F3FF700300000FF0F
+        00F077F777773F737737E00BFBFB0FFFFFF07773333F7F3333F7E0BFBF000FFF
+        F0F077F3337773F3F737E0FBFBFBF0F00FF077F3333FF7F77F37E0BFBF00000B
+        0FF077F3337777737337E0FBFBFBFBF0FFF077F33FFFFFF73337E0BF0000000F
+        FFF077FF777777733FF7000BFB00B0FF00F07773FF77373377373330000B0FFF
+        FFF03337777373333FF7333330B0FFFF00003333373733FF777733330B0FF00F
+        0FF03333737F37737F373330B00FFFFF0F033337F77F33337F733309030FFFFF
+        00333377737FFFFF773333303300000003333337337777777333}
+      NumGlyphs = 2
+      ParentShowHint = False
+      ShowHint = True
+      TabOrder = 1
+      OnClick = EditarClick
+    end
+    object Nuevo: TBitBtn
+      Left = 21
+      Top = 15
+      Width = 33
+      Height = 33
+      Hint = 'Haga click para Ingresar Familia'
+      Glyph.Data = {
+        76010000424D7601000000000000760000002800000020000000100000000100
+        04000000000000010000120B0000120B00001000000000000000000000000000
+        800000800000008080008000000080008000808000007F7F7F00BFBFBF000000
+        FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00555555555555
+        5555555FFFFFFFFFF5555550000000000555557777777777F5555550FFFFFFFF
+        0555557F5FFFF557F5555550F0000FFF0555557F77775557F5555550FFFFFFFF
+        0555557F5FFFFFF7F5555550F000000F0555557F77777757F5555550FFFFFFFF
+        0555557F5FFFFFF7F5555550F000000F0555557F77777757F5555550FFFFFFFF
+        0555557F5FFF5557F5555550F000FFFF0555557F77755FF7F5555550FFFFF000
+        0555557F5FF5777755555550F00FF0F05555557F77557F7555555550FFFFF005
+        5555557FFFFF7755555555500000005555555577777775555555555555555555
+        5555555555555555555555555555555555555555555555555555}
+      NumGlyphs = 2
+      ParentShowHint = False
+      ShowHint = True
+      TabOrder = 0
+      OnClick = NuevoClick
+    end
+    object Borrar: TBitBtn
+      Left = 104
+      Top = 15
+      Width = 33
+      Height = 33
+      Hint = 'Haga click para Borrar Familia'
+      Glyph.Data = {
+        76010000424D7601000000000000760000002800000020000000100000000100
+        04000000000000010000120B0000120B00001000000000000000000000000000
+        800000800000008080008000000080008000808000007F7F7F00BFBFBF000000
+        FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00333000000000
+        3333333777777777F3333330F77777703333333733F3F3F73F33330FF0808077
+        0333337F37F7F7F37F33330FF0807077033333733737F73F73F330FF77808707
+        703337F37F37F37F37F330FF08807807703037F37F37F37F37F700FF08808707
+        700377F37337F37F377330FF778078077033373F73F7F3733733330FF0808077
+        0333337F37F7F7F37F33330FF08070770333337FF7F7F7FF7F33330000000000
+        03333377777777777F33330F888777770333337FFFFFFFFF7F33330000000000
+        033333777777777773333333307770333333333337FFF7F33333333330000033
+        3333333337777733333333333333333333333333333333333333}
+      NumGlyphs = 2
+      ParentShowHint = False
+      ShowHint = True
+      TabOrder = 2
+      Visible = False
+    end
+    object BtnSalir: TBitBtn
+      Left = 410
+      Top = 15
+      Width = 33
+      Height = 33
+      Hint = 'Haga click para Salir'
+      Glyph.Data = {
+        76010000424D7601000000000000760000002800000020000000100000000100
+        04000000000000010000120B0000120B00001000000000000000000000000000
+        800000800000008080008000000080008000808000007F7F7F00BFBFBF000000
+        FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00330000000000
+        03333377777777777F333301BBBBBBBB033333773F3333337F3333011BBBBBBB
+        0333337F73F333337F33330111BBBBBB0333337F373F33337F333301110BBBBB
+        0333337F337F33337F333301110BBBBB0333337F337F33337F333301110BBBBB
+        0333337F337F33337F333301110BBBBB0333337F337F33337F333301110BBBBB
+        0333337F337F33337F333301110BBBBB0333337F337FF3337F33330111B0BBBB
+        0333337F337733337F333301110BBBBB0333337F337F33337F333301110BBBBB
+        0333337F3F7F33337F333301E10BBBBB0333337F7F7F33337F333301EE0BBBBB
+        0333337F777FFFFF7F3333000000000003333377777777777333}
+      ModalResult = 2
+      NumGlyphs = 2
+      ParentShowHint = False
+      ShowHint = True
+      TabOrder = 3
+    end
+    object chk_inactivos: TCheckBox
+      Left = 224
+      Top = 32
+      Width = 137
+      Height = 17
+      Caption = 'Incluir Menus Inactivos'
+      TabOrder = 4
+      OnClick = chk_inactivosClick
+    end
+  end
+  object marca: TEdit
+    Left = 144
+    Top = 8
+    Width = 57
+    Height = 21
+    TabOrder = 1
+    Text = '0'
+    Visible = False
+  end
+  object GroupBox2: TGroupBox
+    Left = 208
+    Top = 338
+    Width = 249
+    Height = 55
+    Caption = 'Ordenar Por'
+    TabOrder = 2
+    object Label4: TLabel
+      Left = 258
+      Top = 23
+      Width = 3
+      Height = 16
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -13
+      Font.Name = 'MS Sans Serif'
+      Font.Style = []
+      ParentFont = False
+    end
+    object RBNombre: TRadioButton
+      Left = 13
+      Top = 22
+      Width = 60
+      Height = 17
+      Caption = 'Nombre'
+      Checked = True
+      TabOrder = 0
+      TabStop = True
+      OnClick = RBNombreClick
+    end
+    object RBCodigo: TRadioButton
+      Left = 117
+      Top = 22
+      Width = 60
+      Height = 17
+      Caption = 'Codigo'
+      TabOrder = 1
+      OnClick = RBCodigoClick
+    end
+  end
+  object GroupBox1: TGroupBox
+    Left = 2
+    Top = 338
+    Width = 204
+    Height = 55
+    Caption = 'Buscar por Nombre'
+    TabOrder = 3
+    object EBus: TEdit
+      Left = 6
+      Top = 19
+      Width = 187
+      Height = 21
+      TabOrder = 0
+      OnChange = EBusChange
+    end
+  end
+  object db_MenuChino: TDBGrid
+    Left = 0
+    Top = 73
+    Width = 457
+    Height = 264
+    Hint = 'Haga doble click para Consulta de Familia'
+    DataSource = DMenuChino
+    Options = [dgTitles, dgIndicator, dgColumnResize, dgTabs, dgRowSelect, dgAlwaysShowSelection, dgConfirmDelete, dgCancelOnExit]
+    ParentShowHint = False
+    ShowHint = True
+    TabOrder = 4
+    TitleFont.Charset = DEFAULT_CHARSET
+    TitleFont.Color = clWindowText
+    TitleFont.Height = -11
+    TitleFont.Name = 'MS Sans Serif'
+    TitleFont.Style = []
+    OnDblClick = db_MenuChinoDblClick
+    Columns = <
+      item
+        Expanded = False
+        FieldName = 'ID_MENUESPECIAL'
+        Title.Caption = 'C'#243'digo'
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'DESCRIPCION'
+        Title.Caption = 'Nombre'
+        Width = 229
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'ID_GRUPOMAYOR'
+        Visible = False
+      end
+      item
+        Expanded = False
+        FieldName = 'nombre_1'
+        Title.Caption = 'Grupo Mayor'
+        Width = 113
+        Visible = True
+      end>
+  end
+  object DMenuChino: TDataSource
+    DataSet = qSS_QMenuChino
+    Left = 272
+    Top = 32
+  end
+  object qSS_QMenuChino: TADOQuery
+    Active = True
+    Connection = ModuloBD.bd_sqlserver
+    CursorType = ctStatic
+    Parameters = <>
+    SQL.Strings = (
+      'select* from menu_especial me, grupomayor gm'
+      'where me.id_grupomayor=gm.id_grupomayor and me.activo=1')
+    Left = 312
+    Top = 32
+    object qSS_QMenuChinoID_MENUESPECIAL: TAutoIncField
+      FieldName = 'ID_MENUESPECIAL'
+      ReadOnly = True
+    end
+    object qSS_QMenuChinoNOMBRE: TWideStringField
+      FieldName = 'NOMBRE'
+      Size = 12
+    end
+    object qSS_QMenuChinoDESCRIPCION: TWideStringField
+      FieldName = 'DESCRIPCION'
+      Size = 50
+    end
+    object qSS_QMenuChinoID_GRUPOMAYOR: TIntegerField
+      FieldName = 'ID_GRUPOMAYOR'
+    end
+    object qSS_QMenuChinoMAXIMO_DESCTO: TIntegerField
+      FieldName = 'MAXIMO_DESCTO'
+    end
+    object qSS_QMenuChinoVALOR_MENU: TBCDField
+      FieldName = 'VALOR_MENU'
+      Precision = 12
+      Size = 2
+    end
+    object qSS_QMenuChinoID_CLASEPRODUCTO: TIntegerField
+      FieldName = 'ID_CLASEPRODUCTO'
+    end
+    object qSS_QMenuChinoACTIVO: TIntegerField
+      FieldName = 'ACTIVO'
+    end
+    object qSS_QMenuChinoELIMINADO: TIntegerField
+      FieldName = 'ELIMINADO'
+    end
+    object qSS_QMenuChinoID_GRUPOMAYOR_1: TIntegerField
+      FieldName = 'ID_GRUPOMAYOR_1'
+    end
+    object qSS_QMenuChinonombre_1: TWideStringField
+      FieldName = 'nombre_1'
+      Size = 50
+    end
+    object qSS_QMenuChinoDESCRIPCION_1: TWideStringField
+      FieldName = 'DESCRIPCION_1'
+      Size = 50
+    end
+    object qSS_QMenuChinopOrden: TIntegerField
+      FieldName = 'pOrden'
+    end
+    object qSS_QMenuChinosubida_cloud: TIntegerField
+      FieldName = 'subida_cloud'
+    end
+    object qSS_QMenuChinoELIMINADO_1: TIntegerField
+      FieldName = 'ELIMINADO_1'
+    end
+    object qSS_QMenuChinoID_COMISION: TStringField
+      FieldName = 'ID_COMISION'
+      Size = 100
+    end
+    object qSS_QMenuChinoCENTRALIZADO: TIntegerField
+      FieldName = 'CENTRALIZADO'
+    end
+    object qSS_QMenuChinoACTIVO_1: TIntegerField
+      FieldName = 'ACTIVO_1'
+    end
+  end
+end

@@ -1,0 +1,130 @@
+unit FrmMensajesTablet;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.StdCtrls, Vcl.Buttons, Vcl.ExtCtrls,
+  Vcl.Grids, Vcl.DBGrids, Data.DB, Bde.DBTables;
+
+type
+  TUFrmMensajesTablet = class(TForm)
+    Panel1: TPanel;
+    Editar: TBitBtn;
+    Nuevo: TBitBtn;
+    Borrar: TBitBtn;
+    BtnSalir: TBitBtn;
+    LisMensajesTablet: TDBGrid;
+    QMenTablet: TQuery;
+    Mensajes: TDataSource;
+    QBmensaje: TQuery;
+    procedure NuevoClick(Sender: TObject);
+    procedure BtnSalirClick(Sender: TObject);
+    procedure EditarClick(Sender: TObject);
+    procedure LisMensajesTabletDblClick(Sender: TObject);
+    procedure BorrarClick(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  UFrmMensajesTablet: TUFrmMensajesTablet;
+
+implementation
+
+{$R *.dfm}
+
+uses FrmMantenedorMensajes;
+
+procedure TUFrmMensajesTablet.BorrarClick(Sender: TObject);
+var
+s:String;
+begin
+  if LisMensajesTablet.Fields[0].AsString='' then
+    begin
+      exit;
+    end;
+
+ if MessageDlg('¿Desea Eliminar el registro seleccionado ?',mtConfirmation, [mbYes, mbNo], 0) = mrYes then
+  begin
+   Application.Title:='Advertencia';
+    s:='Delete from mensajes where id='+LisMensajesTablet.Fields[0].AsString;
+     QBmensaje.Close;
+     QBmensaje.SQL.Clear;
+     QBmensaje.SQL.Add(s);
+    try
+     QBmensaje.ExecSQL;
+     ShowMessage('Se elimino el registro');
+     QMenTablet.Close;
+     QMenTablet.Open;
+    except
+     ShowMessage('No fue posible eliminar el registro');
+     exit;
+    end;
+  end;
+
+end;
+
+procedure TUFrmMensajesTablet.BtnSalirClick(Sender: TObject);
+begin
+ Close;
+end;
+
+procedure TUFrmMensajesTablet.EditarClick(Sender: TObject);
+begin
+
+if LisMensajesTablet.Fields[0].AsString='' then
+ begin
+   exit;
+ end;
+
+
+Application.CreateForm(TUFrmMantenedorMensajes,UFrmMantenedorMensajes);
+ UFrmMantenedorMensajes.accion.Caption:='EDITAR';
+ UFrmMantenedorMensajes.tabletmensaje.Text:=LisMensajesTablet.Fields[1].AsString;
+ UFrmMantenedorMensajes.id_mensaje.Text:=LisMensajesTablet.Fields[0].AsString;
+ if LisMensajesTablet.Fields[2].AsString='ACTIVO' then
+   UFrmMantenedorMensajes.mensaje_activo.checked:=True
+  Else
+   UFrmMantenedorMensajes.mensaje_inactivo.checked:=True;
+
+
+ UFrmMantenedorMensajes.ShowModal;
+ UFrmMantenedorMensajes.Destroy;
+end;
+
+procedure TUFrmMensajesTablet.LisMensajesTabletDblClick(Sender: TObject);
+begin
+
+
+if LisMensajesTablet.Fields[0].AsString='' then
+ begin
+   exit;
+ end;
+
+
+Application.CreateForm(TUFrmMantenedorMensajes,UFrmMantenedorMensajes);
+ UFrmMantenedorMensajes.accion.Caption:='EDITAR';
+  UFrmMantenedorMensajes.tabletmensaje.Text:=LisMensajesTablet.Fields[1].AsString;
+ if LisMensajesTablet.Fields[2].AsString='ACTIVO' then
+   UFrmMantenedorMensajes.mensaje_activo.checked:=True
+  Else
+   UFrmMantenedorMensajes.mensaje_inactivo.checked:=True;
+ UFrmMantenedorMensajes.id_mensaje.Text:=LisMensajesTablet.Fields[0].AsString;
+ UFrmMantenedorMensajes.ShowModal;
+ UFrmMantenedorMensajes.Destroy;
+end;
+
+procedure TUFrmMensajesTablet.NuevoClick(Sender: TObject);
+begin
+Application.CreateForm(TUFrmMantenedorMensajes,UFrmMantenedorMensajes);
+ UFrmMantenedorMensajes.accion.Caption:='NUEVO';
+ UFrmMantenedorMensajes.tabletmensaje.Text:='';
+ UFrmMantenedorMensajes.Mensaje_Activo.Checked:=True;
+ UFrmMantenedorMensajes.ShowModal;
+ UFrmMantenedorMensajes.Destroy;
+end;
+
+end.

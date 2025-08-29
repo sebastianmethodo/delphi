@@ -1,0 +1,49 @@
+unit UFrmRptFormaPagoXTipoVenta;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, QRCtrls, QuickRpt, Vcl.ExtCtrls;
+
+type
+  TFrmRptFormaPagoXTipoVenta = class(TForm)
+    QR1: TQuickRep;
+    QRBand1: TQRBand;
+    QRLabel1: TQRLabel;
+    QRDBImage1: TQRDBImage;
+    QRDBText5: TQRDBText;
+    QRDBText6: TQRDBText;
+    QRDBText7: TQRDBText;
+    QRDBText8: TQRDBText;
+    LblFecha: TQRLabel;
+    QRBand2: TQRBand;
+    QRLabel2: TQRLabel;
+    QRLabel5: TQRLabel;
+    QRLabel6: TQRLabel;
+    QRLabel3: TQRLabel;
+    QRBand3: TQRBand;
+    QRDBText1: TQRDBText;
+    QRDBText2: TQRDBText;
+    QRDBText3: TQRDBText;
+    QRDBText4: TQRDBText;
+    QRBand5: TQRBand;
+    QRSysData1: TQRSysData;
+    QRLabel17: TQRLabel;
+    QRSysData5: TQRSysData;
+    QRLabel12: TQRLabel;
+    QRSysData6: TQRSysData;
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmRptFormaPagoXTipoVenta: TFrmRptFormaPagoXTipoVenta;
+
+implementation
+
+{$R *.dfm}
+
+end.

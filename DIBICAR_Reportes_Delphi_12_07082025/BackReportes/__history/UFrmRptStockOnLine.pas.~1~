@@ -1,0 +1,108 @@
+unit UFrmRptStockOnLine;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  Db, DBTables, StdCtrls, QRCtrls, QuickRpt, ExtCtrls;
+
+type
+  TFrmRptStockOnLine = class(TForm)
+    QuickRep1: TQuickRep;
+    QRGroup1: TQRGroup;
+    QRDBText6: TQRDBText;
+    QRDBText5: TQRDBText;
+    QRLabel9: TQRLabel;
+    QRLabel1: TQRLabel;
+    QRLabel3: TQRLabel;
+    QRLabel6: TQRLabel;
+    QRLabel10: TQRLabel;
+    QRLabel16: TQRLabel;
+    QRBand1: TQRBand;
+    QRLabel2: TQRLabel;
+    QRDBText9: TQRDBText;
+    QRDBText10: TQRDBText;
+    QRDBText11: TQRDBText;
+    QRDBText12: TQRDBText;
+    QRDBImage1: TQRDBImage;
+    sfiltro: TQRLabel;
+    sfiltro2: TQRLabel;
+    QRBand3: TQRBand;
+    QRDBText1: TQRDBText;
+    QRDBText2: TQRDBText;
+    QRDBText3: TQRDBText;
+    QRDBText8: TQRDBText;
+    QRDBText4: TQRDBText;
+    QRExpr1: TQRExpr;
+    QRExpr2: TQRExpr;
+    QRExpr11: TQRExpr;
+    QRExpr12: TQRExpr;
+    QRBand2: TQRBand;
+    QRLabel8: TQRLabel;
+    QRLabel11: TQRLabel;
+    QRLabel13: TQRLabel;
+    QRLabel14: TQRLabel;
+    QRLabel18: TQRLabel;
+    QRLabel19: TQRLabel;
+    QRLabel12: TQRLabel;
+    QRBand5: TQRBand;
+    QRSysData1: TQRSysData;
+    QRLabel17: TQRLabel;
+    QRSysData2: TQRSysData;
+    QRLabel4: TQRLabel;
+    QRSysData3: TQRSysData;
+    QRBand4: TQRBand;
+    Label1: TLabel;
+    footer: TQRBand;
+    QRExpr3: TQRExpr;
+    QRExpr4: TQRExpr;
+    QRExpr5: TQRExpr;
+    QRExpr6: TQRExpr;
+    QRBand6: TQRBand;
+    QRExpr7: TQRExpr;
+    QRExpr8: TQRExpr;
+    QRExpr9: TQRExpr;
+    QRExpr10: TQRExpr;
+    QRLabel7: TQRLabel;
+    Query1: TQuery;
+    sistema: TTable;
+    sistemaId_Conf: TAutoIncField;
+    sistemaRut: TStringField;
+    sistemaNombre: TStringField;
+    sistemaDireccion: TStringField;
+    sistemaTelefono: TStringField;
+    sistemaFax: TStringField;
+    sistemaEmail: TStringField;
+    sistemaLogo: TGraphicField;
+    sistemaRutContacto: TStringField;
+    sistemaContacto: TStringField;
+    sistemaTel_contacto: TStringField;
+    sistemaObservacion: TStringField;
+    sistemaDiaFiscal: TDateField;
+    Query1id_articulo: TIntegerField;
+    Query1nombre: TStringField;
+    Query1precio: TFloatField;
+    Query1Nombre_Grupo: TStringField;
+    Query1Nombre_Unidad: TStringField;
+    Query1total_rebaje: TFloatField;
+    Query1id_bodega: TIntegerField;
+    Query1cantidad: TFloatField;
+    Query1costoini: TFloatField;
+    Query1sinicial: TFloatField;
+    Query1Nombre_Bodega: TStringField;
+    QRExpr13: TQRExpr;
+    fecha: TQRLabel;
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmRptStockOnLine: TFrmRptStockOnLine;
+
+implementation
+
+{$R *.DFM}
+
+end.

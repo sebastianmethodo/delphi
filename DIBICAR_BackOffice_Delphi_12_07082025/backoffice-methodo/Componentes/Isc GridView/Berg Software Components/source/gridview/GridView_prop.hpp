@@ -1,0 +1,90 @@
+// Borland C++ Builder
+// Copyright (c) 1995, 2002 by Borland Software Corporation
+// All rights reserved
+
+// (DO NOT EDIT: machine generated header) 'GridView_prop.pas' rev: 6.00
+
+#ifndef GridView_propHPP
+#define GridView_propHPP
+
+#pragma delphiheader begin
+#pragma option push -w-
+#pragma option push -Vx
+#include <Columns.hpp>	// Pascal unit
+#include <Forms.hpp>	// Pascal unit
+#include <ColumnEditor.hpp>	// Pascal unit
+#include <GridView.hpp>	// Pascal unit
+#include <Classes.hpp>	// Pascal unit
+#include <DesignEditors.hpp>	// Pascal unit
+#include <DesignIntf.hpp>	// Pascal unit
+#include <SysInit.hpp>	// Pascal unit
+#include <System.hpp>	// Pascal unit
+
+//-- user supplied -----------------------------------------------------------
+
+namespace Gridview_prop
+{
+//-- type declarations -------------------------------------------------------
+class DELPHICLASS TGridViewComponentEditor;
+class PASCALIMPLEMENTATION TGridViewComponentEditor : public Designeditors::TDefaultEditor 
+{
+	typedef Designeditors::TDefaultEditor inherited;
+	
+public:
+	virtual AnsiString __fastcall GetVerb(int Index);
+	virtual int __fastcall GetVerbCount(void);
+	virtual void __fastcall Edit(void);
+	virtual void __fastcall EditProperty(const Designintf::_di_IProperty Prop, bool &Continue);
+	virtual void __fastcall ExecuteVerb(int Index);
+public:
+	#pragma option push -w-inl
+	/* TComponentEditor.Create */ inline __fastcall virtual TGridViewComponentEditor(Classes::TComponent* AComponent, Designintf::_di_IDesigner ADesigner) : Designeditors::TDefaultEditor(AComponent, ADesigner) { }
+	#pragma option pop
+	
+public:
+	#pragma option push -w-inl
+	/* TObject.Destroy */ inline __fastcall virtual ~TGridViewComponentEditor(void) { }
+	#pragma option pop
+	
+};
+
+
+typedef TMetaClass*TColumnFormClass;
+
+class DELPHICLASS TColumnsProperty;
+class PASCALIMPLEMENTATION TColumnsProperty : public Designeditors::TPropertyEditor 
+{
+	typedef Designeditors::TPropertyEditor inherited;
+	
+private:
+	bool __fastcall ShowForm(Classes::TPersistent* Owner);
+	
+protected:
+	virtual TMetaClass* __fastcall GetColumnFormClass(void);
+	
+public:
+	virtual Designintf::TPropertyAttributes __fastcall GetAttributes(void);
+	virtual AnsiString __fastcall GetValue();
+	virtual void __fastcall Edit(void);
+public:
+	#pragma option push -w-inl
+	/* TPropertyEditor.Create */ inline __fastcall virtual TColumnsProperty(const Designintf::_di_IDesigner ADesigner, int APropCount) : Designeditors::TPropertyEditor(ADesigner, APropCount) { }
+	#pragma option pop
+	#pragma option push -w-inl
+	/* TPropertyEditor.Destroy */ inline __fastcall virtual ~TColumnsProperty(void) { }
+	#pragma option pop
+	
+};
+
+
+//-- var, const, procedure ---------------------------------------------------
+#define stVersion "2.9"
+
+}	/* namespace Gridview_prop */
+using namespace Gridview_prop;
+#pragma option pop	// -w-
+#pragma option pop	// -Vx
+
+#pragma delphiheader end.
+//-- end unit ----------------------------------------------------------------
+#endif	// GridView_prop

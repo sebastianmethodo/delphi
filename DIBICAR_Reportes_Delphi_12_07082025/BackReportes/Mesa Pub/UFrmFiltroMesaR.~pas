@@ -1,0 +1,588 @@
+unit UFrmFiltroMesaR;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  UFrmFiltromesa, StdCtrls, ComCtrls, ExtCtrls, Db, DBTables,decgral, shared;
+
+type
+  TFrmFiltroMesaR = class(TFrmFiltroMesa)
+    qMesa: TQuery;
+    RadioGroup1: TRadioGroup;
+    Historico: TRadioButton;
+    online: TRadioButton;
+    Pbar: TProgressBar;
+    Panel1: TPanel;
+    txt_desde: TEdit;
+    Label2: TLabel;
+    txt_hasta: TEdit;
+    Label3: TLabel;
+    chk_rango: TCheckBox;
+    Fecha_Fin: TDateTimePicker;
+    Label1: TLabel;
+    Label4: TLabel;
+    GroupBox1: TGroupBox;
+    chk_turno: TCheckBox;
+    cbx_turno: TComboBox;
+    Panel2: TPanel;
+    chk_tipo: TCheckBox;
+    cb_tipomesa: TComboBox;
+    procedure Button1Click(Sender: TObject);
+    procedure HistoricoClick(Sender: TObject);
+    procedure onlineClick(Sender: TObject);
+    procedure FormCreate(Sender: TObject);
+    procedure FormActivate(Sender: TObject);
+    procedure FormShow(Sender: TObject);
+    procedure HolaClick(Sender: TObject);
+    procedure chk_tipoClick(Sender: TObject);
+    procedure chk_turnoClick(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmFiltroMesaR: TFrmFiltroMesaR;
+
+implementation
+
+uses DmBD, UFrmRptMesaR,UFrmAyuda;
+
+{$R *.DFM}
+
+procedure TFrmFiltroMesaR.Button1Click(Sender: TObject);
+var tipo_pago:integer;
+     MontoAnt, vrango, filtro_turno:string;
+     cod, d, h:integer;
+     s,FiltroTipo:string;
+begin
+
+      Application.CreateForm(TFrmRptMesaR,FrmRptMesaR);
+      
+      if chk_turno.checked then
+          filtro_turno:=' AND id_turno=' + cbx_turno.text
+      else
+          filtro_turno:='';
+
+      vrango:='';
+
+      If chk_rango.checked then begin
+          if trim(txt_desde.Text) = '' then begin
+               ShowMessage('Debe indicar un número de mesa.');
+               txt_desde.setfocus;
+               Exit;
+          end;
+
+          val(txt_desde.text,d,cod);
+          If cod <> 0 then begin
+              showmessage('Número inválido.');
+              txt_desde.setfocus;
+              exit;
+          end;
+
+          if StrToInt(txt_desde.Text) < 0 then begin
+               ShowMessage('Número de mesa invalido.');
+               txt_desde.setfocus;
+               Exit;
+          end;
+
+          if trim(txt_hasta.Text) = '' then begin
+               ShowMessage('Debe indicar un número de mesa.');
+               txt_hasta.setfocus;
+               Exit;
+          end;
+
+          val(txt_hasta.text,h,cod);
+          If cod <> 0 then begin
+              showmessage('Número inválido.');
+              txt_hasta.setfocus;
+              exit;
+          end;
+
+          if StrToInt(txt_hasta.Text) < 0 then begin
+               ShowMessage('Número de mesa invalido.');
+               txt_hasta.setfocus;
+               Exit;
+          end;
+
+          If d > h then begin
+              showmessage('Ingrese un rango válido');
+              txt_hasta.text:=txt_desde.text;
+              txt_hasta.setfocus;
+              exit;
+          end;
+
+          vrango:=' AND numero >= ' + txt_desde.text + ' AND numero <= ' + txt_hasta.text+ ' ';
+      end;
+
+      FiltroTipo:='';
+      FrmRptMesaR.TipoMesa.Caption:='Tipo Mesa: TODOS';
+      if chk_tipo.Checked then begin
+          case cb_tipomesa.ItemIndex of
+            -1: begin
+                  FiltroTipo:='';
+                  FrmRptMesaR.TipoMesa.Caption:='Tipo Mesa: TODOS';
+                end;
+             0: begin
+                  FiltroTipo:=' and numero not in (99999,9999,999) ';
+                  FrmRptMesaR.TipoMesa.Caption:='Tipo Mesa: SALON';
+                end;
+             1: begin
+                  FiltroTipo:=' and numero in (999) ';
+                  FrmRptMesaR.TipoMesa.Caption:='Tipo Mesa: AUTO SERVICIO';
+                end;
+             2: begin
+                  FiltroTipo:=' and numero in (9999) ';
+                  FrmRptMesaR.TipoMesa.Caption:='Tipo Mesa: VENTA DIRECTA';
+                end;
+             3: begin
+                  FiltroTipo:=' and numero in (99999)';
+                  FrmRptMesaR.TipoMesa.Caption:='Tipo Mesa: DELIVERY';
+                end;
+          end;
+      end;
+
+      if Historico.Checked then begin
+           ShortDateFormat:='DD/MM/YYYY';
+           FrmRptMesaR.fecha.caption:='Rango: '+DatetoStr(Fecha.date)+' al '+DatetoStr(Fecha_Fin.date);
+
+           if chk_turno.checked then
+               FrmRptMesaR.fecha.caption:=FrmRptMesaR.fecha.caption + '     TURNO: '+cbx_turno.text;
+
+           ShortDateFormat:='yyyy-mm-dd';
+           with Modulobd.qvacia do begin
+               //VENTAS POR GARZON
+               sql.clear;
+               sql.add('delete from RptMesaPub');
+               execsql;
+
+               sql.clear;
+               sql.add('Select id_Mesa, id_cliente, fecha from MesaHist '
+                         +'  where fecha between "' + fechaBD(Fecha.date) + '" AND "'+fechaBD(Fecha_Fin.date)+'" '
+                         + vrango
+                         + filtro_turno
+                         + FiltroTipo
+                         +' group  by id_mesa');
+               open;
+               s:=sql.Text;
+
+               ShortDateFormat:='yyyy-mm-dd';
+               while not eof do begin
+                    Pbar.stepit;
+                    qMesa.sql.clear;
+                    qMesa.sql.add('Insert into RptMesaPub (id_Mesa, id_cliente, fecha_rmp)'
+                                    +' values ('
+                                    +fieldbyname('id_mesa').asString+','
+                                    +strOkorNull(fieldbyname('id_cliente').asString)+','
+                                    +'"'+fieldbyname('fecha').asString+'"'
+                                    +')');
+
+                    s:=qMesa.SQL.Text;
+                    qMesa.execsql;
+
+                    next;
+               end;
+
+               sql.clear;
+               sql.add('Select r.id_cliente, c.nombre from rptmesapub r inner join clientes c on r.id_cliente = c.id_cliente');
+               open;
+               while not eof do begin
+                  Pbar.stepit;
+                  qMesa.sql.clear;
+                  qMesa.sql.add('update RptMesaPub set nombre = "'+fieldbyname('nombre').asString+'"'
+                                  +' where id_cliente = '+fieldbyname('id_cliente').asString);
+                  qMesa.execsql;
+                  next;
+               end;
+
+               sql.clear;
+               sql.add('Select id_mesa,sum(monto) as monto,id_tipoPago from Fpago_MesaHist f'
+                         +' where fecha between "' + fechaBD(Fecha.date) + '" AND "'+fechaBD(Fecha_Fin.date)+'" '
+                         +' group  by f.id_mesa,f.monto,f.id_tipoPago');
+               open;
+               while not eof do begin
+                   Pbar.stepit;
+                   tipo_pago:=fieldbyname('id_tipoPago').asInteger;
+                   MontoAnt:='0';
+                   case Tipo_pago of
+                      1000..1999: begin
+                                    qMesa.sql.clear;
+                                    qMesa.sql.add('select efectivo from rptMesaPub where id_mesa='
+                                                     +fieldbyname('id_mesa').asString);
+
+                                    qMesa.open;
+                                    MontoAnt:=qMesa.fieldbyname('efectivo').asString;
+                                    if (MontoAnt='') then
+                                          MontoAnt:='0';
+
+                                    qMesa.close;
+                                    qMesa.sql.clear;
+                                    qMesa.sql.add('update RptMesaPub set Efectivo='+MontoAnt+'+'
+                                                     +fieldbyname('monto').asString
+                                                     +' where id_mesa='+fieldbyname('id_mesa').asString);
+                                    qMesa.execsql;
+                                  end;
+                      2000..2999: begin
+                                    qMesa.sql.clear;
+                                    qMesa.sql.add('select cheque from rptMesaPub where id_mesa='
+                                                     +fieldbyname('id_mesa').asString);
+                                    qMesa.open;
+                                    MontoAnt:=qMesa.fieldbyname('cheque').asString;
+                                    if (MontoAnt='') then
+                                          MontoAnt:='0';
+
+                                    qMesa.close;
+                                    qMesa.sql.clear;
+                                    qMesa.sql.add('update RptMesaPub set Cheque='+MontoAnt+'+'
+                                                     +fieldbyname('monto').asString
+                                                     +' where id_mesa='+fieldbyname('id_mesa').asString);
+                                    qMesa.execsql;
+                                  end;
+                      3000..3999: begin
+                                    qMesa.sql.clear;
+                                    qMesa.sql.add('select Tarjeta from rptMesaPub where id_mesa='
+                                                     +fieldbyname('id_mesa').asString);
+                                    qMesa.open;
+                                    MontoAnt:=qMesa.fieldbyname('tarjeta').asString;
+                                    if (MontoAnt='') then
+                                          MontoAnt:='0';
+
+                                    qMesa.close;
+                                    qMesa.sql.clear;
+                                    qMesa.sql.add('update RptMesaPub set Tarjeta='+MontoAnt+'+'
+                                                     +fieldbyname('monto').asString
+                                                     +' where id_mesa='+fieldbyname('id_mesa').asString);
+                                    qMesa.execsql;
+                                  end;
+                      4000..4999: begin
+                                    qMesa.sql.clear;
+                                    qMesa.sql.add('select Ch_Rest from rptMesaPub where id_mesa='
+                                                     +fieldbyname('id_mesa').asString);
+                                    qMesa.open;
+                                    MontoAnt:=qMesa.fieldbyname('Ch_Rest').asString;
+                                    if (MontoAnt='') then
+                                          MontoAnt:='0';
+
+                                    qMesa.close;
+                                    qMesa.sql.clear;
+                                    qMesa.sql.add('update RptMesaPub set Ch_Rest='+MontoAnt+'+'
+                                                     +fieldbyname('monto').asString
+                                                     +' where id_mesa='+fieldbyname('id_mesa').asString);
+                                    qMesa.execsql;
+                                  end;
+                      5000..5001: begin
+                                    qMesa.sql.clear;
+                                    qMesa.sql.add('select Convenio from rptMesaPub where id_mesa='
+                                                     +fieldbyname('id_mesa').asString);
+                                    qMesa.open;
+                                    MontoAnt:=qMesa.fieldbyname('Convenio').asString;
+                                    if (MontoAnt='') then
+                                          MontoAnt:='0';
+
+                                    qMesa.close;
+                                    qMesa.sql.clear;
+                                    qMesa.sql.add('update RptMesaPub set Convenio='+MontoAnt+'+'
+                                                     +fieldbyname('monto').asString
+                                                     +' where id_mesa='+fieldbyname('id_mesa').asString);
+                                    qMesa.execsql;
+                                  end;
+                      7000..7999: begin
+                                    qMesa.sql.clear;
+                                    qMesa.sql.add('select Propina from rptMesaPub where id_mesa='
+                                                     +fieldbyname('id_mesa').asString);
+                                    qMesa.open;
+                                    MontoAnt:=qMesa.fieldbyname('Propina').asString;
+                                    if (MontoAnt='') then
+                                          MontoAnt:='0';
+
+                                    qMesa.close;
+                                    qMesa.sql.clear;
+                                    qMesa.sql.add('update RptMesaPub set Propina='+MontoAnt+'+'
+                                                     +fieldbyname('monto').asString
+                                                     +' where id_mesa='+fieldbyname('id_mesa').asString);
+                                    qMesa.execsql;
+                                  end;
+                      6000..6999: begin
+                                    qMesa.sql.clear;
+                                    qMesa.sql.add('select Descto from rptMesaPub where id_mesa='
+                                                     +fieldbyname('id_mesa').asString);
+                                    qMesa.open;
+                                    MontoAnt:=qMesa.fieldbyname('Descto').asString;
+                                    if (MontoAnt='') then
+                                          MontoAnt:='0';
+
+                                    qMesa.close;
+                                    qMesa.sql.clear;
+                                    qMesa.sql.add('update RptMesaPub set Descto='+MontoAnt+'+'
+                                                     +fieldbyname('monto').asString
+                                                     +' where id_mesa='+fieldbyname('id_mesa').asString);
+                                    qMesa.execsql;
+                                  end;
+                   end;
+                   next;
+               end;
+           end;
+           FrmRptMesaR.query1.close;
+           with FrmRptMesaR.query1 do begin
+               sql.clear;
+               sql.add('Select * from RptMesaPub R, MesaHist M'
+                          +' where R.id_mesa=M.id_Mesa and M.fecha between "'+fechaBd(fecha.date)+'" and "'+fechaBd(fecha_Fin.date)+'" ' + vrango
+                          +'order by M.tipo_docto,M.ndoc');
+           end;
+           s:=FrmRptMesaR.Query1.SQL.Text;
+           FrmRptMesaR.query1.open;
+           if FrmRptMesaR.Query1.Eof then
+               ShowMessage('No Existen datos que mostrar')
+           else
+               FrmRptMesaR.qr.preview;
+      end;
+
+      if online.Checked then begin
+           ShortDateFormat:='DD/MM/YYYY';
+           FrmRptMesaR.fecha.caption:=FrmRptMesaR.Table1DiaFiscal.AsString;
+           ShortDateFormat:='MM/DD/YYYY';
+           with Modulobd.qvacia do begin
+             //VENTAS POR GARZON
+             sql.clear;
+             sql.add('delete from RptMesaPub');
+             execsql;
+             sql.clear;
+             sql.add('Select id_Mesa, id_cliente from Mesa where id_mesa >=0 '
+                       + vrango
+                       + FiltroTipo);
+             open;
+
+             while not eof do begin
+                  pbar.stepit;
+                  qMesa.sql.clear;
+                  qMesa.sql.add('Insert into RptMesaPub (id_Mesa,efectivo,cheque,tarjeta,ch_rest,Convenio,descto,Propina,id_cliente)'
+                                    +' values ('+fieldbyname('id_mesa').asString+',0,0,0,0,0,0,0,'+strokornull(fieldbyname('id_cliente').asString)+')');
+                  qMesa.execsql;
+                  next;
+             end;
+
+             sql.clear;
+             sql.add('Select r.id_cliente, c.nombre from rptmesapub r inner join clientes c on r.id_cliente = c.id_cliente');
+             open;
+             while not eof do begin
+                  Pbar.stepit;
+                  qMesa.sql.clear;
+                  qMesa.sql.add('update RptMesaPub set nombre = "'+fieldbyname('nombre').asString+'"'
+                                    +' where id_cliente = '+fieldbyname('id_cliente').asString);
+                  qMesa.execsql;
+                  next;
+             end;
+
+             sql.clear;
+             sql.add('Select id_mesa,sum(monto) as monto,id_tipoPago from Fpago_Mesa f'
+                         +' group  by f.id_mesa,f.monto,f.id_tipoPago');
+             open;
+             while not eof do begin
+                   pbar.stepit;
+                   tipo_pago:=fieldbyname('id_tipoPago').asInteger;
+                   MontoAnt:='0';
+                   case Tipo_pago of
+                      1000..1999: begin
+                                    qMesa.sql.clear;
+                                    qMesa.sql.add('select efectivo from rptMesaPub where id_mesa='
+                                                     +fieldbyname('id_mesa').asString);
+                                    qMesa.open;
+                                    MontoAnt:=qMesa.fieldbyname('efectivo').asString;
+                                    if (MontoAnt='') then
+                                          MontoAnt:='0';
+                                    qMesa.close;
+                                    qMesa.sql.clear;
+                                    qMesa.sql.add('update RptMesaPub set Efectivo='+MontoAnt+'+'
+                                                     +fieldbyname('monto').asString
+                                                     +' where id_mesa='+fieldbyname('id_mesa').asString);
+                                    qMesa.execsql;
+                                  end;
+                      2000..2999: begin
+                                    qMesa.sql.clear;
+                                    qMesa.sql.add('select cheque from rptMesaPub where id_mesa='
+                                                     +fieldbyname('id_mesa').asString);
+                                    qMesa.open;
+                                    MontoAnt:=qMesa.fieldbyname('cheque').asString;
+                                    if (MontoAnt='') then
+                                          MontoAnt:='0';
+                                    qMesa.close;
+                                    qMesa.sql.clear;
+                                    qMesa.sql.add('update RptMesaPub set Cheque='+MontoAnt+'+'
+                                                     +fieldbyname('monto').asString
+                                                     +' where id_mesa='+fieldbyname('id_mesa').asString);
+                                    qMesa.execsql;
+                                  end;
+                      3000..3999: begin
+                                    qMesa.sql.clear;
+                                    qMesa.sql.add('select Tarjeta from rptMesaPub where id_mesa='
+                                                     +fieldbyname('id_mesa').asString);
+                                    qMesa.open;
+                                    MontoAnt:=qMesa.fieldbyname('tarjeta').asString;
+                                    if (MontoAnt='') then
+                                          MontoAnt:='0';
+                                    qMesa.close;
+                                    qMesa.sql.clear;
+                                    qMesa.sql.add('update RptMesaPub set Tarjeta='+MontoAnt+'+'
+                                                     +fieldbyname('monto').asString
+                                                     +' where id_mesa='+fieldbyname('id_mesa').asString);
+                                    qMesa.execsql;
+                                  end;
+                      4000..4999: begin
+                                    qMesa.sql.clear;
+                                    qMesa.sql.add('select Ch_Rest from rptMesaPub where id_mesa='
+                                                     +fieldbyname('id_mesa').asString);
+                                    qMesa.open;
+                                    MontoAnt:=qMesa.fieldbyname('Ch_Rest').asString;
+                                    if (MontoAnt='') then
+                                          MontoAnt:='0';
+
+                                    qMesa.close;
+                                    qMesa.sql.clear;
+                                    qMesa.sql.add('update RptMesaPub set Ch_Rest='+MontoAnt+'+'
+                                                     +fieldbyname('monto').asString
+                                                     +' where id_mesa='+fieldbyname('id_mesa').asString);
+                                    qMesa.execsql;
+                                  end;
+                      5000..5001: begin
+                                    qMesa.sql.clear;
+                                    qMesa.sql.add('select Convenio from rptMesaPub where id_mesa='
+                                                     +fieldbyname('id_mesa').asString);
+                                    qMesa.open;
+                                    MontoAnt:=qMesa.fieldbyname('Convenio').asString;
+                                    if (MontoAnt='') then
+                                          MontoAnt:='0';
+
+                                    qMesa.close;
+                                    qMesa.sql.clear;
+                                    qMesa.sql.add('update RptMesaPub set Convenio='+MontoAnt+'+'
+                                                     +fieldbyname('monto').asString
+                                                     +' where id_mesa='+fieldbyname('id_mesa').asString);
+                                    qMesa.execsql;
+                                  end;
+                      7000..7999: begin
+                                    qMesa.sql.clear;
+                                    qMesa.sql.add('select Propina from rptMesaPub where id_mesa='
+                                                     +fieldbyname('id_mesa').asString);
+                                    qMesa.open;
+                                    MontoAnt:=qMesa.fieldbyname('Propina').asString;
+                                    if (MontoAnt='') then
+                                          MontoAnt:='0';
+
+                                    qMesa.close;
+                                    qMesa.sql.clear;
+                                    qMesa.sql.add('update RptMesaPub set Propina='+MontoAnt+'+'
+                                                     +fieldbyname('monto').asString
+                                                     +' where id_mesa='+fieldbyname('id_mesa').asString);
+                                    qMesa.execsql;
+                                  end;
+                      6000..6999: begin
+                                    qMesa.sql.clear;
+                                    qMesa.sql.add('select Descto from rptMesaPub where id_mesa='
+                                                     +fieldbyname('id_mesa').asString);
+                                    qMesa.open;
+                                    MontoAnt:=qMesa.fieldbyname('Descto').asString;
+                                    if (MontoAnt='') then
+                                          MontoAnt:='0';
+
+                                    qMesa.close;
+                                    qMesa.sql.clear;
+                                    qMesa.sql.add('update RptMesaPub set Descto='+MontoAnt+'+'
+                                                     +fieldbyname('monto').asString
+                                                     +' where id_mesa='+fieldbyname('id_mesa').asString);
+                                    qMesa.execsql;
+                                  end;
+                   end;
+                   next;
+             end;
+           end;
+
+           FrmRptMesaR.query1.close;
+
+           //Actualizo fecha
+           ShortDateFormat:='yyyy-mm-dd';
+           s:='update rptmesapub set fecha_rmp="'+FrmRptMesaR.Table1DiaFiscal.AsString+'"';
+           PQuery(FrmRptMesaR.query1,s,'e','');
+
+           FrmRptMesaR.query1.close;
+           with FrmRptMesaR.query1 do begin
+              sql.clear;
+              sql.add('Select * from RptMesaPub R, Mesa M'
+                        +' where R.id_mesa=M.id_Mesa ' + vrango
+                        +'order by M.tipo_docto,M.ndoc');
+           end;
+           s:=FrmRptMesaR.Query1.SQL.Text;
+           FrmRptMesaR.query1.open;
+           if FrmRptMesaR.Query1.Eof then
+               ShowMessage('No Existen datos que mostrar')
+           else
+               FrmRptMesaR.qr.preview;
+      end;
+      pbar.position:=0;
+
+end;
+
+procedure TFrmFiltroMesaR.HistoricoClick(Sender: TObject);
+begin
+  inherited;
+  Fecha.Enabled:=true;
+
+end;
+
+procedure TFrmFiltroMesaR.onlineClick(Sender: TObject);
+begin
+  inherited;
+  Fecha.Enabled:=false;
+end;
+
+procedure TFrmFiltroMesaR.FormCreate(Sender: TObject);
+begin
+  inherited;
+  Fecha.date:=date();
+  Fecha_fin.date:=date();
+
+end;
+
+procedure TFrmFiltroMesaR.FormActivate(Sender: TObject);
+begin
+ // inherited;
+
+end;
+
+procedure TFrmFiltroMesaR.FormShow(Sender: TObject);
+begin
+  cbx_turno.ItemIndex:=0;
+
+  inherited;
+
+end;
+
+procedure TFrmFiltroMesaR.HolaClick(Sender: TObject);
+begin
+//  inherited;
+  Application.CreateForm(TFrmAyuda,FrmAyuda);
+  FrmAyuda.ShowModal;
+  FrmAyuda.Destroy;
+end;
+
+procedure TFrmFiltroMesaR.chk_tipoClick(Sender: TObject);
+begin
+  inherited;
+  if chk_tipo.Checked then
+      cb_tipomesa.Enabled:=True
+  else
+      cb_tipomesa.Enabled:=False;
+end;
+
+procedure TFrmFiltroMesaR.chk_turnoClick(Sender: TObject);
+begin
+  inherited;
+  if chk_turno.Checked then
+      cbx_turno.Enabled:=True
+  else
+      cbx_turno.Enabled:=False;
+      
+end;
+
+end.

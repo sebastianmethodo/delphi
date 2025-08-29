@@ -1,0 +1,64 @@
+Controles de Edison Mera
+Versión 2.0
+Edición 15-03-1999
+e-mail: edmera@yahoo.com
+página web: 
+http://www.geocities.com/SiliconValley/Grid/3690/
+
+Cualquier observación acerca de este software es bien recibida.
+Este software es "FREEWARE", es decir, usted no está obligado a pagar nada por él.
+
+Edison Mera Menéndez.
+Isla Santa Fe 378 y T. de Berlanga
+Quito - Ecuador
+SudAmérica.
+
+
+1. Revisión y comentarios
+
+Componentes nativos para Delphi 3.
+Para ver mejor este archivo, ábralo en el WordPad.
+
+2. Instalación
+
+- Descomprima el archivo arcXXXX.zip en un directorio a su elección.
+- Haga doble click en el archivo INSTALD3.BAT (Delphi 3) o INSTALD4.BAT (Delphi 4), que se encuentra en el subdirectorio BAT.
+
+3. Licencia
+
+Desacuerdo de garantía:
+El presente software es concedido "COMO ESTA", sin garantía de ninguna clase, expresa o implícita, incluyendo pero no limitado a las garantías de comerciabilidad y adecuación para un propósito en particular.  La persona que use este software asumirá todos los riesgos de calidad y rendimiento del mismo.  El autor no será responsable por algún daño especial, incidencial, consecuencial o similares, así como la pérdida de datos por alguna otra razón, aún si el autor o un agente del autor haya sido avisado de la posibilidad de dichos daños.  Aún en el caso de responsabilidad por parte del autor de algunos daños, esta nunca excederá el precio pagado por la licencia de uso del software, de acuerdo a la forma del acuerdo.
+
+4. Historia
+
+28-06-1998 Versión 1.0.00
+Primera publicación.
+
+18-07-1998 Versión 1.0.01
+Corregidos problemas menores con la documentación.
+Incrementado el rendimiento del DBPacker en el procedimiento GetTableNamesByRefIntOrder.
+Corregido un bug del DBPacker en el procedimiento GetTableNamesByRefIntOrder que hacía que no se guarde bien la información.
+Corregido pausa cuando se construía el TDigitClock.
+Agregada demostración del DBPacker.
+
+14-08-1998 Versión 1.02
+Propiedad FirstInstallDateTime del PCInfo ahora es de tipo TDateTime.
+Añadida propiedad Use24Hours en el componente TDigClock.
+Corregido un problema menor en el procedimiento ActiveChange del componente TCustomDBDateTimeEdit (Gracias a Ebo Dieben).
+TDBDateTimeEdit Cambiado a TDBDateTimePicker.  Ahora es un descendiente del TDateTimePicker.  Nota: si usted ha usado TDBDateTimeEdit o TDateTimeEdit, entonces herede TDBDateTimeEdit de TDBDateTimeEdit y TDateTimeEdit de TDateTimePicker, para evitar mensajes de error en sus proyectos.
+
+14-10-1998 Versión 1.03
+Corregido problema con el DBPacker al empacar tablas con campos vacíos, o sin índice.
+Nuevo control: TDescHint, que muestra un hint con el texto oculto de un control.
+
+15-03-1999 Versión 2.0
+Compatibilidad con Delphi 4.
+Nuevos componentes: TStrNumber, TDBCheckListBox.
+El formato del archivo DBPacker ha sido cambiado. Nota: si usted lo ha usado, deberá primero desempacar el archivo con la versión anterior y empacar la base con esta nueva versión.
+El código fuente ahora sólo está disponible bajo pedido.
+
+25-04-1999 Versión 2.0
+Liberado el código fuente.
+
+5. Problemas detectados:
+No se debe usar DBPacker con campos autonuméricos, cuando Options = [opData].

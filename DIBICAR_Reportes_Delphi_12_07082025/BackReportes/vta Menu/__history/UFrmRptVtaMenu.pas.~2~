@@ -1,0 +1,33 @@
+unit UFrmRptVtaMenu;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  UFrmRptVta, Db, Qrctrls, quickrpt, ExtCtrls, Data.Win.ADODB;
+
+type
+  TFrmRptVtaMenu = class(TFrmRptVtaFamilia)
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmRptVtaMenu: TFrmRptVtaMenu;
+
+implementation
+
+{$R *.DFM}
+
+
+
+
+
+
+
+
+
+
+end.

@@ -1,0 +1,247 @@
+unit Unit2;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  Db, DBTables, StdCtrls, Buttons, ComCtrls;
+
+type
+  TForm2 = class(TForm)
+    Q1: TQuery;
+    Q2: TQuery;
+    ok: TBitBtn;
+    Q3: TQuery;
+    Q4: TQuery;
+    Barra: TProgressBar;
+    no: TBitBtn;
+    Label1: TLabel;
+    PROGRESO: TLabel;
+    procedure okClick(Sender: TObject);
+    procedure noClick(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+    Function FnCostoPromArtRec(id_articulo:integer):real;
+  end;
+
+var
+  Form2: TForm2;
+
+implementation
+
+{$R *.DFM}
+
+procedure TForm2.okClick(Sender: TObject);
+var s,tmp, conversion:string;
+   CostoPromArt:real;  
+begin
+
+//-------------- actualizar costo de las sub recetas -------------------------------------------
+
+  s:='select id_subreceta from subreceta order by id_subreceta';
+  Q1.SQL.clear;
+  Q1.sql.add(s);
+  Q1.open;
+
+  ok.enabled:=false;
+  no.Enabled:=false;
+  Barra.Position:=0;
+  Barra.Max:=Q1.RecordCount;
+  Progreso.caption:='PASO 1 de 2';
+
+  Q1.first;
+  While not Q1.Eof do begin
+    //----- costos de los articulos en subreceta_ingrediente:
+    application.ProcessMessages;
+    Barra.StepIt;
+
+    s:='SELECT id_articulo FROM subreceta_ingrediente WHERE id_subreceta='+Q1.fieldbyname('id_subreceta').asstring+' and id_articulo is not null and id_articulo <> ""';
+    Q2.SQL.clear;
+    Q2.sql.Add(s);
+    Q2.Open;
+
+    While not Q2.eof do begin
+      CostoPromArt:=FnCostoPromArtRec(Q2.Fieldbyname('id_articulo').asInteger);
+
+      s:='UPDATE subreceta_ingrediente SET costo=round(('+ floatToStr(CostoPromArt)+' * cantidad) ,2) WHERE id_articulo='+Q2.fieldbyname('id_articulo').asstring+' AND id_subreceta = '+Q1.fieldbyname('id_subreceta').asstring;
+      Q3.sql.clear;
+      Q3.sql.add(s);
+      Q3.execSql;
+      
+      Q2.next;
+    end;
+    //----------
+
+    s:='SELECT porciones FROM subreceta WHERE id_subreceta='+Q1.fieldbyname('id_subreceta').asstring;
+    Q2.SQL.clear;
+    Q2.sql.Add(s);
+    Q2.Open;
+    tmp:=Q2.fieldbyname('porciones').asstring;
+
+    s:='SELECT sum(costo) AS suma FROM subreceta_ingrediente WHERE id_subreceta='+Q1.fieldbyname('id_subreceta').asstring;
+    Q2.SQL.clear;
+    Q2.sql.Add(s);
+    Q2.Open;
+
+    If (trim(Q2.fieldbyname('suma').asstring) <> '') and (trim(tmp) <> '0') then begin
+      s:='UPDATE subreceta SET costoporcion = round('+trim(Q2.fieldbyname('suma').asstring)+'/porciones,2) WHERE id_subreceta='+Q1.fieldbyname('id_subreceta').asstring;
+      Q2.SQL.clear;
+      Q2.sql.Add(s);
+      Q2.execSql;
+    end;
+
+    Q1.next;
+  end;
+
+ //-------------------------------------------------------------------------------------------
+ //-----------------actualizar costo de las recetas -----------------------------------------
+
+  s:='select id_receta from receta order by id_receta';
+  Q1.SQL.clear;
+  Q1.sql.add(s);
+  Q1.open;
+
+  Barra.Position:=0;
+  Barra.Max:=Q1.RecordCount;
+  Progreso.caption:='PASO 2 de 2';
+
+  Q1.first;
+  While not Q1.Eof do begin
+
+    // ---- actualizar costos de los articulos en la receta -------------------------------
+    application.ProcessMessages;
+    Barra.StepIt;
+
+    s:='SELECT id_articulo FROM receta_ingrediente WHERE id_receta='+Q1.fieldbyname('id_receta').asstring+' and id_articulo is not null and id_articulo <> ""';
+    Q2.SQL.clear;
+    Q2.sql.Add(s);
+    Q2.Open;
+
+    While not Q2.eof do begin
+      CostoPromArt:=FnCostoPromArtRec(Q2.Fieldbyname('id_articulo').asInteger);
+
+      s:='UPDATE receta_ingrediente SET costo=round(('+ FloatToStr(CostoPromArt)+' * cantidad) ,2) WHERE id_articulo='+Q2.fieldbyname('id_articulo').asstring+' AND id_receta = '+Q1.fieldbyname('id_receta').asstring;
+      Q3.sql.clear;
+      Q3.sql.add(s);
+      Q3.execSql;
+
+      Q2.next;
+    end;
+
+    //-----------------------------actualixzar costos de las sub recetas EN la receta----------
+
+    s:='SELECT id_subreceta FROM receta_ingrediente WHERE id_receta='+Q1.fieldbyname('id_receta').asstring+' and id_subreceta is not null and id_subreceta <> ""';
+    Q2.SQL.clear;
+    Q2.sql.Add(s);
+    Q2.Open;
+
+    While not Q2.eof do begin
+      s:='SELECT costoporcion FROM subreceta WHERE id_subreceta='+Q2.fieldbyname('id_subreceta').asstring;
+      Q3.sql.clear;
+      Q3.sql.add(s);
+      Q3.open;
+
+      if (not Q3.eof) and (trim(Q3.fieldbyname('costoporcion').asstring)<>'') then begin
+        s:='UPDATE receta_ingrediente SET costo=round(('+ Q3.fieldbyname('costoporcion').asstring +' * cantidad) ,2) WHERE id_receta='+Q1.fieldbyname('id_receta').asstring+' AND id_subreceta = '+Q2.fieldbyname('id_subreceta').asstring;
+        Q3.sql.clear;
+        Q3.sql.add(s);
+        Q3.execSql;
+      end;
+
+      Q2.next;
+    end;
+
+    //---------------- actualizar el costo de la receta -------------
+
+    s:='SELECT sum(costo) as suma FROM receta_ingrediente WHERE id_receta='+Q1.fieldbyname('id_receta').asstring;
+    Q2.SQL.clear;
+    Q2.sql.Add(s);
+    Q2.Open;
+
+    if (not Q2.eof) and (trim(Q2.fieldbyname('suma').asstring)<>'') then begin
+        s:='UPDATE receta SET costoporcion=round(('+ Q2.fieldbyname('suma').asstring +'/porciones) ,2) WHERE id_receta='+Q1.fieldbyname('id_receta').asstring;
+        Q3.sql.clear;
+        Q3.sql.add(s);
+        Q3.execSql;
+    end;
+
+    Q1.next;
+  end;
+
+  Progreso.font.color:=clGreen;
+  Progreso.caption:='REALIZADO !';
+  application.ProcessMessages;
+  sleep(2000);
+
+  close;
+end;
+
+Function TForm2.FnCostoPromArtRec(id_articulo:integer):real;
+var Precio,costo,InvxCompra,scant,spq,REcetaxInv,imp1,imp2:real;
+    squery:string;
+    TIPOCOSTEO: integer;
+    CONST
+      CLIFO=3;
+      CPP=2;
+      CPM=1;
+begin
+     TIPOCOSTEO:=3;
+
+     with Q4 do begin
+      sql.clear;
+      sql.add('select * from Articulo A,Conversion_unid C where '
+         +'A.Id_articulo=C.id_articulo and A.id_articulo='
+        + IntToStr(id_articulo));
+      open;
+      imp1:=Fieldbyname('impuesto1').asFloat/100;
+      imp2:=Fieldbyname('impuesto2').asFloat/100;
+      Precio:=Fieldbyname('Precio').asFloat;
+      InvXCompra:=Fieldbyname('InvXcompra').asFloat;
+      RecetaxInv:=Fieldbyname('RecetaxInv').asFloat;
+      if (invxcompra=0) then invxcompra:=1;
+      if (recetaxinv=0) then recetaxinv:=1;
+      close;
+    end;
+
+  case TIPOCOSTEO OF
+  CLIFO: Begin
+      fnCostoPromArtRec:=(1+imp2)*(Precio/(InvXCompra*RecetaxInv));
+    end;
+  CPP: Begin
+      squery:='select d.cant,d.precioUnit,a.id_articulo from  detmovart d, articulo a, conversion_unid c where enstock=1'
+      +' and d.id_articulo=a.id_articulo and a.id_articulo=c.id_articulo '
+      +' and a.id_articulo='+IntToStr(id_Articulo) +' order by id_articulo';
+      Q4.sql.clear;
+      Q4.sql.add(squery);
+      Q4.open;
+      scant:=0;
+      spq:=0;
+      while not Q4.eof do begin
+       scant:=scant+Q4.fieldbyname('cant').asFloat;
+       spq:=spq+Q4.fieldbyname('cant').asFloat*Q4.fieldbyname('precioUnit').asFloat;
+       Q4.next;
+      end;
+      if (scant>0) then
+      FnCostoPromArtRec:=spq/scant
+      else
+      FnCostoPromArtRec:=0
+
+  end;
+
+  CPM: Begin
+             fnCostoPromArtRec:=(1+imp2)*(Precio/(InvXCompra*RecetaxInv))
+
+  end
+
+  end;
+
+end;
+
+procedure TForm2.noClick(Sender: TObject);
+begin
+  close;
+end;
+
+end.

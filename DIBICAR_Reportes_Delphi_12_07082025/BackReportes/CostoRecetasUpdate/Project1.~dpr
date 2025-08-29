@@ -1,0 +1,13 @@
+program Project1;
+
+uses
+  Forms,
+  Unit2 in 'Unit2.pas' {CostoUpdate};
+
+{$R *.RES}
+
+begin
+  Application.Initialize;
+  Application.CreateForm(TCostoUpdate, CostoUpdate);
+  Application.Run;
+end.

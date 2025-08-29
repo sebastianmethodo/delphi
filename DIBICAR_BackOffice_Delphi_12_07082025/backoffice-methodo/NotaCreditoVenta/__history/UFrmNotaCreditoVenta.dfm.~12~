@@ -1,0 +1,82 @@
+object FrmNotaCreditoVenta: TFrmNotaCreditoVenta
+  Left = 0
+  Top = 0
+  AutoSize = True
+  Caption = 'Nota de Cr'#233'dito'
+  ClientHeight = 353
+  ClientWidth = 705
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  OldCreateOrder = False
+  PixelsPerInch = 96
+  TextHeight = 13
+  object GroupBox1: TGroupBox
+    Left = 0
+    Top = 0
+    Width = 705
+    Height = 353
+    TabOrder = 0
+    object Label1: TLabel
+      Left = 48
+      Top = 32
+      Width = 69
+      Height = 13
+      Caption = 'N'#176' Documento'
+    end
+    object Label2: TLabel
+      Left = 48
+      Top = 55
+      Width = 77
+      Height = 13
+      Caption = 'Tipo Documento'
+    end
+    object Button1: TButton
+      Left = 560
+      Top = 152
+      Width = 75
+      Height = 25
+      Caption = 'Emitir Nota'
+      TabOrder = 0
+    end
+    object Edit1: TEdit
+      Left = 144
+      Top = 29
+      Width = 121
+      Height = 21
+      TabOrder = 1
+      Text = 'Edit1'
+    end
+    object Edit2: TEdit
+      Left = 144
+      Top = 52
+      Width = 121
+      Height = 21
+      TabOrder = 2
+      Text = 'Edit1'
+    end
+    object GrupoDocumento: TGroupBox
+      Left = 16
+      Top = 79
+      Width = 517
+      Height = 266
+      Caption = 'Detalle Documento'
+      TabOrder = 3
+      object DBGrid1: TDBGrid
+        Left = 3
+        Top = 15
+        Width = 510
+        Height = 246
+        TabOrder = 0
+        TitleFont.Charset = DEFAULT_CHARSET
+        TitleFont.Color = clWindowText
+        TitleFont.Height = -11
+        TitleFont.Name = 'Tahoma'
+        TitleFont.Style = []
+      end
+    end
+  end
+end

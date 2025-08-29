@@ -1,0 +1,134 @@
+unit uFiltroRebajeProduccion;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  StdCtrls, Db, DBTables, ComCtrls, DBCtrls;
+
+type
+  TfrmFiltroRebajeProduccion = class(TForm)
+    GroupBox1: TGroupBox;
+    Button1: TButton;
+    Button2: TButton;
+    desde: TDateTimePicker;
+    hasta: TDateTimePicker;
+    Label1: TLabel;
+    Label2: TLabel;
+    cbx_bodega: TDBLookupComboBox;
+    chk_fecha: TCheckBox;
+    chk_bodega: TCheckBox;
+    Q1: TQuery;
+    D1: TDataSource;
+    chk_articulo: TCheckBox;
+    cbx_articulo: TDBLookupComboBox;
+    Q2: TQuery;
+    D2: TDataSource;
+    chk_historico: TCheckBox;
+    procedure Button2Click(Sender: TObject);
+    procedure Button1Click(Sender: TObject);
+    procedure FormShow(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  frmFiltroRebajeProduccion: TfrmFiltroRebajeProduccion;
+
+implementation
+
+uses uRptProduccion, uRptRebajeProduccion;
+
+{$R *.DFM}
+
+procedure TfrmFiltroRebajeProduccion.Button2Click(Sender: TObject);
+var
+   s, filtro_fecha, filtro_bodega, filtro_articulo, detmovart, movart:string;
+   prod, det_prod:string;
+begin
+
+  ShortDateFormat:='yyyy-mm-dd';
+
+  if chk_fecha.checked then begin
+    filtro_fecha:=' and p.fecha >= "'+DateToStr(desde.date)+'" and p.fecha <="'+DateToStr(hasta.date)+'" ';
+    frmRebajeProduccion.desde.caption:=DateToStr(desde.date);
+    frmRebajeProduccion.hasta.caption:=DateToStr(hasta.date);
+  end else begin
+    filtro_fecha:='';
+    frmRebajeProduccion.desde.caption:='-';
+    frmRebajeProduccion.hasta.caption:='-';
+  end;
+
+  if chk_bodega.checked then begin
+    if trim(cbx_bodega.text)='' then begin
+      showmessage('Seleccione alguna bodega.');
+      exit;
+    end;
+    filtro_bodega:=' and p.id_bodega = "'+IntToStr(cbx_bodega.KeyValue)+ '" ';
+    frmRebajeProduccion.bodega.caption:=cbx_bodega.text;
+  end else begin
+    filtro_bodega:='';
+    frmRebajeProduccion.bodega.caption:='Todas';
+  end;
+
+  if chk_articulo.checked then begin
+    if trim(cbx_articulo.text)='' then begin
+      showmessage('Seleccione algun artículo.');
+      exit;
+    end;
+
+    filtro_articulo:=' and dp.id_articulo = "'+IntTostr(cbx_articulo.keyvalue)+'" ';
+    frmRebajeProduccion.articulo.caption:=cbx_articulo.text;
+  end else begin
+    filtro_articulo:='';
+    frmRebajeProduccion.articulo.caption:='Todos';
+  end;
+
+  if chk_historico.Checked then begin
+    prod:='produccion_hist p, ';
+    det_prod:='detalle_produccionhist dp, ';
+  end else begin
+    prod:='produccion p, ';
+    det_prod:='detalle_produccion dp, ';
+  end;
+
+  s:='select p.id_mov,p.fecha, p.id_bodega, b.nombre as NomBodega, dp.id_articulo as Codigo, '
+      +'a.nombre as NomArticulo, dp.cantidad as Cantidad, dp.costo as Costo, dp.id_articuloproducido, '
+      +'aa.nombre as NomElaborado,dp.saldo as Saldo, dp.stock as Stock, '
+      +'(dp.cantidad * dp.costo) as "Costo Total", u.abrev as Unidad, o.login as Operador '
+      +'from '
+      +prod
+      +det_prod
+      +'bodega b, articulo a, unidad u, conversion_unid c, operador_transaccion o, articulo aa '
+      +'where p.id_produccion = dp.id_produccion and dp.id_articulo = a.id_articulo '
+      +'and p.id_bodega = b.id_bodega and dp.movimiento = -1 '
+      +'and dp.id_articulo = c.id_articulo and c.id_unid_inventario = u.id_unidad '
+      +'and p.id_mov = o.n_registro and o.id_tipo_registro=21 '
+      +'and dp.id_articuloproducido = aa.id_articulo '
+      + filtro_fecha
+      + filtro_bodega
+      + filtro_articulo
+      +'order by p.id_mov,dp.id_articuloproducido';       
+
+  frmRebajeProduccion.Q1.SQL.clear;
+  frmRebajeProduccion.Q1.SQL.add(s);
+  frmRebajeProduccion.Q1.open;
+  frmRebajeProduccion.Rpt.preview;
+
+end;
+
+procedure TfrmFiltroRebajeProduccion.Button1Click(Sender: TObject);
+begin
+  close;
+end;
+
+procedure TfrmFiltroRebajeProduccion.FormShow(Sender: TObject);
+begin
+  //desde.date:=date-30;
+  desde.date:=date;
+  hasta.date:=date;
+end;
+
+end.

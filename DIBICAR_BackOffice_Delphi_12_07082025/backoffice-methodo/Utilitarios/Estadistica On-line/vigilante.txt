@@ -1,0 +1,50 @@
+************************************************
+Fecha: 13/12/2003 15:40:30
+Nombre Query: Qconsulta
+Sentencia: select count(id_mesa) as Servicios from mesa m, operador o where    m.creador=o.id_operador  and o.id_centroIngreso=1
+
+Mensaje Error: 
+Key violation.
+[MySQL][ODBC 3.51 Driver]Can't connect to MySQL server on 'localhost' (10061)
+Alias: BDPOS
+
+Acción Realizada: Estadisticas:autos1
+************************************************
+
+************************************************
+Fecha: 13/12/2003 15:43:47
+Nombre Query: Qconsulta
+Sentencia: select count(id_mesa) as Servicios from mesa m, operador o where    m.creador=o.id_operador  and o.id_centroIngreso=1
+
+Mensaje Error: 
+Key violation.
+[MySQL][ODBC 3.51 Driver]Can't connect to MySQL server on 'localhost' (10061)
+Alias: BDPOS
+
+Acción Realizada: Estadisticas:autos1
+************************************************
+
+************************************************
+Fecha: 24-08-2009 17:27:41
+Nombre Query: Qconsulta
+Sentencia: select count(id_mesa) as Servicios from mesa m, operador o where    m.creador=o.id_operador  and o.id_centroIngreso=1
+
+Mensaje Error: 
+Insufficient memory for this operation.
+Alias: BDPOS
+
+Acción Realizada: Estadisticas:autos1
+************************************************
+
+************************************************
+Fecha: 24-08-2009 17:27:46
+Nombre Query: Qconsulta
+Sentencia: select count(id_mesa) as Servicios from mesa m, operador o where    m.creador=o.id_operador  and o.id_centroIngreso=1
+
+Mensaje Error: 
+Insufficient memory for this operation.
+Alias: BDPOS
+
+Acción Realizada: Estadisticas:autos1
+************************************************
+

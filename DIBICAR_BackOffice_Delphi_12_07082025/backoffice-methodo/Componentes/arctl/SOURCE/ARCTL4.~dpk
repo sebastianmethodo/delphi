@@ -1,0 +1,55 @@
+package Arctl4;
+
+{$R *.RES}
+{$ALIGN ON}
+{$ASSERTIONS ON}
+{$BOOLEVAL OFF}
+{$DEBUGINFO ON}
+{$EXTENDEDSYNTAX ON}
+{$IMPORTEDDATA ON}
+{$IOCHECKS ON}
+{$LOCALSYMBOLS ON}
+{$LONGSTRINGS ON}
+{$OPENSTRINGS ON}
+{$OPTIMIZATION ON}
+{$OVERFLOWCHECKS OFF}
+{$RANGECHECKS OFF}
+{$REFERENCEINFO OFF}
+{$SAFEDIVIDE OFF}
+{$STACKFRAMES OFF}
+{$TYPEDADDRESS OFF}
+{$VARSTRINGCHECKS ON}
+{$WRITEABLECONST ON}
+{$MINENUMSIZE 1}
+{$IMAGEBASE $00400000}
+{$DESCRIPTION 'Edison Mera Runtime Components'}
+{$RUNONLY}
+{$IMPLICITBUILD OFF}
+
+requires
+  VCLDB40,
+  VCLX40;
+
+contains
+  Charled in 'Charled.pas',
+  SysInfo in 'SysInfo.pas',
+  DBPacker in 'DBPacker.pas',
+  FileType in 'FileType.pas',
+  NetInfo in 'NetInfo.pas',
+  PCInfo in 'PCInfo.pas',
+  RegInfo in 'RegInfo.pas',
+  DBPosLbl in 'DBPosLbl.pas',
+  DBRcNLbl in 'DBRcNLbl.pas',
+  DigClock in 'DigClock.pas',
+  DBDTPick in 'DBDTPick.pas',
+  CDBPsLbl in 'CDBPsLbl.pas',
+  CDBRNLbl in 'CDBRNLbl.pas',
+  DescHint in 'DescHint.pas',
+  RegIxInf in 'RegIxInf.pas',
+  StNumber in 'StNumber.pas',
+  DBChLsBx in 'DBChLsBx.pas',
+  ARCConst in 'ARCConst.pas',
+  ArDBUtls in 'ArDBUtls.pas',
+  CmpRgtry in 'CmpRgtry.pas';
+
+end.

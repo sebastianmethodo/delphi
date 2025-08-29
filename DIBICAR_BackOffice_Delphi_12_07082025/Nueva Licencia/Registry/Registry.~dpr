@@ -1,0 +1,14 @@
+program Registry;
+
+uses
+  Forms,
+  UFrmMain in 'UFrmMain.pas' {FrmMain};
+
+{$R *.RES}
+
+begin
+  Application.Title:='Methodo Ltda.'
+  Application.Initialize;
+  Application.CreateForm(TFrmMain, FrmMain);
+  Application.Run;
+end.

@@ -1,0 +1,232 @@
+unit UFrmFiltroArtxrec;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  StdCtrls, Grids, DBGrids, Db, DBTables,UFrmRptArtxRec, ExtCtrls, DBCtrls, Calendar,
+  Mask, ComCtrls;
+
+type
+  TFrmFiltroArtxRec = class(TForm)
+    Button1: TButton;
+    Panel1: TPanel;
+    Panel2: TPanel;
+    Button2: TButton;
+    Articulos: TTable;
+    DataSource1: TDataSource;
+    recetas: TTable;
+    DataSource2: TDataSource;
+    Articulo: TDBLookupComboBox;
+    receta: TDBLookupComboBox;
+    Label3: TLabel;
+    Label4: TLabel;
+    Panel4: TPanel;
+    Label6: TLabel;
+    CheckBox1: TCheckBox;
+    CheckBox2: TCheckBox;
+    CheckBox4: TCheckBox;
+    GroupBox1: TGroupBox;
+    rbCod: TRadioButton;
+    rbAlf: TRadioButton;
+    recetasId_receta: TAutoIncField;
+    recetasNombre: TStringField;
+    recetasDescripcion: TStringField;
+    recetasFCreacion: TDateField;
+    recetasFModificacion: TDateField;
+    recetasCostoPorcion: TFloatField;
+    recetasPrecio: TFloatField;
+    Hola: TButton;
+    ArticulosId_articulo: TAutoIncField;
+    ArticulosNombre: TStringField;
+    ArticulosPrecio: TCurrencyField;
+    ArticulosSinicial: TFloatField;
+    ArticulosSmin: TFloatField;
+    ArticulosSmax: TFloatField;
+    ArticulosId_bodega: TIntegerField;
+    ArticulosId_grupo: TIntegerField;
+    ArticulosDescripcion: TStringField;
+    ArticulosSfinal: TFloatField;
+    ArticulosPeriodo: TIntegerField;
+    ArticulosMarca: TIntegerField;
+    ArticulosImpuesto1: TFloatField;
+    ArticulosImpuesto2: TFloatField;
+    recetasporciones: TFloatField;
+    procedure Button1Click(Sender: TObject);
+    procedure Button2Click(Sender: TObject);
+    procedure checkbox1Click(Sender: TObject);
+    procedure checkbox2Click(Sender: TObject);
+    procedure checkbox4Click(Sender: TObject);
+    procedure FormActivate(Sender: TObject);
+    procedure CheckBox4MouseDown(Sender: TObject; Button: TMouseButton;
+      Shift: TShiftState; X, Y: Integer);
+    procedure CheckBox1MouseDown(Sender: TObject; Button: TMouseButton;
+      Shift: TShiftState; X, Y: Integer);
+    procedure CheckBox2MouseDown(Sender: TObject; Button: TMouseButton;
+      Shift: TShiftState; X, Y: Integer);
+    procedure CheckBox3MouseDown(Sender: TObject; Button: TMouseButton;
+      Shift: TShiftState; X, Y: Integer);
+    procedure FormCreate(Sender: TObject);
+    procedure FormClose(Sender: TObject; var Action: TCloseAction);
+    procedure HolaClick(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmFiltroArtxRec: TFrmFiltroArtxRec;
+  d:integer;
+implementation
+
+uses UfrmMenu, UCostoRecetasUpdate,UFrmAyuda;
+
+
+
+
+{$R *.DFM}
+
+procedure TFrmFiltroArtxRec.Button1Click(Sender: TObject);
+var
+check1,check2,oby: string;
+begin
+  {If MainForm.COSTO_RECETAS_UPDATE = false then begin
+    Application.CreateForm(TCostoUpdate,CostoUpdate);
+    CostoUpdate.ShowModal;
+    CostoUpdate.destroy;
+    MainForm.COSTO_RECETAS_UPDATE:=true;
+  end;}
+  If MainForm.COSTO_RECETAS_UPDATE = false then begin
+    Application.CreateForm(TCostoUpdate,CostoUpdate);
+    CostoUpdate.Show;
+    Application.ProcessMessages;
+    CostoUpdate.OKClick(Sender); //actualizar costos inmediatamente sin preguntar
+  //  CostoUpdate.ShowModal;
+   // CostoUpdate.destroy;
+    MainForm.COSTO_RECETAS_UPDATE:=true;
+  end;
+
+check1:='';
+check2:='';
+if (rbCod.Checked) then
+  oby:='r.id_receta,a.nombre'
+else
+  oby:='r.nombre ,a.nombre';
+if (checkbox1.checked=true) then
+       check1:=' and a.id_articulo='+inttostr(articulosid_articulo.value);
+if (checkbox2.checked=true) then
+       check2:=' and r.id_receta='+inttostr(recetasid_receta.value);
+if (checkbox4.checked=true) then
+       FrmRptArtxrec.Query1.Filtered:=false;
+FrmRptArtxrec.Query1.SQL.Clear;
+FrmRptArtxrec.Query1.SQL.Add(lowercase('SELECT * '+
+'FROM receta r ,receta_ingrediente i, Articulo A '+
+'WHERE ( a.Id_articulo = i.Id_Articulo ) '+
+'  AND ( r.id_receta = i.Id_receta ) '+
+check1+check2+
+' order by '+ oby));
+
+FrmRptArtxrec.Query1.open;
+if FrmRptArtxrec.Query1.EOF then
+  showmessage('No hay Datos Disponibles!!!') else
+  begin
+  FrmRptArtxrec.table1.open;
+  FrmRptArtxrec.quickrep1.preview;
+  end;
+FrmRptArtxrec.Query1.close;
+FrmRptArtxrec.Table1.close;
+end;
+
+ procedure TFrmFiltroArtxRec.Button2Click(Sender: TObject);
+begin
+ModalResult:=1;
+
+end;
+
+procedure TFrmFiltroArtxRec.checkbox1Click(Sender: TObject);
+begin
+if d=0 then begin
+if checkbox1.checked=true then
+   articulo.Enabled:=true else articulo.Enabled:=false;
+checkbox4.checked:=false;
+end;
+end;
+
+procedure TFrmFiltroArtxRec.checkbox2Click(Sender: TObject);
+begin
+if d=0 then begin
+if checkbox2.checked=true then
+   receta.Enabled:=true else receta.Enabled:=false;
+checkbox4.checked:=false;
+end;
+end;
+
+procedure TFrmFiltroArtxRec.checkbox4Click(Sender: TObject);
+begin
+if d=4 then begin
+articulo.Enabled:=false;
+receta.Enabled:=false;
+checkbox1.checked:=false;
+checkbox2.checked:=false;
+end;
+end;
+
+
+
+procedure TFrmFiltroArtxRec.FormActivate(Sender: TObject);
+var
+i:integer;
+begin
+d:=4;
+FrmRptArtxrec.Table1.open;
+recetas.open;
+Articulos.open;
+end;
+
+procedure TFrmFiltroArtxRec.CheckBox4MouseDown(Sender: TObject;
+  Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
+begin
+d:=4;
+end;
+
+procedure TFrmFiltroArtxRec.CheckBox1MouseDown(Sender: TObject;
+  Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
+begin
+d:=0;
+end;
+
+procedure TFrmFiltroArtxRec.CheckBox2MouseDown(Sender: TObject;
+  Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
+begin
+d:=0;
+end;
+
+procedure TFrmFiltroArtxRec.CheckBox3MouseDown(Sender: TObject;
+  Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
+begin
+d:=0;
+end;
+
+procedure TFrmFiltroArtxRec.FormCreate(Sender: TObject);
+begin
+Application.CreateForm(TFrmRptArtxRec,FrmRptArtxRec);
+end;
+
+procedure TFrmFiltroArtxRec.FormClose(Sender: TObject;
+  var Action: TCloseAction);
+begin
+recetas.close;
+Articulos.close;
+end;
+
+
+procedure TFrmFiltroArtxRec.HolaClick(Sender: TObject);
+begin
+//Application.HelpJump('reporte_recetas');
+  Application.CreateForm(TFrmAyuda,FrmAyuda);
+  FrmAyuda.ShowModal;
+  FrmAyuda.Destroy;
+end;
+
+end.

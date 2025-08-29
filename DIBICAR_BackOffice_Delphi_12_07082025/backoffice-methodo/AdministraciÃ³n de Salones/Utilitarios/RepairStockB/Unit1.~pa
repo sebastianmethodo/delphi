@@ -1,0 +1,175 @@
+unit Unit1;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  DBTables, Db, StdCtrls, ComCtrls;
+
+type
+  TForm1 = class(TForm)
+    RepairStock: TButton;
+    QStock: TQuery;
+    Tart: TTable;
+    FamiliaVenta: TButton;
+    VHist: TTable;
+    venta: TQuery;
+    ProgressBar1: TProgressBar;
+    Button1: TButton;
+    VentaHist: TButton;
+    Qsource: TQuery;
+    Qtarget: TQuery;
+    procedure RepairStockClick(Sender: TObject);
+    procedure FamiliaVentaClick(Sender: TObject);
+    procedure Button1Click(Sender: TObject);
+    procedure VentaHistClick(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  Form1: TForm1;
+
+implementation
+
+{$R *.DFM}
+
+procedure TForm1.RepairStockClick(Sender: TObject);
+var i:integer;
+begin
+ i:=1;
+ with TArt do
+   while not eof do begin
+      qstock.sql.clear;
+
+      qstock.SQL.add('Insert into Stock_bodega (id_bodega,id_articulo,cantidad,nombre,secuencia)'
+       +' values ('
+        +  fieldbyname('id_bodega').asString+','
+        +  fieldbyname('id_articulo').asString+','
+        +  fieldbyname('sinicial').asString+','
+        +  '"'+fieldbyname('Nombre').asString+'",'+IntToStr(i)+')'
+        );
+       qstock.ExecSQL;
+      next;
+      i:=i+1;
+   end;
+ Showmessage('proceso terminado');
+
+ end;
+
+procedure TForm1.FamiliaVentaClick(Sender: TObject);
+var max:integer;
+begin
+  venta.sql.clear;
+  venta.SQL.add('select count(*) as TotalRec from Producto');
+  venta.open;
+  Max:=venta.FieldByName('TotalRec').asInteger;
+  venta.close;
+  ProgressBar1.max:=Max;
+  with vHist do
+  while not eof do begin
+    ProgressBar1.stepit;
+    venta.sql.clear;
+    venta.SQL.add('update VentaHist set id_familia='
+     +' (select id_familia from Producto'
+     +'  where id_producto='
+     + fieldbyname('id_producto').asString+')'
+     +' where id_producto='+fieldbyname('id_producto').asString
+      );
+    venta.ExecSQL;
+  next;
+  end;
+  showmessage('actualizacion terminada');
+  VHist.close
+end;
+
+procedure TForm1.Button1Click(Sender: TObject);
+var i:integer;
+begin
+ i:=1;
+ with TArt do
+   while not eof do begin
+      qstock.sql.clear;
+
+      qstock.SQL.add('Insert into CIngreso_Bodega (id_bodega,id_articulo,id_centroIngreso)'
+       +' values ('
+        +  fieldbyname('id_bodega').asString+','
+        +  fieldbyname('id_articulo').asString+',1)'
+        );
+       qstock.ExecSQL;
+      next;
+      i:=i+1;
+   end;
+ Showmessage('proceso terminado');
+end;
+
+procedure TForm1.VentaHistClick(Sender: TObject);
+begin
+
+  ShortDateFormat:='MM/DD/YYYY';
+   with Qsource do begin
+   while not eof do begin
+   Qtarget.sql.clear;
+   Qtarget.sql.add('insert into VentaHist (id_mesa,Id_operador,id_producto,PrecioUnit,'
+    +' cantidad,Hora, fecha,Desc_prod,id_periodo,id_familia) values ('
+    + fieldbyname('id_mesa').asString+','
+    + fieldbyname('id_operador').asString+','
+    + fieldbyname('id_producto').asString+','
+    + fieldbyname('PrecioUnit').asString+','
+    + fieldbyname('cantidad').asString+',"'
+    + fieldbyname('Hora').asString+'","'
+    + fieldbyname('fecha').asString+'","'
+    + fieldbyname('Desc_prod').asString+'",'
+    + fieldbyname('id_periodo').asString+','
+    + fieldbyname('id_familia').asString+')'
+    );
+   Qtarget.execsql;
+   next;
+   end;
+   end;
+   with Qsource do begin
+   sql.clear;
+   sql.add('select * from Fpago_MesaHist where fecha="06/22/2000"');
+   open;
+   while not eof do begin
+   Qtarget.sql.clear;
+   Qtarget.sql.add('insert into Fpago_mesaHist (id_mesa,tipo_pago,Monto,fecha,id_tipoPago)'
+    +' values ('
+    + fieldbyname('id_mesa').asString+',"'
+    + fieldbyname('Tipo_pago').asString+'",'
+    + fieldbyname('Monto').asString+',"'
+    + fieldbyname('Fecha').asString+'",'
+    + fieldbyname('id_tipoPago').asString+')'
+    );
+   Qtarget.execsql;
+   next;
+   end;
+   end;
+   with Qsource do begin
+   sql.clear;
+   sql.add('select * from MesaHist where fecha="06/22/2000"');
+   open;
+   while not eof do begin
+   Qtarget.sql.clear;
+   Qtarget.sql.add('insert into mesaHist (id_mesa,Creador,abierta,Cerrada,'
+    +' numero,invitados,Consumo,Propina,descuento) values ('
+    + fieldbyname('id_mesa').asString+','
+    + fieldbyname('Creador').asString+',"'
+    + fieldbyname('abierta').asString+'","'
+    + fieldbyname('Cerrada').asString+'",'
+    + fieldbyname('numero').asString+','
+    + fieldbyname('Consumo').asString+','
+    + fieldbyname('Propina').asString+','
+    + fieldbyname('Descuento').asString+')'
+    );
+   Qtarget.execsql;
+   next;
+   end;
+   end;
+   showmessage('Proceso terminado');
+
+end;
+
+end.

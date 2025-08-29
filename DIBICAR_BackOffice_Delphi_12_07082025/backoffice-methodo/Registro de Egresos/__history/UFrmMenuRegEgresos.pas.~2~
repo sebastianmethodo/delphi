@@ -1,0 +1,97 @@
+unit UFrmMenuRegEgresos;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
+  Dialogs, DB, DBTables, Grids, DBGrids, StdCtrls, Buttons, ExtCtrls;
+
+type
+  TFrmMenuRegEgresos = class(TForm)
+    Panel1: TPanel;
+    Editar: TBitBtn;
+    Nuevo: TBitBtn;
+    Borrar: TBitBtn;
+    BtnSalir: TBitBtn;
+    GroupBox1: TGroupBox;
+    EBus: TEdit;
+    db_RegEgreso: TDBGrid;
+    dRegEgreso: TDataSource;
+    qRegEgreso: TQuery;
+    qRegEgresoID_RUTAEGRESO: TIntegerField;
+    qRegEgresoRUTA_DISCO: TStringField;
+    qRegEgresodescripcion: TStringField;
+    qRegEgresoFECHA: TDateField;
+    procedure BtnSalirClick(Sender: TObject);
+    procedure NuevoClick(Sender: TObject);
+    procedure EditarClick(Sender: TObject);
+    procedure EBusChange(Sender: TObject);
+    procedure db_RegEgresoDblClick(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmMenuRegEgresos: TFrmMenuRegEgresos;
+
+implementation
+
+uses UFrmRegistrarEgresos, UFrmEditaRegEgresos;
+
+{$R *.dfm}
+
+procedure TFrmMenuRegEgresos.BtnSalirClick(Sender: TObject);
+begin
+  Close;
+end;
+
+procedure TFrmMenuRegEgresos.NuevoClick(Sender: TObject);
+begin
+   Application.CreateForm(TFrmRegistrarEgresos, FrmRegistrarEgresos);
+   FrmRegistrarEgresos.ShowModal;
+   FrmRegistrarEgresos.Destroy;
+end;
+
+procedure TFrmMenuRegEgresos.EditarClick(Sender: TObject);
+var
+  s:String;
+  Ruta:string;
+begin
+   if qRegEgreso.RecordCount = 0 then begin
+       ShowMessage('No existen Registros de Egresos que editar!!!');
+       Exit;
+   end;
+
+   Application.CreateForm(TFrmEditaRegEgresos, FrmEditaRegEgresos);  
+
+   FrmEditaRegEgresos.cbx_fecha.DateTime:=StrToDate(qRegEgresoFecha.AsString);
+   FrmEditaRegEgresos.Txt_Codigo.Text:=qRegEgresoId_RutaEgreso.AsString;
+   Ruta:=StringReplace(Trim(qRegEgresoRuta_Disco.AsString),'&','\',[rfReplaceAll]);
+   FrmEditaRegEgresos.Image1.Picture.LoadFromFile(Ruta);
+   FrmEditaRegEgresos.Txt_Descripcion.Text:=qRegEgresoDescripcion.AsString;
+   FrmEditaRegEgresos.Txt_Destino.Text:=Ruta;
+
+   FrmEditaRegEgresos.ShowModal;
+   FrmEditaRegEgresos.Destroy;
+    
+end;
+
+procedure TFrmMenuRegEgresos.EBusChange(Sender: TObject);
+begin
+     qRegEgreso.Filtered:=True;
+     qRegEgreso.Filter:= 'Descripcion ='+#39+EBus.text+'*'+#39;
+
+     if qRegEgreso.eof then begin
+          qRegEgreso.Filtered:=false;
+          EBus.Text:='';
+     end;
+end;
+
+procedure TFrmMenuRegEgresos.db_RegEgresoDblClick(Sender: TObject);
+begin
+   Editar.Click;
+end;
+
+end.

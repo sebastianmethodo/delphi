@@ -1,0 +1,72 @@
+unit UFrmRptSmin;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  Qrctrls, quickrpt, Db, DBTables, ExtCtrls, StdCtrls, Data.Win.ADODB;
+
+type
+  TFrmRptStockMin = class(TForm)
+    Query1: TQuery;
+    QuickRep1: TQuickRep;
+    QRBand1: TQRBand;
+    QRLabel2: TQRLabel;
+    QRDBImage1: TQRDBImage;
+    QRDBText2: TQRDBText;
+    QRDBText6: TQRDBText;
+    QRDBText7: TQRDBText;
+    QRDBText8: TQRDBText;
+    QRLabel4: TQRLabel;
+    QRDBText9: TQRDBText;
+    QRGroup1: TQRGroup;
+    QRDBText1: TQRDBText;
+    QRDBText4: TQRDBText;
+    QRDBText5: TQRDBText;
+    QRDBText13: TQRDBText;
+    QRDBText3: TQRDBText;
+    QRExpr1: TQRExpr;
+    QRBand2: TQRBand;
+    QRLabel12: TQRLabel;
+    QRLabel13: TQRLabel;
+    QRLabel15: TQRLabel;
+    QRLabel16: TQRLabel;
+    QRLabel3: TQRLabel;
+    QRLabel1: TQRLabel;
+    ADOQuery1: TADOQuery;
+    ADOTable1: TADOTable;
+    ADOTable1ID_CONF: TAutoIncField;
+    ADOTable1RUT: TWideStringField;
+    ADOTable1NOMBRE: TWideStringField;
+    ADOTable1DIRECCION: TWideStringField;
+    ADOTable1TELEFONO: TWideStringField;
+    ADOTable1FAX: TWideStringField;
+    ADOTable1email: TWideStringField;
+    ADOTable1LOGO: TBlobField;
+    ADOTable1RUTCONTACTO: TWideStringField;
+    ADOTable1CONTACTO: TWideStringField;
+    ADOTable1TEL_CONTACTO: TWideStringField;
+    ADOTable1OBSERVACION: TWideStringField;
+    ADOTable1DIAFISCAL: TDateField;
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmRptStockMin: TFrmRptStockMin;
+
+implementation
+
+{$R *.DFM}
+
+
+
+
+
+
+
+
+
+end.

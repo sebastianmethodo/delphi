@@ -1,0 +1,142 @@
+unit UFrmMenuComidaChina;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
+  Dialogs, DB, DBTables, Grids, DBGrids, StdCtrls, Buttons, ExtCtrls;
+
+type
+  TFrmMenuComidaChina = class(TForm)
+    Panel1: TPanel;
+    Editar: TBitBtn;
+    Nuevo: TBitBtn;
+    Borrar: TBitBtn;
+    BtnSalir: TBitBtn;
+    marca: TEdit;
+    GroupBox2: TGroupBox;
+    Label4: TLabel;
+    RBNombre: TRadioButton;
+    RBCodigo: TRadioButton;
+    GroupBox1: TGroupBox;
+    EBus: TEdit;
+    db_MenuChino: TDBGrid;
+    DMenuChino: TDataSource;
+    QMenuChino: TQuery;
+    QMenuChinoID_MENUESPECIAL: TIntegerField;
+    QMenuChinoNOMBRE: TStringField;
+    QMenuChinoDESCRIPCION: TStringField;
+    QMenuChinoID_GRUPOMAYOR: TIntegerField;
+    QMenuChinoMAXIMO_DESCTO: TIntegerField;
+    QMenuChinoVALOR_MENU: TFloatField;
+    QMenuChinoACTIVO: TIntegerField;
+    QMenuChinoID_GRUPOMAYOR_1: TIntegerField;
+    QMenuChinonombre_1: TStringField;
+    QMenuChinoDESCRIPCION_1: TStringField;
+    QMenuChinopOrden: TIntegerField;
+    chk_inactivos: TCheckBox;
+    procedure NuevoClick(Sender: TObject);
+    procedure EBusChange(Sender: TObject);
+    procedure RBNombreClick(Sender: TObject);
+    procedure RBCodigoClick(Sender: TObject);
+    procedure chk_inactivosClick(Sender: TObject);
+    procedure EditarClick(Sender: TObject);
+    procedure db_MenuChinoDblClick(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmMenuComidaChina: TFrmMenuComidaChina;
+
+implementation
+
+uses UFrmAdminComidaChina;
+
+{$R *.dfm}
+
+procedure TFrmMenuComidaChina.NuevoClick(Sender: TObject);
+begin
+    Marca.Text:='Nuevo';
+    Application.CreateForm(TFrmAdminComidaChina,FrmAdminComidaChina);
+    FrmAdminComidaChina.ShowModal;
+    FrmAdminComidaChina.Destroy;
+end;
+
+procedure TFrmMenuComidaChina.EBusChange(Sender: TObject);
+begin
+  If EBus.Text <> '' then begin
+    QMenuChino.Filter:= 'Descripcion= ' + #39 + Ebus.Text + '*' + #39;
+    QMenuChino.Filtered:=true;
+  end else
+    QMenuChino.Filtered:=false;
+end;
+
+procedure TFrmMenuComidaChina.RBNombreClick(Sender: TObject);
+begin
+   QMenuChino.Close;
+   QMenuChino.SQL.Clear;
+   
+   if chk_inactivos.Checked then
+       QMenuChino.SQL.Add('select * from menu_especial me, grupomayor gm '
+                       +'where me.id_grupomayor=gm.id_grupomayor order by me.descripcion')
+   else
+       QMenuChino.SQL.Add('select * from menu_especial me, grupomayor gm '
+                       +'where me.id_grupomayor=gm.id_grupomayor and me.activo=1 order by me.descripcion');
+
+   QMenuChino.Open;
+end;
+
+procedure TFrmMenuComidaChina.RBCodigoClick(Sender: TObject);
+begin
+   QMenuChino.Close;
+   QMenuChino.SQL.Clear;
+   
+   if chk_inactivos.Checked then
+       QMenuChino.SQL.Add('select * from menu_especial me, grupomayor gm '
+                       +'where me.id_grupomayor=gm.id_grupomayor order by me.id_menuespecial')
+   else
+       QMenuChino.SQL.Add('select * from menu_especial me, grupomayor gm '
+                       +'where me.id_grupomayor=gm.id_grupomayor and me.activo=1 order by me.id_menuespecial');
+
+   QMenuChino.Open;
+end;
+
+procedure TFrmMenuComidaChina.chk_inactivosClick(Sender: TObject);
+begin
+   QMenuChino.Close;
+   QMenuChino.SQL.Clear;
+   
+   if chk_inactivos.Checked then
+       QMenuChino.SQL.Add('select * from menu_especial me, grupomayor gm '
+                       +'where me.id_grupomayor=gm.id_grupomayor order by me.descripcion')
+   else
+       QMenuChino.SQL.Add('select * from menu_especial me, grupomayor gm '
+                       +'where me.id_grupomayor=gm.id_grupomayor and me.activo=1 order by me.descripcion');
+
+   QMenuChino.Open;
+end;
+
+procedure TFrmMenuComidaChina.EditarClick(Sender: TObject);
+begin
+    if QMenuChino.RecordCount = 0 then begin
+        ShowMessage('No existen Menus que editar!!!');
+        Exit;
+    end;
+
+    Application.CreateForm(TFrmAdminComidaChina,FrmAdminComidaChina);
+    Marca.Text:='Edita';
+    FrmAdminComidaChina.Txt_Id.Text:=QMenuChinoId_MenuEspecial.AsString;
+    
+    FrmAdminComidaChina.ShowModal;
+    FrmAdminComidaChina.Destroy;    
+end;
+
+procedure TFrmMenuComidaChina.db_MenuChinoDblClick(Sender: TObject);
+begin
+   Editar.Click;
+end;
+
+end.

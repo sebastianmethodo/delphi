@@ -1,0 +1,53 @@
+unit UFrmPropinaFormaPago;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  Db, DBTables, Grids, DBGrids, StdCtrls, Data.Win.ADODB;
+
+type
+  TFrmPropinaFormaPago = class(TForm)
+    Salir: TButton;
+    GroupBox1: TGroupBox;
+    DBGrid1: TDBGrid;
+    DataSource1: TDataSource;
+    qSS_Query1: TADOQuery;
+    Query1Id_TipoPago: TIntegerField;
+    Query1Nombre: TStringField;
+    Query1Descripcion: TStringField;
+    Query1Valor: TFloatField;
+    Query1Prioridad: TIntegerField;
+    Query1Factor: TSmallintField;
+    Query1Id_propina: TIntegerField;
+    procedure SalirClick(Sender: TObject);
+    procedure FormActivate(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmPropinaFormaPago: TFrmPropinaFormaPago;
+
+implementation
+uses Ufrmmformapago, DmBD;
+
+{$R *.DFM}
+
+procedure TFrmPropinaFormaPago.SalirClick(Sender: TObject);
+begin
+FrmMFormapago.TPagoId_propina.Value:=FrmPropinaFormaPago.Query1Id_TipoPago.Value;
+Close;
+end;
+
+procedure TFrmPropinaFormaPago.FormActivate(Sender: TObject);
+begin
+if (FrmMFormapago.TPagoId_propina.Value<>0)then
+while (not Query1.EOF)and(Query1Id_TipoPago.value<>FrmMFormapago.TPagoId_propina.value) do
+query1.next;
+DBGrid1.SelectedRows.CurrentRowSelected:=true;
+end;
+
+end.

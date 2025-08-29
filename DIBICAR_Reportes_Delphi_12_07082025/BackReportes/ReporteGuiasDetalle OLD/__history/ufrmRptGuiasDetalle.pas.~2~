@@ -1,0 +1,98 @@
+unit ufrmRptGuiasDetalle;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  QuickRpt, QRCtrls, ExtCtrls, Db, DBTables;
+
+type
+  TfrmRptGuiaDetalle = class(TForm)
+    RPT1: TQuickRep;
+    QRBand1: TQRBand;
+    QRLabel1: TQRLabel;
+    QRBand2: TQRBand;
+    QRGroup1: TQRGroup;
+    Q1: TQuery;
+    QRLabel2: TQRLabel;
+    QRDBText1: TQRDBText;
+    QRLabel3: TQRLabel;
+    QRDBText2: TQRDBText;
+    QRLabel4: TQRLabel;
+    QRDBText3: TQRDBText;
+    QRLabel5: TQRLabel;
+    QRDBText4: TQRDBText;
+    QRBand3: TQRBand;
+    QRDBText5: TQRDBText;
+    QRLabel6: TQRLabel;
+    QRDBText6: TQRDBText;
+    QRLabel7: TQRLabel;
+    QRDBText7: TQRDBText;
+    QRDBText8: TQRDBText;
+    QRDBText9: TQRDBText;
+    QRDBText10: TQRDBText;
+    QRDBText11: TQRDBText;
+    QRBand4: TQRBand;
+    QRExpr1: TQRExpr;
+    QRBand5: TQRBand;
+    QRExpr2: TQRExpr;
+    QRLabel8: TQRLabel;
+    QRLabel9: TQRLabel;
+    QRLabel10: TQRLabel;
+    QRLabel11: TQRLabel;
+    QRLabel12: TQRLabel;
+    QRExpr3: TQRExpr;
+    Filtro: TQRLabel;
+    QRLabel13: TQRLabel;
+    QRDBText12: TQRDBText;
+    Q2: TQuery;
+    QRDBText13: TQRDBText;
+    QRDBImage1: TQRDBImage;
+    QRDBText14: TQRDBText;
+    QRDBText15: TQRDBText;
+    QRDBText16: TQRDBText;
+    Table1: TTable;
+    Table1Id_Conf: TAutoIncField;
+    Table1Rut: TStringField;
+    Table1Nombre: TStringField;
+    Table1Direccion: TStringField;
+    Table1Telefono: TStringField;
+    Table1Fax: TStringField;
+    Table1Email: TStringField;
+    Table1Logo: TGraphicField;
+    Table1RutContacto: TStringField;
+    Table1Contacto: TStringField;
+    Table1Tel_contacto: TStringField;
+    Table1Observacion: TStringField;
+    Table1DiaFiscal: TDateField;
+    procedure Q1CalcFields(DataSet: TDataSet);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  frmRptGuiaDetalle: TfrmRptGuiaDetalle;
+
+implementation
+
+{$R *.DFM}
+
+procedure TfrmRptGuiaDetalle.Q1CalcFields(DataSet: TDataSet);
+begin
+  If Q1estado.Value='A' then
+    Q1EstadoAsoc.Value:='SI'
+  else
+    Q1EstadoAsoc.Value:='NO';
+
+  Q1Subtotal.Value:=Q1cantidad2.Value * Q1Precio2.Value;
+
+  Q2.sql.clear;
+  Q2.sql.add('select nombre from unidad u, conversion_unid c where u.id_unidad=c.id_unid_compra and c.id_articulo="'+Q1id_articulo.asstring+'"');
+  Q2.open;
+  Q1Unidad.Value:=Q2.fieldbyname('nombre').asstring;
+  
+end;
+
+end.

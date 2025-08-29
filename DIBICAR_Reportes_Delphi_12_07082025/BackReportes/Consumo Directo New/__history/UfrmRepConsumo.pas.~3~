@@ -1,0 +1,94 @@
+unit UfrmRepConsumo;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  StdCtrls, QuickRpt, QRCtrls, Db, DBTables, ExtCtrls, Data.Win.ADODB;
+
+type
+  TfrmRepConsumo = class(TForm)
+    id_mov: TEdit;
+    ReporteConsumo: TQuickRep;
+    QRBand1: TQRBand;
+    QRLabel1: TQRLabel;
+    QRBand3: TQRBand;
+    QRDBText1: TQRDBText;
+    QRDBText2: TQRDBText;
+    QRDBText3: TQRDBText;
+    QRDBText4: TQRDBText;
+    QRDBText5: TQRDBText;
+    QRDBText7: TQRDBText;
+    consumo_directo: TQRGroup;
+    fin_consumodirecto: TQRBand;
+    QRExpr14: TQRExpr;
+    QRLabel7: TQRLabel;
+    QRExpr2: TQRExpr;
+    QRLabel10: TQRLabel;
+    QRLabel9: TQRLabel;
+    QRExpr3: TQRExpr;
+    cd_titulos: TQRGroup;
+    QRLabel16: TQRLabel;
+    Query1: TQuery;
+    Query1id_mov: TIntegerField;
+    Query1id_bodega: TIntegerField;
+    Query1id_centroingreso: TIntegerField;
+    Query1fecha: TDateField;
+    Query1NomBodega: TStringField;
+    Query1NomCentroIngreso: TStringField;
+    Query1id_articulo: TIntegerField;
+    Query1NomArticulo: TStringField;
+    Query1cantidad: TFloatField;
+    Query1costo: TFloatField;
+    Query1nombre_unidad: TStringField;
+    Query1total: TFloatField;
+    Query1hora: TTimeField;
+    Query1NomOperador: TStringField;
+    QRExpr1: TQRExpr;
+    QRExpr4: TQRExpr;
+    QRLabel2: TQRLabel;
+    QRLabel3: TQRLabel;
+    QRLabel4: TQRLabel;
+    QRLabel5: TQRLabel;
+    QRLabel6: TQRLabel;
+    fin_titulos: TQRBand;
+    QRExpr7: TQRExpr;
+    QRExpr8: TQRExpr;
+    QRDBText6: TQRDBText;
+    QRDBImage1: TQRDBImage;
+    QRDBText8: TQRDBText;
+    QRDBText9: TQRDBText;
+    QRDBText10: TQRDBText;
+    QRBand2: TQRBand;
+    QRLabel8: TQRLabel;
+    QRExpr5: TQRExpr;
+    QRExpr6: TQRExpr;
+    ADOQuery1: TADOQuery;
+    ADOTable1: TADOTable;
+    ADOTable1ID_CONF: TAutoIncField;
+    ADOTable1RUT: TWideStringField;
+    ADOTable1NOMBRE: TWideStringField;
+    ADOTable1DIRECCION: TWideStringField;
+    ADOTable1TELEFONO: TWideStringField;
+    ADOTable1FAX: TWideStringField;
+    ADOTable1email: TWideStringField;
+    ADOTable1LOGO: TBlobField;
+    ADOTable1RUTCONTACTO: TWideStringField;
+    ADOTable1CONTACTO: TWideStringField;
+    ADOTable1TEL_CONTACTO: TWideStringField;
+    ADOTable1OBSERVACION: TWideStringField;
+    ADOTable1DIAFISCAL: TDateField;
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  frmRepConsumo: TfrmRepConsumo;
+
+implementation
+
+{$R *.DFM}
+
+end.

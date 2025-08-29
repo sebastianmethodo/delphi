@@ -1,0 +1,74 @@
+object Form1: TForm1
+  Left = 0
+  Top = 0
+  Caption = 'Form1'
+  ClientHeight = 243
+  ClientWidth = 527
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  OldCreateOrder = False
+  PixelsPerInch = 96
+  TextHeight = 13
+  object DBGrid1: TDBGrid
+    Left = 48
+    Top = 40
+    Width = 320
+    Height = 120
+    DataSource = DataSource1
+    TabOrder = 0
+    TitleFont.Charset = DEFAULT_CHARSET
+    TitleFont.Color = clWindowText
+    TitleFont.Height = -11
+    TitleFont.Name = 'Tahoma'
+    TitleFont.Style = []
+    Columns = <
+      item
+        Expanded = False
+        FieldName = 'descripcion'
+        Title.Caption = 'Codigo'
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'Estado'
+        Title.Caption = 'Descripcion'
+        Visible = True
+      end
+      item
+        Expanded = False
+        Title.Caption = 'Estado'
+        Visible = True
+      end>
+  end
+  object Query1: TQuery
+    Active = True
+    DatabaseName = 'bdpos'
+    SQL.Strings = (
+      
+        'select descripcion, (CASE WHEN activo='#39'0'#39' THEN '#39'Inactivo'#39' ELSE '#39 +
+        'Activo'#39' END) as Estado from referencia_sii')
+    Left = 416
+    Top = 72
+  end
+  object DataSource1: TDataSource
+    DataSet = Query1
+    Left = 416
+    Top = 160
+  end
+  object Database1: TDatabase
+    AliasName = 'bdpos'
+    Connected = True
+    DatabaseName = 'bdpos'
+    LoginPrompt = False
+    Params.Strings = (
+      'user=root'
+      'password=apolo532meth')
+    SessionName = 'Default'
+    Left = 232
+    Top = 176
+  end
+end

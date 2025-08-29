@@ -1,0 +1,110 @@
+************************************************
+Fecha: 2006-09-08 11:41:50
+Nombre Query: Q1
+Sentencia: insert into rptcd ( id, descripcion, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10) values( "CI 1", "CI 2", "CI 3", "CI 4", "CI 5", "CI 6", "CI 7", "CI 8", "CI 9", "CI 10")
+
+Mensaje Error: 
+Key violation.
+[MySQL][ODBC 3.51 Driver][mysqld-4.0.17-nt]Column count doesn't match value count at row 1
+
+Acción Realizada: Insertar encabezado
+************************************************
+
+************************************************
+Fecha: 2006-09-08 17:05:05
+Nombre Query: Q1
+Sentencia: insert into rptcd ( id, descripcion, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10) values( "4" , "--------------------------------------------------", "--------------------", "--------------------", "--------------------", "--------------------", "--------------------", "--------------------", "--------------------", "--------------------", "--------------------", "--------------------"
+
+Mensaje Error: 
+General SQL error.
+[MySQL][ODBC 3.51 Driver][mysqld-4.0.17-nt]You have an error in your SQL syntax.  Check the manual that corresponds to your
+MySQL server version for the right syntax to use near '' at line 1
+
+Acción Realizada: Insertar encabezado
+************************************************
+
+************************************************
+Fecha: 2006-09-08 17:05:08
+Nombre Query: Q1
+Sentencia: insert into rptcd ( id, descripcion, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10) values( "4" , "                                                  ", "                    ", "                    ", "                    ", "                    ", "                    ", "                    ", "                    ", "                    ", "                    ", "                    "
+
+Mensaje Error: 
+General SQL error.
+[MySQL][ODBC 3.51 Driver][mysqld-4.0.17-nt]You have an error in your SQL syntax.  Check the manual that corresponds to your
+MySQL server version for the right syntax to use near '' at line 1
+
+Acción Realizada: Insertar encabezado
+************************************************
+
+************************************************
+Fecha: 2006-09-08 17:17:38
+Nombre Query: Q1
+Sentencia: insert into rptcd ( id, descripcion, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10) values(  1, "RESUMEN DE VENTAS", "CI 1", "CI 2", "CI 3", "CI 4", "CI 5", "CI 6", "CI 7", "CI 8", "CI 9", "CI 10")
+
+Mensaje Error: 
+Key violation.
+[MySQL][ODBC 3.51 Driver][mysqld-4.0.17-nt]Duplicate entry '1' for key 1
+
+Acción Realizada: Insertar encabezado
+************************************************
+
+************************************************
+Fecha: 2006-09-08 17:39:44
+Nombre Query: Q1
+Sentencia: insert into rptcd ( id, descripcion, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10) values(  n, "Venta Exenta", "", "", "", "", "", "", "", "", "", "")
+
+Mensaje Error: 
+Invalid field name.
+[MySQL][ODBC 3.51 Driver][mysqld-4.0.17-nt]Unknown column 'n' in 'field list'
+
+Acción Realizada: Insertar venta exenta
+************************************************
+
+************************************************
+Fecha: 2006-09-12 12:41:43
+Nombre Query: Q1
+Sentencia: delete from rptcd
+
+Mensaje Error: 
+Table does not exist.
+[MySQL][ODBC 3.51 Driver][mysqld-4.0.17-nt]Table 'bdpos.rptcd' doesn't exist
+
+Acción Realizada: Borra tabla temporal
+************************************************
+
+************************************************
+Fecha: 2006-09-12 12:41:45
+Nombre Query: Q1
+Sentencia: select max(id) maximo from rptcd
+
+Mensaje Error: 
+Table does not exist.
+[MySQL][ODBC 3.51 Driver][mysqld-4.0.17-nt]Table 'bdpos.rptcd' doesn't exist
+
+Acción Realizada: Consulta Máximo ID
+************************************************
+
+************************************************
+Fecha: 2006-09-12 16:30:46
+Nombre Query: Q1
+Sentencia: delete from rptcd
+
+Mensaje Error: 
+Table does not exist.
+[MySQL][ODBC 3.51 Driver][mysqld-4.0.17-nt]Table 'bdpos.rptcd' doesn't exist
+
+Acción Realizada: Borra tabla temporal
+************************************************
+
+************************************************
+Fecha: 2006-09-12 16:30:49
+Nombre Query: Q1
+Sentencia: select max(id) maximo from rptcd
+
+Mensaje Error: 
+Table does not exist.
+[MySQL][ODBC 3.51 Driver][mysqld-4.0.17-nt]Table 'bdpos.rptcd' doesn't exist
+
+Acción Realizada: Consulta Máximo ID
+************************************************
+

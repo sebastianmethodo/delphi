@@ -1,0 +1,89 @@
+unit UFrmRptVariacionCostoReceta;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
+  Dialogs, DBTables, DB, QRCtrls, QuickRpt, ExtCtrls;
+
+type
+  TFrmRptVariacionCostoReceta = class(TForm)
+    QuickRep1: TQuickRep;
+    QRBand1: TQRBand;
+    QRLabel2: TQRLabel;
+    QRDBImage1: TQRDBImage;
+    QRDBText6: TQRDBText;
+    QRDBText7: TQRDBText;
+    QRDBText8: TQRDBText;
+    QRDBText9: TQRDBText;
+    QRBand3: TQRBand;
+    QRDBText1: TQRDBText;
+    QRDBText4: TQRDBText;
+    QRDBText15: TQRDBText;
+    QRDBText5: TQRDBText;
+    QRBand4: TQRBand;
+    QRGroup1: TQRGroup;
+    QRDBText10: TQRDBText;
+    QRLabel12: TQRLabel;
+    QRLabel13: TQRLabel;
+    QRDBText2: TQRDBText;
+    QRLabel9: TQRLabel;
+    QRBand2: TQRBand;
+    QRBand5: TQRBand;
+    QRLabel8: TQRLabel;
+    QRSysData2: TQRSysData;
+    QRSysData3: TQRSysData;
+    QRSysData4: TQRSysData;
+    Pag: TQRLabel;
+    Table1: TTable;
+    Table1Id_Conf: TAutoIncField;
+    Table1Rut: TStringField;
+    Table1Nombre: TStringField;
+    Table1Direccion: TStringField;
+    Table1Telefono: TStringField;
+    Table1Fax: TStringField;
+    Table1Email: TStringField;
+    Table1Logo: TGraphicField;
+    Table1RutContacto: TStringField;
+    Table1Contacto: TStringField;
+    Table1Tel_contacto: TStringField;
+    Table1Observacion: TStringField;
+    Table1DiaFiscal: TDateField;
+    Query1: TQuery;
+    Query1id_receta: TIntegerField;
+    Query1NomReceta: TStringField;
+    Query1costoporcion: TFloatField;
+    Query1variacion_costo: TFloatField;
+    Query1costo_inicial: TFloatField;
+    Query1id_articulo: TIntegerField;
+    Query1costo: TFloatField;
+    Query1unidad: TStringField;
+    Query1costo_articulo: TFloatField;
+    Query1NomArticulo: TStringField;
+    QRLabel1: TQRLabel;
+    QRLabel3: TQRLabel;
+    QRLabel4: TQRLabel;
+    QRDBText3: TQRDBText;
+    Query1cantidad: TFloatField;
+    QRDBText11: TQRDBText;
+    QRLabel5: TQRLabel;
+    QRDBText12: TQRDBText;
+    QRLabel6: TQRLabel;
+    QRDBText13: TQRDBText;
+    QRLabel7: TQRLabel;
+    QRExpr3: TQRExpr;
+    QRExpr1: TQRExpr;
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmRptVariacionCostoReceta: TFrmRptVariacionCostoReceta;
+
+implementation
+
+{$R *.dfm}
+
+end.

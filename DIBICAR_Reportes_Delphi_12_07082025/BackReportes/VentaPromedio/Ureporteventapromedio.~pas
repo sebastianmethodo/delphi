@@ -1,0 +1,110 @@
+unit Ureporteventapromedio;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  Db, DBTables, QRCtrls, QuickRpt, ExtCtrls;
+
+type
+  TfrmReporteVentaPromedio = class(TForm)
+    D1: TDataSource;
+    Q1: TQuery;
+    RPT: TQuickRep;
+    QRBand1: TQRBand;
+    QRLabel1: TQRLabel;
+    QRLabel2: TQRLabel;
+    QRLabel3: TQRLabel;
+    QRLabel4: TQRLabel;
+    QRExpr1: TQRExpr;
+    desde: TQRLabel;
+    hasta: TQRLabel;
+    QRBand2: TQRBand;
+    QRLabel5: TQRLabel;
+    QRLabel6: TQRLabel;
+    QRLabel7: TQRLabel;
+    QRLabel8: TQRLabel;
+    QRShape1: TQRShape;
+    QRShape2: TQRShape;
+    QRShape3: TQRShape;
+    QRShape4: TQRShape;
+    QRShape5: TQRShape;
+    QRLabel9: TQRLabel;
+    QRBand3: TQRBand;
+    QRDBText1: TQRDBText;
+    QRDBText2: TQRDBText;
+    QRDBText3: TQRDBText;
+    QRDBText4: TQRDBText;
+    QRDBText5: TQRDBText;
+    QRDBText6: TQRDBText;
+    QRDBText7: TQRDBText;
+    QRDBText8: TQRDBText;
+    QRDBText9: TQRDBText;
+    QRDBText10: TQRDBText;
+    QRShape6: TQRShape;
+    QRLabel10: TQRLabel;
+    QRLabel11: TQRLabel;
+    QRShape7: TQRShape;
+    QRLabel12: TQRLabel;
+    QRShape8: TQRShape;
+    QRLabel13: TQRLabel;
+    QRShape9: TQRShape;
+    QRShape10: TQRShape;
+    QRLabel14: TQRLabel;
+    QRLabel15: TQRLabel;
+    QRShape11: TQRShape;
+    QRLabel16: TQRLabel;
+    QRShape12: TQRShape;
+    QRLabel17: TQRLabel;
+    QRShape13: TQRShape;
+    QRBand4: TQRBand;
+    QRLabel18: TQRLabel;
+    QRShape14: TQRShape;
+    QRShape15: TQRShape;
+    QRLabel19: TQRLabel;
+    subtotal: TQRExpr;
+    QRShape16: TQRShape;
+    QRShape17: TQRShape;
+    QRExpr3: TQRExpr;
+    QRExpr4: TQRExpr;
+    QRExpr5: TQRExpr;
+    QRExpr6: TQRExpr;
+    QRExpr7: TQRExpr;
+    QRExpr8: TQRExpr;
+    QRExpr9: TQRExpr;
+    QRExpr10: TQRExpr;
+    QRExpr11: TQRExpr;
+    QRExpr12: TQRExpr;
+    QRDBImage1: TQRDBImage;
+    QRDBText11: TQRDBText;
+    QRDBText12: TQRDBText;
+    QRDBText13: TQRDBText;
+    QRDBText14: TQRDBText;
+    Table1: TTable;
+    Table1Id_Conf: TAutoIncField;
+    Table1Rut: TStringField;
+    Table1Nombre: TStringField;
+    Table1Direccion: TStringField;
+    Table1Telefono: TStringField;
+    Table1Fax: TStringField;
+    Table1Email: TStringField;
+    Table1Logo: TGraphicField;
+    Table1RutContacto: TStringField;
+    Table1Contacto: TStringField;
+    Table1Tel_contacto: TStringField;
+    Table1Observacion: TStringField;
+    Table1DiaFiscal: TDateField;
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  frmReporteVentaPromedio: TfrmReporteVentaPromedio;
+
+implementation
+
+{$R *.DFM}
+
+end.

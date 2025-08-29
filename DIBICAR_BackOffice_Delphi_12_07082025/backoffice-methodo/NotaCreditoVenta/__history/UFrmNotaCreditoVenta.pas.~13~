@@ -1,0 +1,930 @@
+unit UFrmNotaCreditoVenta;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.StdCtrls, Vcl.Grids, Vcl.DBGrids,
+  Vcl.ExtCtrls,IdSSLOpenSSL, IdHTTP, StrUtils,
+  jpeg;
+
+type
+  TFrmNotaCreditoVenta = class(TForm)
+    pnl_NC_Docto: TPanel;
+    Label11: TLabel;
+    Label1: TLabel;
+    Label10: TLabel;
+    Label2: TLabel;
+    Label6: TLabel;
+    Label5: TLabel;
+    Label4: TLabel;
+    Label7: TLabel;
+    Label8: TLabel;
+    Label9: TLabel;
+    Label3: TLabel;
+    Label12: TLabel;
+    Label13: TLabel;
+    Label14: TLabel;
+    Txt_Fecha: TEdit;
+    txtcuenta: TEdit;
+    txtnombre: TEdit;
+    txtdireccion: TEdit;
+    txtcomuna: TEdit;
+    txtciudad: TEdit;
+    txtgiro: TEdit;
+    txtfpago: TEdit;
+    txtmotivo: TEdit;
+    txtrut: TEdit;
+    txtdv: TEdit;
+    btnaceptar: TButton;
+    btncancelar: TButton;
+    Txt_NDocto: TEdit;
+    Txt_TipoDocto: TEdit;
+    Txt_EsDoctoElectronico: TEdit;
+    Txt_IdTipoDocto: TEdit;
+    Txt_NMesa: TEdit;
+    Txt_NombreOperador: TEdit;
+    Txt_IdOperador: TEdit;
+    Txt_TotalDocto: TEdit;
+    Txt_Creador: TEdit;
+    Txt_IdCentroIngreso: TEdit;
+    Txt_Abierta: TEdit;
+    Txt_Invitados: TEdit;
+    Txt_IdCliente: TEdit;
+    Txt_FolioNC: TEdit;
+    Txt_IdTipoPago: TEdit;
+    Txt_NumVuelta: TEdit;
+    Txt_EsDely: TEdit;
+    Txt_CIngresoPos: TEdit;
+    procedure btnaceptarClick(Sender: TObject);
+    procedure FormShow(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmNotaCreditoVenta: TFrmNotaCreditoVenta;
+
+implementation
+
+{$R *.dfm}
+
+procedure TFrmNotaCreditoVenta.btnaceptarClick(Sender: TObject);
+var
+  s,TipoDocumento:string;
+  id_turno,IdDoctoAnul,IdNCDocto:integer;
+  IdLocal,NombreLocal,RutLocal:string;
+  KeyLocal,Folio:integer;
+  numsql,Vueltas,NumFolioOriginal:integer;
+  IdCliente,Nombre,Id_Docto:string;
+  Descuento:real;
+
+  {Facturacion ACEPTA}
+  FolioAcepta:Integer;
+  IdDocto,PorcentajeAviso,CantidadAviso:string;
+  InetervaloAlerta,CuentaAlerta:integer;
+  MuestraAlerta:Boolean;
+  {-}
+
+  {Puntos Club Establo}
+  IdDescuento:string;
+  PuntosAReIntegrar,PuntosADescontar,UltimosPuntos:integer;
+  DiasVcmtoClub:integer;
+  F1,F2:TDateTime;
+  httpclub:TIdHTTP;
+  ParametrosClub:TStringList;
+  RutClienteClub:string;
+  PuntajeAcumuladoClub:string;
+  Resultado:string;
+  ArchLog:textfile;
+  NombreLog:string;
+  LlevoDesctoClub:boolean;
+
+  {Integración Club Naval}
+    TipoDocto_CN,Numero_CN,Caja_CN:string;
+  {-}
+
+begin
+    if TxtCuenta.Text = '' then begin
+        ShowMessage('Debe ingresar el Número de Cuenta, para generar la Nota de Crédito.');
+        Exit;
+    end;
+
+    If Txt_EsDoctoElectronico.Text <> 'SI' then begin
+        ShowMessage('Documento NO ELECTRONICO!!!');
+        Exit;
+    end;
+
+    if TxtNombre.Text = '' then begin
+        ShowMessage('Debe especificar el Nombre del Cliente, que esta realizando la Nota de Crédito');
+        Exit;
+    end;
+
+    if TxtRut.Text = '' then begin
+        ShowMessage('Debe especificar el R.U.T. del Cliente, que esta realizando la Nota de Crédito');
+        Exit;
+    end;
+
+    if TxtDireccion.Text = '' then begin
+        ShowMessage('Debe especificar la Dirección del Cliente, que esta realizando la Nota de Crédito');
+        Exit;
+    end;
+
+    if TxtComuna.Text = '' then begin
+        ShowMessage('Debe especificar la Comuna del Cliente, que esta realizando la Nota de Crédito');
+        Exit;
+    end;
+
+    if TxtDireccion.Text = '' then begin
+        ShowMessage('Debe especificar la Dirección del Cliente, que esta realizando la Nota de Crédito');
+        Exit;
+    end;
+
+    if TxtCiudad.Text = '' then begin
+        ShowMessage('Debe especificar la Ciudad del Cliente, que esta realizando la Nota de Crédito');
+        Exit;
+    end;
+
+    if TxtGiro.Text = '' then begin
+        ShowMessage('Debe especificar el Giro, de la Nota de Crédito');
+        Exit;
+    end;
+
+    if TxtMotivo.Text = '' then begin
+        ShowMessage('Debe especificar el motivo, de la Nota de Crédito');
+        Exit;
+    end;
+
+    s:='select a.id_operador, b.nombre '
+      +'from doctos_anul a, operador b '
+      +'where a.id_mesa = '+TxtCuenta.Text+' and a.id_operador = b.id_operador';
+    PQuery(ModuloBD.qvacia,s,'o','');
+    if not ModuloBD.qVacia.Eof then begin
+       Nombre:=ModuloBD.qVacia.FieldByName('nombre').asstring;
+       ShowMessage('Este número de cuenta ya fué anulada por "'+Nombre+'"'+chr(13)
+                  +'Imposible anular el documento.');
+       Exit;
+    end;
+
+    if FACTURADOR_ELECTRONICO = 1 then begin
+        {
+          SE ELIMINA ESTE CODIGO PORQUE YA NO SE TRABAJA CON DBNET
+          25/06/2019
+        }
+    end;
+
+    if FACTURADOR_ELECTRONICO = 2 then begin
+      if Not(USA_FOLIADOR_AUTOMATICO) then begin
+           s:='select numero, maximo from doctos_electronicos where upper(nombre)="NOTA CREDITO" '
+                 +' and upper(nombre_caja)="'+UpperCase(COMPUTERNAME)+'" ';
+           PQuery(ModuloBD.qVacia,s,'o','');
+
+           if ModuloBD.qVacia.FieldByName('numero').AsFloat = ModuloBD.qVacia.FieldByName('maximo').AsFloat then begin
+                ShowMessage('ERROR: NO QUEDAN FOLIOS DISPONIBLES DE NOTAS DE CREDITO.'+CHR(13)
+                           +'POR FAVOR GENERAR UN NUEVO ARCHIVO "ASI".');
+                Exit;
+           end;
+
+           s:='select id_docto, numero+1 as folio from doctos_electronicos where upper(nombre_caja)="'+UpperCase(COMPUTERNAME)+'" '
+                   +'and upper(nombre)="NOTA CREDITO"';
+           PQuery(ModuloBD.qVacia3,s,'o','');
+           FolioAcepta:=ModuloBD.qVacia3.FieldByName('folio').AsInteger;
+           IdDocto:=ModuloBD.qVacia3.FieldByName('id_docto').AsString;
+
+           if RevisaFoliosOK(FolioAcepta,61,COMPUTERNAME) = 0 then begin
+                 s:='select porcentaje_aviso, cantidad_aviso, envio_alerta from alertas_x_tipodocto where id_tipodocto='+IdDocto;
+                 PQuery(ModuloBD.qVacia3,s,'o','');
+                 PorcentajeAviso:=ModuloBD.qVacia3.FieldByName('porcentaje_aviso').AsString;
+                 CantidadAviso:=ModuloBD.qVacia3.FieldByName('cantidad_aviso').AsString;
+                 InetervaloAlerta:=ModuloBD.qVacia3.FieldByName('envio_alerta').AsInteger;
+
+                 s:='select contador from envia_aviso_folio where id_tipodocto='+IdDocto;
+                 PQuery(ModuloBD.qVacia3,s,'o','');
+                 if ModuloBD.qVacia3.FieldByName('contador').AsString = '' then begin
+                       s:='insert into envia_aviso_folio (id_tipodocto,contador) values ('
+                           +IdDocto+','
+                           +'1)';
+                       PQuery(ModuloBD.qVacia3,s,'e','');
+                       MuestraAlerta:=True;
+                 end
+                 else begin
+                          CuentaAlerta:=ModuloBD.qVacia3.FieldByName('contador').AsInteger+1;
+                          MuestraAlerta:=False;
+                 end;
+
+                 if (MuestraAlerta) then begin
+                    if (StrToInt(PorcentajeAviso) > 0) then begin
+                          ShowMessage('ADVERTENCIA: Queda menos del '+PorcentajeAviso+'% de folios disponibles para notas de crédito electronicas'+CHR(13)
+                                       +'Contactese con el administrador de FOLIOS, para nueva asignacion de archivos ASI');
+                    end
+                    else begin
+                            ShowMessage('ADVERTENCIA: Quedan menos de '+CantidadAviso+' folios disponibles para notas de crédito electronicas'+CHR(13)
+                                       +'Contactese con el administrador de FOLIOS, para nueva asignacion de archivos ASI');
+                    end;
+                 end;
+
+                 if CuentaAlerta <= InetervaloAlerta then begin
+                      s:='UPDATE envia_aviso_folio set contador='+IntToStr(CuentaAlerta)
+                          +' where id_tipodocto='+IdDocto;
+                      PQuery(ModuloBD.qVacia3,s,'e','');
+                 end
+                 else begin
+                        s:='DELETE from envia_aviso_folio where id_tipodocto='+IdDocto;
+                        PQuery(ModuloBD.qVacia3,s,'e','');
+                 end;
+           end;
+           Txt_FolioNC.Text:=IntToStr(FolioAcepta);
+      end
+      else
+         Txt_FolioNC.Text:='0';
+    end;
+
+    //Aqui actualizar la tabla Docto_cliente con ESTADO = A
+    s:='update docto_cliente set estado = "A" where id_mesa='+TxtCuenta.Text;
+    PQuery(qAnulaDoctoElectronico,s,'e','');
+
+    s:='delete from detalle_docto_cliente where id_mesa='+TxtCuenta.Text;
+    PQuery(qAnulaDoctoElectronico,s,'e','');
+    //-------------
+
+    if UpperCase(Copy(Txt_TipoDocto.Text,1,1)) = 'F' then
+        TipoDocumento:='FACTURA ELECTRONICA'
+    else
+       if UpperCase(Copy(Txt_TipoDocto.Text,1,1)) = 'G' then
+           TipoDocumento:='GUIA ELECTRONICA'
+       else
+           if UpperCase(Copy(Txt_TipoDocto.Text,1,1)) = 'B' then
+               TipoDocumento:='BOLETA ELECTRONICA';
+
+    id_turno:=FnSelectTurno;
+    s:='insert into Doctos_Anul (id_tipoDocto,numero,fecha,nmesa,id_mesa,'
+          +'id_operador,monto,tipo_documento,id_turno,nombre_caja) values ('
+          +Txt_IdTipoDocto.Text+','
+          +Txt_NDocto.Text+','
+          +'"'+DiaFiscalBD+'",'
+          +Txt_NMesa.Text+','
+          +TxtCuenta.Text+','
+          +Txt_IdOperador.Text+','
+          +Txt_TotalDocto.Text+','
+          +'"'+TipoDocumento+'",'
+          +IntToStr(id_turno)+','
+          +'"'+PDVname+'")';
+    PQuery(qAnulaDoctoElectronico,s,'e','');
+
+    s:='select last_insert_id() as ultimo';
+    Pquery(qAnulaDoctoElectronico,s,'o','');
+    IdDoctoAnul:=qAnulaDoctoElectronico.fieldbyname('ultimo').asinteger;
+
+    //Operador Transacción Doctos_Anul
+    s:='INSERT INTO operador_transaccion (ID_OPERADOR,LOGIN,ID_TIPO_REGISTRO,'
+          +'N_REGISTRO,FECHA,OBSERVACION,HORA,TURNO,ID_MESA) VALUES ('
+          +Txt_IdOperador.Text+ ','
+          +'"'+Txt_NombreOperador.Text+'",'
+          +'49,'
+          +'"'+Txt_NDocto.Text+'",'
+          +'"'+DiaFiscalBD+'",'
+          +'"Anulo '+TipoDocumento+' Nº '+Txt_NDocto.Text+'. Por un total de $ '+Txt_TotalDocto.Text+'",'
+          +'"'+TimeToStr(time)+'",'
+          +IntToStr(id_turno)+','
+          +TxtCuenta.Text+')';
+    PQuery(qAnulaDoctoElectronico2,s,'e','');
+
+
+    {Grabo en NOTA_CREDITO_DOCTO_ELECTRONICO}
+    if Trim(Txt_IdCliente.Text) = '' then
+       IdCliente:='0'
+    else
+       IdCliente:=Txt_IdCliente.Text;
+
+    s:='select descuento from mesa where id_mesa = '+TxtCuenta.Text;
+    Pquery(qAnulaDoctoElectronico,s,'o','');
+    if qAnulaDoctoElectronico.FieldByName('descuento').AsFloat < 0 then
+        Descuento:=qAnulaDoctoElectronico.FieldByName('descuento').AsFloat
+    else
+        Descuento:=0;
+
+    s:='insert into nota_credito_docto_electronico (numero_folio_docto,fecha,hora,id_mesa,monto,nmesa,'
+          +'tipo_documento,id_turno,id_cliente,id_operador,tipo_pago,motivo,descuento) VALUES ('
+          +Txt_NDocto.Text+','
+          +'"'+DiaFiscalBD+'",'
+          +'"'+TimeToStr(Time)+'",'
+          +TxtCuenta.Text+','
+          +Txt_TotalDocto.Text+','
+          +Txt_NMesa.Text+','
+          +'"'+TipoDocumento+'",'
+          +IntToStr(id_turno)+','
+          +IdCliente+','
+          +Txt_IdOperador.Text+','
+          +'"'+TxtFPago.Text+'",'
+          +'"'+TxtMotivo.Text+'",'
+          +FloatToStr(Descuento)+')';
+    PQuery(qAnulaDoctoElectronico,s,'e','');
+
+    s:='select last_insert_id() as ultimo';
+    Pquery(qAnulaDoctoElectronico,s,'o','');
+    IdNCDocto:=qAnulaDoctoElectronico.fieldbyname('ultimo').asinteger;
+
+    s:='select id_producto, descripcion, cantidad, preciounit from venta_docto_electronico where id_mesa='+TxtCuenta.Text;
+    PQuery(qAnulaDoctoElectronico,s,'o','');
+    while NOT(qAnulaDoctoElectronico.Eof) do begin
+        s:='INSERT into detalle_nc_doctoe (id_ncdoctoelectronico,id_producto,nombre,cantidad,preciounit) '
+             +'VALUES ('
+             +IntToStr(IdNCDocto)+','
+             +qAnulaDoctoElectronico.FieldByName('id_producto').AsString+','
+             +'"'+qAnulaDoctoElectronico.FieldByName('descripcion').AsString+'",'
+             +qAnulaDoctoElectronico.FieldByName('cantidad').AsString+','
+             +qAnulaDoctoElectronico.FieldByName('preciounit').AsString+')';
+        PQuery(qAnulaDoctoElectronico2,s,'e','');
+
+        qAnulaDoctoElectronico.Next;
+    end;
+
+    {
+        Aqui preguntar si es un documento con puntos club establo
+        13/09/2017
+        by A.N.
+    }
+    LLevoDesctoClub:=False;
+    if USA_CLUB_ESTABLO THEN begin
+        s:='select t.descto_inmediato from clientes c, tipo_cliente_club t where c.id_tipoclienteclub=t.id_tipoclienteclub and c.id_cliente='+IdCliente;
+        PQuery(ModuloBD.qVacia,s,'o','');
+        if ModuloBD.qVacia.FieldByName('descto_inmediato').AsInteger <> 1 then begin
+            s:='select id_tipopago from tipo_pago where nombre="DESCTO. CLUB"';
+            PQuery(ModuloBD.qVacia,s,'o','');
+            IdDescuento:=ModuloBD.qVacia.FieldByName('id_tipopago').AsString;
+
+            s:='select monto from fpago_mesa where id_mesa='+TxtCuenta.Text
+                 +' and id_tipopago='+IdDescuento;
+            PQuery(ModuloBD.qVacia,s,'o','');
+
+            if ModuloBD.qVacia.FieldByName('monto').AsString <> '' then begin  {MESA CON PUNTOS CLUB OCUPADOS}
+                LLevoDesctoClub:=True;
+                PuntosAReIntegrar:=ModuloBD.qVacia.FieldByName('monto').AsInteger * -1;
+                s:='select puntos_generados from respaldo_puntos_new where id_cliente='+IdCliente
+                     +' and id_mesa='+TxtCuenta.Text;
+                PQuery(ModuloBD.qVacia,s,'o','');
+                PuntosADescontar:=ModuloBD.qVacia.FieldByName('puntos_generados').AsInteger * -1;
+
+                {Movimiento Positivo +}
+                s:='update puntaje_acumulado set puntaje=puntaje+'+IntToStr(PuntosAReIntegrar)
+                     +' where id_cliente='+IdCliente;
+                PQuery(ModuloBD.qVacia3,s,'e','');
+
+                s:='select puntaje from puntaje_acumulado where id_cliente='+IdCliente;
+                PQuery(ModuloBD.qVacia3,s,'o','');
+                UltimosPuntos:=ModuloBD.qVacia3.FieldByName('puntaje').AsInteger;
+
+                s:='select id_tipoclienteclub from clientes where id_cliente='+IdCliente;
+                PQuery(ModuloBD.qVacia3,s,'o','');
+                s:='select dias_duracion_puntos from tipo_cliente_club '
+                       +' where id_tipoclienteclub='+ModuloBD.qVacia3.FieldByName('id_tipoclienteclub').AsString;
+                PQuery(ModuloBD.qVacia3,s,'o','');
+                DiasVcmtoClub:=ModuloBD.qVacia3.FieldByName('dias_duracion_puntos').AsInteger;
+                F1:=EncodeDate(strtoint(Copy(DiaFiscal,1,4)),
+                               strtoint(Copy(DiaFiscal,6,2)),
+                               strtoint(Copy(DiaFiscal,9,2)));
+                F2:=F1 + DiasVcmtoClub;
+
+                s:='insert into puntos_acumulados_new (id_mesa,id_cliente,fecha_consumo,puntos_generados,puntos_cumple,'
+                       +'fecha_vcmto,total_acumulado,tipo_movimiento,descripcion_movimiento) VALUES ('
+                       +TxtCuenta.Text+','
+                       +IdCliente+','
+                       +'"'+DiaFiscal+'",'
+                       +IntToStr(PuntosAReIntegrar)+','
+                       +'0,'
+                       +'"'+DateToStr(F2)+'",'
+                       +IntToStr(UltimosPuntos)+',"+",'
+                       +'"RE-INGRESO DE PUNTOS - DOCTO.ANUL")';
+                PQuery(ModuloBD.qVacia3,s,'e','');
+
+                {Movimiento Negativo -}
+                s:='update puntaje_acumulado set puntaje=puntaje+'+IntToStr(PuntosADescontar)
+                     +' where id_cliente='+IdCliente;
+                PQuery(ModuloBD.qVacia3,s,'e','');
+
+                s:='select puntaje from puntaje_acumulado where id_cliente='+IdCliente;
+                PQuery(ModuloBD.qVacia3,s,'o','');
+                UltimosPuntos:=ModuloBD.qVacia3.FieldByName('puntaje').AsInteger;
+
+                s:='insert into puntos_acumulados_new (id_mesa,id_cliente,fecha_consumo,puntos_generados,puntos_cumple,'
+                       +'fecha_vcmto,total_acumulado,tipo_movimiento,descripcion_movimiento) VALUES ('
+                       +TxtCuenta.Text+','
+                       +IdCliente+','
+                       +'"'+DiaFiscal+'",'
+                       +IntToStr(PuntosADescontar)+','
+                       +'0,'
+                       +'"'+DateToStr(F2)+'",'
+                       +IntToStr(UltimosPuntos)+',"-",'
+                       +'"DEVOLUCION DE PUNTOS - DOCTO.ANUL")';
+                PQuery(ModuloBD.qVacia3,s,'e','');
+
+                {
+                  Enviar a la apk de bawi, los puntos actualizados
+                  14/09/2017
+                  by A.N.
+                }
+                s:='select rut from clientes where id_cliente='+IdCliente;
+                PQuery(ModuloBD.qVacia,s,'o','');
+                RutClienteClub:=ModuloBD.qVacia.FieldByName('rut').AsString;
+
+                s:='select puntaje from puntaje_acumulado where id_cliente='+IdCliente;
+                PQuery(ModuloBD.qVacia,s,'o','');
+                PuntajeAcumuladoClub:=ModuloBD.qVacia.FieldByName('puntaje').AsString;
+
+                httpclub:=TIdHTTP.Create(self);
+                ParametrosClub:=TStringList.Create;
+                ParametrosClub.Add('envio=puntaje_consolidado');
+                ParametrosClub.Add('rut='+RutClienteClub);
+                ParametrosClub.Add('puntaje='+PuntajeAcumuladoClub);
+
+                NombreLog:=ExtractFilePath(ParamStr(0))+'LogClubEstablo.txt';
+                AssignFile(ArchLog,NombreLog);
+                 {$i-}
+                system.append(ArchLog);
+                 {$i+}
+
+                if IOResult<>0 then
+                  Rewrite(ArchLog);
+
+                DateSeparator:='-';
+                ShortDateFormat:='yyyy-mm-dd';
+                ShortTimeFormat:='hh:mm:ss';
+                TimeSeparator:=':';
+
+                Writeln(ArchLog,DateToStr(Date)+' - '+TimeToStr(Time));
+                Writeln(ArchLog,'Proceso: envio=puntaje_consolidado');
+                Try
+                  Resultado:=httpclub.Post(URL_SERVICIO_CLUB_ESTABLO,ParametrosClub);
+                Except
+                  on E : Exception do begin
+                      Writeln(ArchLog,E.ClassName);
+                      Writeln(ArchLog,E.Message);
+                  end;
+                End;
+                httpclub.Free;
+                ParametrosClub.Free;
+                Writeln(ArchLog,Resultado);
+                Writeln(ArchLog,'--------------------------------------------------------------------------------------');
+                CloseFile(ArchLog);
+            end
+            else begin {CUENTA CON GENERACION DE PUNTOS }
+                  s:='select puntos_generados from puntos_acumulados_new where id_mesa='+TxtCuenta.Text
+                        +' and id_cliente='+IdCliente;
+                  PQuery(ModuloBD.qVacia,s,'o','');
+                  if ModuloBD.qVacia.FieldByName('puntos_generados').AsInteger <> 0 then begin {DEVOLVER ESTOS PUNTOS}
+                      PuntosAReIntegrar:=ModuloBD.qVacia.FieldByName('puntos_generados').AsInteger * -1;
+
+                      s:='select id_tipoclienteclub from clientes where id_cliente='+IdCliente;
+                      PQuery(ModuloBD.qVacia3,s,'o','');
+                      s:='select dias_duracion_puntos from tipo_cliente_club '
+                             +' where id_tipoclienteclub='+ModuloBD.qVacia3.FieldByName('id_tipoclienteclub').AsString;
+                      PQuery(ModuloBD.qVacia3,s,'o','');
+                      DiasVcmtoClub:=ModuloBD.qVacia3.FieldByName('dias_duracion_puntos').AsInteger;
+                      F1:=EncodeDate(strtoint(Copy(DiaFiscal,1,4)),
+                                     strtoint(Copy(DiaFiscal,6,2)),
+                                     strtoint(Copy(DiaFiscal,9,2)));
+                      F2:=F1 + DiasVcmtoClub;
+
+                      {Movimiento Negativo -}
+                      s:='update puntaje_acumulado set puntaje=puntaje+'+IntToStr(PuntosAReIntegrar)
+                           +' where id_cliente='+IdCliente;
+                      PQuery(ModuloBD.qVacia3,s,'e','');
+
+                      s:='select puntaje from puntaje_acumulado where id_cliente='+IdCliente;
+                      PQuery(ModuloBD.qVacia3,s,'o','');
+                      UltimosPuntos:=ModuloBD.qVacia3.FieldByName('puntaje').AsInteger;
+
+                      s:='insert into puntos_acumulados_new (id_mesa,id_cliente,fecha_consumo,puntos_generados,puntos_cumple,'
+                               +'fecha_vcmto,total_acumulado,tipo_movimiento,descripcion_movimiento) VALUES ('
+                               +TxtCuenta.Text+','
+                               +IdCliente+','
+                               +'"'+DiaFiscal+'",'
+                               +IntToStr(PuntosAReIntegrar)+','
+                               +'0,'
+                               +'"'+DateToStr(F2)+'",'
+                               +IntToStr(UltimosPuntos)+',"-",'
+                               +'"DEVOLUCION DE PUNTOS - DOCTO.ANUL")';
+                      PQuery(ModuloBD.qVacia3,s,'e','');
+
+                      {
+                          Enviar a la apk de bawi, los puntos actualizados
+                          13/10/2017
+                          by A.N.
+                      }
+                      s:='select rut from clientes where id_cliente='+IdCliente;
+                      PQuery(ModuloBD.qVacia,s,'o','');
+                      RutClienteClub:=ModuloBD.qVacia.FieldByName('rut').AsString;
+
+                      s:='select puntaje from puntaje_acumulado where id_cliente='+IdCliente;
+                      PQuery(ModuloBD.qVacia,s,'o','');
+                      PuntajeAcumuladoClub:=ModuloBD.qVacia.FieldByName('puntaje').AsString;
+
+                      httpclub:=TIdHTTP.Create(self);
+                      ParametrosClub:=TStringList.Create;
+                      ParametrosClub.Add('envio=puntaje_consolidado');
+                      ParametrosClub.Add('rut='+RutClienteClub);
+                      ParametrosClub.Add('puntaje='+PuntajeAcumuladoClub);
+
+                      NombreLog:=ExtractFilePath(ParamStr(0))+'LogClubEstablo.txt';
+                      AssignFile(ArchLog,NombreLog);
+                       {$i-}
+                      system.append(ArchLog);
+                       {$i+}
+
+                      if IOResult<>0 then
+                        Rewrite(ArchLog);
+
+                      DateSeparator:='-';
+                      ShortDateFormat:='yyyy-mm-dd';
+                      ShortTimeFormat:='hh:mm:ss';
+                      TimeSeparator:=':';
+
+                      Writeln(ArchLog,DateToStr(Date)+' - '+TimeToStr(Time));
+                      Writeln(ArchLog,'Proceso: envio=puntaje_consolidado');
+                      Try
+                          Resultado:=httpclub.Post(URL_SERVICIO_CLUB_ESTABLO,ParametrosClub);
+                      Except
+                          on E : Exception do begin
+                                Writeln(ArchLog,E.ClassName);
+                                Writeln(ArchLog,E.Message);
+                          end;
+                      End;
+                      httpclub.Free;
+                      ParametrosClub.Free;
+                      Writeln(ArchLog,Resultado);
+                      Writeln(ArchLog,'--------------------------------------------------------------------------------------');
+                      CloseFile(ArchLog);
+                  end;
+            end;
+        end;
+    end;
+
+
+    {
+        Revertir la transaccion cuando se anula un documento, en la tabla de softland
+        para el club naval
+        18/07/2018
+        by A.N.
+    }
+    if USA_INTEGRACION_CLUB_NAVAL then begin
+        s:='select tipo_docto, ndoc, nombre_caja from mesa where id_mesa='+TxtCuenta.Text;
+        PQuery(ModuloBD.qVacia,s,'o','');
+        if Copy(ModuloBD.qVacia.FieldByName('tipo_docto').AsString,1,4) = 'FACT' then
+           TipoDocto_CN:='FACTURA'
+        else
+           if Copy(ModuloBD.qVacia.FieldByName('tipo_docto').AsString,1,4) = 'GUIA' then
+              TipoDocto_CN:='GUIA'
+           else
+              if Copy(ModuloBD.qVacia.FieldByName('tipo_docto').AsString,1,4) = 'BOLE' then
+                 TipoDocto_CN:='BOLETA'
+              else
+                 TipoDocto_CN:='S/D';
+
+        if TipoDocto_CN <> 'S/D' then begin
+            Numero_CN:=ModuloBD.qVacia.FieldByName('ndoc').AsString;
+            Caja_CN:=ModuloBD.qVacia.FieldByName('nombre_caja').AsString;
+
+            s:='delete from registro_ventas_softland where upper(tipo_doc)="'+TipoDocto_CN+'" '
+                  +' and nro_doc='+Numero_CN
+                  +' and upper(caja)="'+UpperCase(Caja_CN)+'"';
+            Try
+                Q1_CLUB_NAVAL.Close;
+                Q1_CLUB_NAVAL.SQL.Clear;
+                Q1_CLUB_NAVAL.SQL.Add(s);
+                Q1_CLUB_NAVAL.ExecSQL;
+            Except
+               {RESPALDAR ESTOS REGISOTROS SINO SE EJECUTA}
+               s:='insert into respaldo_docto_anul_cn (tipo_docto,nro_doc,caja) values ('
+                   +'"'+TipoDocto_CN+'",'
+                   +Numero_CN+','
+                   +'"'+Caja_CN+'")';
+               PQuery(ModuloBD.qVacia,s,'o','');
+
+               NombreLog:=ExtractFilePath(ParamStr(0))+'LogClubNaval.txt';
+               AssignFile(ArchLog,NombreLog);
+                {$i-}
+               system.append(ArchLog);
+                {$i+}
+
+               if IOResult<>0 then
+                 Rewrite(ArchLog);
+
+               Writeln(ArchLog,DateToStr(Date)+' - '+TimeToStr(Time));
+               Writeln(ArchLog,'Registro no insertado en la BD Club Naval - DOCTOS ANUL');
+               Writeln(ArchLog,'IdMesa: '+IntToStr(MesaActiva.id));
+               Writeln(ArchLog,'Caja: '+Caja_CN);
+               Writeln(ArchLog,'NroDocto: '+Numero_CN);
+               Writeln(ArchLog,'TipoDocto: '+TipoDocto_CN);
+               Writeln(ArchLog,'--------------------------------------------------------------------------------------');
+               CloseFile(ArchLog);
+            end;
+        end;
+    end;
+
+
+   {CAMBIANDO ESTADO A VENTA_FUTURA}
+   s:='update venta_futura set estado=2 where id_mesa='+TxtCuenta.Text;
+   PQuery(ModuloBD.qVacia3,s,'e','');
+
+
+   {ANULANDO POR NOTA DE CREDITO DESDE LA VENTANA DE DELIVERY}
+   if Txt_EsDely.Text='SI' then begin
+      GeneraNotaCreditoElectronica(StrToInt(Txt_FolioNC.Text),StrToInt(TxtCuenta.Text),1);
+      if USA_FOLIADOR_AUTOMATICO then
+          Txt_FolioNC.Text:=IntToStr(FOLIO_AUTOMATICO);
+
+      if StrToInt(Txt_NumVuelta.Text) > 1 then begin
+          Vueltas:=2;
+          NumFolioOriginal:=StrToInt(Txt_NDocto.Text);
+          While Vueltas <= StrToInt(Txt_NumVuelta.Text) do begin
+             IF FACTURADOR_ELECTRONICO = 1 then begin
+                  {
+                     SE ELIMINA ESTE CODIGO PORQUE YA NO SE TRABAJA CON DBNET
+                     25/06/2019
+                  }
+             end;
+
+             IF FACTURADOR_ELECTRONICO = 2 then begin
+               if Not(USA_FOLIADOR_AUTOMATICO) then begin
+                  s:='select id_docto, numero+1 as folio from doctos_electronicos where upper(nombre_caja)="'+UpperCase(COMPUTERNAME)+'" '
+                      +'and upper(nombre)="NOTA CREDITO"';
+                  PQuery(ModuloBD.qVacia3,s,'o','');
+                  FolioAcepta:=ModuloBD.qVacia3.FieldByName('folio').AsInteger;
+                  IdDocto:=ModuloBD.qVacia3.FieldByName('id_docto').AsString;
+
+                  if RevisaFoliosOK(FolioAcepta,61,COMPUTERNAME) = 0 then begin
+                       s:='select porcentaje_aviso, cantidad_aviso, envio_alerta from alertas_x_tipodocto where id_tipodocto='+IdDocto;
+                       PQuery(ModuloBD.qVacia3,s,'o','');
+                       PorcentajeAviso:=ModuloBD.qVacia3.FieldByName('porcentaje_aviso').AsString;
+                       CantidadAviso:=ModuloBD.qVacia3.FieldByName('cantidad_aviso').AsString;
+                       InetervaloAlerta:=ModuloBD.qVacia3.FieldByName('envio_alerta').AsInteger;
+
+                       s:='select contador from envia_aviso_folio where id_tipodocto='+IdDocto;
+                       PQuery(ModuloBD.qVacia3,s,'o','');
+                       if ModuloBD.qVacia3.FieldByName('contador').AsString = '' then begin
+                           s:='insert into envia_aviso_folio (id_tipodocto,contador) values ('
+                                +IdDocto+','
+                                +'1)';
+                           PQuery(ModuloBD.qVacia3,s,'e','');
+                           MuestraAlerta:=True;
+                       end
+                       else begin
+                              CuentaAlerta:=ModuloBD.qVacia3.FieldByName('contador').AsInteger+1;
+                              MuestraAlerta:=False;
+                       end;
+
+                       if (MuestraAlerta) then begin
+                           if (StrToInt(PorcentajeAviso) > 0) then begin
+                                ShowMessage('ADVERTENCIA: Queda menos del '+PorcentajeAviso+'% de folios disponibles para notas de crédito electronicas'+CHR(13)
+                                           +'Contactese con el administrador de FOLIOS, para nueva asignacion de archivos ASI');
+                           end
+                           else begin
+                                  ShowMessage('ADVERTENCIA: Quedan menos de '+CantidadAviso+' folios disponibles para notas de crédito electronicas'+CHR(13)
+                                             +'Contactese con el administrador de FOLIOS, para nueva asignacion de archivos ASI');
+                           end;
+                       end;
+
+                       if CuentaAlerta <= InetervaloAlerta then begin
+                           s:='UPDATE envia_aviso_folio set contador='+IntToStr(CuentaAlerta)
+                                +' where id_tipodocto='+IdDocto;
+                           PQuery(ModuloBD.qVacia3,s,'e','');
+                       end
+                       else begin
+                              s:='DELETE from envia_aviso_folio where id_tipodocto='+IdDocto;
+                              PQuery(ModuloBD.qVacia3,s,'e','');
+                       end;
+                  end;
+
+                  Txt_FolioNC.Text:=IntToStr(FolioAcepta);
+                  Txt_NDocto.Text:=IntToStr(NumFolioOriginal + 1);
+               end
+               else begin
+                      Txt_FolioNC.Text:='0';
+                      Txt_NDocto.Text:=IntToStr(NumFolioOriginal + 1);
+               end;
+
+               GeneraNotaCreditoElectronica(StrToInt(Txt_FolioNC.Text),StrToInt(TxtCuenta.Text),Vueltas);
+               if USA_FOLIADOR_AUTOMATICO then
+                   Txt_FolioNC.Text:=IntToStr(FOLIO_AUTOMATICO);
+             end;
+
+             {ACTUALIZAR LOS FOLIOS}
+             if Not(USA_FOLIADOR_AUTOMATICO) then
+                 ActualizaFoliosAsi;
+
+             Vueltas:=Vueltas+1;
+          end;
+
+      end;
+
+      NOTA_CREDITO_DELIVERY:=True;
+
+      //Actualizo el Folio Electronico de la NC
+      s:='update nota_credito_docto_electronico set numero_folio_nc='+Txt_FolioNC.Text
+           +' where id_ncdoctoelectronico='+IntToStr(IdNCDocto);
+      PQuery(qAnulaDoctoElectronico,s,'e','');
+
+      //ELIMINO EN VENTA_DOCTO_ELECTRONICO
+      s:='delete from venta_docto_electronico where id_mesa='+TxtCuenta.Text;
+      PQuery(qAnulaDoctoElectronico,s,'e','AnulaDocto:Delivery  ');
+      //-----------------------------------------------
+
+      if LLevoDesctoClub then begin
+          s:='delete from fpago_Mesa where id_mesa='+TxtCuenta.Text;
+          PQuery(qAnulaDoctoElectronico,s,'e','');
+      end;
+   end
+   else begin
+          //REACTIVANDO MESA
+          s:='delete from Mesa where id_mesa='+TxtCuenta.Text;
+          PQuery(qAnulaDoctoElectronico,s,'e','');
+          s:='delete from Credito_cliente where id_mesa='+TxtCuenta.Text;
+          PQuery(qAnulaDoctoElectronico,s,'e','');
+
+          //DELIVERY
+          s:='delete from deli_fpago_original where id_mesa='+TxtCuenta.Text;
+          PQuery(qAnulaDoctoElectronico,s,'e','AnulaDocto:Delivery  ');
+          s:='delete from deli_orden where id_mesa='+TxtCuenta.Text;
+          PQuery(qAnulaDoctoElectronico,s,'e','AnulaDocto:Delivery ');
+          //-----------------------------------------------
+
+          s:='select id_mesa from Mesa where numero='+Txt_Nmesa.Text;
+          PQuery(qAnulaDoctoElectronico,s,'o','');
+          numsql:=StrToInt(Txt_Nmesa.Text);
+          while NOT(qAnulaDoctoElectronico.Eof) do begin
+              numsql:=10*numsql+1;
+              s:='select id_mesa from Mesa where numero='+IntTostr(numsql);
+              PQuery(qAnulaDoctoElectronico,s,'o','');
+          end;
+
+          if (numsql<>StrToInt(Txt_NDocto.Text)) then
+              MessageDlg('Debe recuperar cuenta con Nº de mesa '+ IntTostr(numsql),mtInformation, [mbOK], 0);
+
+          DateSeparator:='-';
+          ShortDateFormat:='yyyy-mm-dd';
+          s:='insert into Mesa (id_mesa,creador,abierta,numero,id_centroingreso,invitados,fecha_sistema) values ('
+                +TxtCuenta.Text+','
+                +Txt_Creador.Text+','
+                +'"'+Txt_Abierta.Text+'",'
+                +IntTostr(numsql)+','
+                +Txt_IdCentroIngreso.Text+','
+                +Txt_Invitados.Text+','
+                +'"'+DateToStr(date)+'")';
+          PQuery(qAnulaDoctoElectronico,s,'e','');
+
+          //ELIMINADO FORMAS DE PAGO MESA
+          s:='delete from fpago_Mesa where id_mesa='+TxtCuenta.Text+' and monto > 0';
+          PQuery(qAnulaDoctoElectronico,s,'e','');
+
+          GeneraNotaCreditoElectronica(StrToInt(Txt_FolioNC.Text),StrToInt(TxtCuenta.Text),1);
+          if USA_FOLIADOR_AUTOMATICO then
+             Txt_FolioNC.Text:=IntToStr(FOLIO_AUTOMATICO);
+          if StrToInt(Txt_NumVuelta.Text) > 1 then begin
+              Vueltas:=2;
+              NumFolioOriginal:=StrToInt(Txt_NDocto.Text);
+              While Vueltas <= StrToInt(Txt_NumVuelta.Text) do begin
+                  IF FACTURADOR_ELECTRONICO = 1 then begin
+                      {
+                        SE ELIMINA ESTE CODIGO PORQUE YA NO SE TRABAJA CON DBNET
+                        25/06/2019
+                      }
+                  end;
+
+                  IF FACTURADOR_ELECTRONICO = 2 then begin
+                    if Not(USA_FOLIADOR_AUTOMATICO) then begin
+                       s:='select id_docto, numero+1 as folio from doctos_electronicos where upper(nombre_caja)="'+UpperCase(COMPUTERNAME)+'" '
+                            +'and upper(nombre)="NOTA CREDITO"';
+                       PQuery(ModuloBD.qVacia3,s,'o','');
+                       FolioAcepta:=ModuloBD.qVacia3.FieldByName('folio').AsInteger;
+                       IdDocto:=ModuloBD.qVacia3.FieldByName('id_docto').AsString;
+
+                       if RevisaFoliosOK(FolioAcepta,61,COMPUTERNAME) = 0 then begin
+                           s:='select porcentaje_aviso, cantidad_aviso, envio_alerta from alertas_x_tipodocto where id_tipodocto='+IdDocto;
+                           PQuery(ModuloBD.qVacia3,s,'o','');
+                           PorcentajeAviso:=ModuloBD.qVacia3.FieldByName('porcentaje_aviso').AsString;
+                           CantidadAviso:=ModuloBD.qVacia3.FieldByName('cantidad_aviso').AsString;
+                           InetervaloAlerta:=ModuloBD.qVacia3.FieldByName('envio_alerta').AsInteger;
+
+                           s:='select contador from envia_aviso_folio where id_tipodocto='+IdDocto;
+                           PQuery(ModuloBD.qVacia3,s,'o','');
+                           if ModuloBD.qVacia3.FieldByName('contador').AsString = '' then begin
+                               s:='insert into envia_aviso_folio (id_tipodocto,contador) values ('
+                                    +IdDocto+','
+                                    +'1)';
+                               PQuery(ModuloBD.qVacia3,s,'e','');
+                               MuestraAlerta:=True;
+                           end
+                           else begin
+                                  CuentaAlerta:=ModuloBD.qVacia3.FieldByName('contador').AsInteger+1;
+                                  MuestraAlerta:=False;
+                           end;
+
+                           if (MuestraAlerta) then begin
+                               if (StrToInt(PorcentajeAviso) > 0) then begin
+                                   ShowMessage('ADVERTENCIA: Queda menos del '+PorcentajeAviso+'% de folios disponibles para notas de crédito electronicas'+CHR(13)
+                                              +'Contactese con el administrador de FOLIOS, para nueva asignacion de archivos ASI');
+                               end
+                               else begin
+                                      ShowMessage('ADVERTENCIA: Quedan menos de '+CantidadAviso+' folios disponibles para notas de crédito electronicas'+CHR(13)
+                                                 +'Contactese con el administrador de FOLIOS, para nueva asignacion de archivos ASI');
+                               end;
+                           end;
+
+                           if CuentaAlerta <= InetervaloAlerta then begin
+                               s:='UPDATE envia_aviso_folio set contador='+IntToStr(CuentaAlerta)
+                                    +' where id_tipodocto='+IdDocto;
+                               PQuery(ModuloBD.qVacia3,s,'e','');
+                           end
+                           else begin
+                                 s:='DELETE from envia_aviso_folio where id_tipodocto='+IdDocto;
+                                 PQuery(ModuloBD.qVacia3,s,'e','');
+                           end;
+                       end;
+
+                       Txt_FolioNC.Text:=IntToStr(FolioAcepta);
+                       Txt_NDocto.Text:=IntToStr(NumFolioOriginal + 1);
+                    end
+                    else begin
+                           Txt_FolioNC.Text:='0';
+                           Txt_NDocto.Text:=IntToStr(NumFolioOriginal + 1);
+                    end;
+
+                    GeneraNotaCreditoElectronica(StrToInt(Txt_FolioNC.Text),StrToInt(TxtCuenta.Text),Vueltas);
+                    if USA_FOLIADOR_AUTOMATICO then
+                        Txt_FolioNC.Text:=IntToStr(FOLIO_AUTOMATICO);
+                  end;
+
+                  {ACTUALIZAR LOS FOLIOS}
+                  if Not(USA_FOLIADOR_AUTOMATICO) then
+                      ActualizaFoliosAsi;
+
+                  Vueltas:=Vueltas+1;
+              end;
+          end;
+
+          s:='update nota_credito_docto_electronico set numero_folio_nc='+Txt_FolioNC.Text
+                +' where id_ncdoctoelectronico='+IntToStr(IdNCDocto);
+          PQuery(qAnulaDoctoElectronico,s,'e','');
+
+          //ELIMINO EN VENTA_DOCTO_ELECTRONICO
+          s:='delete from venta_docto_electronico where id_mesa='+TxtCuenta.Text;
+          PQuery(qAnulaDoctoElectronico,s,'e','AnulaDocto:Delivery  ');
+          //-----------------------------------------------
+
+          if LLevoDesctoClub then begin
+              s:='delete from fpago_Mesa where id_mesa='+TxtCuenta.Text;
+              PQuery(qAnulaDoctoElectronico,s,'e','');
+          end;
+
+          IniciaMesa(StrToInt(TxtCuenta.Text));
+   end;
+
+   Close;
+end;
+
+
+
+procedure TFrmNotaCredito.FormShow(Sender: TObject);
+begin
+  if Txt_EsDely.Text='SI' then begin
+      NOTA_CREDITO_DELIVERY:=False;
+      TxtCuenta.OnExit(SENDER);
+  end
+  else begin
+      TxtCuenta.Text:='';
+      Txt_NDocto.Text:='';
+      Txt_TipoDocto.Text:='';
+  end;
+
+  TxtNombre.Text:='';
+  TxtRut.Text:='';
+  TxtDV.Text:='';
+  TxtDireccion.Text:='';
+  TxtComuna.Text:='';
+  TxtCiudad.Text:='';
+  TxtGiro.Text:='';
+  TxtFPago.Text:='';
+  TxtMotivo.Text:='';
+  Txt_EsDoctoElectronico.Text:='';
+  //Txt_NombreOperador.Text:='';
+  Txt_IdTipoDocto.Text:='';
+  Txt_NMesa.Text:='';
+  //Txt_IdOperador.Text:='';
+  Txt_TotalDocto.Text:='';
+  Txt_FolioNC.Text:='';
+  Txt_Creador.Text:='';
+  Txt_IdCentroIngreso.Text:='';
+  Txt_CingresoPos.Text:='';
+  Txt_Abierta.Text:='';
+  Txt_Invitados.Text:='';
+  Txt_IdCliente.Text:='';
+
+  if Txt_EsDely.Text<>'SI' then
+    TxtCuenta.SetFocus;
+end;
+
+end;
+end.
+

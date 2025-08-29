@@ -1,0 +1,259 @@
+unit UFrmFiltroTransOper;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  StdCtrls, ComCtrls, DBCtrls, ExtCtrls, Db, DBTables,decgral,shared;
+
+type
+  TFrmFiltroTransOper = class(TForm)
+    DataSource2: TDataSource;
+    Panel2: TPanel;
+    Label4: TLabel;
+    ChBOperador: TCheckBox;
+    operador: TDBLookupComboBox;
+    Panel4: TPanel;
+    Label6: TLabel;
+    CheckBox4: TCheckBox;
+    Panel3: TPanel;
+    Label1: TLabel;
+    Label2: TLabel;
+    Label5: TLabel;
+    Desde: TDateTimePicker;
+    hasta: TDateTimePicker;
+    ChBFecha: TCheckBox;
+    Button1: TButton;
+    Button2: TButton;
+    Panel1: TPanel;
+    Label3: TLabel;
+    Tipo: TCheckBox;
+    Transaccion: TDBLookupComboBox;
+    Table1: TTable;
+    DataSource1: TDataSource;
+    Query1: TQuery;
+    Table1Id_Tipo_Registro: TIntegerField;
+    Table1Nombre: TStringField;
+    Hola: TButton;
+    operadores: TQuery;
+    operadoresid_operador: TIntegerField;
+    operadoresnombre: TStringField;
+    chkrazones: TCheckBox;
+    Panel5: TPanel;
+    Label7: TLabel;
+    cbturno: TComboBox;
+    procedure CheckBox4Click(Sender: TObject);
+    procedure ChBFechaClick(Sender: TObject);
+    procedure ChBOperadorClick(Sender: TObject);
+    procedure Button2Click(Sender: TObject);
+    procedure Button1Click(Sender: TObject);
+    procedure FormShow(Sender: TObject);
+    procedure FormClose(Sender: TObject; var Action: TCloseAction);
+    procedure TipoClick(Sender: TObject);
+    procedure HolaClick(Sender: TObject);
+    procedure TransaccionClick(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmFiltroTransOper: TFrmFiltroTransOper;
+
+implementation
+
+uses  UFrmRptTranOper,UFrmAyuda;
+
+{$R *.DFM}
+
+procedure TFrmFiltroTransOper.CheckBox4Click(Sender: TObject);
+begin
+     If CheckBox4.Checked= true then
+     begin
+        ChBFecha.Checked:=False;
+        ChBOperador.Checked:= false;
+        Tipo.Checked:=false;
+     end;
+end;
+
+procedure TFrmFiltroTransOper.ChBFechaClick(Sender: TObject);
+begin
+     if ChBFecha.Checked=true then
+     begin
+          Desde.Enabled:=true;
+          hasta.Enabled:=true;
+          CheckBox4.Checked:=false;
+     end
+     else
+     begin
+          Desde.Enabled:=False;
+          hasta.Enabled:=False;
+
+     end;
+end;
+
+procedure TFrmFiltroTransOper.ChBOperadorClick(Sender: TObject);
+begin
+     if ChBOperador.Checked=true then
+     begin
+          CheckBox4.Checked:=false;
+          operador.Enabled:=true;
+     end
+        else
+            operador.Enabled:=false;
+end;
+
+procedure TFrmFiltroTransOper.Button2Click(Sender: TObject);
+begin
+     Close;
+end;
+
+procedure TFrmFiltroTransOper.Button1Click(Sender: TObject);
+var floper,fltreg,flfecha,mensage,Finicial,FFinal,filtro_razones:string;
+    Filtro_Turno:String;
+    s:string;
+begin
+
+     If (ChBOperador.Checked=true) then
+     begin
+          flOper:=' and t.id_operador = '
+               + IntToStr(FrmFiltroTransOper.operadoresID_Operador.Value);
+     end;
+     If (ChBFecha.Checked=true) then
+     begin
+          flfecha:=' and t.fecha >= '+ #39 + DateToStr(FrmFiltroTransOper.Desde.date) + #39
+           + ' and t.fecha <= '+ #39 + DateToStr(FrmFiltroTransOper.hasta.date) + #39;
+     end;
+     If (CheckBox4.Checked=true) then
+     begin
+          fltreg:='';
+     end;
+     If (Tipo.Checked=true) then
+     begin
+       flTReg:=' and t.id_tipo_registro='+Table1Id_Tipo_Registro.AsString;
+     end;
+
+     if chkrazones.Checked = true then begin
+         FrmRptTranOper.qrlabel8.Font.Color:=clWindowText;
+         FrmRptTranOper.QRDBText10.Font.Color:=clWindowText;
+         filtro_razones:=' and t.id_mesa = p.id_mesa and t.id_producto = p.id_producto and p.id_razon = e.id_razon ';
+     end
+     else begin
+         FrmRptTranOper.QRLabel8.Font.Color:=clWhite;
+         FrmRptTranOper.QRDBText10.Font.Color:=clWhite;
+         filtro_razones:='';
+     end;
+
+
+     if cbturno.Text <> 'Todos' then begin
+       Filtro_Turno:=' and t.turno = '+cbturno.text;
+       FrmRptTranOper.QRL_Turno.Caption:=cbturno.Text;
+     end
+     else begin
+       Filtro_Turno:='';
+       FrmRptTranOper.QRL_Turno.Caption:='TODOS';
+     end;
+
+
+     if Table1Id_Tipo_Registro.AsString='11' then begin
+            FrmRptTranOper.QTransaccion.sql.Clear;
+            FrmRptTranOper.QTransaccion.sql.Add('select * from operador_transaccion t, operador o, '
+            + 'tipo_registro r, pedido_anul p, razones e where t.id_operador=o.id_operador and '
+            + 't.id_tipo_registro=r.id_tipo_registro '
+            + filtro_razones + ' '
+            + fltReg +' '
+            + flOper +' '
+            + flfecha +' '
+            + Filtro_Turno
+            + ' order by o.id_operador');
+     end
+     else begin
+            FrmRptTranOper.QTransaccion.sql.Clear;
+            FrmRptTranOper.QTransaccion.sql.Add('select * from operador_transaccion t , operador o'
+            + ', tipo_registro r where t.id_operador=o.id_operador '
+            + 'and  t.id_tipo_registro=r.id_tipo_registro '
+            + fltReg +' '
+            + flOper +' '
+            + flfecha +' '
+            + Filtro_Turno
+            + ' order by o.id_operador');
+     end;
+
+
+
+     s:=FrmRptTranOper.QTransaccion.sql.text;
+
+     FrmRptTranOper.QTransaccion.open;
+     if not FrmRptTranOper.QTransaccion.eof  then
+     begin
+          FrmRptTranOper.Table1.open;
+          FrmFiltroTransOper.FormStyle:=fsNormal;
+          ShortDateformat:=VSDFRPT;
+          FrmRptTranOper.QuickRep1.Preview;
+          ShortDateformat:=vSDFBD;
+          FrmRptTranOper.QTransaccion.close;
+          FrmRptTranOper.Table1.close;
+          FrmFiltroTransOper.FormStyle:=fsStayOnTop;
+     end
+     else
+          ShowMessage('No se encuentran registros para el criterio seleccionado');
+end;
+
+procedure TFrmFiltroTransOper.FormShow(Sender: TObject);
+begin
+     Application.CreateForm(TFrmRptTranOper,FrmRptTranOper);
+     FrmRptTranOper.Table1.open;
+     Desde.Date:=FrmRptTranOper.Table1DiaFiscal.Value;
+     hasta.Date:=FrmRptTranOper.Table1DiaFiscal.Value;
+     operadores.Active:=true;
+     table1.Active:=true;
+     //En duro... by Alex.
+        cbturno.items.add('Todos');
+        cbturno.items.add('1');
+        cbturno.items.add('2');
+        cbturno.items.add('3');
+        cbturno.items.add('4');
+        cbturno.items.add('5');
+        cbturno.items.add('6');
+        cbturno.items.add('7');
+        cbturno.items.add('8');
+        cbturno.items.add('9');
+        cbturno.items.add('10');
+        cbturno.Itemindex:=0;
+     //..........
+end;
+
+procedure TFrmFiltroTransOper.FormClose(Sender: TObject;
+  var Action: TCloseAction);
+begin
+     operadores.Active:=false;
+end;
+
+
+
+procedure TFrmFiltroTransOper.TipoClick(Sender: TObject);
+begin
+  Transaccion.Enabled:=Tipo.Checked;
+  chkrazones.Checked:=false;
+  chkrazones.Visible:=false;
+end;
+
+
+procedure TFrmFiltroTransOper.HolaClick(Sender: TObject);
+begin
+//Application.HelpJump('transaccion');
+  Application.CreateForm(TFrmAyuda,FrmAyuda);
+  FrmAyuda.ShowModal;
+  FrmAyuda.Destroy;
+end;
+
+procedure TFrmFiltroTransOper.TransaccionClick(Sender: TObject);
+begin
+       if Table1Id_Tipo_Registro.AsString='11' then
+          chkrazones.Visible:=true
+       else
+          chkrazones.Visible:=false;
+end;
+
+end.

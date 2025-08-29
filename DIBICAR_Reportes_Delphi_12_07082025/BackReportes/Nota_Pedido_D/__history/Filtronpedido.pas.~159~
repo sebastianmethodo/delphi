@@ -1,0 +1,557 @@
+﻿unit Filtronpedido;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.Menus, Vcl.ExtCtrls, Vcl.StdCtrls,
+  Vcl.ComCtrls, Vcl.DBCtrls, Data.DB, Data.Win.ADODB, Vcl.OleServer, ExcelXP,
+  QuickRpt, QRNewXLSXFilt, QRPDFFilt, Vcl.CheckLst, QRCtrls;
+
+type
+  TFiltronotapedido = class(TForm)
+    Panel1: TPanel;
+    Label1: TLabel;
+    Label2: TLabel;
+    Panel2: TPanel;
+    chk_fecha: TCheckBox;
+    desde: TDateTimePicker;
+    hasta: TDateTimePicker;
+
+    chk_bodega: TCheckBox;
+    origen: TRadioButton;
+    destino: TRadioButton;
+    bodega_origen: TDBLookupComboBox; // Solo un ComboBox para bodega destino
+
+    chk_articulos: TCheckBox;
+    grupo_articulos: TDBLookupComboBox;
+
+    Panel3: TPanel;    // "Actuales"
+
+    grp_orden: TGroupBox; // "Ordenar por"
+    rb_orden1: TRadioButton; // Por Número de Nota (ID_nota)
+    rb_orden2: TRadioButton; // Por ID Artículo
+    rb_orden3: TRadioButton; // Por Déficit
+    rb_hist1: TRadioButton;
+    rb_Act2: TRadioButton;
+    // Agregados: RadioButtons que faltan
+
+    GroupBox2: TGroupBox;
+    Button1: TButton;
+    chk_excel: TCheckBox;
+    QArticulos: TADOQuery;
+    DArticulos: TDataSource;
+    QBodegas: TADOQuery;
+    DBodegas: TDataSource;
+
+    Excel: TExcelApplication;
+    SaveDialog1: TSaveDialog;
+    Button2: TButton;
+    procedure chk_bodegaClick(Sender: TObject);
+    procedure origenClick(Sender: TObject);
+    procedure destinoClick(Sender: TObject);
+    procedure chk_articulosClick(Sender: TObject);
+    procedure Button1Click(Sender: TObject);
+    procedure FormCreate(Sender: TObject);
+    procedure FormActivate(Sender: TObject);
+    procedure Button2Click(Sender: TObject);
+
+  private
+    function GetSelectedBodegasDestino: string;
+
+  public
+
+  end;
+
+var
+  Filtronotapedido: TFiltronotapedido;
+
+implementation
+
+uses DmBD, Frmnotapedido, shared;
+
+{$R *.dfm}
+
+procedure TFiltronotapedido.FormCreate(Sender: TObject);
+begin
+  // Configurar fechas por defecto
+  desde.Date := Date;
+  hasta.Date := Date;
+
+  // Configurar estado inicial de controles
+  chk_fecha.Checked := True;
+  rb_orden2.Checked := True; // Por defecto "Actuales"
+  rb_orden1.Checked := True;   // Por defecto ordenar por ID_nota
+  rb_act2.Checked := True; // Por defecto datos actuales
+  // No marcar automáticamente origen y destino aquí
+
+  // Configurar queries
+  QBodegas.SQL.Clear;
+  QBodegas.SQL.Add('SELECT ID_BODEGA, NOMBRE FROM bodega WHERE activo = 1 ORDER BY NOMBRE');
+
+  QArticulos.SQL.Clear;
+  QArticulos.SQL.Add('SELECT id_grupo, descripcion FROM grupo_articulo WHERE activo = 1 ORDER BY descripcion');
+
+  // Activar queries principales
+  QBodegas.Active := True;
+  QArticulos.Active := True;
+
+end;
+
+procedure TFiltronotapedido.FormActivate(Sender: TObject);
+begin
+  FormatSettings.ShortDateFormat := 'DD-MM-YYYY';
+
+  // Las queries ya están configuradas en FormCreate, solo las reabrimos si es necesario
+  if QBodegas.Active then
+    QBodegas.Active := True;
+
+  if QArticulos.Active then
+    QArticulos.Active := True;
+
+end;
+
+procedure TFiltronotapedido.chk_bodegaClick(Sender: TObject);
+begin
+
+  origen.Enabled := chk_bodega.Checked;
+  destino.Enabled := chk_bodega.Checked;
+
+  if chk_bodega.Checked then
+  begin
+    // CORREGIDO: Marcar automáticamente origen y destino
+    origen.Checked := True;
+    destino.Checked := True;
+
+    origenClick(nil);
+    destinoClick(nil);
+  end
+  else
+  begin
+    bodega_origen.Enabled := False;
+    //bodega_destino.Enabled := False;
+    // Desmarcar los radio buttons
+    origen.Checked := False;
+    destino.Checked := False;
+  end;
+end;
+
+procedure TFiltronotapedido.origenClick(Sender: TObject);
+begin
+  if chk_bodega.Checked then
+    bodega_origen.Enabled := origen.Checked
+  else
+    bodega_origen.Enabled := False;
+end;
+
+procedure TFiltronotapedido.destinoClick(Sender: TObject);
+begin
+  if chk_bodega.Checked then
+    bodega_origen.Enabled := destino.Checked
+  else
+    bodega_origen.Enabled := False;
+end;
+
+procedure TFiltronotapedido.Button2Click(Sender: TObject);
+begin
+   close;
+end;
+
+procedure TFiltronotapedido.chk_articulosClick(Sender: TObject);
+begin
+  if chk_articulos.Checked then
+    grupo_articulos.Enabled := chk_articulos.Checked
+  else
+    grupo_articulos.Enabled := False;
+end;
+
+function TFiltronotapedido.GetSelectedBodegasDestino: string;
+begin
+  Result := '';
+  if (bodega_origen.KeyValue <> Null) then
+    Result := IntToStr(bodega_origen.KeyValue);
+end;
+
+
+  // Inicializar filtros
+ procedure TFiltronotapedido.Button1Click(Sender: TObject);
+var
+  FiltroFecha, FiltroBodegaOrigen, FiltroBodegaDestino: string;
+  FiltroArticulos, FiltroGrupoArticulos, orden, s: string;
+  Hoja : _WorkSheet;
+  color : OleVariant;
+  NombreLocal, DireccionLocal, TelefonoLocal, DestinoFile, Fechas, s_excel : string;
+  Fila : integer;
+  GeneroArchivo : Boolean;
+begin
+  // Inicializar filtros
+  FiltroFecha := '';
+  FiltroBodegaOrigen := '';
+  FiltroBodegaDestino := '';
+  FiltroArticulos := '';
+  FiltroGrupoArticulos := '';
+
+  FNotaPedido.fecha.Caption := '';
+  FormatSettings.DateSeparator := '-';
+  FormatSettings.ShortDateFormat := 'DD-MM-YYYY';
+
+  // Filtro por fecha - CORREGIDO
+  if chk_fecha.Checked then
+  begin
+    FiltroFecha := ' AND np.fecha_ingreso >= ''' + FormatDateTime('DD-MM-YYYY', desde.Date) +
+                   ''' AND np.fecha_ingreso <= ''' + FormatDateTime('DD-MM-YYYY', hasta.Date) + ''' ';
+    FNotaPedido.fecha.Caption := 'Desde: ' + FechaCh(desde.Date) +
+                                   ' - Hasta: ' + FechaCh(hasta.Date);
+  end;
+
+  // Filtro por bodega
+  if chk_bodega.Checked then
+  begin
+    // Filtro por bodega origen
+    if origen.Checked and (bodega_origen.KeyValue <> Null) then
+    begin
+      if rb_act2.Checked then
+        FiltroBodegaOrigen := ' AND np.bodega_origen = ' + IntToStr(bodega_origen.KeyValue) + ' ';
+    end;
+
+    // Filtro por bodegas destino (individual)
+    if destino.Checked then
+    begin
+      FiltroBodegaDestino := GetSelectedBodegasDestino;
+      if FiltroBodegaDestino <> '' then
+      begin
+        if rb_act2.Checked then
+          FiltroBodegaDestino := ' AND np.bodega_destino = ' + FiltroBodegaDestino + ' ';
+      end;
+    end;
+  end;
+
+  // Determinar ordenamiento
+  orden := '';
+  if rb_orden1.Checked then orden := ' ORDER BY id_pedido'
+  else if rb_orden2.Checked then orden := ' ORDER BY a.ID_ARTICULO'
+  else if rb_orden3.Checked then orden := ' ORDER BY Deficit DESC, a.ID_ARTICULO';
+
+  // Cerrar query anterior
+  FNotaPedido.ADOQuery1.Close;
+  FNotaPedido.ADOQuery1.SQL.Clear;
+
+  // Construir consulta según el origen de datos seleccionado - CORREGIDO
+  if rb_Act2.Checked then
+  begin
+    s := 'SELECT ' +
+    'bo.NOMBRE AS Bodega_Origen, ' +
+    'np.hora_ingreso, np.hora_autorizacion, np.fecha_ingreso, np.fecha_aceptacion, ' +
+    'o_ing_np.nombre AS operador_ingresa, o_aut_np.nombre AS operador_autoriza, ' +
+    'a.ID_ARTICULO, a.NOMBRE AS NombreArticulo, npd.id_pedido, ' +
+    'bd.NOMBRE AS Bodega_Destino, ' +
+    'a.precio AS costo, ' +
+    'SUM(npd.cantidad) AS Cantidad_Solicitada, ' +
+    'ROUND((a.precio * SUM(npd.cantidad)), 2) AS Total, ' +
+    'u.ABREV AS Unidad, COALESCE(s.cantidad,0) AS Stock_Origen, ' +
+    'ROUND(CASE WHEN SUM(npd.cantidad) - COALESCE(s.cantidad,0) > 0 ' +
+    'THEN SUM(npd.cantidad) - COALESCE(s.cantidad,0) ELSE 0 END, 2) AS Deficit ' +
+    'FROM nota_pedido np ' +
+    'JOIN nota_pedido_detalle npd ON np.id_pedido = npd.id_pedido ' +
+    'JOIN articulo a ON npd.id_articulo = a.ID_ARTICULO ' +
+    'JOIN bodega bo ON np.bodega_origen = bo.ID_BODEGA ' +
+    'JOIN bodega bd ON np.bodega_destino = bd.ID_BODEGA ' +
+    'LEFT JOIN operador o_ing_np ON np.op_ingresa = o_ing_np.id_operador ' +
+    'LEFT JOIN operador o_aut_np ON np.op_autoriza = o_aut_np.id_operador ' +
+    'LEFT JOIN conversion_unid cu ON a.ID_ARTICULO = cu.ID_ARTICULO ' +
+    'LEFT JOIN unidad u ON cu.ID_UNID_INVENTARIO = u.ID_UNIDAD ' +
+    'LEFT JOIN stock_bodega s ON npd.id_articulo = s.ID_ARTICULO AND np.bodega_origen = s.ID_BODEGA ' +
+    'WHERE np.ELIMINADO = 0 AND np.estado = 0 ' +
+    FiltroFecha + FiltroBodegaOrigen + FiltroBodegaDestino + FiltroArticulos + FiltroGrupoArticulos +
+    'GROUP BY bo.NOMBRE, bd.NOMBRE, np.hora_ingreso, np.hora_autorizacion, np.fecha_ingreso, np.fecha_aceptacion, ' +
+    'o_ing_np.nombre, o_aut_np.nombre, a.ID_ARTICULO, a.NOMBRE, npd.id_pedido, ' +
+    'a.precio, u.ABREV, s.cantidad ' +
+    orden;
+  end;
+
+  s_excel := s;
+
+  FNotapedido.ADOQuery1.SQL.Add(s);
+  FNotapedido.ADOQuery1.Open;
+
+   if not FNotapedido.ADOQuery1.EOF then begin
+
+      if chk_excel.Checked then begin
+
+        // Obtener datos del local/sistema
+        s := 'select nombre, direccion, telefono from conf_sistema';
+
+        ModuloBD.Q1.Close;
+        ModuloBD.Q1.SQL.Clear;
+        ModuloBD.Q1.SQL.Add(s);
+        ModuloBD.Q1.Open;
+
+        NombreLocal := ModuloBD.Q1.fieldbyname('nombre').asstring;
+        DireccionLocal := ModuloBD.Q1.fieldbyname('direccion').asstring;
+        TelefonoLocal := ModuloBD.Q1.fieldbyname('telefono').asstring;
+
+        FormatSettings.ShortDateFormat := 'DD-MM-YYYY';
+        Fechas := DatetoStr(desde.Date) + '_' + DatetoStr(hasta.Date);
+        SaveDialog1.FileName := 'ReporteNotasPedido_' + Fechas + '.xlsx';
+
+        if SaveDialog1.Execute then
+        begin
+          DestinoFile := SaveDialog1.FileName;
+          GeneroArchivo := True;
+        end
+        else
+          GeneroArchivo := False;
+
+        if GeneroArchivo then
+        begin
+          try
+            FormatSettings.ShortDateFormat := 'DD-MM-YYYY';
+            Fechas := DatetoStr(desde.Date) + ' al ' + DatetoStr(hasta.Date);
+
+            // Abrimos excel
+            Excel.Connect;
+
+            // Creamos un nuevo libro
+            Excel.Workbooks.Add(NULL, 0);
+
+            // Ocultamos Excel durante la generación
+            Excel.Visible[0] := False;
+
+            // Apuntamos a la primera hoja y le cambiamos el nombre
+            Hoja := Excel.Worksheets.Item[1] as _WorkSheet;
+            Hoja.Name := 'Reporte Notas Pedido';
+
+            // Encabezado del archivo excel
+            Hoja.Cells.Item[1, 1] := NombreLocal;
+            Hoja.Range['A1','M1'].MergeCells := True;
+            Hoja.Range['A1','M1'].Font.Bold := True;
+            Hoja.Range['A1','M1'].Font.Color := clBlack;
+            Hoja.Range['A1','M1'].Borders.Color := clBlack;
+            Hoja.Range['A1','M1'].Interior.Color := clMoneyGreen;
+
+            Hoja.Cells.Item[2, 1] := 'Dirección: ' + DireccionLocal;
+            Hoja.Range['A2','M2'].MergeCells := True;
+            Hoja.Range['A2','M2'].Font.Bold := True;
+            Hoja.Range['A2','M2'].Font.Color := clBlack;
+            Hoja.Range['A2','M2'].Borders.Color := clBlack;
+            Hoja.Range['A2','M2'].Interior.Color := clMoneyGreen;
+
+            Hoja.Cells.Item[3, 1] := 'Teléfono: ' + TelefonoLocal;
+            Hoja.Range['A3','M3'].MergeCells := True;
+            Hoja.Range['A3','M3'].Font.Bold := True;
+            Hoja.Range['A3','M3'].Font.Color := clBlack;
+            Hoja.Range['A3','M3'].Borders.Color := clBlack;
+            Hoja.Range['A3','M3'].Interior.Color := clMoneyGreen;
+
+            Hoja.Cells.Item[4, 1] := 'Fechas: ' + Fechas;
+            Hoja.Range['A4','M4'].MergeCells := True;
+            Hoja.Range['A4','M4'].Font.Bold := True;
+            Hoja.Range['A4','M4'].Font.Color := clBlack;
+            Hoja.Range['A4','M4'].Borders.Color := clBlack;
+            Hoja.Range['A4','M4'].Interior.Color := clMoneyGreen;
+
+            // TITULO DEL REPORTE
+            Hoja.Cells.Item[6, 1] := 'REPORTE DE NOTAS DE PEDIDO';
+            Hoja.Range['A6','M6'].Font.Bold := True;
+            Hoja.Range['A6','M6'].Font.Color := clBlack;
+            Hoja.Range['A6','M6'].MergeCells := True;
+            Hoja.Range['A6','M6'].Borders.Color := clBlack;
+            Hoja.Range['A6','M6'].Interior.Color := clMoneyGreen;
+            Hoja.Range['A6','M6'].HorizontalAlignment := xlCenter;
+
+            // ENCABEZADOS DE LAS COLUMNAS
+            Hoja.Cells.Item[7, 1] := 'Bodega Origen';
+            Hoja.Range['A7','A7'].Font.Bold := True;
+            Hoja.Range['A7','A7'].Font.Color := clBlack;
+            Hoja.Range['A7','A7'].Borders.Color := clBlack;
+            Hoja.Range['A7','A7'].Interior.Color := clMoneyGreen;
+            Hoja.Range['A7','A7'].HorizontalAlignment := xlCenter;
+
+            Hoja.Cells.Item[7, 2] := 'Bodega Destino';
+            Hoja.Range['B7','B7'].Font.Bold := True;
+            Hoja.Range['B7','B7'].Font.Color := clBlack;
+            Hoja.Range['B7','B7'].Borders.Color := clBlack;
+            Hoja.Range['B7','B7'].Interior.Color := clMoneyGreen;
+            Hoja.Range['B7','B7'].HorizontalAlignment := xlCenter;
+
+            Hoja.Cells.Item[7, 3] := 'ID Pedido';
+            Hoja.Range['C7','C7'].Font.Bold := True;
+            Hoja.Range['C7','C7'].Font.Color := clBlack;
+            Hoja.Range['C7','C7'].Borders.Color := clBlack;
+            Hoja.Range['C7','C7'].Interior.Color := clMoneyGreen;
+            Hoja.Range['C7','C7'].HorizontalAlignment := xlCenter;
+
+            Hoja.Cells.Item[7, 4] := 'Fecha Ingreso';
+            Hoja.Range['D7','D7'].Font.Bold := True;
+            Hoja.Range['D7','D7'].Font.Color := clBlack;
+            Hoja.Range['D7','D7'].Borders.Color := clBlack;
+            Hoja.Range['D7','D7'].Interior.Color := clMoneyGreen;
+            Hoja.Range['D7','D7'].HorizontalAlignment := xlCenter;
+
+            Hoja.Cells.Item[7, 5] := 'Hora Ingreso';
+            Hoja.Range['E7','E7'].Font.Bold := True;
+            Hoja.Range['E7','E7'].Font.Color := clBlack;
+            Hoja.Range['E7','E7'].Borders.Color := clBlack;
+            Hoja.Range['E7','E7'].Interior.Color := clMoneyGreen;
+            Hoja.Range['E7','E7'].HorizontalAlignment := xlCenter;
+
+            Hoja.Cells.Item[7, 6] := 'Op. Ingresa';
+            Hoja.Range['F7','F7'].Font.Bold := True;
+            Hoja.Range['F7','F7'].Font.Color := clBlack;
+            Hoja.Range['F7','F7'].Borders.Color := clBlack;
+            Hoja.Range['F7','F7'].Interior.Color := clMoneyGreen;
+            Hoja.Range['F7','F7'].HorizontalAlignment := xlCenter;
+
+            Hoja.Cells.Item[7, 7] := 'Op. Autoriza';
+            Hoja.Range['G7','G7'].Font.Bold := True;
+            Hoja.Range['G7','G7'].Font.Color := clBlack;
+            Hoja.Range['G7','G7'].Borders.Color := clBlack;
+            Hoja.Range['G7','G7'].Interior.Color := clMoneyGreen;
+            Hoja.Range['G7','G7'].HorizontalAlignment := xlCenter;
+
+            Hoja.Cells.Item[7, 8] := 'ID Artículo';
+            Hoja.Range['H7','H7'].Font.Bold := True;
+            Hoja.Range['H7','H7'].Font.Color := clBlack;
+            Hoja.Range['H7','H7'].Borders.Color := clBlack;
+            Hoja.Range['H7','H7'].Interior.Color := clMoneyGreen;
+            Hoja.Range['H7','H7'].HorizontalAlignment := xlCenter;
+
+            Hoja.Cells.Item[7, 9] := 'Artículo';
+            Hoja.Range['I7','I7'].Font.Bold := True;
+            Hoja.Range['I7','I7'].Font.Color := clBlack;
+            Hoja.Range['I7','I7'].Borders.Color := clBlack;
+            Hoja.Range['I7','I7'].Interior.Color := clMoneyGreen;
+            Hoja.Range['I7','I7'].HorizontalAlignment := xlCenter;
+
+            Hoja.Cells.Item[7, 10] := 'Cantidad';
+            Hoja.Range['J7','J7'].Font.Bold := True;
+            Hoja.Range['J7','J7'].Font.Color := clBlack;
+            Hoja.Range['J7','J7'].Borders.Color := clBlack;
+            Hoja.Range['J7','J7'].Interior.Color := clMoneyGreen;
+            Hoja.Range['J7','J7'].HorizontalAlignment := xlCenter;
+
+
+            Hoja.Cells.Item[7, 11] := 'costo';
+            Hoja.Range['K7','K7'].Font.Bold := True;
+            Hoja.Range['K7','K7'].Font.Color := clBlack;
+            Hoja.Range['K7','K7'].Borders.Color := clBlack;
+            Hoja.Range['K7','K7'].Interior.Color := clMoneyGreen;
+            Hoja.Range['K7','K7'].HorizontalAlignment := xlCenter;
+
+            Hoja.Cells.Item[7, 12] := 'Stock Origen';
+            Hoja.Range['L7','L7'].Font.Bold := True;
+            Hoja.Range['L7','L7'].Font.Color := clBlack;
+            Hoja.Range['L7','L7'].Borders.Color := clBlack;
+            Hoja.Range['L7','L7'].Interior.Color := clMoneyGreen;
+            Hoja.Range['L7','L7'].HorizontalAlignment := xlCenter;
+
+            Hoja.Cells.Item[7, 13] := 'Déficit';
+            Hoja.Range['M7','M7'].Font.Bold := True;
+            Hoja.Range['M7','M7'].Font.Color := clBlack;
+            Hoja.Range['M7','M7'].Borders.Color := clBlack;
+            Hoja.Range['M7','M7'].Interior.Color := clMoneyGreen;
+            Hoja.Range['M7','M7'].HorizontalAlignment := xlCenter;
+
+            // Determinamos los anchos de columnas
+            Hoja.Range['A1','A1'].ColumnWidth := 20;  // Bodega Origen
+            Hoja.Range['B1','B1'].ColumnWidth := 20;  // Bodega Destino
+            Hoja.Range['C1','C1'].ColumnWidth := 12;  // ID Pedido
+            Hoja.Range['D1','D1'].ColumnWidth := 12;  // Fecha Ingreso
+            Hoja.Range['E1','E1'].ColumnWidth := 12;  // Hora Ingreso
+            Hoja.Range['F1','F1'].ColumnWidth := 20;  // Op. Ingresa
+            Hoja.Range['G1','G1'].ColumnWidth := 20;  // Op. Autoriza
+            Hoja.Range['H1','H1'].ColumnWidth := 15;  // ID Artículo
+            Hoja.Range['I1','I1'].ColumnWidth := 30;  // Artículo
+            Hoja.Range['J1','J1'].ColumnWidth := 12;  // Cantidad
+            Hoja.Range['K1','K1'].ColumnWidth := 12;  // Costo Unit
+            Hoja.Range['L1','L1'].ColumnWidth := 12;  // Stock Origen
+            Hoja.Range['M1','M1'].ColumnWidth := 15;  // Déficit
+
+            // Llenar datos desde la consulta
+            Fila := 8;
+            FNotapedido.ADOQuery1.First;
+
+            while not FNotapedido.ADOQuery1.Eof do
+            begin
+              if (fila mod 2) = 0 then
+                color := clWhite
+              else
+                color := clSilver;
+
+              Hoja.Cells.Item[fila, 1] := FNotapedido.ADOQuery1.FieldByName('Bodega_Origen').AsString;
+              Hoja.Range['A'+inttostr(fila),'A'+inttostr(fila)].Interior.Color := color;
+
+              Hoja.Cells.Item[fila, 2] := FNotapedido.ADOQuery1.FieldByName('Bodega_Destino').AsString;
+              Hoja.Range['B'+inttostr(fila),'B'+inttostr(fila)].Interior.Color := color;
+
+              Hoja.Cells.Item[fila, 3] := FNotapedido.ADOQuery1.FieldByName('id_pedido').AsString;
+              Hoja.Range['C'+inttostr(fila),'C'+inttostr(fila)].Interior.Color := color;
+
+              Hoja.Cells.Item[fila, 4] := FNotapedido.ADOQuery1.FieldByName('fecha_ingreso').AsDateTime;
+              Hoja.Range['D'+inttostr(fila),'D'+inttostr(fila)].Interior.Color := color;
+
+              Hoja.Cells.Item[fila, 5] := FNotapedido.ADOQuery1.FieldByName('hora_ingreso').AsString;
+              Hoja.Range['E'+inttostr(fila),'E'+inttostr(fila)].Interior.Color := color;
+
+              Hoja.Cells.Item[fila, 6] := FNotapedido.ADOQuery1.FieldByName('operador_ingresa').AsString;
+              Hoja.Range['F'+inttostr(fila),'F'+inttostr(fila)].Interior.Color := color;
+
+              Hoja.Cells.Item[fila, 7] := FNotapedido.ADOQuery1.FieldByName('operador_autoriza').AsString;
+              Hoja.Range['G'+inttostr(fila),'G'+inttostr(fila)].Interior.Color := color;
+
+              Hoja.Cells.Item[fila, 8] := FNotapedido.ADOQuery1.FieldByName('ID_ARTICULO').AsString;
+              Hoja.Range['H'+inttostr(fila),'H'+inttostr(fila)].Interior.Color := color;
+
+              Hoja.Cells.Item[fila, 9] := FNotapedido.ADOQuery1.FieldByName('NombreArticulo').AsString;
+              Hoja.Range['I'+inttostr(fila),'I'+inttostr(fila)].Interior.Color := color;
+
+              Hoja.Cells.Item[fila, 10] := Format('%12.2f',[FNotapedido.ADOQuery1.FieldByName('Cantidad_Solicitada').AsFloat]);
+              Hoja.Range['J'+inttostr(fila),'J'+inttostr(fila)].Interior.Color := color;
+
+              Hoja.Cells.Item[fila, 11] := Format('%12.2f',[FNotapedido.ADOQuery1.FieldByName('costo').AsFloat]);
+              Hoja.Range['K'+inttostr(fila),'K'+inttostr(fila)].Interior.Color := color;
+
+              Hoja.Cells.Item[fila, 12] := Format('%12.2f',[FNotapedido.ADOQuery1.FieldByName('Stock_Origen').AsFloat]);
+              Hoja.Range['L'+inttostr(fila),'L'+inttostr(fila)].Interior.Color := color;
+
+              Hoja.Cells.Item[fila, 13] := Format('%12.2f',[FNotapedido.ADOQuery1.FieldByName('Deficit').AsFloat]);
+              Hoja.Range['M'+inttostr(fila),'M'+inttostr(fila)].Interior.Color := color;
+
+              FNotapedido.ADOQuery1.Next;
+              Fila := Fila + 1;
+            end;
+
+            // Guardar el archivo Excel
+            Excel.ActiveWorkbook.SaveAs(DestinoFile,
+                                       EmptyParam, EmptyParam, EmptyParam,
+                                       EmptyParam, EmptyParam, xlNoChange,
+                                       EmptyParam, EmptyParam, EmptyParam,
+                                       EmptyParam, EmptyParam, 0);
+
+            Excel.Quit;
+            Excel.Disconnect;
+
+            ShowMessage('Archivo Excel generado exitosamente: ' + DestinoFile);
+
+          except
+            on E: Exception do
+              ShowMessage('Error al generar Excel: ' + E.Message);
+          end;
+        end;
+      end;
+
+      // Mostrar el reporte normal
+
+      FNotapedido.QuickRep3.Preview;
+
+   end
+   else ShowMessage('No hay Datos Disponibles con los filtros seleccionados');
+
+
+  FNotapedido.ADOQuery1.Close;
+end;
+
+
+
+end.
+

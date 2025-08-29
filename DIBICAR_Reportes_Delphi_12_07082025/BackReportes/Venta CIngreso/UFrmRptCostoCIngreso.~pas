@@ -1,0 +1,89 @@
+unit UFrmRptCostoCIngreso;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  Db, DBTables, QuickRpt, Qrctrls, ExtCtrls, QRExport;
+
+type
+  TFrmRptCostoCIngreso = class(TForm)
+    qr3: TQuickRep;
+    f3: TQRBand;
+    QRExpr15: TQRExpr;
+    QRLabel7: TQRLabel;
+    QRBand3: TQRBand;
+    QRExpr17: TQRExpr;
+    f1: TQRBand;
+    QRLabel9: TQRLabel;
+    f2: TQRBand;
+    QRLabel10: TQRLabel;
+    QRExpr24: TQRExpr;
+    QRGroup8: TQRGroup;
+    QRExpr16: TQRExpr;
+    QRGroup6: TQRGroup;
+    QRExpr19: TQRExpr;
+    QRGroup7: TQRGroup;
+    QRExpr20: TQRExpr;
+    q2: TQuery;
+    QRBand2: TQRBand;
+    QRLabel3: TQRLabel;
+    QRDBImage2: TQRDBImage;
+    QRDBText2: TQRDBText;
+    QRDBText3: TQRDBText;
+    QRDBText4: TQRDBText;
+    QRDBText9: TQRDBText;
+    fecha: TQRLabel;
+    Table1: TTable;
+    Table1Logo: TGraphicField;
+    Table1DiaFiscal: TDateField;
+    Table1Id_Conf: TAutoIncField;
+    Table1Rut: TStringField;
+    Table1Nombre: TStringField;
+    Table1Direccion: TStringField;
+    Table1Telefono: TStringField;
+    Table1Fax: TStringField;
+    Table1Email: TStringField;
+    Table1RutContacto: TStringField;
+    Table1Contacto: TStringField;
+    Table1Tel_contacto: TStringField;
+    Table1Observacion: TStringField;
+    QRExpr1: TQRExpr;
+    QRExpr4: TQRExpr;
+    QRExpr2: TQRExpr;
+    QRBand1: TQRBand;
+    QRLabel2: TQRLabel;
+    QRLabel4: TQRLabel;
+    QRLabel5: TQRLabel;
+    QRLabel6: TQRLabel;
+    QRExpr3: TQRExpr;
+    QRLabel8: TQRLabel;
+    QRExpr5: TQRExpr;
+    QRExpr6: TQRExpr;
+    QRLabel11: TQRLabel;
+    QRExpr7: TQRExpr;
+    QRLabel12: TQRLabel;
+    QRExpr8: TQRExpr;
+    QRLabel1: TQRLabel;
+    QRLabel13: TQRLabel;
+    QRLabel14: TQRLabel;
+    QRBand4: TQRBand;
+    QRLabel15: TQRLabel;
+    QRSysData2: TQRSysData;
+    QRSysData3: TQRSysData;
+    QRSysData4: TQRSysData;
+    Pag: TQRLabel;
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmRptCostoCIngreso: TFrmRptCostoCIngreso;
+
+implementation
+
+{$R *.DFM}
+
+end.

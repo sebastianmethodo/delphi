@@ -1,0 +1,169 @@
+unit UFrmBClase_Producto_Cfg;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  StdCtrls, DBCtrls, Mask, Db, DBTables;
+
+type
+  TFrmBClase_Producto_Cfg = class(TForm)
+    GroupBox1: TGroupBox;
+    GroupBox2: TGroupBox;
+    Borrar: TButton;
+    Cancelar: TButton;
+    Label1: TLabel;
+    Label2: TLabel;
+    Label3: TLabel;
+    Label4: TLabel;
+    Label5: TLabel;
+    Label6: TLabel;
+    DBEdit1: TDBEdit;
+    cboNombre: TDBLookupComboBox;
+    txtCodigo: TEdit;
+    txtNombre: TEdit;
+    txtDescripcion: TEdit;
+    cpc: TTable;
+    Dcpc: TDataSource;
+    DBEdit2: TDBEdit;
+    cpcId_ClaseProducto: TIntegerField;
+    cpcId_CentroIngreso: TIntegerField;
+    cpcId_Impresora: TIntegerField;
+    cpcId_PeriodoAtencion: TIntegerField;
+    cpcPrecio: TIntegerField;
+    QClaseProductoCFG: TQuery;
+    Qcpc: TQuery;
+    procedure BorrarClick(Sender: TObject);
+    procedure CancelarClick(Sender: TObject);
+    procedure FormActivate(Sender: TObject);
+    procedure FormClose(Sender: TObject; var Action: TCloseAction);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+     Function PQuery(var query:TQuery;sql:string;tipo:char;enCasodeError:string):boolean;
+
+  end;
+
+var
+  FrmBClase_Producto_Cfg: TFrmBClase_Producto_Cfg;
+
+implementation
+uses UfrmMClase_producto_Cfg, DmBD, shared;
+{$R *.DFM}
+//****************************************************************************//
+procedure TFrmBClase_Producto_Cfg.BorrarClick(Sender: TObject);
+var sql:string;
+begin
+  if cboNombre.Text='' then
+  begin
+     Application.MessageBox('¡Seleccione nombre!','Error',MB_ICONERROR);
+     cboNombre.SetFocus;
+     Exit;
+  end;
+
+  if Trim(txtCodigo.Text)=Trim(DbEdit1.Text) then
+  begin
+     Application.MessageBox('¡No puede seleccionar el mismo código!','Error',MB_ICONERROR);
+     cboNombre.SetFocus;
+     Exit;
+  end;
+
+  //ENVIAR A OTRA CLASE PRODUCTO
+  sql:='UPDATE clase_prod_cfg SET '
+           +'id_claseproducto='''+dbedit1.Text+''' '
+      +'WHERE '
+           +'id_claseproducto='''+txtCodigo.Text+'''';
+  PQueryADO(ModuloBD.qSS_QClaseProductoCFG,sql,'e','Actualiza id_claseproducto');
+
+  //ELIMINAR
+  sql:='DELETE FROM clase_producto '
+      +'WHERE id_claseproducto="'+txtCodigo.Text+'"';
+  PQueryADO(ModuloBD.qSS_QClaseProductoCFG,sql,'e','Elimina clase de producto');
+  ModuloBD.qSS_QClaseProducto.Active:=False;
+  ModuloBD.qSS_QClaseProducto.Active:=True;
+  FrmMClase_Producto_Cfg.FormActivate(Sender);
+  Close;
+
+end;
+//****************************************************************************//
+procedure TFrmBClase_Producto_Cfg.CancelarClick(Sender: TObject);
+begin
+  ModuloBD.qSS_QClaseProductoCFG.Close;
+  Close;
+end;
+//****************************************************************************//
+procedure TFrmBClase_Producto_Cfg.FormActivate(Sender: TObject);
+var
+  sql:string;
+begin
+  sql:='SELECT id_claseproducto FROM '
+      +'clase_prod_cfg WHERE id_claseproducto='''+Trim(txtCodigo.Text)+'''';
+  PQueryADO(ModuloBD.qSS_QClaseProductoCFG,sql,'o','Consulta id de clase_prod_cfg');
+  if ModuloBD.qSS_QClaseProductoCFG.RecordCount=0 then
+     Exit;
+
+  //ACTIVAR
+  GroupBox2.visible:=true;
+  
+end;
+//****************************************************************************//
+procedure TFrmBClase_Producto_Cfg.FormClose(Sender: TObject;
+  var Action: TCloseAction);
+begin
+  ModuloBD.qSS_QClaseProductoCFG.Close;
+end;
+//****************************************************************************//
+Function TfrmBClase_Producto_Cfg.PQuery(var query:TQuery;sql:string;tipo:char;enCasodeError:string):boolean;
+var
+ arch:textfile;
+// q:TQuery;
+begin
+  ModuloBD.qSS_Query.SQL.Clear;
+  ModuloBD.qSS_Query.SQL.Add(sql);
+  PQuery:=true;
+  try
+    if tipo='o' then
+      ModuloBD.qSS_Query.Open;
+    if tipo='e' then
+
+      ModuloBD.qSS_Query.ExecSQL;
+//    Writeln(arch,'Fecha: '+DateTimeToStr(Now)+' SQL: '+sql);
+  except
+    on E:EDBEngineError do begin
+                                {MessageDlg('El programa ha realizado una operación no válida. Por Favor, notifique a su distribuidor'+chr(VK_RETURN)+
+                                           'NO SE PODRÁ REALIZAR CIERRE', mtWarning, [mbOk], 0);}
+                                AssignFile(arch,'vigilante.txt');
+                                {$i-}
+                                append(arch);
+                                {$i+}
+                                if IOResult<>0 then
+                                    Rewrite(arch);
+                                Writeln(arch,'************************************************');
+                                Writeln(arch,'Fecha: '+DateTimeToStr(Now));
+                                Writeln(arch,'Nombre Query: '+ModuloBD.qSS_Query.name);
+                                Writeln(arch,'Sentencia: '+sql);
+                                Writeln(arch,'');
+                                Writeln(arch,'Mensaje Error: ');
+                                Writeln(arch,E.message);
+                                Writeln(arch,'');
+                                Writeln(arch,'Acción Realizada: '+encasodeerror);
+                                Writeln(arch,'************************************************');
+                                Writeln(arch,'');
+                                CloseFile(arch);
+                                Pquery:=false;
+                               ModuloBD.qSS_Query.sql.clear;
+                               ModuloBD.qSS_Query.sql.add('insert into Bitacora (fecha,hora,descripcion) values ('
+                                 +''''+ DateToStr(date)+''','
+                                 +''''+ TimeToStr(time)+''','''
+                                 +   EncasodeError+' '+(sql)+''')');
+                               //showmessage(query.sql.text);
+                               try
+                               ModuloBD.qSS_Query.execsql;
+                               except
+                               end;
+                           end;
+  end;
+end;
+//****************************************************************************//
+end.

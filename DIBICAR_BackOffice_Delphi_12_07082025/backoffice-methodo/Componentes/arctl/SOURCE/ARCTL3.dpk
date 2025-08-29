@@ -1,0 +1,55 @@
+package ARCTL3;
+
+{$R *.RES}
+{$ALIGN ON}
+{$ASSERTIONS ON}
+{$BOOLEVAL OFF}
+{$DEBUGINFO OFF}
+{$EXTENDEDSYNTAX ON}
+{$IMPORTEDDATA ON}
+{$IOCHECKS ON}
+{$LOCALSYMBOLS OFF}
+{$LONGSTRINGS ON}
+{$OPENSTRINGS ON}
+{$OPTIMIZATION ON}
+{$OVERFLOWCHECKS OFF}
+{$RANGECHECKS OFF}
+{$REFERENCEINFO OFF}
+{$SAFEDIVIDE OFF}
+{$STACKFRAMES OFF}
+{$TYPEDADDRESS OFF}
+{$VARSTRINGCHECKS ON}
+{$WRITEABLECONST ON}
+{$MINENUMSIZE 1}
+{$IMAGEBASE $00400000}
+{$DESCRIPTION 'Edison Mera Runtime components'}
+{$IMPLICITBUILD OFF}
+
+requires
+  vcl30,
+  VCLX30,
+  VCLDB30;
+
+contains
+  SysInfo,
+  ArDBUtls,
+  Cdbpslbl,
+  Cdbrnlbl,
+  Charled,
+  DBChLsBx,
+  DBDTPick,
+  DBPacker,
+  Dbposlbl,
+  Dbrcnlbl,
+  Deschint,
+  Digclock,
+  Filetype,
+  Netinfo,
+  PCInfo,
+  Reginfo,
+  Regixinf,
+  StNumber,
+  ARCConst,
+  CmpRgtry;
+
+end.

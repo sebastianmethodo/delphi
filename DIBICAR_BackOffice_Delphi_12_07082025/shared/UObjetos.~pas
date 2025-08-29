@@ -1,0 +1,4682 @@
+unit UObjetos;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  StdCtrls, ExtCtrls, Buttons, Grids, Printers, Db, DBTables,DecGral,UFrmReport,
+  SHELLAPI,ufrmteclado,uFrmDoctoFiscal,uFrmFiscal_IBM, ufrmSetDate;
+type
+
+
+ TSetDiaFiscalBtn = class(TBitBtn)
+ private
+     procedure Click;override;
+ public
+
+ end;
+ TPrintAllCtasBtn = class(TBitBtn)
+ private
+     procedure Click;override;
+ public
+ 
+ end;
+ TOpenCashBtn = class(TBitBtn)
+ private
+     procedure Click;override;
+ public
+
+ end;
+
+ TDoctoFiscalBtn = class(TBitBtn)
+ private
+     procedure Click;override;
+ public
+
+ end;
+
+ TDesctoGrupoMBtn = class(TBitBtn)
+ private
+     procedure Click;override;
+ public
+    id_descuento:integer;
+
+ end;
+
+ TProductoLibreBtn = class(TBitBtn)
+ private
+   procedure Click;override;
+ public
+   fid:integer;
+   Precio1,Precio2,Precio3:real;
+   FamReq:integer;
+   ProdFamReq,ClaseProducto:integer;
+   SigPantalla:String;
+ end;
+
+ TImprimeGuiaTRBtn = class(TBitBtn)
+ private
+     procedure Click;override;
+ public
+    id_TipoPago:integer;
+
+ end;
+
+ TComparteProductoBtn = class(TBitBtn)
+ private
+     procedure Click;override;
+ public
+ end;
+
+ TPagarMesaEfectivoBtn = class(TBitBtn)
+ private
+     procedure Click;override;
+ public
+    id_TipoDocto:integer;
+    SigPantalla:String;
+
+ end;
+
+ TDescargaOpBtn = class(TBitBtn)
+ private
+     procedure Click;override;
+ public
+ end;
+
+ TCuadraturaGBtn = class(TBitBtn)
+ private
+     procedure Click;override;
+ public
+ end;
+
+ TPagoCh_RestBtn = class(TBitBtn)
+ private
+     procedure Click;override;
+ public
+  id_tipoPago:integer;
+ end;
+
+ TInicioCajaBtn = class(TBitBtn)
+ private
+     procedure Click;override;
+ public
+ end;
+
+ TPagoTotalBtn = class(TBitBtn)
+ private
+     procedure Click;override;
+ public
+  id_tipoPago:integer;
+ end;
+
+ TProductoConvBtn = class(TBitBtn)
+ private
+     procedure Click;override;
+ public
+ end;
+
+ TAnulaDoctoBtn = class(TBitBtn)
+ private
+     procedure Click;override;
+ public
+    id_tipoDocto:integer;
+ end;
+
+ TRepFPagoBtn = class(TBitBtn)
+ private
+     procedure Click;override;
+ public
+ end;
+
+ TBorraPedidoFFBtn = class(TBitBtn)
+ private
+     procedure Click;override;
+ public
+ end;
+
+ TAnulaTransFFBtn = class(TBitBtn)
+ private
+     procedure Click;override;
+ public
+ end;
+
+
+ TPagoInfoBtn = class(TBitBtn)
+ private
+     procedure Click;override;
+ public
+  id_tipoPago:integer;
+ end;
+
+
+ TProductoBtn = class(TBitBtn)
+ private
+   procedure Click;override;
+ public
+   uid:integer;
+   Precio1,Precio2,Precio3:real;
+   FamReq:integer;
+   ProdFamReq,ClaseProducto,id_grupomayor,id_familia:integer;
+   SigPantalla:String;
+   codbarra:string;
+   descripcion:string;
+ end;
+
+ TClienteBtn = class(TBitBtn)
+ private
+   procedure Click;override;
+ public
+ end;
+
+ TSalirBtn = class(TBitBtn)
+ private
+   procedure Click;override;
+ public
+   Pantalla:real;
+ end;
+
+ TSalonBtn = class(TBitBtn)
+ private
+     procedure Click;override;
+ public
+ end;
+
+
+ TPagarSillaBtn = class(TBitBtn)
+ private
+     procedure Click;override;
+ public
+ end;
+
+ TRePgBtn = class(TBitBtn)
+ private
+     procedure Click;override;
+ public
+ end;
+ TAvPgBtn = class(TBitBtn)
+ private
+     procedure Click;override;
+ public
+ end;
+
+ TEgresoCajaBtn = class(TBitBtn)
+ private
+     procedure Click;override;
+ public
+  id_tipoPago:integer;
+ end;
+
+ TCuadraturaBtn = class(TBitBtn)
+ private
+     procedure Click;override;
+ public
+ end;
+
+ TEliminaProdBtn = class(TBitBtn)
+ private
+     procedure Click;override;
+ public
+ end;
+ TShowPantallaBtn = class(TBitBtn)
+ private
+     procedure Click;override;
+ public
+  pantalla:string;
+ end;
+
+ TSetSillaBtn = class(TBitBtn)
+ private
+     procedure Click;override;
+ public
+ end;
+
+ TPrintCuentaBtn = class(TBitBtn)
+ private
+     procedure Click;override;
+ public
+ end;
+
+ TPrintCuentaSBtn = class(TBitBtn)
+ private
+     procedure Click;override;
+ public
+ end;
+
+ TSeparaSillaBtn = class(TBitBtn)
+ private
+     procedure Click;override;
+ public
+ end;
+
+ TSetCorrelativoBtn = class(TBitBtn)
+ private
+     procedure Click;override;
+ public
+     id_TipoDocto:integer;
+ end;
+
+ TShutdownBtn = class(TBitBtn)
+ private
+     procedure Click;override;
+ public
+ end;
+ TPagarMesaBtn = class(TBitBtn)
+ private
+     procedure Click;override;
+ public
+    id_TipoDocto:integer;
+    SigPantalla:String;
+ end;
+
+Procedure CreaSetDiaFiscalBtn(ObjPadre:TWinControl;nombre,Etiqueta:string;
+          Ancho,Alto,Fila,Col:integer;Valor:integer;BitmapFile:TBitmap;
+          Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+Procedure CreaOpenCashBtn(ObjPadre:TWinControl;nombre,Etiqueta:string;
+          Ancho,Alto,Fila,Col:integer;Valor:integer;BitmapFile:TBitmap;
+          Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+Procedure CreaPrintAllCtasBtn(ObjPadre:TWinControl;nombre,Etiqueta:string;
+          Ancho,Alto,Fila,Col:integer;Valor:integer;BitmapFile:TBitmap;
+          Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+Procedure CreaDoctoFiscalBtn(ObjPadre:TWinControl;nombre,Etiqueta:string;
+          Ancho,Alto,Fila,Col:integer;Valor:integer;BitmapFile:TBitmap;
+          Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+Procedure CreaDesctoGrupoMBtn(ObjPadre:TWinControl;nombre,Etiqueta:string;
+          Ancho,Alto,Fila,Col:integer;Valor:integer;BitmapFile:TBitmap;
+          Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+Procedure CreaProductoLibreBtn(ObjPadre:TWinControl;nombre,Etiqueta:string;
+          Ancho,Alto,Fila,Col:integer;Valor:integer;BitmapFile:TBitmap;
+          Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+
+Procedure CreaComparteProductoBtn(ObjPadre:TWinControl;nombre,Etiqueta:string;
+          Ancho,Alto,Fila,Col:integer;Valor:integer;BitmapFile:TBitmap;
+          Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+Procedure CreaInicioCajaBtn(ObjPadre:TWinControl;nombre,Etiqueta:string;
+          Ancho,Alto,Fila,Col:integer;Valor:integer;BitmapFile:TBitmap;
+          Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+Procedure CreaProductoConvBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile:TBitmap;Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+Procedure CreaAnulaDoctoBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile:TBitmap;Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+Procedure CreaRepFPagoBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile:TBitmap;Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+Procedure CreaBorraPedidoFFBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile:TBitmap;Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+Procedure CreaAnulaTransFFBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile:TBitmap;Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+Procedure CreaPagoInfoBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile:TBitmap;Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+Procedure CreaProductoBtn(ObjPadre:TWinControl;nombre,Etiqueta:string;
+          Ancho,Alto,Fila,Col:integer;Valor:integer;BitmapFile:TBitmap;
+          Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer;
+          vSigPantalla:String);
+Procedure CreaClienteBtn(ObjPadre:TWinControl;nombre,Etiqueta:string;
+          Ancho,Alto,Fila,Col:integer;Valor:integer;BitmapFile:TBitmap;Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+Procedure CreaCuadraturaBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile:TBitmap;Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+Procedure CreaShowPantallaBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile:TBitmap;Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+Procedure CreaEliminaProdBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile:TBitmap;Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+Procedure CreaSetSillaBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile:TBitmap;Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+Procedure CreaPrintCuentaBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile:TBitmap;Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+Procedure CreaPrintCuentaSBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile:TBitmap;Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+Procedure CreaSeparaSillaBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile:TBitmap;Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+Procedure CreaSetCorrelativoBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile:TBitmap;Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+Procedure ShutdownBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile:TBitmap;Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+Procedure CreaEGresoCajaBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile:TBitmap;Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+Procedure CreaPagarSillaBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile:TBitmap;Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+Procedure CreaRePgBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile:TBitmap;Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+Procedure CreaAvPgBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile:TBitmap;Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+Procedure CreaSalirBtn(ObjPadre:TWinControl;nombre,Etiqueta:string;
+          Ancho,Alto,Fila,Col:integer;Valor:integer;BitmapFile:TBitmap;Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+Procedure CreaSalonBtn(ObjPadre:TWinControl;nombre,Etiqueta:string;
+          Ancho,Alto,Fila,Col:integer;Valor:integer;BitmapFile:TBitmap;Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+Procedure CreaPagarMesaBtn(ObjPadre:TWinControl;nombre,Etiqueta:string;
+          Ancho,Alto,Fila,Col:integer;Valor:integer;BitmapFile:TBitmap;Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer;
+          VSigPantalla:String);
+Procedure CreaPagoTotalBtn(ObjPadre:TWinControl;nombre,Etiqueta:string;
+          Ancho,Alto,Fila,Col:integer;Valor:integer;BitmapFile:TBitmap;
+          Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+Procedure CreaPagoCh_RestBtn(ObjPadre:TWinControl;nombre,Etiqueta:string;
+          Ancho,Alto,Fila,Col:integer;Valor:integer;BitmapFile:TBitmap;
+          Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+Procedure CreaCuadraturaGBtn(ObjPadre:TWinControl;nombre,Etiqueta:string;
+          Ancho,Alto,Fila,Col:integer;Valor:integer;BitmapFile:TBitmap;
+          Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+Procedure CreaDescargaOpBtn(ObjPadre:TWinControl;nombre,Etiqueta:string;
+          Ancho,Alto,Fila,Col:integer;Valor:integer;BitmapFile:TBitmap;
+          Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+Procedure CreaPagarMesaEfectivoBtn(ObjPadre:TWinControl;nombre,Etiqueta:string;
+          Ancho,Alto,Fila,Col:integer;Valor:integer;BitmapFile:TBitmap;
+          Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+Procedure CreaImprimeGuiaTRBtn(ObjPadre:TWinControl;nombre,Etiqueta:string;
+          Ancho,Alto,Fila,Col:integer;Valor:integer;BitmapFile:TBitmap;
+          Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+Function ProcesaboletaInterrumpida(id_tipodocto,ndocto:Integer;montoboleta:real):integer;
+
+
+function ExecuteFile(const FileName, Params, DefaultDir: string;
+  ShowCmd: Integer): THandle;
+
+Function ExentosOk:boolean;
+
+Procedure OcultarPanel(panel:TPanel);
+Procedure MostrarPanel(panel:TPanel);
+
+
+implementation
+
+uses Operacion, login, DmBD, UFrmLayout, UFrmAutorReq, UFrmMsgPanel,
+  UFrmSetInvitados,UFrmSetCorrelativo,UFrmInfoFPago,Shared,UFrmDatosCliente,uFrmSelReport, frmTomaPedido;
+
+
+procedure TOpenCashBtn.Click;
+var s:string;
+begin
+ //inherited Click;
+
+ s:='SELECT tipo from tipo_docto WHERE documento = "BOLETA-'+PDVName+'"';
+ Pquery(ModuloBd.qvacia3,s,'o','select tipo opencash');
+
+ If not ModuloBd.qvacia3.eof then begin
+   If ModuloBd.qvacia3.fieldbyname('tipo').asstring='1' then begin
+     OpencashDrawer(1);     // fiscal epson
+     exit;
+   end;
+
+   If ModuloBd.qvacia3.fieldbyname('tipo').asstring='2' then begin
+     OpencashDrawer(2);    // fiscal ibm
+     exit;
+   end;
+ end;
+
+ OpencashDrawer(0);      // normal
+ 
+ {str:='COM1-1';
+ showmessage(str);
+ FrmOperacion.ComPort.Port:=Str;
+ FrmOperacion.ComPort.open;
+ str:=chr(VK_ESCAPE) + 'p'+ CHR(0) + CHR(100) + CHR(250);
+ FrmOperacion.ComPort.WriteStr(Str);
+ FrmOperacion.ComPort.close;
+
+ str:='COM2-1';
+ showmessage(str);
+ FrmOperacion.ComPort.Port:=Str;
+ FrmOperacion.ComPort.open;
+ str:=chr(VK_ESCAPE) + 'p'+ CHR(0) + CHR(100) + CHR(250);
+ FrmOperacion.ComPort.WriteStr(Str);
+ FrmOperacion.ComPort.close;
+
+  str:='COM1-2';
+ showmessage(str);
+ FrmOperacion.ComPort.Port:=Str;
+ FrmOperacion.ComPort.open;
+ str:=chr(VK_ESCAPE) + 'p'+ CHR(1) + CHR(100) + CHR(250);
+ FrmOperacion.ComPort.WriteStr(Str);
+ FrmOperacion.ComPort.close;
+
+ str:='COM2-2';
+ showmessage(str);
+ FrmOperacion.ComPort.Port:=Str;
+ FrmOperacion.ComPort.open;
+ str:=chr(VK_ESCAPE) + 'p'+ CHR(1) + CHR(100) + CHR(250);
+ FrmOperacion.ComPort.WriteStr(Str);
+ FrmOperacion.ComPort.close;
+
+  showmessage('PARALELA 0');
+  BeginPrn;
+  Prnln(chr(VK_ESCAPE) + 'p'+ CHR(0) + CHR(100) + CHR(250);
+  EndPrn;
+
+  showmessage('PARALELA 1');
+  BeginPrn;
+  Prnln(chr(VK_ESCAPE) + 'p'+ CHR(1) + CHR(100) + CHR(250);
+  EndPrn;
+  }
+end;
+
+procedure TSetDiaFiscalBtn.Click;
+begin
+ inherited Click;
+ Application.CreateForm(TFrmSetDate, FrmSetDate);  
+end;
+
+procedure TPrintAllCtasBtn.Click;
+var i:integer;
+    Consumo,cantidad,precio:real;
+    PtrCuenta,InvOri,CreadorOri,id_mesaOri:Integer;
+    s,nombre,vfmtstr,vfmtdsc,id_mesa:string;
+begin
+ inherited Click;
+ if MessageDlg('SE IMPRIMIRAN TODAS LAS CUENTAS PENDIENTES.  ESTÁ SEGURO?',
+    mtConfirmation, [mbYes, mbNo], 0) = mrNo then
+    exit;
+
+ Consumo:=0;
+ if (Printer.printing) then exit;
+  PtrCuenta:=LocalPrintIdx('CUENTA');
+  if (PtrCuenta<>-100) then
+  Printer.printerindex:=PtrCuenta
+  else
+   //exit; //SI NO ESTA CONFIGURADA IMPRESORA CUENTA NO IMPRIME NADA
+   Printer.printerindex:=-1;
+  PrintHeight:=20;
+  Case PrintType of
+  TMT88II: begin
+           {PrintHeight:=10;
+           Printer.canvas.font.name:='10 cpi';}
+           vfmtstr:='%3.2f %-23.23s%12m';
+           vfmtdsc:='     %-23.23s%12m';
+           end;
+  TMU200D: begin
+           PrintHeight:=10;
+           vfmtstr:='%3.2f %-13.13s%12m';
+           vfmtdsc:='     %-13.13s%12m';
+           end;
+  PTRSTD: begin
+           PrintHeight:=20;
+           vfmtstr:='%3.2f %-13.13s%12m';
+           vfmtdsc:='     %-13.13s%12m';
+           end;
+  else    begin
+           PrintHeight:=PrintType;
+           vfmtstr:='%3.2f %-23.23s%12m';
+           vfmtdsc:='     %-23.23s%12m';
+           end;
+
+  end;
+  id_mesaOri:=Mesaactiva.id;
+  creadorOri:=Mesaactiva.creador;
+  InvOri:=Mesaactiva.invitados;
+
+  s:='select id_mesa,creador,invitados,numero from mesa where cerrada is null';
+  PQuery(ModuloBD.qWork,s,'o','Cerrar Mesa: Extrayendo Tope Credito para cliente');
+  while not ModuloBD.qWork.Eof do begin
+    id_mesa:=ModuloBD.qWork.fieldbyname('id_mesa').asString;
+    Mesaactiva.id:=ModuloBD.qWork.fieldbyname('id_mesa').asinteger;
+    Mesaactiva.creador:=ModuloBD.qWork.fieldbyname('creador').asinteger;
+    Mesaactiva.invitados:=ModuloBD.qWork.fieldbyname('invitados').asinteger;
+    Mesaactiva.numero:=ModuloBD.qWork.fieldbyname('numero').asinteger;
+
+    s:=' select count(id_producto) as np from pedido where id_mesa='+id_mesa;
+    PQuery(ModuloBD.qvacia3,s,'o','CheckEstadoMesa:setenado estado mesa en abierto');
+    if (ModuloBD.qvacia3.fieldbyname('np').asInteger>0) then begin
+    PrintEncabezado;
+    consumo:=0;
+    s:='select sum(cantidad) as cantidad, prod.descripcion as nombre, sum(preciounit*cantidad) as precio'
+    +' from pedido p, producto prod where p.id_producto=prod.id_producto'
+    +' and p.id_mesa='+ id_mesa
+    +' group by prod.descripcion,p.preciounit';
+    PQuery(ModuloBD.qvacia3,s,'o','Cerrar Mesa: Extrayendo Tope Credito para cliente');
+    while not ModuloBD.qvacia3.eof do begin
+      cantidad:=ModuloBD.qvacia3.fieldbyname('cantidad').asfloat;
+      nombre:=ModuloBD.qvacia3.fieldbyname('nombre').asstring;
+      Precio:=ModuloBD.qvacia3.fieldbyname('precio').asfloat;
+      if (Precio <>0) or (PCTAPRECIOCERO)  then begin
+        Printer.Canvas.TextOut(0, PrintIdx*PrintHeight,
+        Format(vfmtStr,[Cantidad,Nombre,Precio]));
+        PrintIdx:=PrintIdx+1;
+        Consumo:=consumo+Precio;
+      end;
+     ModuloBD.qvacia3.next;
+    end;
+    s:='select tipo_pago, monto from fpago_mesa where monto<0 and id_mesa='+id_mesa;
+    PQuery(ModuloBD.qvacia3,s,'o','Cerrar Mesa: Extrayendo Tope Credito para cliente');
+    while not ModuloBD.qvacia3.eof do begin
+      nombre:=ModuloBD.qvacia3.fieldbyname('tipo_pago').asstring;
+      Precio:=ModuloBD.qvacia3.fieldbyname('monto').asfloat;
+        Printer.Canvas.TextOut(0, PrintIdx*PrintHeight,
+        Format(vfmtdsc,[Nombre,Precio]));
+        PrintIdx:=PrintIdx+1;
+      Consumo:=consumo+Precio;
+    ModuloBD.qvacia3.next;
+    end;
+    PrintPiePagina(Consumo);
+    end; //si tiene pedidos la mesa
+    ModuloBD.qWork.next;
+  end;
+  Mesaactiva.id:=id_mesaOri;
+  Mesaactiva.creador:=creadorOri;
+  Mesaactiva.invitados:=InvOri;
+
+end;
+
+procedure TDoctoFiscalBtn.Click;
+var
+ StringList:TStringList;
+ isOK:boolean;
+ s:string;
+ id_grupo,i:integer;
+ montoDescto,PorcDescto:real;
+begin
+ inherited Click;
+ { TODO : LLAMADO A FORMULARIO DE FUNCIONES FISCALES }
+ FrmDoctoFiscal.showmodal;
+end;
+
+procedure TDesctoGrupoMBtn.Click;
+var
+ StringList:TStringList;
+ isOK:boolean;
+ s:string;
+ id_grupo,i:integer;
+ montoDescto,PorcDescto:real;
+
+begin
+ inherited Click;
+ isOK:=false;
+ Tipo_Descto:=Caption;
+ If (Accion <>-1) then exit;
+ if Operador.Privilegio[DESCUENTOS] then isOK:=true
+ else
+    if (AutoReq(DESCUENTOS)=1) then
+            isOK:=true
+    else isOK:=false;
+ if (isOK) then begin
+   gid_descuento:=id_descuento;
+   with ModuloBD.qVacia do begin
+     sql.Clear ;
+     sql.add('Select nombre,Valor,valor1  as id_grupo from Tipo_Pago where id_tipoPago='
+          + FloatToStr(id_descuento));
+     open;
+     id_grupo:=fieldbyname('id_grupo').asinteger;
+     PorcDescto:=fieldbyname('valor').asfloat;
+     montoDescto:=0;
+     for i:=0 to FrmOperacion.Prodlb.items.count-1 do begin
+        if (Pedido[i].id_grupomayor=id_grupo) and (Pedido[i].id>0) then
+          MontoDescto:=MontoDescto+Pedido[i].precio
+     end;
+     MontoDescto:=MontoDescto*PorcDescto/100;
+     SetMontoDescto(id_descuento,montodescto) ;
+
+     If frmOperacion.DELIVERY_CREADO then
+       LogTransaccion(Operador.id,TRDESCUENTO,'DESCUENTO EN MESA DELIVERY. '
+         +' Monto: '+Format('%m',[montodescto]),99999,-1)
+     else
+       LogTransaccion(Operador.id,TRDESCUENTO,'DESCUENTO EN MESA Nº: '
+         +IntToStr(Mesaactiva.numero)+' Monto: '+Format('%m',[montodescto]),Mesaactiva.id,-1);
+
+
+   end;
+ end;
+end;
+
+procedure TProductoLibreBtn.Click;
+var PID,cantidad,r,code:integer;
+    s:string;
+begin
+ inherited Click;
+ FrmTeclado.caption:=MSGPDV20;
+ //NprodLibre y PProdLibre declaradas en DECGRAL
+ //y cargagas en FrmTeclado
+ frmTeclado.showmodal;
+ if (frmOperacion.einput.text<>'') then begin
+  val(frmOperacion.einput.text,R,Code);
+  if (Code=0) then
+   cantidad:=StrToInt(frmoperacion.einput.text)
+  else cantidad:=1;
+
+ end
+  else cantidad:=1;
+ gpid:=FnNextIdProducto;
+ gfid:=fid;
+ //showmessage(IntToStr(gpid));
+ with DMGRAL do begin
+   tblProducto.open;
+   tblProducto.append;
+   tblProducto.fieldbyname('id_producto').value:=gpid;
+   tblProducto.fieldbyname('Nombre').value:='';
+   tblProducto.fieldbyname('Descripcion').value:=NProdLibre;
+   tblProducto.fieldbyname('id_familia').value:=fid;
+   tblProducto.fieldbyname('Precio1').value:=PProdLIbre;
+   try
+   tblProducto.post;
+   except
+
+   end;
+   tblProducto.close;
+ end;
+
+ AgregaProdList(Cantidad,NProdLibre,
+        Cantidad*PProdLibre,GPid,1,fid,StrToInt(FrmOperacion.lblnsilla.caption),ClaseProducto,' ',vProductoHijo, 0);
+
+end;
+
+procedure TImprimeGuiaTRBtn.Click;
+var ndocumentos,i,idoc:integer;
+    id_tipoDocto,id_cliente:integer;
+    TotalDocto:real;
+    s,Glosa:string;
+begin
+ inherited Click;
+     if MessageDlg('IMPRESIÓN DE GUÍAS CONVENIOS. DESEA CONTINUAR?',
+       mtConfirmation, [mbYes, mbNo], 0) = mrYes then begin
+
+     s:='select valor from tipo_pago where id_tipoPago='
+      +intToStr(id_tipoPago);
+     PQuery(ModuloBD.qvacia2,s,'o','ImprimeGuiaTR:seleccionando id_cliente');
+     id_cliente:=ModuloBD.qvacia2.fieldbyname('valor').asInteger;
+     if id_cliente<>0 then begin
+     id_tipoDocto:=3;
+     totalDocto:=0;
+     Glosa:='';
+//     ShowMessage('id_mesa '+FrmOperacion.lblId_mesa.Caption);
+     OpabrirCta(999);
+     Ndocumentos:=PreparaImpGuiaTR(id_tipoPago,id_tipoDocto,MesaActiva.id);     //Prepara documentos para imprimir
+//     ShowMessage('ndoc '+inttostr(Ndocumentos));
+     if (Ndocumentos>=1) then begin
+     i:=0;
+     IDoc:=GetCorrelativoDocto(id_TipoDocto)-NDocumentos;
+     while (i<Ndocumentos) do begin
+       ShowMessage('Nº CUENTA ASIGNADO: '+IntToStr(MesaActiva.id)+'. PREPARE IMPRESORA Y PRESIONE OK');
+       Imprimedocto(id_cliente,id_tipoDocto,Idoc+i,1,0,MesaActiva.id,0,TotalDocto,Glosa);
+       inc(i);
+     end;
+     s:='Update Mesa set Cerrada="'+TimeToStr(Time)+'",'
+           +'Consumo="'+FloatToStr(MesaActiva.Consumo)+'",'
+           +'tDocto=0,'
+           +'Propina="'+FloatToStr(MesaActiva.Propina)+'",'
+           +'Tipo_Docto="Guia",'
+           +'Descuento="'+FloatToStr(MesaACtiva.Descuento)+'",'
+           +'NDoc="'+IntToStr(iDoc)+'",'
+           +'id_TipoVenta=0'
+           +' where id_mesa='
+           +IntToStr(MesaActiva.id)+' and Cerrada IS NULL';
+     PQuery(ModuloBD.qvacia2,s,'e','ImprimeGuiaTR:Cerrando mesa');
+     end
+     else showmessage('No se han registrado formas de pago para imprimir');
+     end
+     else Showmessage('SE DEBE ASOCIAR A LA FORMA DE PAGO EL CLIENTE PARA GENERAR LA GUIA');
+   end;
+
+end;
+
+
+procedure TComparteProductoBtn.Click;
+var ncomensales,i,j,k,id_pedido:integer;
+    cant,dif,vid,vTotal,c2,punit:real;
+    s,estado, id_bodega:string;
+begin
+ inherited Click;
+ If (Accion <>-1) then exit;
+ if ((PDVMODO=FASTFOOD) or ( MODOVENTADIRECTA)) then begin
+   showmessage('Función no disponible en modo VENTA DIRECTA/AUTOSERVICIO');
+   exit;
+ end;
+ k:=FrmOperacion.ProdLb.Items.Count-1;
+ for i:=0 to FrmOperacion.ProdLb.Items.Count-1 do begin
+   if (FrmOperacion.ProdLb.Selected[i]) then begin
+     FrmSetInvitados.caption:=TFCOMPARTEPRODUCTO;
+     ncomensales:=FrmSetInvitados.showmodal;
+     if (nComensales<>-1) then begin
+       s:='Select Id_pedido,cantidad from Pedido where id_mesa= '+IntToStr(MesaActiva.id)
+       +' and nsilla='+IntToStr(Pedido[i].nsilla)+' and cantidad='+FloatToStr(pedido[i].cantidad)
+       +' and Id_producto='
+       +IntToStr(Pedido[i].id);
+       PQuery(ModuloBD.qvacia3,s,'o','COMPARTE PRODUCTO: Seleccionando id_pedido');
+       id_pedido:=ModuloBD.qvacia3.fieldbyname('id_pedido').asInteger;
+       if (Pedido[i].estado=' ') then begin    //PRODUCTO NO HA SIDO ENVIADO
+          estado:=' '
+       end
+       else begin
+          estado:='E';
+          LbProdIdx:=LbProdIdx-1;
+       end;
+       MesaActiva.Consumo:=MesaActiva.Consumo-(Pedido[i].Precio);
+       vTotal:=Pedido[i].Precio;
+       Cant:=StrToFloat(format('%10.2f',[Pedido[i].cantidad/NComensales]));
+       PUnit:=vTotal/Pedido[i].cantidad;
+       dif:=0;
+       dif:=vTotal-PUnit*cant*ncomensales;
+       for j:=1 to ncomensales do begin
+        if (j=ncomensales) then
+          cant:=(punit*cant+dif)/punit;
+        AgregaProdList(cant,indentacion+Pedido[i].nombre,
+            cant*PUnit,Pedido[i].id,Pedido[i].id_familia,Pedido[i].id_familia,
+            j,
+            pedido[i].claseProducto,intToSTr(ncomensales),vProductoHijo, 0);
+       if (Pedido[i].Estado='E') then begin //EL PRODUCTO FUE ENVIADO
+         s:='select id_bodega from Clase_prod_cfg where id_claseProducto=' + IntToStr(Pedido[i].claseProducto)+' and id_centroingreso='+IntToStr(MesaActiva.id_centroingreso);
+         Pquery(Modulobd.qvacia3,s,'o','buscando id_bodega');
+
+         //15-05-06
+         if not Modulobd.qvacia3.eof then
+           id_bodega:=Modulobd.qvacia3.fieldbyname('Id_bodega').asstring
+         else
+           id_bodega:='1';
+
+         s:='insert into Pedido (Id_mesa,NSilla,Id_operador,Id_producto,cantidad,preciounit,hora,id_centroIngreso,Estado,id_bodega) values('+
+                  IntToStr(MesaActiva.id)+','
+                  +IntToStr(j)+','
+                  +IntToStr(Operador.id)+','+
+                  IntToStr(Pedido[i].id)+ ','+
+                  n2bd(cant)+','+FloatToStr(PUnit)+
+                  ',"'+TimeToStr(Time)+'"'
+                  + ','+ IntToStr(Operador.centroIngreso)
+                  + ',"'+ IntToStr(ncomensales)+'"'
+                  + ','+ id_bodega
+                  +')';
+          PQuery(ModuloBD.qvacia3,s,'e','COMPARTE PRODUCTO: Insertando productos');
+          LbProdIdx:=LbProdIdx+1;
+       end
+       end;
+       FrmOperacion.ProdLb.Items.delete(i);
+       s:='delete from pedido where id_pedido='+ IntToSTr(id_pedido);
+       PQuery(ModuloBD.qvacia3,s,'e','COMPARTE PRODUCTO: Elimino producto maestro');
+       k:=FrmOperacion.ProdLb.Items.Count;
+       for j:=i to FrmOperacion.ProdLb.Items.Count-1 do
+            Pedido[j]:=Pedido[j+1];
+        Pedido[k].id:=0;
+        Pedido[k].nsilla:=0;
+        Pedido[k].cantidad:=0;
+        Pedido[k].claseProducto:=0;
+        Pedido[k].precio:=0;
+        Pedido[k].Nombre:='';
+        Pedido[k].Estado:='';
+     end;
+   end;
+ end;
+
+
+
+end;
+
+procedure TPagarMesaEfectivoBtn.Click;
+var
+ StringList :TStringList;
+ monto,Abono,diferencia, total_productos_exento :real;
+ i,code,nconv:integer;
+ PagarMesa:TPAgarMesaBtn;
+ s,descrip_exento:string;
+ exento_ya_ingresado:boolean;
+begin
+ inherited Click;
+ if (Accion=aSalir) then exit;
+   StringList := TStringList.Create;
+   with StringList do begin
+        Add('Efectivo');
+        Add(floatToStr(MesaActiva.Total));
+        Add('1000');
+        Add('Pago Efectivo');
+   end;
+   FrmOperacion.ListaPagos.Rows[FrmOperacion.ListaPagos.rowcount-1]:=StringList;
+   FrmOperacion.ListaPagos.rowcount:=FrmOperacion.ListaPagos.rowcount+1;
+   StringList.free;
+
+   //showmessage(intToStr(id_tipodocto));
+   PagarMesa:=TPagarMesaBtn.Create(application);
+   PagarMesa.id_tipoDocto:=id_tipoDocto;
+   PagarMesa.caption:=Caption;
+
+   exento_ya_ingresado:=false;
+   for i:=1 to FrmOperacion.ListaPagos.rowcount-2 do begin
+     PQuery(ModuloBd.qvacia2,'SELECT factor from tipo_pago WHERE id_tipopago='+FrmOperacion.ListaPagos.cells[2,i],'o','Buscando factor');
+     If not ModuloBd.qvacia2.eof then begin
+       If ModuloBd.qvacia2.fieldbyname('factor').asstring='10' then begin
+         exento_ya_ingresado:=true;
+       end;
+     end;
+   end;
+
+
+   if not exento_ya_ingresado then begin
+     // --- agrega exento ------------
+     s:=' select sum(ped.preciounit*ped.cantidad) as total_exento from '
+      +' pedido ped inner join producto pro on (ped.id_producto=pro.id_producto)'
+      +' inner join familia fam on (pro.id_familia=fam.id_familia)'
+      +' where fam.exenta=1 and id_mesa='+IntToStr(MesaActiva.id);
+     PQuery(ModuloBd.qvacia,s,'o','buscando totales exentos productos');
+
+     If not MOduloBD.qVacia.Eof then begin
+       If trim(MOduloBD.qVacia.fieldbyname('total_exento').asstring) <> '' then begin
+         total_productos_exento:=round(MOduloBD.qVacia.fieldbyname('total_exento').asfloat);
+
+         s:=' select descripcion,nombre from tipo_pago where factor=10';
+         PQuery(ModuloBd.qvacia,s,'o','buscando nombre exento');
+         If not ModuloBd.qvacia.eof then begin
+
+
+           If trim(ModuloBd.qvacia.fieldbyname('descripcion').asstring)<>'' then
+             descrip_exento := trim(ModuloBd.qvacia.fieldbyname('descripcion').asstring)
+           else if trim(ModuloBd.qvacia.fieldbyname('nombre').asstring) <> '' then
+             descrip_exento := trim(ModuloBd.qvacia.fieldbyname('nombre').asstring)
+           else
+             descrip_exento := 'Pago Exento';
+
+         end;
+
+         StringList := TStringList.Create;
+         with StringList do begin
+              Add(descrip_exento);
+              Add(floatToStr(total_productos_exento));
+              Add('10000');
+              Add(descrip_exento);
+         end;
+         FrmOperacion.ListaPagos.Rows[FrmOperacion.ListaPagos.rowcount-1]:=StringList;
+         FrmOperacion.ListaPagos.rowcount:=FrmOperacion.ListaPagos.rowcount+1;
+         StringList.free;
+       end;  
+     end;
+     //--------------------------------
+   end;
+
+   PagarMesa.click;
+   PagarMesa.free;
+   FrmOperacion.hide;
+   Frmlogin.show;
+
+
+
+end;
+
+procedure TCuadraturaGBtn.Click;
+var Ingresos,Egresos,Descuentos,Venta,Propinas:real;
+     Invitados,id_centroIngreso:integer;
+     sVtaTotal,squery,sCIngreso,stCingreso:string;
+begin
+ inherited Click;
+   Descuentos:=0;
+   Ingresos:=0;
+   Egresos:=0;
+   Invitados:=0;
+   Venta:=0;
+   Propinas:=0;
+
+  sCingreso:='';
+ id_centroIngreso:=FrmSelReport.showmodal;
+  squery:='select nombre,id_centroIngreso from centro_ingreso where id_centroIngreso='
+  + intTostr(Id_centroIngreso);
+  PQuery(ModuloBD.qvacia,squery,'o','FrmSelReport:Seleccionando centro Ingreso');
+  if (ModuloBD.qvacia.fieldbyname('id_centroIngreso').asInteger<>0) then begin
+      sCingreso:= ' f.id_centroingreso='+intToStr(id_centroIngreso)
+                  +' and ';
+     stCingreso:=ModuloBD.qvacia.fieldbyname('nombre').asString;
+     sVtaTotal:=' and o.id_centroIngreso='    +intToStr(id_centroIngreso);
+   end
+   else begin
+     sTCIngreso:='Todos';
+     SVtaTotal:='';
+     sCIngreso:='';
+   end;
+
+   Descuentos:=0;
+   Ingresos:=0;
+   Egresos:=0;
+   Invitados:=0;
+   Venta:=0;
+   Propinas:=0;
+
+   with ModuloBD.qventa do begin
+    sql.clear;
+    //INGRESOS
+    sql.add('select tipo_pago,monto from fpago_mesa f,  tipo_pago t '
+           +'where '
+           + sCingreso
+           +'f.id_tipoPago=t.id_tipoPago and (t.factor=1 or '
+           +'t.factor=2 or t.factor=3 or t.factor=7 or t.factor=8 or t.factor=9) '
+           +' order by tipo_pago');
+    open;
+    while not eof do begin
+      Ingresos:=Ingresos+fieldbyname('monto').asFloat;
+      next;
+    end;
+
+   end;
+   //DESCUENTOS
+   with ModuloBD.qventa do begin
+    close;
+    sql.clear;
+    sql.add('select tipo_pago,monto from fpago_mesa f,  tipo_pago t '
+           +'where '
+           + sCingreso
+           +'f.id_tipoPago=t.id_tipoPago and (t.factor=5) '
+           +' order by tipo_pago');
+
+    open;
+    while not eof do begin
+      Descuentos:=Descuentos+fieldbyname('monto').asFloat;
+      next;
+    end;
+    active:=true;
+   end;
+   //PROPINAS
+   with ModuloBD.qventa do begin
+    close;
+    sql.clear;
+    sql.add('select tipo_pago,monto from fpago_mesa f,  tipo_pago t '
+           +'where '
+           + sCingreso
+           +' f.id_tipoPago=t.id_tipoPago and (t.factor=6) '
+           +' order by tipo_pago');
+
+    open;
+    while not eof do begin
+      Propinas:=Propinas+fieldbyname('monto').asFloat;
+      next;
+    end;
+    active:=true;
+   end;
+   //EGRESOS
+   with ModuloBD.qventa do begin
+    close;
+    sql.clear;
+    sql.add('select tipo_pago,monto from fpago_mesa f,  tipo_pago t '
+           +'where '
+           + sCingreso
+           +' f.id_tipoPago=t.id_tipoPago and (t.factor=4) '
+           +' order by tipo_pago');
+
+
+    open;
+    while not eof do begin
+      Egresos:=Egresos+fieldbyname('monto').asFloat;
+      next;
+    end;
+    active:=true;
+   end;
+
+   //TOTAL CAJA
+   with ModuloBD.qVenta do Begin
+    sql.clear;
+    sql.add('select Sum(precioUnit*cantidad) Venta from pedido p,mesa m, operador o '
+    +'where p.id_mesa=m.id_mesa and o.id_operador=m.creador'
+    + sVtaTotal
+    );
+    open;
+    Venta:=fieldbyname('venta').ASFloat;
+    close;
+   end;
+   //INVITADOS
+   with ModuloBD.qVenta do Begin
+    sql.clear;
+    sql.add('select Sum(invitados) Invitados from Mesa m,Operador o '
+    +' where m.creador=o.id_operador'
+    + sVtaTotal    );
+    open;
+    Invitados:=fieldbyname('Invitados').asInteger;
+    close;
+   end;
+   LimpiaGrilla(FrmReport.sgResumen);
+   if ((venta=0) or (invitados=0)) then begin
+      showmessage('No se han generado transacciones aún');
+      exit;
+   end;
+   FrmReport.GbResumen.visible:=true;
+   FrmReport.GbDetalle.visible:=false;
+   FrmReport.GbMesas.visible:=false;
+   AgregaItemReporte('TOTAL VENTA:',Venta);
+   AgregaItemReporte('TOTAL DESCUENTO:',Descuentos);
+   AgregaItemReporte('TOTAL PROPINAS:',Propinas);
+   AgregaItemReporte('TOTAL EGRESOS:',Egresos);
+   AgregaItemReporte('TOTAL INVITADOS:',Invitados);
+   AgregaItemReporte('CONSUMO PROMEDIO:',Venta/Invitados);
+   AgregaItemReporte('PORCENT. DESCUENTO:',-1*Descuentos*100/Venta);
+   AgregaItemReporte('TOTAL CAJA:',Ingresos-Egresos);
+   AgregaItemReporte('CAJA S/PROPINA:',Ingresos-Egresos-Propinas);
+//   AgregaItemReporte('INGRESO VENTA:',Venta+Descuentos);
+//   AgregaItemReporte('INGRESO CAJA:',Ingresos);
+   AgregaItemReporte('TOTAL POR PAGAR:',Venta+Propinas-Ingresos+Descuentos);
+
+
+
+   FrmReport.caption:='REPORTE DE CUADRATURA - '+ uppercase(stcIngreso);
+   FrmReport.showmodal;
+   LogTransaccion(Operador.id,TRCUADRATURA,'REPORTE CUADRATURA Global :'+uppercase(scIngreso),1,-1);
+
+
+end;
+
+procedure TDescargaOpBtn.Click;
+var squery:string;
+ sl:TStringList;
+begin
+ inherited Click;
+ LimpiaGrilla(FrmReport.sgOperador);
+ FrmReport.gbOperador.visible:=true;
+ FrmReport.gbResumen.visible:=false;
+ FrmReport.gbMesas.visible:=false;
+ FrmReport.gbDetalle.visible:=false;
+
+   sl:= TStringList.Create;
+   with sl do begin
+        Add('#ID');
+        Add('OPERADOR');
+        Add('CENTRO INGRESO');
+        Add('#C');
+   end;
+  FrmReport.sgOperador.rows[FrmReport.sgOperador.rowcount-1]:=Sl;
+  FrmReport.sgOperador.rowcount:=FrmReport.sgOperador.rowcount+1;
+  FrmReport.sgOperador.Fixedrows:=1;
+  sl.free;
+// squery:='select distinct o.id_operador,o.nombre,o.id_centroIngreso from operador o, mesa m where m.creador=o.id_operador and m.consumo>0';
+  squery:='select distinct o.id_operador,o.nombre,o.id_centroIngreso from operador o where id_operador<>0 and o.activo=1';
+ PQuery(ModuloBD.qvacia,squery,'o','Arqueo Operador: Modificando monto');
+ while not ModuloBD.qvacia.eof do begin
+  sl:= TStringList.Create;
+   with sl do begin
+        Add(ModuloBD.qvacia.fieldbyname('id_operador').asString);
+        Add(ModuloBD.qvacia.fieldbyname('Nombre').asString);
+        Add(ModuloBD.qvacia.fieldbyname('id_centroIngreso').asString);
+        Add('');
+   end;
+   FrmReport.sgOperador.rows[FrmReport.sgOperador.rowcount-1]:=Sl;
+   sl.free;
+   FrmReport.sgOperador.rowcount:=FrmReport.sgOperador.rowcount+1;
+   ModuloBD.qvacia.next;
+ end;
+ FrmReport.showmodal;
+ FrmReport.gbOperador.visible:=false;
+ FrmReport.gbDescarga.visible:=false;
+
+end;
+
+procedure TInicioCajaBtn.Click;
+var Montoinicio:real;
+    squery:string;
+    isOK:boolean;
+begin
+ inherited Click;
+ isOK:=false;
+ If (Accion <>-1) then exit;
+ if Operador.Privilegio[INICIOCAJA] then isOK:=true
+ else
+    if (AutoReq(INICIOCAJA)=1) then
+            isOK:=true
+    else isOK:=false;
+ IF (isOk) then begin
+ FrmSetInvitados.caption:=TFINICIOCAJA;
+ MontoInicio:=FrmsetInvitados.showmodal;
+ FrmSetInvitados.caption:=TFSETINVITADOS;
+ if (MontoInicio<>-1) then
+ if MessageDlg('Monto INICIO CAJA = $'+Format('%m',[MontoInicio])+'. Está Correcto?',
+    mtConfirmation, [mbYes, mbNo], 0) = mrYes then
+ begin
+ squery:='select * from Fpago_mesa where id_mesa='+IntToStr(idMesaInicioCaja)
+ +' and id_centroIngreso='+IntToSTr(operador.centroIngreso);
+ PQuery(ModuloBD.qvacia,squery,'o','Inicio Caja: Verifando existencia de inicio de caja');
+ if ModuloBD.qvacia.eof then begin
+   squery:='Insert Into Fpago_mesa (id_mesa,Tipo_Pago,monto,id_tipoPago,Id_centroIngreso) values (-2,'
+   +'"INICIO CAJA",'+FloatToStr(MontoInicio)+',1000,'+IntToStr(Operador.CentroIngreso)+')';
+   PQuery(ModuloBD.qvacia,squery,'e','Inicio Caja: Insertanto monto');
+    LogTransaccion(Operador.id,TRINICIOCAJA,'Ingresa INICIO CAJA : '+  FloatToStr(MontoInicio),1,-1);
+ end
+ else begin
+   squery:='Update Fpago_mesa set monto='+FloatToStr(MontoInicio) +' where id_mesa=-2 and id_centroIngreso='+IntToStr(Operador.CentroIngreso);
+   PQuery(ModuloBD.qvacia,squery,'e','Inicio Caja: Modificando monto');
+    LogTransaccion(Operador.id,TRINICIOCAJA,'Modifica INICIO CAJA : '+  FloatToStr(MontoInicio),1,-1);
+  end
+ end;
+
+ end; //if auto
+
+end;
+
+procedure TBorraPedidoFFBtn.Click;
+
+begin
+ inherited Click;
+ If ((Accion <>-1) or (PDVMODO=DINNING)) then exit;
+
+ FrmOperacion.ProdLb.clear;
+ MesaActiva.consumo:=0;
+ MesaActiva.propina:=0;
+ MesaActiva.descuento:=0;
+ MesaActiva.Total:=0;
+ MesaActiva.Cambio:=0;
+ ShowtotalesSesion;
+end;
+
+
+
+
+{procedure TProductoConvBtn.Click;
+var P,PLFam:TPtrFam;
+    ProdAnt:TPtrProd;
+    ano,mes,dia,NomProd, NomFam,DesFam,descripcion:string;
+    pid,fid,ProdFamReq,FamReq,ClaseProducto:integer;
+    precio1,precio2:real;
+    PCount,ConsumoDiarioDef,ConsumoDiarioReal,Bancho,Balto:integer;
+    ObjPadre:TWinControl;
+    squery:string;
+    FInicio,Ffin,FHoy:TDateTime;
+    StringList : TStringList;
+    Monto,diferencia,abono:real;
+    BloqConv,fnCte:boolean;
+    i,j:integer;
+begin
+inherited Click;
+ //CREANDO LA FAMILIA Y PRODUCTOS TEMPORALES
+ MostrarConv:=true;
+ Pcount:=0;
+if (IntToStr(gid_cliente)<>'') then begin
+  fncte:=false;
+  i:=0;
+  while (not fncte) and (i<2000) do begin
+    i:=i+1;
+   if (vclientes[i].id_cliente=gid_cliente) then begin
+     // showmessage('ok');
+      fncte:=true
+   end;
+  end;
+ if (vClientes[i].bloqEmpleado or vClientes[i].BloqEmpresa) then
+ begin
+      showmessage(vClientes[i].msg);
+      MostrarConv:=false;
+ end
+ else
+
+  if (vClientes[i].producto[1].uid<>0)  then begin
+          PlFam:=PtrFam;
+          ObjPadre:=FrmOperacion.paOperacion;
+          new(P);
+          P^.familia:=TFamiliaBtn.create(Application);
+          P^.familia.parent:=self;
+          P^.familia.name:='PRODCONV';
+          P^.familia.caption:='PRODUCTOS CONVENIOS';
+          p^.Familia.visible:=false;
+          p^.Familia.width:=12;
+          p^.Familia.height:=12;
+          P^.Familia.uid:=-999;
+          P^.Familia.Layout:=blGlyphTop;
+          P^.id:=-999;
+          p^.subfamilia:=nil;
+          p^.productos:=nil;
+          //PlFam^.sig:=P;
+          P^.ant:=nil;
+          P^.sig:=PtrFam;
+          PtrFam:=P;
+          //showmessage(PtrFam.Familia.Name+' '+PtrFam^.sig.Familia.name);
+
+          //CREACION DE FAMILIA AUXILIAR
+          BAncho:=BtnAncho;
+          BAlto:=BtnAlto;
+          //NomProd:=FieldByName('Nombre').AsString;
+          NomProd:=''; //Para no repetir identificadores de componentes
+          FamReq:=0;
+          for j:=1 to 10 do begin
+             descripcion:=vClientes[i].producto[j].descripcion;
+             pid:=vClientes[i].producto[j].uid;
+             precio1:=vClientes[i].producto[j].precio1;
+             precio2:=vClientes[i].producto[j].precio2;
+             precio3:=vClientes[i].producto[j].precio3;
+             ProdFamReq:=vClientes[i].producto[j].ProdFamReq;
+             ClaseProducto:=vClientes[i].producto[j].ClaseProducto;
+             if (pid<>0) then
+             CreaProd(ObjPadre,NomProd,descripcion,precio1,precio2,precio3,pid,BAlto,BAncho,FamReq,ProdFamReq,ClaseProducto,P^.productos,ProdAnt);
+             Pcount:=Pcount+1;
+          end;
+          P^.familia.click;
+          if (PCount=1) and (PDVMODO=FASTFOOD) then
+            P^.productos^.Producto.click;
+          Freemem(P);
+          PtrFam:=PlFam;
+          end
+          else frmoperacion.LblComentario.caption:=MSGPDV12;
+   end;
+
+  if not MostrarConv then
+    PnLimpiaPDatosCliente
+  else begin
+      if frmOperacion.idtipoventa.caption='' then
+        frmOperacion.idtipoventa.caption:='1';
+      squery:='update mesa set id_cliente='+IntToStr(gid_cliente)
+             +', id_tipoVenta='+frmOperacion.idtipoventa.caption
+             +' where id_mesa='+IntToStr(MesaActiva.id);
+      PQuery(ModuloBD.qvacia3,squery,'e','Datos Cliente: Registrando cliente a mesa');
+  end;
+
+end;
+                                 }
+
+procedure TProductoConvBtn.Click;
+var P,PLFam:TPtrFam;
+    ProdAnt:TPtrProd;
+    ano,mes,dia,NomProd, NomFam,DesFam,descripcion:string;
+    pid,fid,ProdFamReq,FamReq,ClaseProducto:integer;
+    precio1,precio2:real;
+    PCount,ConsumoDiarioDef,id_grupomayor,id_familia,ConsumoDiarioReal,Bancho,Balto:integer;
+    ObjPadre:TWinControl;
+    squery:string;
+    FInicio,Ffin,FHoy:TDateTime;
+    StringList : TStringList;
+    Monto,diferencia,abono:real;
+    BloqConv:boolean;
+begin
+inherited Click;
+ //CREANDO LA FAMILIA Y PRODUCTOS TEMPORALES
+ MostrarConv:=true;
+ Pcount:=0;
+if (IntToStr(gid_cliente)<>'') then begin
+  with ModuloBD.qVacia do begin
+    squery:='select finbloq,inibloq,RazonBloq,CDiario,c.observacion as Razon,cl.Bloqueado as bcli,c.bloqueado as Bconv,Inicio,Fin, InicioBloqueo,TermBloqueo,'
+       +'c.descripcion '
+       +'from convenio c, tipo_convenio tc,clientes cl '
+       +'where cl.id_cliente='+IntToStr(gid_cliente)+' and cl.id_convenio=c.id_convenio and '
+       +'c.id_tipo_convenio=tc.id_tipo_convenio ';
+    PQuery(ModuloBD.qVacia,squery,'o','ProductoConv: seleccionando productos en convenio');
+    //showmessage(squery);
+    ConsumoDiarioDef:=fieldbyname('Cdiario').asInteger;
+    squery:='Select count(id_cliente) as CDReal from credito_cliente where id_cliente='
+         +IntToStr(gid_cliente)+' and fecha="'
+         + DiaFiscalBD+'"';
+    PQuery(ModuloBD.qVacia2,squery,'o','ProductoConv: seleccionando productos en convenio');
+    ConsumoDiarioReal:=ModuloBD.qVacia2.fieldbyname('CDReal').asInteger;
+    if (eof) then begin
+      showmessage(MSGPDV10);
+      Mostrarconv:=false;
+    end
+    else if (ConsumoDiarioReal>=ConsumoDiarioDef) then begin
+      showmessage(MSGPDV11);
+      Mostrarconv:=false;
+    end
+    else begin //CLIENTE TIENE CONVENIO
+     try
+     FInicio:=StrToDatetime(FieldByName('Inicio').AsString);
+     except
+      ano:=copy(ModuloBD.qVacia.FieldByName('Inicio').AsString,3,2);
+      mes:=copy(ModuloBD.qVacia.FieldByName('Inicio').AsString,6,2);
+      dia:=copy(ModuloBD.qVacia.FieldByName('Inicio').AsString,9,2);
+      FInicio:=StrToDatetime(mes+'/'+dia+'/'+ano);
+
+     end;
+     try
+     FFin:=StrToDatetime(FieldByName('Fin').AsString);
+     except
+      ano:=copy(ModuloBD.qVacia.FieldByName('Fin').AsString,3,2);
+      mes:=copy(ModuloBD.qVacia.FieldByName('Fin').AsString,6,2);
+      dia:=copy(ModuloBD.qVacia.FieldByName('Fin').AsString,9,2);
+      FFin:=StrToDatetime(mes+'/'+dia+'/'+ano);
+
+     end;
+
+     if ((DateTimeToTimeStamp(FInicio).date <=
+        DateTimeToTimeStamp(StrTodate(DiaFiscalbd)).date )
+        and (DateTimeToTimeStamp(StrTodate(DiaFiscalbd)).date
+        <= DateTimeToTimeStamp(FFin).date))then   begin
+      BloqConv:=false;
+      if (MotorBD=BDMYSQL) then begin
+         if (ModuloBD.qVacia.FieldByName('Bconv').AsInteger=1) then
+         BloqConv:=true;
+      end
+      else begin
+         if (ModuloBD.qVacia.FieldByName('Bconv').AsBoolean) then
+         BloqConv:=true;
+      end;
+      if (BloqConv )then begin
+         Showmessage(MSGPDV9+ #10#13+uppercase(FieldByName('Razon').AsString));
+         Mostrarconv:=false;
+      end
+      else begin
+      //BLOQUEO DE CONVENIO
+       if (StrComp(pchar(ModuloBD.qVacia.FieldByName('InicioBloqueo').AsString),'')<>0 ) then begin
+         try
+         FInicio:=StrToDatetime(ModuloBD.qVacia.FieldByName('InicioBloqueo').AsString);
+         except
+          ano:=copy(ModuloBD.qVacia.FieldByName('InicioBloqueo').AsString,3,2);
+          mes:=copy(ModuloBD.qVacia.FieldByName('InicioBloqueo').AsString,6,2);
+          dia:=copy(ModuloBD.qVacia.FieldByName('InicioBloqueo').AsString,9,2);
+          FInicio:=StrToDatetime(mes+'/'+dia+'/'+ano);
+         end;
+         try
+         FFin:=StrToDatetime(FieldByName('TermBloqueo').AsString);
+         except
+          ano:=copy(ModuloBD.qVacia.FieldByName('TermBloqueo').AsString,3,2);
+          mes:=copy(ModuloBD.qVacia.FieldByName('TermBloqueo').AsString,6,2);
+         dia:=copy(ModuloBD.qVacia.FieldByName('TermBloqueo').AsString,9,2);
+          FFin:=StrToDatetime(mes+'/'+dia+'/'+ano);
+
+         end;
+         if  ((DateTimeToTimeStamp(FInicio).date <=  //BLOQUEO INDEFINIDO
+            DateTimeToTimeStamp(StrTodate(DiaFiscalbd)).date )
+            and (DateTimeToTimeStamp(StrTodate(DiaFiscalbd)).date
+            <= DateTimeToTimeStamp(FFin).date))then begin
+                  Showmessage(MSGPDV8+ #10#13+uppercase(ModuloBD.qVacia.FieldByName('Razon').AsString));
+                  Mostrarconv:=false;
+         end;
+       end;
+        //BLOQUEO DE PERSONA
+        if (ModuloBD.qVacia.FieldByName('IniBloq').AsString<>'') then begin
+         try
+         FInicio:=StrToDatetime(ModuloBD.qVacia.FieldByName('IniBloq').AsString);
+         except
+          ano:=copy(ModuloBD.qVacia.FieldByName('IniBloq').AsString,3,2);
+          mes:=copy(ModuloBD.qVacia.FieldByName('IniBloq').AsString,6,2);
+          dia:=copy(ModuloBD.qVacia.FieldByName('IniBloq').AsString,9,2);
+          FInicio:=StrToDatetime(mes+'/'+dia+'/'+ano);
+         end;
+         try
+         FFin:=StrToDatetime(ModuloBD.qVacia.FieldByName('FinBloq').AsString);
+         except
+          ano:=copy(ModuloBD.qVacia.FieldByName('FinBloq').AsString,3,2);
+          mes:=copy(ModuloBD.qVacia.FieldByName('FinBloq').AsString,6,2);
+          dia:=copy(ModuloBD.qVacia.FieldByName('FinBloq').AsString,9,2);
+          FFin:=StrToDatetime(mes+'/'+dia+'/'+ano);
+
+         end;
+         if  ((DateTimeToTimeStamp(FInicio).date <=  //BLOQUEO INDEFINIDO
+            DateTimeToTimeStamp(StrTodate(DiaFiscalbd)).date )
+            and (DateTimeToTimeStamp(StrTodate(DiaFiscalbd)).date
+            <= DateTimeToTimeStamp(FFin).date))then  begin
+            Showmessage(MSGPDV18+ #10#13+uppercase(ModuloBD.qVacia.FieldByName('RazonBloq').AsString));
+            Mostrarconv:=false
+         end;
+         end;
+         if MostrarConv then begin
+          BloqConv:=false;
+          if (MotorBD=BDMYSQL) then begin
+             if (ModuloBD.qVacia.FieldByName('BCli').AsInteger=1) then
+             BloqConv:=true;
+          end
+          else begin
+             if (ModuloBD.qVacia.FieldByName('BCli').AsBoolean) then
+             BloqConv:=true;
+          end;
+          if (Bloqconv)then begin
+              Showmessage(MSGPDV19+ #10#13+uppercase(ModuloBD.qVacia.FieldByName('RazonBloq').AsString));
+              Mostrarconv:=false;
+          end;
+          end;
+
+         //BLOQUEO DE EMPRESA
+         squery:='select c1.id_cliente,c1.bloqueado,c1.RazonBloq, c1.inibloq,c1.finbloq'
+              +' from clientes c1, clientes c2'
+              +' where c1.id_cliente=c2.id_padre and'
+              +' c2.id_cliente='+IntToStr(gid_cliente);
+         PQuery(ModuloBD.qVacia,squery,'o','ProductoConv: seleccionando productos en convenio');
+         BloqConv:=false;
+         if (MotorBD=BDMYSQL) then begin
+             if (ModuloBD.qVacia.FieldByName('Bloqueado').AsInteger=1) then
+             BloqConv:=true;
+         end
+         else begin
+             if (ModuloBD.qVacia.FieldByName('Bloqueado').AsBoolean) then
+             BloqConv:=true;
+         end;
+
+         if (Bloqconv) then begin
+            Showmessage(MSGPDV16+ #10#13+uppercase(ModuloBD.qVacia.FieldByName('RazonBloq').AsString));
+            Mostrarconv:=false;
+         end
+         else
+            if (ModuloBD.qVacia.FieldByName('IniBloq').AsString<>'') then begin
+             try
+             FInicio:=StrToDatetime(ModuloBD.qVacia.FieldByName('IniBloq').AsString);
+             except
+              ano:=copy(ModuloBD.qVacia.FieldByName('IniBloq').AsString,3,2);
+              mes:=copy(ModuloBD.qVacia.FieldByName('IniBloq').AsString,6,2);
+              dia:=copy(ModuloBD.qVacia.FieldByName('IniBloq').AsString,9,2);
+              FInicio:=StrToDatetime(mes+'/'+dia+'/'+ano);
+             end;
+             try
+             FFin:=StrToDatetime(ModuloBD.qVacia.FieldByName('FinBloq').AsString);
+             except
+              ano:=copy(ModuloBD.qVacia.FieldByName('FinBloq').AsString,3,2);
+              mes:=copy(ModuloBD.qVacia.FieldByName('FinBloq').AsString,6,2);
+              dia:=copy(ModuloBD.qVacia.FieldByName('FinBloq').AsString,9,2);
+              FFin:=StrToDatetime(mes+'/'+dia+'/'+ano);
+
+             end;
+             try
+             FHoy:=StrToDatetime(DiaFiscalbd);
+             except
+              ano:=copy(DiaFiscalbd,3,2);
+              mes:=copy(DiaFiscalbd,6,2);
+              dia:=copy(DiaFiscalbd,9,2);
+              FHoy:=StrToDatetime(mes+'/'+dia+'/'+ano);
+             end;
+             if  ((DateTimeToTimeStamp(FInicio).date <=  //BLOQUEO INDEFINIDO
+                DateTimeToTimeStamp(FHoy).date )
+                and (DateTimeToTimeStamp(FHoy).date
+                <= DateTimeToTimeStamp(FFin).date))then begin
+                Showmessage(MSGPDV17+ #10#13+uppercase(ModuloBD.qVacia.FieldByName('RazonBloq').AsString));
+                Mostrarconv:=false;
+             end;
+            end;
+     end;
+     If  MostrarConv then begin
+{          squery:='select CDiario,c.observacion as Razon,cl.Bloqueado as bcli,c.bloqueado as Bconv,Inicio,Fin, InicioBloqueo,TermBloqueo,'
+           +' p.descripcion,p.Id_Producto,p.id_familia,precio1,precio2, precio3,ProdFamReq,ClaseProducto '
+           +' from producto p, detalle_tipo_convenio dc,convenio c, tipo_convenio tc,clientes cl '
+           +' where cl.id_cliente='+IntToStr(gid_cliente)+' and cl.id_convenio=c.id_convenio and '
+           +' c.id_tipo_convenio=tc.id_tipo_convenio and tc.id_tipo_convenio=dc.id_tipo_convenio and '
+           +' p.id_producto=dc.Id_producto';  }
+          squery:='select dc.captura,p.id_pv,CDiario,c.observacion as Razon,cl.Bloqueado as bcli,c.bloqueado as Bconv,Inicio,Fin, InicioBloqueo,TermBloqueo,'
+           +' p.descripcion,p.Id_Producto,p.id_familia,precio1,precio2, precio3,ProdFamReq,ClaseProducto '
+           +' from producto p, detalle_tipo_convenio dc,convenio c, tipo_convenio tc,clientes cl '
+           +' where cl.id_cliente='+IntToStr(gid_cliente)+' and cl.id_convenio=c.id_convenio and '
+           +' c.id_tipo_convenio=tc.id_tipo_convenio and tc.id_tipo_convenio=dc.id_tipo_convenio and '
+           +' p.id_producto=dc.Id_producto';
+          PQuery(ModuloBD.qVacia,squery,'o','ProductoConv: seleccionando productos en convenio');
+          if (not eof) then begin
+          PlFam:=PtrFam;
+          //showmessage(PlFam.Familia.Name+' '+PlFam^.sig.Familia.Name);
+          ObjPadre:=FrmOperacion.paOperacion;
+          new(P);
+          P^.familia:=TFamiliaBtn.create(Application);
+          P^.familia.parent:=self;
+          P^.familia.name:='PRODCONV';
+          P^.familia.caption:='PRODUCTOS CONVENIOS';
+          p^.Familia.visible:=false;
+          p^.Familia.width:=12;
+          p^.Familia.height:=12;
+          P^.Familia.uid:=-999;
+          P^.Familia.Layout:=blGlyphTop;
+          P^.id:=-999;
+          p^.subfamilia:=nil;
+          p^.productos:=nil;
+          //PlFam^.sig:=P;
+          P^.ant:=nil;
+          P^.sig:=PtrFam;
+          PtrFam:=P;
+          //showmessage(PtrFam.Familia.Name+' '+PtrFam^.sig.Familia.name);
+
+          //CREACION DE FAMILIA AUXILIAR
+          BAncho:=BtnAncho;
+          BAlto:=BtnAlto;
+          //NomProd:=FieldByName('Nombre').AsString;
+          NomProd:=''; //Para no repetir identificadores de componentes
+          FamReq:=0;
+          while not eof do begin
+             descripcion:=FieldByName('descripcion').AsString;
+             pid:=FieldByName('Id_Producto').AsInteger;
+             precio1:=FieldByName('precio1').AsFloat;
+             precio2:=FieldByName('precio2').AsFloat;
+             precio3:=FieldByName('precio3').AsFloat;
+             id_grupomayor:=1;
+             id_familia:=FieldByName('id_familia').Asinteger;
+             ProdFamReq:=FieldByName('ProdFamReq').AsInteger;
+             ClaseProducto:=FieldByName('ClaseProducto').AsInteger;
+             if operador.capturador then begin
+               squery:='select p.id_producto from Periodo_venta pv,producto p where '
+                 +' p.id_pv=pv.id_pv '
+                 +' and p.id_producto='+IntToStr(pid)
+                 +' and pv.HoraInicio <= "'+TimeToStr(Time)
+                 + '" and pv.HoraFin >= "'+TimeToStr(Time)+'"';
+               PQuery(ModuloBD.qVacia3,squery,'o','ProductoConv: seleccionando productos en convenio');
+               if (ModuloBD.qVacia3.fieldbyname('id_producto').asInteger=pid)
+                    and
+                  (ModuloBD.qVacia.fieldbyname('captura').asInteger=1) then begin
+               CreaProd(ObjPadre,NomProd,descripcion,precio1,precio2,precio3,pid,id_grupomayor,id_familia,BAlto,BAncho,FamReq,ProdFamReq,ClaseProducto,P^.productos,ProdAnt);
+               Pcount:=Pcount+1;
+               end;
+             end
+             else IF (ModuloBD.qVacia.fieldbyname('captura').asInteger=0) then begin
+               CreaProd(ObjPadre,NomProd,descripcion,precio1,precio2,precio3,pid,id_grupomayor,id_familia,BAlto,BAncho,FamReq,ProdFamReq,ClaseProducto,P^.productos,ProdAnt);
+               Pcount:=Pcount+1;
+             end;
+             Next;
+          end;
+          close;
+          P^.familia.click;
+          if (Pcount>1) and (Operador.capturador) then
+             showmessage('HAY MAS DE UN PRODUCTO SELECCIONADO PARA PERIODO VENTA');
+          if ((PCount=1) and (PDVMODO=FASTFOOD)) or Operador.capturador then
+            P^.productos^.Producto.click;
+          Freemem(P);
+          PtrFam:=PlFam;
+          //REGISTRA FORMA DE PAGO CONVENIO
+          {Monto:=MesaACtiva.consumo;
+          StringList := TStringList.Create;
+          with StringList do begin
+              Add('CONVENIO');
+              Add(floatToStr(Monto));
+              Add(floatToStr(5001));
+              Add(InfoPago);
+          end;
+          MesaActiva.abono:=MesaActiva.abono+Monto;
+          FrmOperacion.ListaPagos.Rows[FrmOperacion.ListaPagos.rowcount-1]:=StringList;
+          FrmOperacion.ListaPagos.rowcount:=FrmOperacion.ListaPagos.rowcount+1;
+          StringList.free;                         }
+          ShowTotalesSesion;
+          FrmOperacion.Caption :=MSG_SEL_FORMA_PAGO;
+
+          end
+          else frmoperacion.LblComentario.caption:=MSGPDV12;
+     end;
+
+     end // IF DE CHEQUEO DE FECHA
+    Else begin
+      Showmessage(MSGPDV7); //CONVENIO SIN VIGENCIA
+      Mostrarconv:=false;
+    end
+
+    end; //cliente tiene convenio
+ end; //WHIT
+end //IF
+else //IF
+  showmessage(MSGPDV6);
+if not MostrarConv then
+  PnLimpiaPDatosCliente
+else begin
+    if frmOperacion.idtipoventa.caption='' then
+      frmOperacion.idtipoventa.caption:='1';
+    squery:='update mesa set id_cliente='+IntToStr(gid_cliente)
+           +', id_tipoVenta='+frmOperacion.idtipoventa.caption
+           +' where id_mesa='+IntToStr(MesaActiva.id);
+    PQuery(ModuloBD.qvacia3,squery,'e','Datos Cliente: Registrando cliente a mesa');
+end;
+
+end;
+
+
+
+procedure TAnulaDoctoBtn.Click;
+Var ncuenta,id_mesa,creador,id_centroingreso,invitados,numero,numsql:integer;
+    Squery,ndocto,Docto,id_TipoDocto,abierta, id_deli_orden:String;
+    consumo,descuento,monto:real;
+
+begin
+ inherited Click;
+  with ModuloBd.qvacia do begin
+    FrmSetCorrelativo.caption:='INGRESE Nº CUENTA PARA ANULAR';
+    FrmSetCorrelativo.Einput.text:='';
+    ncuenta:=FrmSetCorrelativo.showmodal;
+    if (ncuenta=-1) then exit;
+    if MessageDlg('Está seguro que desea anular la Cuenta Nº '+ InttoStr(ncuenta)+'?',
+      mtConfirmation, [mbYes, mbNo], 0) = mrYes then begin
+      //ANULANDO DOCUMENTO
+      Squery:='select creador,numero,id_centroingreso,invitados,abierta,tipo_docto, ndoc,consumo,descuento from Mesa where id_mesa='
+         +IntToStr(ncuenta);
+      PQuery(ModuloBD.qvacia,squery,'o','AnulaDocto:Buscando documentos asociados a cuenta');
+      if (not ModuloBD.qvacia.eof) then begin
+        Docto:=fieldbyname('tipo_docto').asString;
+        nDocto:=fieldbyname('ndoc').asString;
+        Creador:=fieldbyname('Creador').asInteger;
+        Numero:=fieldbyname('numero').asInteger;
+        Invitados:=fieldbyname('invitados').asInteger;
+        Abierta:=fieldbyname('Abierta').asString;
+        Consumo:=fieldbyname('Consumo').asFloat;
+        Descuento:=fieldbyname('Descuento').asFloat;
+        id_centroingreso:=fieldbyname('id_centroingreso').asinteger;
+
+        if (nDocto<>'') then begin
+          //SELECCIONANDO identificador de DOCTO
+          Squery:='select id_tipoDocto from Tipo_docto where documento="'
+             +Docto+'"';
+          PQuery(ModuloBD.qvacia,squery,'o','AnulaDocto:Buscando identificador docto');
+          id_TipoDocto:=fieldbyname('id_tipoDocto').asString;
+          //Registrando eliminacion de documentos
+          Squery:='select * from docto_cliente where id_mesa='+IntTostr(ncuenta);
+          PQuery(ModuloBD.qvacia,squery,'o','AnulaDocto:Buscando identificador docto');
+          while not ModuloBD.qvacia.eof do begin
+            id_TipoDocto:=ModuloBD.qvacia.fieldbyname('id_tipoDocto').asString;
+            monto:=ModuloBD.qvacia.fieldbyname('monto').asfloat;
+            ndocto:=ModuloBD.qvacia.fieldbyname('ndocto').asstring;
+
+            Squery:='insert into Doctos_Anul (id_tipoDocto,numero,fecha,nmesa,id_mesa,id_operador,monto) values ('
+               +id_tipodocto+','
+               +ndocto+',"'
+               +DiaFiscalBD+'",'
+               +IntToStr(numero)+','
+               +IntToStr(ncuenta)+','
+               +IntToStr(Operador.id)+','
+               + FloatToStr(monto)
+               +')'
+               ;
+            PQuery(ModuloBD.qvacia3,squery,'e','AnulaDocto:Insertando Anulacion en Tabla Doctos_anul');
+            ModuloBD.qvacia.next;
+          end;
+        end;
+        //REACTIVANDO MESA
+        Squery:='delete from Mesa where id_mesa='+IntTostr(ncuenta);
+        PQuery(ModuloBD.qvacia,squery,'e','AnulaDocto:Borrando mesa ');
+        Squery:='delete from Credito_cliente where id_mesa='+IntTostr(ncuenta);
+        PQuery(ModuloBD.qvacia,squery,'e','AnulaDocto:Borrando Creditos mesa ');
+
+        //DELIVERY
+        //Squery:='select id_deli_orden from deli_orden where id_mesa='+IntTostr(ncuenta);
+        //PQuery(ModuloBD.qvacia,squery,'o','AnulaDocto:Delivery');
+        //id_deli_orden:=ModuloBD.qvacia.fieldbyname('id_deli_orden').asstring;
+        Squery:='delete from deli_fpago_original where id_mesa='+IntTostr(ncuenta);
+        PQuery(ModuloBD.qvacia,squery,'e','AnulaDocto:Delivery  ');
+        //Squery:='delete from deli_fpago where id_mesa='+IntTostr(ncuenta);
+        //PQuery(ModuloBD.qvacia,squery,'e','AnulaDocto:Delivery ');
+        Squery:='delete from deli_orden where id_mesa='+IntTostr(ncuenta);
+        PQuery(ModuloBD.qvacia,squery,'e','AnulaDocto:Delivery ');
+        //-----------------------------------------------
+
+        Squery:='select id_mesa from Mesa where numero='+IntTostr(numero);
+        PQuery(ModuloBD.qvacia,squery,'o','AnulaDocto:Chequeando existencia de mesa activada');
+        numsql:=numero;
+        while (not ModuloBD.qvacia.eof) do begin
+          numsql:=10*numsql+1;
+          Squery:='select id_mesa from Mesa where numero='+IntTostr(numsql);
+          PQuery(ModuloBD.qvacia,squery,'o','AnulaDocto:Chequeando existencia de mesa activada');
+        end;
+        if (numsql<>numero) then
+          MessageDlg('Debe recuperar cuenta con Nº '+ IntTostr(numsql),
+           mtInformation, [mbOK], 0);
+        Squery:='insert into Mesa (id_mesa,creador,abierta,numero,id_centroingreso,invitados) values ('
+          +IntTostr(ncuenta)+','
+          +IntTostr(creador)+',"'
+          +Abierta+'",'
+          +IntTostr(numsql)+','
+          +IntTostr(id_centroingreso)+','
+          +IntTostr(invitados)+')';
+        PQuery(ModuloBD.qvacia,squery,'e','AnulaDocto:Creando mesa');
+        //ELIMINADO FORMAS DE PAGO MESA
+        Squery:='delete from fpago_Mesa where id_mesa='+IntTostr(ncuenta);
+        PQuery(ModuloBD.qvacia,squery,'e','AnulaDocto:Eliminando Formas de pago Mesa');
+
+        // YA NO SE BORRA EL DOCUMENTO. DEBIERA HACERSE UNA NOTA DE CREDITO AL FINAL DE DIA, LA CUAL MARCA LOS DETALLES DE DOCTO CLIENTE CON EL NUMERO DE NOTA DE CREDITO GENERADA
+        //DETALLE DE DOCUMENTOS  ---
+        {Squery:='delete from docto_cliente where id_mesa='+IntTostr(ncuenta);
+        PQuery(ModuloBD.qvacia,squery,'e','AnulaDocto:Eliminando Detalle de Doctos');
+        Squery:='delete from detalle_docto_cliente where id_mesa='+IntTostr(ncuenta);
+        PQuery(ModuloBD.qvacia,squery,'e','AnulaDocto:Eliminando Detalle de Doctos');
+        }
+
+        IniciaMesa(ncuenta);
+        ModuloBD.qvacia.close;
+    end
+    else showmessage('Cuenta Nº '+ InttoStr(ncuenta)+' no existe en transacciones diarias');
+    end;
+ end;
+end;
+
+procedure TRepFpagoBtn.Click;
+var Ingresos,Egresos,Descuentos,Venta,Propinas:real;
+     Invitados,id_centroIngreso:integer;
+     sVtaTotal,squery,sCIngreso,stCingreso:string;
+begin
+ inherited Click;
+   Descuentos:=0;
+   Ingresos:=0;
+   Egresos:=0;
+   Invitados:=0;
+   Venta:=0;
+   Propinas:=0;
+ id_centroIngreso:=FrmSelReport.showmodal;
+ if (id_centroIngreso<>-1) then begin
+  squery:='select nombre,id_centroIngreso from centro_ingreso where id_centroIngreso='
+  + intTostr(Id_centroIngreso);
+  PQuery(ModuloBD.qvacia,squery,'o','FrmSelReport:Seleccionando centro Ingreso');
+  if (ModuloBD.qvacia.fieldbyname('id_centroIngreso').asInteger<>0) then begin
+      sCingreso:= ' f.id_centroingreso='+intToStr(id_centroIngreso)
+                  +' and ';
+     stCingreso:=ModuloBD.qvacia.fieldbyname('nombre').asString;
+     sVtaTotal:=' and o.id_centroIngreso='    +intToStr(id_centroIngreso);
+   end
+   else begin
+     sTCIngreso:='Todos';
+     SVtaTotal:='';
+     sCIngreso:='';
+   end;
+
+
+ LimpiaGrilla(FrmReport.sgResumen);
+ Ingresos:=0;
+ Egresos:=0;
+
+
+ with ModuloBD.QVacia do begin
+ FrmReport.caption:='FORMAS DE PAGO - '+uppercase(stCIngreso);
+
+  sql.clear;
+    sql.add('select sum(monto) as Monto from fpago_mesa f,  tipo_pago t '
+           +'where '
+           + sCIngreso
+           +' f.id_tipoPago=t.id_tipoPago and (t.factor=1 or '
+           +'t.factor=2 or t.factor=3 or t.factor=7 or t.factor=8 or t.factor=9) ');
+
+  open;
+  ingresos:=fieldbyname('Monto').asFloat;
+  AgregaItemReporte('INGRESOS',
+                      fieldbyname('Monto').asFloat);
+  close;
+  sql.clear;
+   sql.add('select tipo_pago,sum(monto) as Monto from fpago_mesa f,  tipo_pago t '
+           +'where '
+           + sCIngreso
+           +'f.id_tipoPago=t.id_tipoPago and (t.factor=1 or '
+           +'t.factor=2 or t.factor=3 or t.factor=7 or t.factor=8 or t.factor=9) '
+           +' group by tipo_pago order by tipo_pago');
+
+  open;
+  while not eof do begin
+    AgregaItemReporte(fieldbyname('tipo_pago').asString,
+                      fieldbyname('Monto').asFloat);
+    next;
+  end;
+  close;
+   squery:='select sum(monto) as Monto from fpago_mesa f,  tipo_pago t '
+           +'where '
+           + SCIngreso
+           +' f.id_tipoPago=t.id_tipoPago and (t.factor=4)';
+
+  PQuery(ModuloBD.QVacia,squery,'o','REPFPAGO: Extrayendo Egresos');
+
+  Egresos:=fieldbyname('Monto').asFloat;
+  if (Egresos<>0) then begin
+  AgregaItemReporte('EGRESOS',
+                      fieldbyname('Monto').asFloat);
+   squery:='select tipo_pago,sum(monto) as Monto from fpago_mesa f,  tipo_pago t '
+           +'where '
+           + SCIngreso
+           +' f.id_tipoPago=t.id_tipoPago and (t.factor=4)'
+           +' group by tipo_pago order by tipo_pago';
+
+  PQuery(ModuloBD.QVacia,squery,'o','REPFPAGO: Extrayendo detalles Egresos');
+  while not eof do begin
+    AgregaItemReporte(fieldbyname('tipo_pago').asString,
+                      fieldbyname('Monto').asFloat);
+    next;
+  end;
+  end;
+  close;
+
+  AgregaItemReporte('TOTAL CAJA: ',
+                      Ingresos-egresos);
+ end;
+ FrmReport.showmodal;
+ LogTransaccion(Operador.id,TRCUADRATURA,'REPORTE FORMAS DE PAGO: ',1,-1);
+
+ end; //VALIDACION DE INGRESO DE CENTRO INGRESO
+
+
+end;
+
+{procedure TBorraPedidoFFBtn.Click;
+
+begin
+ inherited Click;
+ If (Accion <>-1) then exit;
+ FrmOperacion.ProdLb.clear;
+ MesaActiva.consumo:=0;
+ MesaActiva.propina:=0;
+ MesaActiva.descuento:=0;
+ MesaActiva.Total:=0;
+ MesaActiva.Cambio:=0;
+ ShowtotalesSesion;
+end;}
+
+procedure TAnulaTransFFBtn.Click;
+
+begin
+ inherited Click;
+ If (Accion <>-1) then exit;
+   with MOduloBD.qVacia do begin
+       sql.clear;
+       sql.add('Update Mesa set Cerrada="'+TimeToStr(Time)+'",'
+             +'Consumo="'+FloatToStr(MesaActiva.Consumo)+'",'
+             +'Propina="'+FloatToStr(MesaActiva.Propina)+'",'
+             +'Tipo_Docto="S/D",'
+             +'estado="A",'
+             +'Descuento="'+FloatToStr(MesaACtiva.Descuento)+'"'
+             +' where id_mesa='
+             +IntToStr(MesaActiva.id)+' and Cerrada IS NULL');
+       ExecSql;
+    end;
+  if (MODOVENTADIRECTA) then begin
+    SetTitulosOperacion;
+    MODOVENTADIRECTA:=false;
+    FrmLayout.VDirecta.enabled:=true;
+  end;
+end;
+
+procedure TPagoTotalBtn.Click;
+var Stringlist:TStringlist;
+    Monto,Tope_Consumo:real;
+    squery:string;
+    i,nConvenios:integer;
+begin
+  inherited Click;
+  //EVITA INGRESO DE PAGO A MESAS SIN CONSUMO
+  If (Accion <>-1) or  (MesaActiva.Consumo=0) then exit;
+
+  InfoPago:='';
+  Gid_tipoPago:=id_tipoPago;
+  Tipo_Pago:=caption;
+  tope_consumo:=0;
+  Monto:=0;
+  nConvenios:=0;
+  if (id_tipoPago>=5000) and (id_tipoPago<=5999) then begin
+    for i:=1 to FrmOperacion.ListaPagos.rowcount-1 do
+      if FrmOperacion.ListaPagos.cells[1,i]<>'' then
+        if (StrToInt(FrmOperacion.ListaPagos.cells[2,i])>=5000) and
+           (StrToInt(FrmOperacion.ListaPagos.cells[2,i])<=5999) then
+            nConvenios:=nConvenios+1;
+
+    if (nConvenios<1) then
+      if (FrmOperacion.IdCliente.caption<>'') then begin
+        squery:='select Tope_Consumo from Clientes where id_cliente='
+                +FrmOperacion.IdCliente.caption;
+        PQuery(ModuloBD.QVacia,squery,'o','PAGOTOTAL: seleccionando tope consumo');
+        Tope_consumo:=ModuloBD.QVacia.fieldbyname('Tope_Consumo').asFloat;
+      end
+      else begin
+        showmessage('DEBE SELECCIONAR UN CLIENTE');
+        exit;
+      end
+    else begin
+      showmessage('SOLO SE PUEDE REGISTRAR UN PAGO CON CONVENIO POR CUENTA');
+      exit;
+    end
+    
+  end;
+
+  if (Tope_consumo>0) then
+    Monto:=Tope_Consumo
+  else
+   Monto:=MesaActiva.total;
+
+  if (MesaActiva.cambio<0) then
+    Monto:=MesaActiva.cambio*-1;
+
+  StringList := TStringList.Create;
+  with StringList do begin
+      Add(Tipo_Pago);
+      Add(floatToStr(Monto));
+      Add(floatToStr(gid_tipoPago));
+      Add(InfoPago);
+  end;
+
+  FrmOperacion.ListaPagos.Rows[FrmOperacion.ListaPagos.rowcount-1]:=StringList;
+  FrmOperacion.ListaPagos.rowcount:=FrmOperacion.ListaPagos.rowcount+1;
+  MesaActiva.abono:=MesaActiva.abono+Monto;
+  //MesaActiva.Cambio:= MesaActiva.abono-MesaActiva.total;
+  StringList.free;
+
+  EstadoCuenta:=0;
+  RespReq:=false;
+  OK:=false;
+  //VERIFCO SE SI ABRIO LA LISTA DE PAGOS
+  showlistaPagos;
+  ShowTotalesSesion;
+end;
+
+procedure TPagoInfoBtn.Click;
+
+begin
+ inherited Click;
+ If (Accion <>-1) then exit;
+ if (MesaActiva.Consumo=0) then exit; //EVITA INGRESO DE PAGO A MESAS SIN CONSUMO
+ InfoPago:='';
+ Accion:=aTIPOPAGO;
+ Gid_tipoPago:=id_tipoPago;
+ Tipo_Pago:=caption;
+ FrmOperacion.caption := MSG_MONTO + uppercase(CAPTION);
+ FrmInfoFpago.tipoTicket:=TTSODEXHO;
+ FrmInfoFPAgo.showmodal;
+//showmessage(infoDocto);
+ EstadoCuenta:=0;
+ RespReq:=false;
+ OK:=false;
+ //VERIFCO SE SI ABRIO LA LISTA DE PAGOS
+ ShowListaPagos;
+end;
+
+procedure TPagoCh_RestBtn.Click;
+
+begin
+ inherited Click;
+ If (Accion <>-1) then exit;
+ if (MesaActiva.Consumo=0) then exit; //EVITA INGRESO DE PAGO A MESAS SIN CONSUMO
+ InfoPago:='';
+ Accion:=aTIPOPAGO;
+ Gid_tipoPago:=id_tipoPago;
+ Tipo_Pago:=caption;
+ FrmOperacion.caption := MSG_MONTO + uppercase(CAPTION);
+ FrmInfoFpago.tipoTicket:=TTCH_REST;
+ FrmInfoFPAgo.showmodal;
+//showmessage(infoDocto);
+ EstadoCuenta:=0;
+ RespReq:=false;
+ OK:=false;
+ //VERIFCO SE SI ABRIO LA LISTA DE PAGOS
+ ShowListaPagos;
+end;
+
+
+
+procedure TProductoBtn.Click;
+var idx:TPtrFam;
+     Precio:real;
+     code, i:integer;
+begin
+ inherited Click;
+ If (Accion <>-1) then exit;
+ GClaseProducto:=ClaseProducto;
+ FrmOperacion.Pagos.visible:=false;
+ FrmOperacion.ProdLb.visible:=true;
+ //Verifico cantidad de articulos a ingresar
+ if MaxAgregados<>-1 then begin
+     Agregados:=Agregados+1;
+     if Agregados  > MaxAgregados then
+        exit;
+ end;
+ { TODO : Familias requeridas en productos ingresados como botones en pantalla inicial }
+ //FrmOperacion.paOperacion.BringToFront ;
+ if IngresoRequerido then
+    IngresoRequerido:=false;
+ Cantidad:=1;
+ if (FrmOperacion.Einput.text<>'') then
+ begin
+   Val(FrmOperacion.Einput.text, Cantidad, Code);
+   if (Code<>0) or (Cantidad<=0) then
+      Cantidad:=1;
+//   Cantidad:=StrToInt(FrmOperacion.Einput.text);
+ end;
+ //DETERMINO PRECIO ACTUAL
+ with ModuloBd.qVacia2 do
+ begin
+   sql.clear;
+   sql.add('select Precio from Clase_Prod_cfg where '
+      + 'id_ClaseProducto='+ IntToStr(ClaseProducto)+ ' and '
+      + 'id_CentroIngreso='+ IntToStr(Operador.CentroIngreso)+ ' and '
+      + 'id_PeriodoAtencion='+ IntToStr(Operador.PeriodoAtencion)
+      );
+   open;
+   if ((Fieldbyname('Precio').AsInteger =2 ) and (Precio2<>0))  then
+     Precio:=Precio2
+   else
+    if ((Fieldbyname('Precio').AsInteger=3 ) and (Precio3<>0))  then
+      Precio:=Precio3
+    else
+       Precio:=Precio1;
+   close;
+ end;
+ FrmOperacion.Einput.text:='';
+ FrmOperacion.caption:=caption;
+
+ AgregaProdList(Cantidad,indentacion+caption,Cantidad*Precio,uid,id_grupoMayor,id_familia,StrToInt(FrmOperacion.lblnsilla.caption),ClaseProducto,' ',vProductoHijo, 0);
+  //OcultarProd;
+ PtrFam:=Pos;
+ FamIdx1:=PtrFam;
+ FamIdx2:=PtrFam;
+ /// Primero reviso si el producto tiene familias requeridas
+ if (ProdFamReq <> 0) then
+ begin
+   // Codigo antiguo
+   //OrdenarProdFam(FamReq)
+   //PARCHE PARA REQUERIR PRODUCTOS Y MAX AGREGADOS
+   Case ProdFamReq of
+     20,25,26: IngresoRequerido:=true;
+     32: MaxAgregados:=3;
+     else begin
+          IngresoRequerido:=false;
+          MaxAgregados:=-1;
+          end;
+   end;
+
+    OcultarProd;
+    //MUESTA PANEL DE PRODUCTOS
+
+     FrmOperacion.paOperacion.BringToFront;//
+
+    indentacion:='   ';
+    idx:=PtrFam;
+    while ((idx<>nil) and (idx^.familia.uid<>ProdFamReq)) do
+       idx:=idx^.sig;
+
+    if (idx <> nil) then
+    begin
+      if (idx^.subfamilia <> nil) then
+      begin
+        OcultarFam;
+        PtrFam:=idx^.Subfamilia;
+        FamIdx1:=PtrFam;
+        FamIdx2:=PtrFam;
+        OrdenarFam(FamIdx1,FamIdx2,0);
+      end
+      else
+      begin
+        OrdenarProdFam(ProdFamReq);
+      end;
+    end;
+ end;
+ {else
+ begin}
+ if (FamReq <> 0) then
+ begin
+   // Codigo antiguo
+   //OrdenarProdFam(FamReq)
+   //PARCHE OBLIGA A SELECCIONAR PRODUCTOS
+   Case FamReq of
+     20,25,26: IngresoRequerido:=true;
+     32: MaxAgregados:=3;
+     else begin
+          IngresoRequerido:=false;
+          MaxAgregados:=-1;
+          end;
+   end;
+
+   //
+    OcultarProd;
+    indentacion:='   ';
+    idx:=PtrFam;
+    while ((idx<>nil) and (idx^.familia.uid<>FamReq)) do
+       idx:=idx^.sig;
+
+    if (idx <> nil) then
+    begin
+      //showmessage('encontre '+inttostr(idx^.familia.uid));
+      if (idx^.subfamilia <> nil) then
+      begin
+        //showmessage('Sub familia encontrada');
+        OcultarFam;
+        PtrFam:=idx^.Subfamilia;
+        FamIdx1:=PtrFam;
+        FamIdx2:=PtrFam;
+        OrdenarFam(FamIdx1,FamIdx2,0);
+      end
+      else
+      begin
+        OrdenarProdFam(FamReq);
+      end;
+    end;
+ end;
+ Showpantalla(SigPantalla,true);
+end;
+
+procedure TClienteBtn.Click;
+var i:integer;
+begin
+  If (CF_USANDO) and (CF_PUNTOS_DESCONTAR <> 0) then begin
+    showmessage('NO SE PUEDE CAMBIAR EL CLIENTE SI YA '+#13+'LE HA ENTREGADO PREMIOS.');
+    EXIT;
+  end;
+
+  inherited Click;
+  LimpiaDatoscliente;
+  { TODO : showmodal clientes }
+  FrmDatosCliente.show;
+  FrmDatosCliente.Top:=FrmOperacion.Top+22;
+  FrmDatosCliente.left:=FrmOperacion.left+8;
+
+  //FrmDatosCliente.showmodal;
+  // FrmDatosCliente.Enombre.setfocus;
+
+
+end;
+
+Function TratarCerrarMesa(vId_tipoDocto:integer):Integer;
+var
+
+  _i,_j,_NPagos:integer;
+  _nDoc,_SFacturado,_sIdDocto,_sQuery:String;
+  _acumulado,_Tope_Credito,_Deuda,_Sobregiro:real;
+  _StringList:TStringList;
+  _IDClienteReq,_vPagoConvenio:boolean;
+
+
+begin
+if (Operador.Privilegio[CERRAR_MESA]) then
+  begin
+    with MOduloBD.qVacia do
+    begin
+      sql.clear;
+      sql.add('Select * from Tipo_Pago order by prioridad');
+      open;
+      _NPagos:=FrmOperacion.ListaPagos.RowCount-1;
+      while not eof do
+      begin
+        for _i:=1 to _NPagos-1 do
+        begin
+          if FrmOperacion.ListaPagos.Rows[_i].strings[2]= Fieldbyname('Id_tipoPago').asstring then
+          begin
+           _Acumulado:=_Acumulado+ StrToFloat(FrmOperacion.ListaPagos.Rows[_i].strings[1]);
+           if (_Acumulado - MesaActiva.Total)>=0 then
+           begin
+           if ((Fieldbyname('Factor').asInteger=TPCONVENIO) or
+             (Fieldbyname('Factor').asInteger=TPCONVFACT)) then
+           begin
+             if (FrmOperacion.idcliente.caption='') and
+               (FrmOperacion.ListaPagos.Rows[_i].strings[4]='')then begin
+               MsgPanel(MSGPDV4);
+               result:=-1;
+               exit;
+             end;
+             _Squery:='select tope_credito from Clientes where id_cliente='
+              +IntToStr(gid_cliente);
+             PQuery(ModuloBD.qvacia3,_squery,'o','Cerrar Mesa: Extrayendo Tope Credito para cliente');
+             _Tope_Credito:=ModuloBD.qvacia3.FieldByName('tope_credito').asFloat;
+             if (_Tope_Credito<>0) then begin
+               if (MotorBD=BDMYSQL) then
+                 _Squery:='select sum(monto) as Deuda from credito_cliente where pagado=0 and id_cliente='
+                  +IntToStr(gid_cliente)
+               else
+                 _Squery:='select sum(monto) as Deuda from credito_cliente where pagado="f" and id_cliente='
+                  +IntToStr(gid_cliente);
+               PQuery(ModuloBD.qvacia3,_squery,'o','Cerrar Mesa: Extrayendo Deuda para cliente');
+               _Deuda:=ModuloBD.qvacia3.FieldByName('Deuda').asFloat;
+
+               _Squery:='select sobregiro from clientes where id_cliente='+IntToStr(gid_cliente)+' and sobregiro is not null and sobregiro>0';
+               PQuery(ModuloBD.qvacia3,_squery,'o','Cerrar Mesa: Extrayendo sobregiro de cliente');
+               If not ModuloBD.qvacia3.eof then
+                 _Sobregiro:=ModuloBD.qvacia3.fieldbyname('sobregiro').asfloat
+               else
+                 _Sobregiro:=0;
+
+
+               if ((_Deuda < _Tope_Credito)  and  (not _vPagoConvenio)) then begin
+                 _vPagoConvenio:=true;
+                 if (_Tope_Credito - _Deuda < MesaActiva.Total) then begin
+
+                   If _SobreGiro=0 then begin
+                     showmessage(MSGPDV14+FloatToStr(_Tope_Credito - _Deuda));    // CUPO DISPONIBLE $
+                    ////// MesaActiva.Cambio:=MesaActiva.Cambio-StrToFloat(FrmOperacion.ListaPagos.Rows[_i].strings[1]);
+                     _Acumulado:=_Acumulado-StrToFloat(FrmOperacion.ListaPagos.Rows[_i].strings[1]);
+                   //////  FrmOperacion.ListaPagos.Rows[_i].strings[1]:=FloatToStr(_Tope_Credito - _Deuda);
+                   //////  MesaActiva.Cambio:=MesaActiva.Cambio+(_Tope_Credito - _Deuda);
+                     _Acumulado:=_Acumulado+(_Tope_Credito - _Deuda);
+                   end else begin
+                     if ((_Tope_Credito+ _SobreGiro)- _Deuda < MesaActiva.Total) then begin  // USANDO EL CONCHO DE SOBREGIRO QUE LE QUEDA
+                       showmessage(MSGPDV14+FloatToStr((_Tope_Credito+_Sobregiro)-_Deuda)+' USANDO SOBREGIRO.');    // CUPO DISPONIBLE $
+                    //////   MesaActiva.Cambio:=MesaActiva.Cambio-StrToFloat(FrmOperacion.ListaPagos.Rows[_i].strings[1]);
+                       _Acumulado:=_Acumulado-StrToFloat(FrmOperacion.ListaPagos.Rows[_i].strings[1]);
+                    //////   FrmOperacion.ListaPagos.Rows[_i].strings[1]:=FloatToStr((_Tope_Credito + _Sobregiro)- _Deuda);
+                    //////   MesaActiva.Cambio:=MesaActiva.Cambio+((_Tope_Credito+_Sobregiro) - _Deuda);
+                       _Acumulado:=_Acumulado+((_Tope_Credito + _Sobregiro)- _Deuda);
+                     end else begin
+
+                     end;
+                   end;
+                 end;
+               end
+               else begin
+                   if (_Deuda >= _Tope_Credito)  then Begin
+                      If ((_Tope_Credito + _SobreGiro)- _Deuda)<=0 then begin
+                        showmessage(MSGPDV13);     // CREDITO EXCEDIDO
+                        _Acumulado:= _Acumulado-StrToFloat(FrmOperacion.ListaPagos.Rows[_i].strings[1]);
+                     //////  MesaActiva.abono:=MesaActiva.abono-StrToFloat(FrmOperacion.ListaPagos.Rows[_i].strings[1]);
+                     //////   MesaActiva.cambio:=MesaActiva.cambio-StrToFloat(FrmOperacion.ListaPagos.Cells[1,_i]);
+
+                        for _j:=_i to FrmOperacion.ListaPagos.rowcount-1 do
+                     //////     FrmOperacion.ListaPagos.rows[_j]:=FrmOperacion.ListaPagos.rows[_j+1];
+
+                    //////    FrmOperacion.ListaPagos.rowcount:=FrmOperacion.ListaPagos.rowcount-1;
+                      end else begin
+                        if ((_Tope_Credito + _SobreGiro)- _Deuda < MesaActiva.Total) then begin
+                          showmessage(MSGPDV14+FloatToStr((_Tope_Credito + _Sobregiro) - _Deuda)+' USANDO SOBREGIRO.');    // CUPO DISPONIBLE $
+                     //////     MesaActiva.Cambio:=MesaActiva.Cambio-StrToFloat(FrmOperacion.ListaPagos.Rows[_i].strings[1]);
+                          _Acumulado:=_Acumulado-StrToFloat(FrmOperacion.ListaPagos.Rows[_i].strings[1]);
+                     //////     FrmOperacion.ListaPagos.Rows[_i].strings[1]:=FloatToStr((_Tope_Credito + _Sobregiro) - _Deuda);
+                     //////     MesaActiva.Cambio:=MesaActiva.Cambio+((_Tope_Credito + _Sobregiro) - _Deuda);
+                          _Acumulado:= _Acumulado + ((_Tope_Credito + _Sobregiro) - _Deuda);
+                        end;
+                      end;
+                   end;
+               end;
+
+             end;
+             ////// _StringList := TStringList.Create;
+             //////  with _StringList do begin
+             //////       Add('Diferencia '+ Fieldbyname('Descripcion').asstring);
+            //////        Add(FloatToStr(_Acumulado - MesaActiva.Total - MesaActiva.propina));
+            //////        Add(Fieldbyname('id_Propina').asstring);
+            //////   end;
+            //////   if (_Acumulado-MesaActiva.Total-MesaActiva.propina)>0 then begin
+            //////     FrmOperacion.ListaPagos.Rows[FrmOperacion.ListaPagos.rowcount-1]:=_StringList;
+            //////     FrmOperacion.ListaPagos.rowcount:=FrmOperacion.ListaPagos.rowcount+1;
+            //////   end;
+            //////   _StringList.free;
+            //////   IF (_Acumulado-MesaActiva.Total)>0 Then
+            //////     MesaActiva.Propina:=_Acumulado-MesaActiva.Total;
+
+
+            // convenio colegio
+            s:=' select t.id_tipo_convenio from clientes cli, convenio co, tipo_convenio t'
+              +' where cli.id_convenio=co.id_convenio and co.id_tipo_convenio= t.id_tipo_convenio'
+              +' and cli.id_cliente='+idcliente.caption+' and t.nombre="Restringido"';
+            Pquery(modulobd.qvacia3,s,'o','buscando convenio');
+
+            if not modulobd.qvacia3.eof then begin
+              s:=' select id_producto from '
+                +' detalle_tipo_convenio where id_tipo_convenio='+modulobd.qvacia3.fieldbyname('id_tipo_convenio').asstring;
+                    ----
+              Pquery(modulobd.qvacia3,s,'o','buscando convenio');
+
+              While not modulobd.qvacia3.eof do begin
+                consumo_restringido:=0;
+                For j:=0 to MAX_PEDIDOS do begin
+                  if Pedido[j].id=modulobd.qvacia3.fieldbyname('id_producto').asinteger then begin
+                    consumo_restringido:=consumo_restringido + Pedido[j].precio;
+                  end;
+                end;
+
+                modulobd.qvacia3.next;
+              end;
+            end;
+
+
+
+           end;
+
+            //VERIFICO QUE NO INGRESEN MAS PROPINA QUE EL TIPO DE PAGO
+
+            end;
+
+          end;
+        end;
+        next;
+      end;
+      close;
+    end;
+
+    if (_Acumulado-MesaActiva.Total )>=0 then
+    begin
+      result:=1;
+    end
+    else
+    begin
+     ////// FrmOperacion.Caption:='Falta: '+FloatToStr(MesaActiva.Total-_Acumulado);
+    end;
+
+end
+else showmessage('EL OPERADOR NO PUEDE CERRAR MESAS');
+
+end;
+
+
+procedure TPagarMesaBtn.Click;
+var
+i,j,tipo,idoc,ndocto,ncuenta,ninv,ndoctoFiscal,NDoctoFiscal_tmp,id_cliente,ndocumentos,resp:integer;
+TotalMesa,TotalDocto,montoBoleta,Neto,Consumo:real;
+glosa,Squery,tmp:string;
+SBtnAux:TServirBtn;
+s,Correlativo:string;
+Code, boleta_atascada, NPagos, PuntosRebajar:integer;
+Fiscal_Ok:boolean;
+estado_fiscal, estado_tapa_papel:string;
+next_id_orden, fecha, hora, aux:string;
+
+tipo_premio_propio, hemos_pasado_poraki, cancelo_con_convenio:boolean;
+PuntosEntregar,PuntosProductos, cantidad_items, PuntosCantidad, PuntosTotal, PuntosFrecuencia:integer;
+Impagos, saldo:real;
+
+factor_tipodocto:integer;
+
+
+label reintentar, salto_convenio;
+
+
+begin
+  If USANDO_FISCAL then begin
+    FISCAL_OCUPADA:=true;
+
+    If FISCAL_TIPO = 1 then begin    //1:EPSON   2:IBM
+      Application.CreateForm(TFrmDoctoFiscal,FrmDoctoFiscal);
+
+      Fiscal_Ok:=false;
+      WHILE not Fiscal_Ok do begin
+        If not SetComFiscal(1) then showmessage('NO SE PUEDE ACCESAR EL PUERTO COM '+chr(13)+' ESPECIFICADO EN TIPO_DOCTO.');
+
+        if Not FrmDoctoFiscal.FiscalOnline then begin
+
+          If Application.messagebox('La impresora fiscal no está en línea.'+chr(13)+chr(13)+ 'Verifique si está encendida y bien conectada.'+chr(13)+chr(13)+'¿Desea usar Impresora Fiscal?     (Presione "NO" para boletas manuales)','Impresora Fiscal',MB_YESNO)=IDNO then begin
+            Correlativo:='';
+            Code:=1;
+            While Code <> 0 do begin
+              Correlativo:=InputBox('Boletas Manuales','Ingrese el nuevo número Correlativo de boletas manuales: ','');
+              val(Correlativo,i,code);
+            end;
+            S:='UPDATE tipo_docto SET correlativo='+Correlativo+' WHERE UPPER(Documento)="'+UPPERCASE('BOLETA-'+PDVName)+'" AND tipo=1';
+            PQuery(ModuloBD.qvacia2,s,'e','Seteando correlativo');
+            USANDO_FISCAL:=FALSE;
+            Fiscal_Ok:=true;
+          end;
+        end else begin
+          estado_fiscal:=inttohex(FiscalRC[1],2)+inttohex(FiscalRC[2],2);
+          estado_tapa_papel:=inttohex(ImpresoraRC[1],2)+inttohex(ImpresoraRC[2],2);
+
+          If estado_tapa_papel = 'A000' then begin
+            showmessage('PROBLEMA IMPRESORA FISCAL:  TAPA ABIERTA');
+            FrmDoctoFiscal.destroy;
+            FISCAL_OCUPADA:=false;
+            USANDO_FISCAL:=TRUE;
+            exit;
+          end;
+
+          If estado_tapa_papel = '8002' then begin
+            showmessage('PROBLEMA IMPRESORA FISCAL:   SIN PAPEL');
+            FrmDoctoFiscal.destroy;
+            FISCAL_OCUPADA:=false;
+            USANDO_FISCAL:=TRUE;
+            exit;
+          end;
+
+         boleta_atascada:=FrmDoctoFiscal.CerrarPagar();
+         If boleta_atascada > 0 then begin
+           showmessage('LA BOLETA RECIEN IMPRESA CORRESPONDE A UNA VENTA ANTERIOR.'+#13#13+'NO OLVIDE HACERLE UNA NOTA DE CREDITO DE SER NECESARIO.');
+           {ndocto:=StrToInt(CampoRC[0]);
+           montoBoleta:=StrToFloat(CampoRC[1]);
+           NDoctoFiscal:=ProcesaBoletaInterrumpida(id_tipodocto,ndocto,montoboleta);}
+         end;
+
+          If not FrmDoctoFiscal.fnFiscalCierreRealizado then begin
+            showmessage('SE VA A REALIZAR EL CIERRE, NO APAGUE LA IMPRESORA'+#13#13+'Y ESPERE EL MENSAJE DE "CIERRE REALIZADO" PARA CONTINUAR.');
+            FrmDoctoFiscal.Cierrex;
+            FrmDoctoFiscal.Cierrez;
+            showmessage('CIERRE REALIZADO.');
+            FrmDoctoFiscal.destroy;
+            FISCAL_OCUPADA:=false;
+            USANDO_FISCAL:=TRUE;
+            exit;
+          end;
+
+          Fiscal_Ok:=true;
+          USANDO_FISCAL:=TRUE;
+        end;
+      END;
+
+      FrmDoctoFiscal.destroy;
+    end
+    else if FISCAL_TIPO = 2 then begin   //1:EPSON   2:IBM
+      Application.CreateForm(TFrmFiscal_IBM,FrmFiscal_IBM);
+
+      Fiscal_Ok:=false;
+      WHILE not Fiscal_Ok do begin
+        If not SetComFiscal(2) then showmessage('NO SE PUEDE ACCESAR EL PUERTO COM '+chr(13)+' ESPECIFICADO EN TIPO_DOCTO.');
+
+        if Not FrmFiscal_IBM.FiscalOnline then begin
+
+          If Application.messagebox('La impresora fiscal no está en línea.'+chr(13)+chr(13)+ 'Verifique si está encendida y bien conectada.'+chr(13)+chr(13)+'¿Desea usar Impresora Fiscal?     (Presione "NO" para boletas manuales)','Impresora Fiscal',MB_YESNO)=IDNO then begin
+            Correlativo:='';
+            Code:=1;
+            While Code <> 0 do begin
+              Correlativo:=InputBox('Boletas Manuales','Ingrese el nuevo número Correlativo de boletas manuales: ','');
+              val(Correlativo,i,code);
+            end;
+            S:='UPDATE tipo_docto SET correlativo='+Correlativo+' WHERE UPPER(Documento)="'+UPPERCASE('BOLETA-'+PDVName)+'" AND tipo=2';
+            PQuery(ModuloBD.qvacia2,s,'e','Seteando correlativo');
+            USANDO_FISCAL:=FALSE;
+            Fiscal_Ok:=true;
+          end;
+        end else begin
+          estado_tapa_papel:=FrmFiscal_IBM.estadoImp;
+
+          FrmFiscal_IBM.EvaluaCommand('32', $D);  // abre el periodo
+          FrmFiscal_IBM.EvaluaCommand( '90', $D );  //PLD   por si acaso
+
+          If estado_tapa_papel = '000F484F003A21002800' then begin
+            showmessage('PROBLEMA IMPRESORA FISCAL:  TAPA ABIERTA O FALTA PAPEL');
+            FrmFiscal_IBM.destroy;
+            FISCAL_OCUPADA:=false;
+            USANDO_FISCAL:=TRUE;
+            exit;
+          end;
+
+          If FrmFiscal_IBM.fnFiscalCierreRealizado then begin
+            showmessage('IMPRESORA FISCAL BLOQUEDA, PERIODO CERRADO.'+#13+#13+'APAGUE LA IMPRESORA, PRESIONE BOTON "BOLETA"'+#13+'Y EMITA BOLETAS MANUALES.'+#13#13+'COMUNIQUESE CON SOPORTE.');
+            FrmFiscal_IBM.destroy;
+            FISCAL_OCUPADA:=false;
+            USANDO_FISCAL:=TRUE;
+            exit;
+          end;
+
+          If FrmOperacion.ProdLb.Items.Count > 350 then begin  // HAY QUE DEJARLO EN 350
+            showmessage('NO SE PUEDE IMPRIMIR LA BOLETA.'+#13+#13+'NUMERO DE ITEMS MAYOR DE 350.');
+            FrmFiscal_IBM.destroy;
+            FISCAL_OCUPADA:=false;
+            USANDO_FISCAL:=TRUE;
+            exit;
+          end;
+
+          S:='UPDATE tipo_docto SET Correlativo=tmp_correlativo_fiscal WHERE UPPER(Documento)="'+UPPERCASE('BOLETA-'+PDVName)+'" AND tipo=2 AND tmp_correlativo_fiscal is not null';
+          PQuery(ModuloBD.qvacia2,s,'e','Seteando correlativo');
+          Fiscal_Ok:=true;
+          USANDO_FISCAL:=TRUE;
+          Fiscal_Ok:=true;
+        end;
+      END;
+
+      FrmFiscal_IBM.destroy;
+    end;
+
+    FISCAL_OCUPADA:=false;
+  end;
+
+  //---------------------------------------------
+
+ Tipo_Docto:=Caption;
+ Squery:='select id_tipoDocto, tipo, factor from Tipo_Docto where UPPER(Documento)="'
+  +UPPERCASE(Tipo_Docto+'-'+COMPUTERNAME)+'"';
+ PQuery(ModuloBD.qvacia2,squery,'o','Pager Mesa: seleccionando impresora documento');
+
+ If not ModuloBD.qvacia2.eof then begin
+   id_TipoDocto:=ModuloBD.qvacia2.fieldbyname('id_tipodocto').asinteger;
+
+   try
+     tipo:=ModuloBD.qvacia2.fieldbyname('tipo').asinteger;
+   except
+     tipo:=0;
+   end;
+
+   try
+     factor_tipodocto:=ModuloBD.qvacia2.fieldbyname('factor').asinteger;
+   except
+     factor_tipodocto:=0;
+   end;
+ end else begin
+   tipo:=0;
+   factor_tipodocto:=0;
+   id_tipodocto:=0;
+ end;
+
+
+ inherited Click;
+ if (Accion=aSalir) then exit;
+ if (MesaActiva.Total<0) then begin
+     exit;
+  end;
+
+
+ if not ExentosOk then begin
+   exit;
+ end;
+
+ OpenCashDrawer(tipo);
+
+ if (((factor_tipodocto=2) or  (factor_tipodocto=3) or  (factor_tipodocto=4))  and (FrmOperacion.IdCliente.caption='')) then begin
+     MsgPanel('DEBE SELECCIONAR CLIENTE');
+     ACCION:=aVacia;
+     Exit;
+ end;
+
+ if (id_tipodocto=0)  then begin
+     MsgPanel('NO EXISTE DOCUMENTO ASOCIADO');
+     ACCION:=aVacia;
+     Exit;
+ end;
+
+ //IMPRESION FISCAL DE DOCUMENTO EPSON
+ if ((tipo=DOCTOFISCAL_EPSON) and (USANDO_FISCAL)) then begin
+   NPagos:=FrmOperacion.ListaPagos.RowCount-1;
+   begin
+     Acumulado:=0;
+     for i:=1 to NPagos-1 do
+     begin
+       Acumulado:=Acumulado + strToFloat(FrmOperacion.ListaPagos.Rows[i].strings[1]);
+     end;
+   end;
+
+   If TratarCerrarMesa(id_TipoDocto) = -1 then exit;  // solo valida convenios y saldos
+
+
+   If (MesaActiva.Total >= vMontoMinDocto) and (Acumulado >= MesaActiva.Total) then begin
+      FISCAL_OCUPADA:=true;
+      Application.CreateForm(TFrmDoctoFiscal,FrmDoctoFiscal);
+
+      NDoctoFiscal:=FrmDoctoFiscal.imprimeBoleta_v2(IntToStr(MesaActiva.id));
+
+      resp:=6;  // yes
+      While (NDoctoFiscal=-1) and (resp=6) do begin
+        resp:=application.messagebox('NO SE PUDO IMPRIMIR LA BOLETA FISCAL.   ¿INTENTAR DENUEVO?','Impresora Fiscal',mb_YesNo);
+        If resp=6 then Begin
+          NDoctoFiscal:=FrmDoctoFiscal.imprimeBoleta_v2(IntToStr(MesaActiva.id));
+        end;
+      end;
+
+      If NDoctoFiscal=-1 then begin
+        code:=-1;
+        While code<>0 do begin
+          tmp:=Inputbox('CORRELATIVO DE BOLETAS MANUALES', 'INGRESE NUMERO DE LA BOLETA MANUAL:','');
+          val(tmp,i,code);
+        end;
+        NDoctoFiscal:=StrToInt(tmp);
+        S:='UPDATE tipo_docto SET correlativo='+IntToStr(NDoctoFiscal)+' WHERE UPPER(Documento)="'+UPPERCASE('BOLETA-'+PDVName)+'" AND tipo=1';
+        PQuery(ModuloBD.qvacia2,s,'e','Seteando correlativo');
+        USANDO_FISCAL:=FALSE;
+      end;
+
+      NDoctoFiscal_tmp:=NDoctoFiscal;
+      SetCorrelativo(id_tipoDocto,NDoctoFiscal_tmp);
+
+      FrmDoctoFiscal.destroy;
+      FISCAL_OCUPADA:=false;
+   end;
+
+ end;
+
+
+
+ if (CerrarMesa(id_TipoDocto)=1) then begin // Pone las propinas y diferencias en la lista de pagos.
+
+ ACCION:=aSALIR;
+
+
+   if ((PDVModo=FASTFOOD) or (MODOVENTADIRECTA)) then begin
+     PRegistrarVta;  //requiere estar en modo venta directa  // inserta en pedido e imprime comandas
+     MODOVENTADIRECTA:=false;
+     FrmOperacion.Pagos.Visible:=true;
+     FrmOperacion.PanelPedido.visible:=false;
+     FrmOperacion.ProdLb.clear;
+     FrmLayout.VDirecta.enabled:=true;
+   end;
+   
+   if ((LbProdIdx<FrmOperacion.ProdLb.Items.count)) then begin
+    PRegistrarVta;
+   end;
+   TotalDocto:=SetTotalesMesa(id_TipoDocto);
+
+   NInv:=MesaActiva.Invitados;
+   If MesaActiva.Consumo <= 0 then
+   begin
+     Squery:='SELECT * FROM pedido WHERE id_mesa='+IntTostr(MesaActiva.id);
+     PQuery(ModuloBD.qvacia2,squery,'o','Buscando pedidos');
+     If ModuloBD.qvacia2.eof then begin
+       Squery:='UPDATE mesa SET invitados=0 WHERE id_mesa='+IntTostr(MesaActiva.id);
+       PQuery(ModuloBD.qvacia2,squery,'e','Set Cero Invitados');
+       NInv:=0;
+     end;
+   end;      
+
+   TotalMesa:=MesaActiva.Total;
+   If frmOperacion.DELIVERY_CREADO then
+     //PSetEstadoCta(MesaACtiva.numero,'D') //
+   else
+     PSetEstadoCta(MesaACtiva.numero,CTALIBRE);
+
+   if (TotalMesa>TotalDocto) and (MesaActiva.consumo<>0) then begin
+     //showmessage('prepago');
+     PrintPrepago;
+   end;
+
+
+   If (CF_USANDO) and (MesaActiva.Total <= 0) then begin  // es es el caso en que el cliente solo consume premios. hay que descontar puntos a tabla cliente aqui, pues no pasará por el codigo de descuento de mas abajo
+     If MesaActiva.id_cliente <> -1 then begin
+
+       // rebaje --------
+       Squery:=' select sum(puntos_premio) as suma from pedido where id_mesa='+IntToStr(MesaActiva.id);
+       PQuery(ModuloBD.qvacia3,squery,'o','Pager Mesa: seleccionando impresora documento');
+
+       PuntosRebajar:=0;
+       if not ModuloBD.qvacia3.eof then begin
+         If (trim(ModuloBD.qvacia3.fieldbyname('suma').asstring)<>'') and (trim(ModuloBD.qvacia3.fieldbyname('suma').asstring)<>'0') then
+           PuntosRebajar:= ModuloBD.qvacia3.fieldbyname('suma').asinteger;
+       end;
+
+       Squery:=' select sum(puntos_premio) as suma from fpago_mesa where id_mesa='+IntToStr(MesaActiva.id);
+       PQuery(ModuloBD.qvacia3,squery,'o','Pager Mesa: seleccionando impresora documento');
+
+       if not ModuloBD.qvacia3.eof then begin
+         If (trim(ModuloBD.qvacia3.fieldbyname('suma').asstring)<>'') and (trim(ModuloBD.qvacia3.fieldbyname('suma').asstring)<>'0') then
+           PuntosRebajar:= PuntosRebajar + ModuloBD.qvacia3.fieldbyname('suma').asinteger;
+       end;
+
+       Squery:=' update clientes set puntaje = (puntaje - '+ IntToStr(PuntosRebajar)+ ') where id_cliente='+IntTostr(MesaActiva.id_cliente);
+       PQuery(ModuloBD.qvacia3,squery,'e','Pager Mesa: seleccionando impresora documento');
+     end;
+   end;
+
+
+
+   if TotalDocto>0 then begin
+
+     // antes estaba aqui la impresión de cuenta al cierre, fue movida mas abajo para que se reflejara los puntos reales (cliente frecuente) en la cuenta
+
+     if (FrmOperacion.IdCliente.caption='') then
+        id_cliente:=-1
+     else id_cliente:=StrtoInt(FrmOperacion.IdCliente.caption);
+     Glosa:=FrmOperacion.lblComentario.caption;
+     AddMsgPanel('MESA CERRADA, IMPRIMIENDO DOCUMENTO');
+     Ndocumentos:=PreparaImpDocto(MesaActiva.id,id_tipoDocto);     //Prepara documentos para imprimir
+     i:=0;
+     IDoc:=GetCorrelativoDocto(id_TipoDocto)-NDocumentos;
+     //---- siguiente codigo movido para ejecutarse antes de grabar la boleta ------
+
+     //VERIFICO DOCTO FISCAL
+     Squery:='select tipo from Tipo_Docto where id_tipodocto='
+     +IntTostr(id_tipoDocto);
+     PQuery(ModuloBD.qvacia3,squery,'o','Pager Mesa: seleccionando impresora documento');
+     try tipo:=ModuloBD.qvacia3.fieldbyname('tipo').asInteger;
+     except
+       showmessage('FALTA CREACIÓN DE CAMPO TIPO EN TABLA TIPO_DOCTO');
+       tipo:=0;
+     end;
+
+     // solo pa probar... borrar
+     //tipo:=DOCTOFISCAL_IBM;
+     //USANDO_FISCAL:=true;
+     //NDoctoFiscal:=11111;
+     //--------------------------
+
+     if ((tipo=DOCTOFISCAL_IBM) and (USANDO_FISCAL)) then begin
+       // ------------ a continuación: FISCAL IBM -----------------------
+       FISCAL_OCUPADA:=true;
+       Application.CreateForm(TFrmFiscal_IBM,FrmFiscal_IBM);
+       If not SetComFiscal(2) then begin
+         showmessage('NO SE PUEDE ACCESAR EL PUERTO COM '+chr(13)+' ESPECIFICADO EN TIPO_DOCTO.');
+       end else
+       begin
+         NDoctoFiscal:=FrmFiscal_IBM.imprimeBoleta(IntToStr(MesaActiva.id));    // imprimio la boleta y cortó
+
+         resp:=6;  // yes
+         While (NDoctoFiscal<1) and (resp=6) do begin
+           resp:=application.messagebox('NO SE PUDO IMPRIMIR LA BOLETA FISCAL.   ¿INTENTAR DENUEVO?','Impresora Fiscal',mb_YesNo);
+           If resp=6 then NDoctoFiscal:=FrmFiscal_IBM.imprimeBoleta(IntToStr(MesaActiva.id));
+         end;
+
+         If NDoctoFiscal<1 then begin
+           FrmFiscal_IBM.EvaluaCommand( '90', $D );  //PLD
+           code:=-1;
+           While code<>0 do begin
+             tmp:=Inputbox('BOLETAS MANUALES', 'INGRESE NUMERO CORRELATIVO:','');
+             val(tmp,i,code);
+           end;
+           NDoctoFiscal:=StrToInt(tmp);
+           S:='UPDATE tipo_docto SET correlativo='+IntToStr(NDoctoFiscal+1)+' WHERE UPPER(Documento)="'+UPPERCASE('BOLETA-'+PDVName)+'" AND tipo=1';
+           PQuery(ModuloBD.qvacia2,s,'e','Seteando correlativo');
+           USANDO_FISCAL:=FALSE;
+         end;
+
+         NDoctoFiscal_tmp:=NDoctoFiscal + 1;
+         SetCorrelativo(id_tipoDocto,NDoctoFiscal_tmp);
+         squery:=' Update detalle_docto_cliente set ndoc='+IntToStr(NDoctoFiscal)
+                +' WHERE id_mesa='+IntToStr(MesaActiva.id)
+                +' AND id_tipodocto='+IntToStr(id_tipoDocto);
+         PQuery(ModuloBD.qvacia3,squery,'e','Pager Mesa: Updateando detalle_docto_cliente'); // si el correlativo en tipo_docto estaba mal ingresado, es necesario updatear el numero de boleta REAL de la boleta fiscal.
+
+         // ---- set docto cliente -------------------------------
+         squery:='select Sum(PrecioUnit*cantidad) as Neto from detalle_docto_cliente where id_mesa='
+                +IntToStr(MesaActiva.id)+' and id_tipoDocto='
+                +IntToStr(id_tipoDocto)+' and Ndoc='
+                +IntToStr(NDoctoFiscal);
+         PQuery(ModuloBD.qvacia2,squery,'o','ImprimeDocto:seleccionando Neto parcial');
+         if (ModuloBD.qvacia2.fieldbyname('Neto').asString<>'') then begin
+           Neto:=ModuloBD.qvacia2.fieldbyname('Neto').asFloat;
+           Consumo:=Round(Neto*((100+gIVA)/100));
+         end;
+
+         if (Consumo<=0) then Consumo:=0;
+
+         SetDocto_cliente(id_cliente,MesaActiva.id,id_tipoDocto,NDoctoFiscal,consumo);
+         //-------------- fin set docto_cliente ---------------
+
+         Squery:='update mesa set ndoc="'
+         +IntTostr(NDoctoFiscal) +'"'
+         +' where id_mesa='+IntToStr(MesaActiva.id);
+         PQuery(ModuloBD.qvacia3,squery,'e','Pager Mesa: seleccionando impresora documento');
+
+         Squery:='update docto_cliente set ndocto="'
+         +IntTostr(NDoctoFiscal) +'"'
+         +' where id_mesa='+IntToStr(MesaActiva.id);
+         PQuery(ModuloBD.qvacia3,squery,'e','Pager Mesa: seleccionando impresora documento');
+       end;
+
+       FrmFiscal_IBM.Destroy;
+       FISCAL_OCUPADA:=false;
+       //---------- fin de FISCAL IBM -----------------------------
+     end
+     else
+     while (i<Ndocumentos) do begin
+       If frmOperacion.DELIVERY_CREADO then
+         Imprimedocto(id_cliente,id_tipoDocto,Idoc+i,1,Ninv,MesaActiva.id,99999,TotalDocto,Glosa)
+       else
+         Imprimedocto(id_cliente,id_tipoDocto,Idoc+i,1,Ninv,MesaActiva.id,MesaACtiva.numero,TotalDocto,Glosa);
+
+       inc(i);
+     end;
+
+
+     // ACTUALIZA CREDITO CLIENTE SI ES CARGA DE CREDITO -----------
+
+     for i:=0 to MAX_PEDIDOS do begin
+       if (Pedido[i].cantidad<>-1) then begin //DESCUENTOS TIENEN CANTIDAD <0
+         if Pedido[i].Nombre = 'Carga de Credito' then begin
+           s:='select cast(sum(monto) as signed) as impagos from credito_cliente where id_cliente='+IntToStr(MesaActiva.id_cliente)+' and pagado=0';
+           PQuery(ModuloBD.QueryPedido,s,'o','PRegistrarVta: Insertando venta');
+           Impagos:= ModuloBD.QueryPedido.fieldbyname('impagos').asfloat;
+
+           s:='select cast(tope_credito as signed) as saldo from clientes where id_cliente='+IntTostr(MesaActiva.id_cliente);
+           PQuery(ModuloBD.QueryPedido,s,'o','PRegistrarVta: Insertando venta');
+           Saldo:= ModuloBD.QueryPedido.fieldbyname('saldo').asfloat;
+
+           s:='update clientes set tope_credito='+InttoStr(round(Saldo - Impagos + Pedido[i].precio)) +' where id_cliente='+IntToStr(MesaActiva.id_cliente);
+           PQuery(ModuloBD.QueryPedido,s,'e','PRegistrarVta: Insertando venta');
+
+           s:='update credito_cliente set pagado=1 where id_cliente='+IntToStr(MesaActiva.id_cliente);
+           PQuery(ModuloBD.QueryPedido,s,'e','PRegistrarVta: Insertando venta');
+         end;
+
+         if Pedido[i].Nombre = 'Carga Credito Restringido' then begin
+           s:='update clientes set credito_restringido=credito_restringido + '+InttoStr(round(Pedido[i].precio)) +' where id_cliente='+IntToStr(MesaActiva.id_cliente);
+           Pquery(modulobd.qvacia3,s,'e','insertando credito restringido');
+         end;
+
+         if Pedido[i].Nombre = 'Carga Credito Libre' then begin
+           s:='update clientes set credito_libre=credito_libre + '+InttoStr(round(Pedido[i].precio)) +' where id_cliente='+IntToStr(MesaActiva.id_cliente);
+           Pquery(modulobd.qvacia3,s,'e','insertando credito libre');
+         end;
+       end;
+     end;
+     // ------------------------
+
+
+     //----- REBAJAR y ENTREGAR PUNTAJE A CLIENTE FRECUENTE -----------------
+     If CF_USANDO then begin
+       If id_cliente <> -1 then begin
+
+         // rebaje --------
+         Squery:=' select sum(puntos_premio) as suma from pedido where id_mesa='+IntToStr(MesaActiva.id);
+         PQuery(ModuloBD.qvacia3,squery,'o','Pager Mesa: seleccionando impresora documento');
+
+         PuntosRebajar:=0;
+         if not ModuloBD.qvacia3.eof then begin
+           If (trim(ModuloBD.qvacia3.fieldbyname('suma').asstring)<>'') and (trim(ModuloBD.qvacia3.fieldbyname('suma').asstring)<>'0') then
+             PuntosRebajar:= ModuloBD.qvacia3.fieldbyname('suma').asinteger;
+         end;
+
+         Squery:=' select sum(puntos_premio) as suma from fpago_mesa where id_mesa='+IntToStr(MesaActiva.id);
+         PQuery(ModuloBD.qvacia3,squery,'o','Pager Mesa: seleccionando impresora documento');
+
+         if not ModuloBD.qvacia3.eof then begin
+           If (trim(ModuloBD.qvacia3.fieldbyname('suma').asstring)<>'') and (trim(ModuloBD.qvacia3.fieldbyname('suma').asstring)<>'0') then
+             PuntosRebajar:= PuntosRebajar + ModuloBD.qvacia3.fieldbyname('suma').asinteger;
+         end;
+
+         Squery:=' update clientes set puntaje = (puntaje - '+ IntToStr(PuntosRebajar)+ ') where id_cliente='+IntTostr(id_cliente);
+         PQuery(ModuloBD.qvacia3,squery,'e','Pager Mesa: seleccionando impresora documento');
+
+         //----- entrega de puntos ------
+
+         Squery:=' select * from fpago_mesa f inner join tipo_pago t '
+                +' on f.id_tipopago=t.id_tipopago where (t.factor = 7 or t.factor=8) and id_mesa='+IntToStr(MesaActiva.id);
+         PQuery(ModuloBD.qvacia3,squery,'o','Pager Mesa: seleccionando impresora documento');
+
+         If not ModuloBD.qvacia3.eof then
+           cancelo_con_convenio:=true
+         else
+           cancelo_con_convenio:=false;
+
+         if (cancelo_con_convenio) and (not DAR_PUNTOS_EN_CONVENIO) then goto salto_convenio;
+
+
+
+         hemos_pasado_poraki:=false;
+         reintentar:
+         tipo_premio_propio :=false;
+         PuntosEntregar:=0;
+         cantidad_items:=0;
+         PuntosCantidad:=0;
+         PuntosProductos:=0;
+         PuntosFrecuencia:=0;
+         PuntosTotal:=0;     
+
+         squery:=' select tipo_puntaje '
+                +' from clientes WHERE id_cliente = '+ IntTostr(id_cliente);
+         PQuery(ModuloBD.qvacia3,squery,'o','Pager Mesa: seleccionando impresora documento');
+
+         If not ModuloBD.qvacia3.Eof then begin
+           If (trim(ModuloBD.qvacia3.fieldbyname('tipo_puntaje').asstring) <> '') and (trim(ModuloBD.qvacia3.fieldbyname('tipo_puntaje').asstring) <> '0') then begin
+             squery:=' select ID_TIPO, FACTOR, DESCRIPCION, VALOR1, VALOR2, PUNTOS, MODO, PORCIENTO '
+                    +' from detalle_tipo_puntaje WHERE id_tipo = '+ ModuloBD.qvacia3.fieldbyname('tipo_puntaje').asstring;
+             PQuery(ModuloBD.qvacia3,squery,'o','Pager Mesa: seleccionando impresora documento');
+
+             If not ModuloBD.qvacia3.eof then begin
+               tipo_premio_propio :=true;
+               while not ModuloBD.qvacia3.eof do begin
+                 // ---- puntos por producto
+                 If ModuloBD.qvacia3.fieldbyname('factor').asinteger=1 then begin
+                   for i:=0 to MAX_PEDIDOS do begin
+                     If (Pedido[i].puntos = 0) and (Pedido[i].cantidad <> -1) then begin   // si Pedido[i].puntos <> 0 quiere decir que ese producto es un premio, y no un producto que el usuario paga. Si es -1 entonces es un descuento, no un producto
+                       squery:=' select '
+                              +'   p.puntos '
+                              +' FROM '
+                              +'   producto p, familia f'
+                              +' WHERE '
+                              +'   f.happyhour <> 1 and '  // si es 1 entonces es familia happy hour y no debe dar puntos.
+                              +'   p.id_familia=f.id_familia and '
+                              +'   p.id_producto = '+ IntTostr(Pedido[i].id);
+                       PQuery(ModuloBD.qvacia2,squery,'o','Pager Mesa: seleccionando impresora documento');
+                       If not ModuloBD.qvacia2.Eof then
+                         PuntosProductos:=Round( PuntosProductos + (ModuloBD.qvacia2.fieldbyname('puntos').asinteger * Pedido[i].cantidad));
+                     end;
+                   end;
+                   PuntosEntregar:=Round( PuntosEntregar + ((PuntosProductos * ModuloBD.qvacia3.fieldbyname('porciento').asinteger) /100));
+                 end;
+                 //---- puntos por cantidad de items
+                 If ModuloBD.qvacia3.fieldbyname('factor').asinteger=2 then begin
+                   for i:=0 to MAX_PEDIDOS do begin
+                     If (Pedido[i].puntos = 0) and (Pedido[i].cantidad <> -1) then begin
+                       squery:=' select '
+                              +'   f.happyhour '
+                              +' FROM '
+                              +'   producto p, familia f'
+                              +' WHERE '
+                              +'   p.id_familia=f.id_familia and '
+                              +'   p.id_producto = '+ IntTostr(Pedido[i].id);
+                       PQuery(ModuloBD.qvacia2,squery,'o','Pager Mesa: seleccionando impresora documento');
+
+                       If not ModuloBD.qvacia2.eof then begin
+                         if trim(ModuloBD.qvacia2.FieldByName('happyhour').asstring) <> '1' then
+                           cantidad_items := cantidad_items + round(Pedido[i].cantidad);
+                       end;
+                     end;
+                   end;
+                                                    
+                   If ModuloBD.qvacia3.fieldbyname('modo').asinteger=1 then begin
+                     If ModuloBD.qvacia3.fieldbyname('valor1').asinteger > 0 then begin
+                       PuntosCantidad:=round(int(cantidad_items / ModuloBD.qvacia3.fieldbyname('valor1').asinteger)) * ModuloBD.qvacia3.fieldbyname('puntos').asinteger;  // por cada N items entregar X puntos
+                     end;
+                   end else If ModuloBD.qvacia3.fieldbyname('modo').asinteger=2 then begin
+                     If cantidad_items >= ModuloBD.qvacia3.fieldbyname('valor1').asinteger then
+                       PuntosCantidad:=ModuloBD.qvacia3.fieldbyname('puntos').asinteger;  // Al alcanzar los N items entregar X puntos
+                   end;
+
+                   PuntosEntregar:=Round( PuntosEntregar + ((PuntosCantidad * ModuloBD.qvacia3.fieldbyname('porciento').asinteger) /100));
+                 end;
+
+                 //------- puntos por Consumo Total
+
+                 If ModuloBD.qvacia3.fieldbyname('factor').asinteger=3 then begin
+
+                   If ModuloBD.qvacia3.fieldbyname('modo').asinteger=1 then begin
+                     If ModuloBD.qvacia3.fieldbyname('valor1').asinteger > 0 then begin
+                       PuntosTotal:=round(int(MesaActiva.Total / ModuloBD.qvacia3.fieldbyname('valor1').asinteger)) * ModuloBD.qvacia3.fieldbyname('puntos').asinteger;  // por cada $N pesos entregar X puntos
+                     end;
+                   end else If ModuloBD.qvacia3.fieldbyname('modo').asinteger=2 then begin
+                     If MesaActiva.Total >= ModuloBD.qvacia3.fieldbyname('valor1').asinteger then
+                       PuntosTotal:=ModuloBD.qvacia3.fieldbyname('puntos').asinteger;  // Al alcanzar los $N pesos entregar X puntos
+                   end;
+
+                   PuntosEntregar:=Round( PuntosEntregar + ((PuntosTotal * ModuloBD.qvacia3.fieldbyname('porciento').asinteger) /100));
+                 end;
+
+                 //------- puntos por Cantidad de Visitas
+
+                 If ModuloBD.qvacia3.fieldbyname('factor').asinteger=4 then begin
+
+                   squery:=' select count(id_cliente), fecha '
+                          +' from mesahist '
+                          +' where id_cliente='+IntToStr(id_cliente)
+                          +' and fecha > DATE_SUB(curdate(), INTERVAL '+ModuloBD.qvacia3.fieldbyname('valor1').asstring+' DAY) '
+                          +' group by fecha '
+                          +' order by fecha ';
+
+                   PQuery(ModuloBD.qvacia2,squery,'o','Pager Mesa: seleccionando impresora documento');
+                   If not ModuloBD.qvacia2.Eof then begin
+                     If ModuloBD.qvacia2.RecordCount >= ModuloBD.qvacia3.fieldbyname('valor2').asinteger then
+                       PuntosFrecuencia:=ModuloBD.qvacia3.fieldbyname('puntos').asinteger;
+                   end;
+
+                   PuntosEntregar:=Round( PuntosEntregar + ((PuntosFrecuencia * ModuloBD.qvacia3.fieldbyname('porciento').asinteger) /100));
+                 end;
+                 //-------------------------------------
+
+                 ModuloBD.qvacia3.next;
+               end;
+
+               squery:=' update clientes set puntaje = puntaje + ' + IntTostr(PuntosEntregar)
+                      +' WHERE id_cliente = '+ IntToStr(id_cliente);
+               PQuery(ModuloBD.qvacia2,squery,'e','CF_premios');
+             end;
+           end;
+
+         end;
+
+         If (not tipo_premio_propio) and (not hemos_pasado_poraki) then begin  //se debe buscar en parametro el tipo_puntaje por defecto y ponerselo al cliente (el codigo) :P
+           hemos_pasado_poraki:=true;
+           squery:=' select valor from parametro inner join detalle_tipo_puntaje '
+                  +' on parametro.valor=detalle_tipo_puntaje.id_tipo'
+                  +' where parametro.codigo=16 ';
+
+           PQuery(ModuloBD.qvacia3,squery,'o','CF_premios');
+           If not ModuloBD.qvacia3.Eof then begin
+              squery:=' update clientes set tipo_puntaje = '+ModuloBD.qvacia3.fieldbyname('valor').asstring+' where id_cliente= '+IntTostr(id_cliente);
+              PQuery(ModuloBD.qvacia3,squery,'e','CF_premios');
+              goto reintentar;
+           end;
+         end;
+
+         salto_convenio:
+
+       end;
+     end;
+     //------ FIN DE REBAJAR y ENTREGAR PUNTAJE CLIENTE FRECUENTE ---------
+
+     if (CUENTACIERRE=IMPCUENTACIERRE) then
+       PrintCuenta;
+
+     Showpantalla(Sigpantalla,true);
+   end;
+
+
+
+   ACCION:=aSalir;
+   if (PDVModo=FASTFOOD) then begin
+        ShowPantalla('Autoservicio',true);
+        InicializaPanel;
+        Inicializamesa;  // probando comportamiento
+        ShowTotalesSesion;
+        ACCION:=aVacia;
+        FrmOperacion.ProdLb.Clear;
+   end;
+   if ((PDVModo=FASTFOOD) or (MODOVENTADIRECTA)) then
+      Inicializamesa;
+ end
+ else
+   ACCION:=aVacia;
+
+end;
+
+procedure TCuadraturaBtn.Click;
+var Ingresos,Egresos,Descuentos,Venta,Propinas:real;
+     Invitados:integer;
+     CIngreso:string;
+begin
+   //al modificar se debe modificar GCuadraturaBtn
+   Descuentos:=0;
+   Ingresos:=0;
+   Egresos:=0;
+   Invitados:=0;
+   Venta:=0;
+   Propinas:=0;
+   with ModuloBD.qVenta do Begin
+    sql.clear;
+    sql.add('select Nombre from Centro_ingreso where id_centroIngreso='
+    + intToStr(Operador.centroIngreso));
+    open;
+    Cingreso:=fieldbyname('Nombre').asString;
+    close;
+   end;
+
+   with ModuloBD.qventa do begin
+    sql.clear;
+    //INGRESOS
+    {sql.add('select tipo_pago,monto from fpago_mesa f,  tipo_pago t '
+           +'where f.id_tipoPago=t.id_tipoPago and (t.factor=1 or '
+           +'t.factor=2 or t.factor=3) '
+           +' order by tipo_pago');}
+    sql.add('select tipo_pago,monto from fpago_mesa f,  tipo_pago t '
+           +'where '
+           + 'f.id_centroingreso='+InTToStr(Operador.CentroIngreso)
+           +' and '
+           +'f.id_tipoPago=t.id_tipoPago and (t.factor=1 or '
+           +'t.factor=2 or t.factor=3 or t.factor=7 or t.factor=8 or t.factor=9) '
+           +' order by tipo_pago');
+    open;
+    while not eof do begin
+      Ingresos:=Ingresos+fieldbyname('monto').asFloat;
+      next;
+    end;
+
+   end;
+   //DESCUENTOS
+   with ModuloBD.qventa do begin
+    close;
+    sql.clear;
+    sql.add('select tipo_pago,monto from fpago_mesa f,  tipo_pago t '
+           +'where '
+           + 'f.id_centroingreso='+InTToStr(Operador.CentroIngreso)
+           +' and   '
+           +'f.id_tipoPago=t.id_tipoPago and (t.factor=5) '
+           +' order by tipo_pago');
+
+    open;
+    while not eof do begin
+      Descuentos:=Descuentos+fieldbyname('monto').asFloat;
+      next;
+    end;
+    active:=true;
+   end;
+   //PROPINAS
+   with ModuloBD.qventa do begin
+    close;
+    sql.clear;
+    sql.add('select tipo_pago,monto from fpago_mesa f,  tipo_pago t '
+           +'where '
+           + 'f.id_centroingreso='+InTToStr(Operador.CentroIngreso)
+           +' and '
+           +' f.id_tipoPago=t.id_tipoPago and (t.factor=6) '
+           +' order by tipo_pago');
+
+    open;
+    while not eof do begin
+      Propinas:=Propinas+fieldbyname('monto').asFloat;
+      next;
+    end;
+    active:=true;
+   end;
+   //EGRESOS
+   with ModuloBD.qventa do begin
+    close;
+    sql.clear;
+    sql.add('select tipo_pago,monto from fpago_mesa f,  tipo_pago t '
+           +'where '
+           + 'f.id_centroingreso='+InTToStr(Operador.CentroIngreso)
+           +' and '
+           +' f.id_tipoPago=t.id_tipoPago and (t.factor=4) '
+           +' order by tipo_pago');
+
+
+    open;
+    while not eof do begin
+      Egresos:=Egresos+fieldbyname('monto').asFloat;
+      next;
+    end;
+    active:=true;
+   end;
+
+   //TOTAL CAJA
+   with ModuloBD.qVenta do Begin
+    sql.clear;
+    sql.add('select Sum(precioUnit*cantidad) Venta from pedido p,mesa m, operador o '
+    +'where p.id_mesa=m.id_mesa and o.id_operador=m.creador and o.id_centroIngreso='
+    +IntToStr(operador.CentroIngreso)
+    );
+    open;
+    Venta:=fieldbyname('venta').ASFloat;
+    close;
+   end;
+   //INVITADOS
+   with ModuloBD.qVenta do Begin
+    sql.clear;
+    sql.add('select Sum(invitados) Invitados from Mesa m,Operador o '
+    +' where m.creador=o.id_operador and o.Id_centroIngreso='
+    +IntToStr(operador.CentroIngreso)
+    );
+    open;
+    Invitados:=fieldbyname('Invitados').asInteger;
+    close;
+   end;
+   LimpiaGrilla(FrmReport.sgResumen);
+   if ((venta=0) or (invitados=0)) then begin
+      showmessage('No se han generado transacciones aún');
+      exit;
+   end;
+   AgregaItemReporte('TOTAL VENTA:',Venta);
+   AgregaItemReporte('TOTAL DESCUENTOS:',Descuentos);
+   AgregaItemReporte('TOTAL PROPINAS:',Propinas);
+   AgregaItemReporte('TOTAL EGRESOS:',Egresos);
+   AgregaItemReporte('TOTAL INVITADOS:',Invitados);
+   AgregaItemReporte('CONSUMO PROMEDIO:',Venta/Invitados);
+   AgregaItemReporte('PORCENT. DESCUENTO:',-1*Descuentos*100/Venta);
+   AgregaItemReporte('TOTAL CAJA:',Ingresos-Egresos);
+   AgregaItemReporte('CAJA S/PROPINA:',Ingresos-Egresos-Propinas);
+//   AgregaItemReporte('INGRESO VENTA:',Venta+Descuentos);
+//   AgregaItemReporte('INGRESO CAJA:',Ingresos);
+   AgregaItemReporte('TOTAL POR PAGAR:',Venta+Propinas-Ingresos+Descuentos);
+
+
+
+   FrmReport.caption:='REPORTE DE CUADRATURA - '+ uppercase(cIngreso);
+   FrmReport.showmodal;
+   LogTransaccion(Operador.id,TRCUADRATURA,'REPORTE CUADRATURA :'+uppercase(cIngreso),1,-1);
+
+
+end;
+
+procedure TSeparaSillaBtn.Click;
+var nsilla,i,j:integer;
+begin
+inherited Click;
+If (Accion <>-1) then exit;
+  for i:=0 to FrmOperacion.GSplit.rowcount-1 do begin
+    for j:=0 to FrmOperacion.GSplit.colcount-1 do
+      FrmOperacion.GSplit.cells[j,i]:='';
+  end;
+  FrmOperacion.GSplit.rowcount:=2;
+
+if (FrmOperacion.GSplit.visible) then  begin
+  FrmOperacion.gSplit.visible:=false;
+  CleanTotalesMesa;
+  FrmOperacion.FormActivate(FrmOperacion.GSplit);
+  exit;
+end;
+
+FrmOperacion.GSplit.visible:=true;
+FrmOperacion.GSplit.bringtofront;
+with FrmOperacion.qsplit do begin
+   sql.clear;
+   sql.add('Select nsilla,cantidad,descripcion, Prod.id_producto '
+   +' from Pedido P, Producto Prod where P.Id_Producto=Prod.Id_producto and P.id_mesa='+IntToStr(MesaActiva.id)
+       +' order by nsilla');
+   open;
+   while not eof do begin
+     nsilla:=fieldbyname('nsilla').asInteger;
+     FrmOperacion.gSplit.cells[nsilla-1,0]:='Silla: '+IntToStr(nsilla);
+     FrmOperacion.gSplit.cols[nsilla-1].
+          add(format('%6.2f %-100s %d',[fieldbyname('cantidad').asFloat,
+              fieldbyname('Descripcion').asString,
+              fieldbyname('id_producto').asInteger]));
+     FrmOperacion.gSplit.RowCount:=FrmOperacion.gSplit.RowCount+1;
+     FrmOperacion.gSplit.colcount:=nsilla;
+     next;
+   end;
+   close;
+end;
+for j:=0 to FrmOperacion.gSplit.colcount-1 do
+     FrmOperacion.gSplit.cells[j,0]:='Silla: '+IntToStr(j+1);
+
+end;
+
+procedure TShowPantallaBtn.Click;
+var i:integer;
+begin
+    inherited Click;
+    If (Accion <>-1) then exit;
+    FrmOperacion.paOperacion.SendToBack;
+    Showpantalla(parent.name,false);
+    showPantalla(Pantalla,true);
+
+
+end;
+
+procedure TShutdownBtn.Click;
+var result:integer;
+Begin
+    inherited Click;
+    if MessageDlg('Está seguro que desea apagar el Punto de Venta?'
+    ,mtConfirmation, [mbYes, mbNo], 0) = mrYes then
+    begin
+       result:=executefile('shutdown.exe','','',SW_HIDE);
+       application.terminate;
+    end;
+
+end;
+
+procedure TSetCorrelativoBtn.click;
+Var ndoc,ndoc_ant:integer;
+   squery,docto:string;
+   isOk:boolean;
+Begin
+    inherited Click;
+    Squery:='select documento from Tipo_docto where id_tipodocto='
+      +IntToStr(id_tipodocto);
+    PQuery(ModuloBD.qvacia,squery,'o','SetCorrelativo:Seleccionando nombre documento');
+    docto:=uppercase(ModuloBD.qvacia.fieldbyname('documento').asString);
+    FrmSetCorrelativo.caption:='CORRELATIVO PARA '
+      + docto;
+
+    FrmSetCorrelativo.id_tipoDocto:=id_TipoDocto;
+    with ModuloBd.qvacia do begin
+      sql.clear;
+      sql.Add('select correlativo from Tipo_docto where id_tipodocto='
+        +IntToStr(id_tipodocto));
+      open;
+      FrmSetCorrelativo.einput.text:=fieldbyname('correlativo').asString;
+      close;
+    end;
+    ndoc:=FrmSetCorrelativo.showmodal;
+    if (ndoc<0) then exit;
+    ndoc_ant:=GetCorrelativoDocto(id_tipodocto);
+    isok:=true;
+    if abs(ndoc-ndoc_ant)>20 then
+       if MessageDlg('ESTÁ CAMBIANDO EL CORRELATIVO EN MÁS DE 20 UNIDADES.  ESTÁ SEGURO?',
+         mtConfirmation, [mbYes, mbNo], 0) = mrNO then
+         isOk:=false;
+    if isOK then begin
+     SetCorrelativo(id_tipoDocto,Ndoc);
+     LogTransaccion(Operador.id,TRCORRELATIVO,'CAMBIA CORRELATIVO '+Docto
+         +' '+IntToStr(Ndoc),1,-1);
+    end;
+
+end;
+
+
+procedure TPrintCuentaBtn.Click;
+var i,j,lines:integer;
+     ProdXEnviar:boolean;
+     squery:string;
+begin
+    inherited Click;
+ if NOT Operador.Privilegio[IMPRIMECUENTA] and FnCtaImpresa(Mesaactiva.id) then
+    if (AutoReq(IMPRIMECUENTA)<>1) then begin
+    showmessage('NO TIENE PRIVILEGIOS PARA IMPRIMIR CUENTA');
+    exit;
+    end;
+
+ squery:='update mesa Set CtaImpresa=CtaImpresa+1 where id_mesa=' +IntTostr(MesaActiva.id);
+ //showmessage(squery);
+ PQuery(ModuloBD.qvacia,squery,'e','CheckEstadoMesa:setenado estado mesa en abierto');
+
+
+
+ ProdXEnviar:=false;
+ for i:=LbProdIdx to FrmOperacion.ProdLb.Items.count-1 do begin
+  if Pedido[i].estado<>'E' then
+    ProdXEnviar:=true;
+ end;
+if (ProdXEnviar) then begin
+    showmessage('Envíe pedidos pendientes o eliminelos antes de enviar cuenta');
+    exit;
+end;
+
+    PSetEstadoCta(MesaACtiva.numero,CTAIMPRESA);
+    MesaActiva.estado:='P';
+    PrintCuenta;
+end;
+
+procedure TPrintCuentaSBtn.Click;
+var i:integer;
+    consumosilla:real;
+    ProdXEnviar:boolean;
+    vfmtstr,squery:string;
+begin
+    inherited Click;
+    If (Accion <>-1) then exit;
+     if NOT Operador.Privilegio[IMPRIMECUENTA] and FnCtaImpresa(Mesaactiva.id) then
+        if (AutoReq(IMPRIMECUENTA)<>1) then begin
+        showmessage('NO TIENE PRIVILEGIOS PARA IMPRIMIR CUENTA');
+        exit;
+        end;
+
+     squery:='update mesa Set CtaImpresa=CtaImpresa+1 where id_mesa=' +IntTostr(MesaActiva.id);
+     PQuery(ModuloBD.qvacia,squery,'e','CheckEstadoMesa:setenado estado mesa en abierto');
+
+     ProdXEnviar:=false;
+     for i:=LbProdIdx to FrmOperacion.ProdLb.Items.count-1 do begin
+      if Pedido[i].estado<>'E' then
+        ProdXEnviar:=true;
+     end;
+    if (ProdXEnviar) then begin
+        showmessage('Envíe pedidos pendientes o eliminelos antes de enviar cuenta');
+        exit;
+    end;
+
+    if ((FrmOperacion.LblConsumo.caption='0') or (lbProdIdx=0))then exit;
+    PSetEstadoCta(MesaACtiva.numero,CTAIMPRESA);
+    MesaActiva.estado:='P'; //PARA EVITAR QUE "SALIR" CAMBIE EL ESTADO
+    Printer.Printerindex:=-1;
+    PrintEncabezado;
+    Case PrintType of
+    TMT88II: begin
+               vfmtstr:='%3.2f %-23.23s%12m';
+             end;
+    TMU200D: begin
+               vfmtstr:='%3.2f %-13.13s%12m';
+             end;
+    else vfmtstr:='%3.2f %-23.23s%12m';
+
+    end;
+
+  //  PrintIdx:=13;
+  //  Printer.canvas.font.name:=Printer.fonts[0];
+    if (Pedido[0].precio<>0) then begin
+    Printer.Canvas.TextOut(0, PrintIdx*PrintHeight,
+      Format(vfmtstr,[Pedido[0].Cantidad,Pedido[0].Nombre,Pedido[0].Precio]));
+      PrintIdx:=PrintIdx+1;
+    ConsumoSilla:=Pedido[0].Precio;
+    end;
+    for i:=1 to LbProdIdx-1 do begin
+      if (Pedido[i].nsilla <> Pedido[i-1].nsilla) then begin
+         PrintPiePagina(ConsumoSilla);
+         ConsumoSilla:=0;
+         PrintEncabezado;
+        // PrintIdx:=13;
+      end;
+      if (Pedido[i].precio<>0) then begin
+      Printer.Canvas.TextOut(0, PrintIdx*PrintHeight,
+          Format(vfmtstr,[Pedido[i].Cantidad,Pedido[i].Nombre,Pedido[i].Precio]));
+      PrintIdx:=PrintIdx+1;
+      ConsumoSilla:=ConsumoSilla+Pedido[i].Precio;
+      end;
+    end;
+    PrintPiePagina(ConsumoSilla);
+end;
+
+
+procedure TSetSillaBtn.Click;
+var j:integer;
+begin
+  inherited Click;
+  If (Accion <>-1) then exit;
+  if (FrmOperacion.EInput.text='') then
+    FrmOperacion.LbLNSilla.caption:=IntToStr(StrToInt(FrmOperacion.LbLNSilla.caption)+1)
+  else
+  begin
+    FrmOperacion.LbLNSilla.caption:=FrmOperacion.Einput.text;
+    FrmOperacion.EInput.text:='';
+  end;
+//  FrmOperacion.GSplit.colcount:=StrToInt(FrmOperacion.LbLNSilla.caption);
+  FrmOperacion.GSplit.colcount:=FrmOperacion.GSplit.colcount+1;
+  for j:=0 to FrmOperacion.gSplit.colcount-1 do begin
+    FrmOperacion.gSplit.cells[j,0]:='Silla: '+IntToStr(j+1);
+  end;
+end;
+
+
+procedure TEliminaProdBtn.Click;
+var i,j,k,l,r,n, cantidad, item_seleccionado, m: integer;
+     selected,eliminaTodo, todos_enviados:boolean;
+     id_pedido,sq, s:String;
+     back:TVolverBtn;
+     prod_clase_eliminacion:string;
+begin
+ inherited Click;
+ selected:=false;
+ EliminaTodo:=false;
+ If (Accion <>-1) then exit;
+
+ If (USA_CODBARRA) and (FrmOperacion.Pagos.visible=false) then begin
+   frmOperacion.cbarra.setfocus;
+   frmOperacion.cbarra.selectall;
+ end;
+
+If (Operador.privilegio[ELIMINAR_PRODUCTO]) then
+   j:=0
+else
+   j:=LbProdIdx;
+
+
+//limpiar razones anteriores
+
+if USAR_RAZON_ELIMINACION then begin
+  for n:=0 to frmOperacion.sg_razones.rowcount-1 do begin
+    frmOperacion.sg_razones.RemoveRow(1);
+  end;
+  frmOperacion.sg_razones.rowcount:=2;
+  n:=1;
+end;
+
+//---------------
+
+
+i:=j;
+k:=FrmOperacion.ProdLb.Items.Count-1;
+
+ // --------------------------  solucion no elegante: SE AGREGA ESTE CODIGO PAR QUE NO ARROJE ACCESS VIOLATION. hace que si no hay ningun producto seleccionado, selecciona el ultimo (si es que no está enviado) y sigue con lo demas. arrojaba acces violation cuando no habia ningun producto seleccionado y se elimina, luego se selecciona la primera famlia requerida del grupo y se presiona eliminar producto, en ese momento arroja acces violation
+ item_seleccionado:=-1;
+ todos_enviados:=true;
+ For m:=0 to k do begin
+   if (FrmOperacion.ProdLb.Selected[m]) then
+     item_seleccionado:=FrmOperacion.ProdLb.itemindex;
+   If (Pedido[m].estado<>'E') then
+     todos_enviados:=false;
+ end;
+
+ if (not todos_enviados) and (item_seleccionado=-1) then
+   FrmOperacion.ProdLb.Selected[k]:=true;
+ // ------------------------------
+
+
+while  (i<=k) do
+begin
+
+   {  // como test ----------------
+     s:='';
+     for r:=0 to frmOperacion.ProdLb.items.count-1 do begin
+       s:=s+frmOperacion.ProdLb.items[r]+#13;
+
+     end;
+     showmessage(s);
+     s:='';
+     for r:=0 to frmOperacion.ProdLb.items.count-1 do begin
+       s:=s+'id:'+IntToStr(Pedido[r].id)+' cant:'+ format('%m',[Pedido[r].cantidad])
+          +'precio:'+format('%m',[Pedido[r].precio])+' clase:'+IntToStr(Pedido[r].claseproducto)+#13;
+     end;
+     showmessage(s);                    }
+
+     sleep(15);
+
+     if (FrmOperacion.ProdLb.Selected[i]) then
+     begin
+     Selected:=true;
+     //FrmOperacion.ProdLb.Items.delete(i);
+     if ((i>=LbProdIdx) and (Pedido[i].estado<>'E')) then begin //Productos sin Enviar
+       if Pedido[i].precio>0 then begin
+         //Subtotal:=Subtotal-Pedido[i].precio;
+         MesaActiva.Consumo  :=MesaActiva.Consumo-Pedido[i].precio;
+         MesaActiva.Total:=MesaActiva.Consumo+MesaActiva.Descuento;
+       end;
+       prod_clase_eliminacion:=trim(IntToStr(Pedido[i].claseProducto));
+       FrmOperacion.ProdLb.Items.delete(i);
+       for l:=i to k do
+            Pedido[l]:=Pedido[l+1];
+       Pedido[k+1].id:=0;
+       Pedido[k+1].cantidad:=0;
+       Pedido[k+1].Precio:=0;
+       Pedido[k+1].Nombre:='';
+       Pedido[k+1].Estado:='';
+       Pedido[k+1].id_grupomayor:=0;
+       Pedido[k+1].claseProducto:=0;
+       Pedido[k+1].id_familia:=0;
+       while (Pedido[i].ProductoHijo) do begin
+         MesaActiva.Consumo  :=MesaActiva.Consumo-Pedido[i].precio;
+         MesaActiva.Total:=MesaActiva.Consumo+MesaActiva.Descuento;
+         prod_clase_eliminacion:=trim(IntToStr(Pedido[i].claseProducto));
+         FrmOperacion.ProdLb.Items.delete(i);
+         for l:=i to k do
+              Pedido[l]:=Pedido[l+1];
+
+         Pedido[k+1].id:=0;
+         Pedido[k+1].cantidad:=0;
+         Pedido[k+1].Precio:=0;
+         Pedido[k+1].Nombre:='';
+         Pedido[k+1].Estado:='';
+         Pedido[k+1].id_grupomayor:=0;
+         Pedido[k+1].claseProducto:=0;
+         Pedido[k+1].id_familia:=0;
+         k:=k-1;
+       end;
+
+       i:=i-1;
+       k:=k-1;
+
+     end
+     else
+      begin
+       with ModuloBD.QueryPedido do
+       begin
+        //ELIMINAR SOLO UN PRODUCTOS CUANDO HAY DOS O MAS
+        //if (pedido[i].cantidad >1) then
+        Case Pedido[i].ClaseProducto of
+        DESCUENTO:
+         begin
+          Sql.clear;
+         // If  frmOperacion.DELIVERY_CREADO then
+         //   Sql.add('delete from Deli_FPago where Id_mesa='+IntToStr(MesaActiva.id)+
+         //         ' and Monto='+FloatToStr(Pedido[i].Precio)
+         //        +' and upper(Tipo_Pago)="'+uppercase(Pedido[i].Nombre)+'"'
+         //         )
+         // else
+            Sql.add('delete from FPago_mesa where Id_mesa='+IntToStr(MesaActiva.id)+
+                  ' and Monto='+FloatToStr(Pedido[i].Precio)
+                 +' and upper(Tipo_Pago)="'+uppercase(Pedido[i].Nombre)+'"'
+                  );
+
+          //showmessage(sql.text);
+          ExecSql;
+          MesaActiva.Descuento:=MesaActiva.Descuento-(Pedido[i].precio);
+          MesaActiva.total:=MesaActiva.Consumo+MesaActiva.Descuento;
+
+          //---------- REGISTRO ELIMINACION DE DESCUENTO
+          LogTransaccion(Operador.id,12,'Anula Descto - MESA: '+FrmOperacion.LblNMesa.caption
+               +Pedido[i].nombre,MesaActiva.id,Pedido[i].id);
+          prod_clase_eliminacion:=trim(IntToStr(Pedido[i].claseProducto));
+          FrmOperacion.ProdLb.Items.delete(i);
+          LbProdIdx:=LbProdIdx-1;
+           for l:=i to k do
+                Pedido[l]:=Pedido[l+1];
+           Pedido[k+1].id:=0;
+           Pedido[k+1].cantidad:=0;
+           Pedido[k+1].Precio:=0;
+           Pedido[k+1].Nombre:='';
+           Pedido[k+1].Estado:='';
+           Pedido[k+1].id_grupomayor:=0;
+           Pedido[k+1].claseProducto:=0;
+           Pedido[k+1].id_familia:=0;
+           i:=i-1;
+           k:=k-1;
+
+         end;
+        else //NO ES DESCUENTO
+         begin
+          //PEDIDOS AGRUPADOS POR SILLA==> SELECCIONAR SUBCONJUNTO
+          sq:='Select Id_pedido,cantidad from Pedido where id_mesa= '+IntToStr(MesaActiva.id)
+          +' and nsilla='+IntToStr(Pedido[i].nsilla)+' and Id_producto='
+          +IntToStr(Pedido[i].id)
+          +' and cantidad='+N2bd(Pedido[i].cantidad);
+          //showmessage(sq);
+          PQuery(ModuloBD.querypedido,sq,'o','Elimina Prod ');
+          id_pedido:=fieldbyname('id_pedido').asString;
+          cantidad:= fieldbyname('cantidad').asInteger;
+          close;
+          EliminaTodo:=false;
+          if (pedido[i].cantidad >1) then
+            if MessageDlg('Prefiere eliminar '+trim(Format('%6.2f',[Pedido[i].cantidad]))+' '+pedido[i].nombre+' de una vez?',
+              mtConfirmation, [mbYes, mbNo], 0) = mrYes then
+           EliminaTodo:=True;
+
+
+          //--------------------------
+          if USAR_RAZON_ELIMINACION then begin
+
+            frmOperacion.sg_razones.cells[0,n]:=trim(IntToStr(Pedido[i].id));
+            if EliminaTodo then
+              frmOperacion.sg_razones.cells[1,n]:=trim(Format('%6.0f',[Pedido[i].cantidad]))
+            else
+              frmOperacion.sg_razones.cells[1,n]:='1';
+
+
+            frmOperacion.sg_razones.cells[2,n]:=trim(Pedido[i].nombre);
+            Pquery(modulobd.qvacia3,'select claseproducto from producto where id_producto='+IntTostr(Pedido[i].id),'o','buscando clase prod');
+            if not modulobd.qvacia3.eof then
+              prod_clase_eliminacion:=trim(modulobd.qvacia3.fieldbyname('claseproducto').asstring)
+            else
+              prod_clase_eliminacion:='1';
+
+            frmOperacion.sg_razones.cells[5,n]:=prod_clase_eliminacion;
+            frmOperacion.sg_razones.rowcount := frmOperacion.sg_razones.rowcount + 1;
+
+            If trim(frmOperacion.cbx_razon.Text) <> '' then begin
+               frmOperacion.sg_razones.cells[3,n]:=trim(IntToStr(frmOperacion.cbx_razon.keyvalue));
+               frmOperacion.sg_razones.cells[4,n]:=trim(frmOperacion.cbx_razon.text);
+            end;
+
+
+          end;
+          //---------------------------
+
+          //ACTUALIZA LISTA DE PRODUCTOS
+          if (pedido[i].cantidad >1) and (not EliminaTodo) then
+          begin
+              if USAR_RAZON_ELIMINACION then begin
+                Sql.clear;
+                Sql.add(' select ID_PEDIDO, ID_MESA, ID_OPERADOR, ID_PRODUCTO, PRECIOUNIT, '
+                       +' CANTIDAD, HORA, ID_CENTROINGRESO, NSILLA, ESTADO, ID_PERIODOATENCION, '
+                       +' PUNTOS_PREMIO, ID_BODEGA from Pedido where Id_PEDIDO='+id_pedido);
+                try
+                  open;
+
+                  s:='insert into Pedido_anul (ID_PEDIDO, ID_MESA, ID_OPERADOR, ID_PRODUCTO, PRECIOUNIT, '
+                       +' CANTIDAD, HORA, ID_CENTROINGRESO, NSILLA, ESTADO, ID_PERIODOATENCION, '
+                       +' PUNTOS_PREMIO, ID_BODEGA, estado_anul) VALUES ('
+                       + StrOkorNull(ModuloBD.QueryPedido.fieldbyname('id_pedido').asstring) + ','
+                       + StrOkorNull(ModuloBD.QueryPedido.fieldbyname('id_mesa').asstring) + ','
+                       + StrOkorNull(ModuloBD.QueryPedido.fieldbyname('id_operador').asstring) + ','
+                       + StrOkorNull(ModuloBD.QueryPedido.fieldbyname('id_producto').asstring) + ','
+                       + StrOkorNull(ModuloBD.QueryPedido.fieldbyname('preciounit').asstring) + ','
+                       +  '1,'  // cantidad   solo 1
+                       + StrOkorNull(ModuloBD.QueryPedido.fieldbyname('hora').asstring) + ','
+                       + StrOkorNull(ModuloBD.QueryPedido.fieldbyname('id_centroingreso').asstring) + ','
+                       + StrOkorNull(ModuloBD.QueryPedido.fieldbyname('nsilla').asstring) + ','
+                       + StrOkorNull(ModuloBD.QueryPedido.fieldbyname('estado').asstring) + ','
+                       + StrOkorNull(ModuloBD.QueryPedido.fieldbyname('id_periodoatencion').asstring) + ','
+                       + StrOkorNull(ModuloBD.QueryPedido.fieldbyname('puntos_premio').asstring) + ','
+                       + StrOkorNull(ModuloBD.QueryPedido.fieldbyname('id_bodega').asstring) + ','
+                       + '1'
+                       +')';
+
+                  Sql.clear;
+                  sql.Add(s);
+                  ExecSql;
+
+                  s:='SELECT max(id) as id FROM pedido_anul'; // el ultimo ingresado
+                  Sql.clear;
+                  sql.Add(s);
+                  open;
+                  frmOperacion.sg_razones.cells[6,n]:=trim(ModuloBD.QueryPedido.fieldbyname('id').asstring);
+
+                except
+                  showmessage('NO SE HA PODIDO RESPALDAR EL PRODUCTO ELIMINADO. '+#13+'TRANSMITA ESTE MENSAJE A SOPORTE.');
+                end;
+
+                n:=n+1;
+              end;
+
+             sql.clear;
+             Sql.add('update Pedido set cantidad='
+                    +IntToStr(cantidad-1)
+                    +' where id_pedido=' + id_pedido);
+             ExecSql;
+
+             FrmOperacion.Prodlb.Items[i]:=
+                Format('%3.2f %-30.30s %s %8.0f %4d',
+                [Pedido[i].cantidad-1,
+                 Pedido[i].Nombre,
+                 'E',
+                 Pedido[i].Precio-Pedido[i].Precio/Pedido[i].cantidad,
+                 Pedido[i].nsilla
+                 ]
+                 );
+             pedido[i].precio:=Pedido[i].Precio-Pedido[i].Precio/Pedido[i].cantidad;
+             pedido[i].cantidad:=pedido[i].cantidad-1;
+             //Subtotal:=Subtotal-(Pedido[i].precio/Pedido[i].cantidad);
+             MesaActiva.Consumo :=MesaActiva.Consumo-(Pedido[i].precio/Pedido[i].cantidad);
+             MesaActiva.Total:=MesaActiva.Consumo+MesaActiva.Descuento;
+
+             //------------
+             LogTransaccion(Operador.id,11,'ELIMINA 1'
+               +' '+Uppercase(Pedido[i].nombre)
+               +' $'+FloatToStr(Pedido[i].Precio/Pedido[i].cantidad)
+               +' - MESA: '+FrmOperacion.LblNMesa.caption
+               ,MesaActiva.id,Pedido[i].id);
+
+          end
+          else begin //ELIMINACIÓN DE PRODUCTOS EN FORMA INDIVIDUAL
+
+            if USAR_RAZON_ELIMINACION then begin
+              ModuloBD.QueryPedido.Sql.clear;
+              ModuloBD.QueryPedido.Sql.add(' select ID_PEDIDO, ID_MESA, ID_OPERADOR, ID_PRODUCTO, PRECIOUNIT, '
+                     +' CANTIDAD, HORA, ID_CENTROINGRESO, NSILLA, ESTADO, ID_PERIODOATENCION, '
+                     +' PUNTOS_PREMIO, ID_BODEGA from Pedido where Id_PEDIDO='+id_pedido);
+              try
+                ModuloBD.QueryPedido.open;
+
+
+                s:='insert into Pedido_anul (ID_PEDIDO, ID_MESA, ID_OPERADOR, ID_PRODUCTO, PRECIOUNIT, '
+                     +' CANTIDAD, HORA, ID_CENTROINGRESO, NSILLA, ESTADO, ID_PERIODOATENCION, '
+                     +' PUNTOS_PREMIO, ID_BODEGA, estado_anul) VALUES ('
+                     + StrOkorNull(ModuloBD.QueryPedido.fieldbyname('id_pedido').asstring) + ','
+                     + StrOkorNull(ModuloBD.QueryPedido.fieldbyname('id_mesa').asstring) + ','
+                     + StrOkorNull(ModuloBD.QueryPedido.fieldbyname('id_operador').asstring) + ','
+                     + StrOkorNull(ModuloBD.QueryPedido.fieldbyname('id_producto').asstring) + ','
+                     + StrOkorNull(ModuloBD.QueryPedido.fieldbyname('preciounit').asstring) + ','
+                     + StrOkorNull(ModuloBD.QueryPedido.fieldbyname('cantidad').asstring) + ','
+                     + StrOkorNull(ModuloBD.QueryPedido.fieldbyname('hora').asstring) + ','
+                     + StrOkorNull(ModuloBD.QueryPedido.fieldbyname('id_centroingreso').asstring) + ','
+                     + StrOkorNull(ModuloBD.QueryPedido.fieldbyname('nsilla').asstring) + ','
+                     + StrOkorNull(ModuloBD.QueryPedido.fieldbyname('estado').asstring) + ','
+                     + StrOkorNull(ModuloBD.QueryPedido.fieldbyname('id_periodoatencion').asstring) + ','
+                     + StrOkorNull(ModuloBD.QueryPedido.fieldbyname('puntos_premio').asstring) + ','
+                     + StrOkorNull(ModuloBD.QueryPedido.fieldbyname('id_bodega').asstring) + ','
+                     + '1'
+                     +')';
+                ModuloBD.QueryPedido.Sql.clear;
+                ModuloBD.QueryPedido.sql.Add(s);
+                ExecSql;
+
+                s:='SELECT max(id) as id FROM pedido_anul'; // el ultimo ingresado
+                Sql.clear;
+                sql.Add(s);
+                open;
+                frmOperacion.sg_razones.cells[6,n]:=trim(ModuloBD.QueryPedido.fieldbyname('id').asstring);
+
+              except
+                showmessage('NO SE HA PODIDO RESPALDAR EL PRODUCTO ELIMINADO. '+#13+'TRANSMITA ESTE MENSAJE A SOPORTE.');
+              end;
+
+              n:=n+1;
+            end;  
+
+
+           Sql.clear;
+           Sql.add('delete from  Pedido '
+                    +' where id_pedido='+id_pedido);
+           ExecSql;
+           LbProdIdx:=LbProdIdx-1;
+             LogTransaccion(Operador.id,11,'ELIMINA '+FloatToStr(Pedido[i].cantidad)
+               +' '+Uppercase(Pedido[i].nombre)
+               +' $'+FloatToStr(Pedido[i].Precio)
+               +' - MESA: '+FrmOperacion.LblNMesa.caption
+               ,MesaActiva.id,Pedido[i].id);
+           prod_clase_eliminacion:=trim(IntToStr(Pedido[i].claseProducto));    
+           FrmOperacion.ProdLb.Items.delete(i);
+           //ACTUALIZA CONSUMO
+           //Subtotal:=Subtotal-(Pedido[i].precio);
+           MesaActiva.Consumo:=MesaActiva.Consumo-(Pedido[i].precio);
+           MesaActiva.Total:=MesaActiva.Consumo+MesaActiva.Descuento;
+           //MOVIENDO PRODUCTO HACIA ARRIBA
+           for l:=i to k do
+             Pedido[l]:=Pedido[l+1];
+             Pedido[k+1].id:=0;
+             Pedido[k+1].cantidad:=0;
+             Pedido[k+1].Precio:=0;
+             Pedido[k+1].Nombre:='';
+             Pedido[k+1].Estado:='';
+             Pedido[k+1].id_grupomayor:=0;
+             Pedido[k+1].claseProducto:=0;
+             Pedido[k+1].id_familia:=0;
+             i:=i-1;
+             k:=k-1;
+             // showmessage('hola 2');
+           end;
+         end;
+
+         if USAR_RAZON_ELIMINACION then begin
+           MostrarPanel(frmOperacion.pnl_razon);
+         end;  
+
+        end;
+       end;
+      end;
+
+     end;
+     i:=i+1;
+end;
+if ((not selected)and (k>=lbProdIdx)) then //SOLO SE BORRA EL ULTIMO
+ if Pedido[k].precio>=0 then begin
+ MesaActiva.Consumo  :=MesaActiva.Consumo-Pedido[k].precio;
+ MesaActiva.Total:=MesaActiva.Consumo-(-MesaActiva.Descuento);
+ FrmOperacion.ProdLb.Items.delete(k);
+ k:=k-1;
+end;
+
+
+BorraDescuentos;
+
+//Back evita manejo de borrar productos agregados sin precio
+back:=TVolverBtn.create(self);
+back.click;
+back.free;
+ShowTotalesSesion;
+
+ If CF_USANDO then begin
+   CF_CalculaPuntosDescontar;
+ end;
+
+end;
+
+Procedure CreaProductoConvBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile:TBitmap;Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+var p: ^TProductoConvBtn;
+begin
+   New(p);
+   p^:=TProductoConvBtn.create(application);
+   p^.parent:=ObjPadre;
+   SetPropBtn(P^,nombre,Descripcion,
+    Ancho,Alto,Fila,Col,Valor,
+    BitmapFile,Bitmaplayout,Fontname,fontStyle,fontcolor,fontsize);
+
+end;
+
+Procedure CreaAnulaDoctoBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile:TBitmap;Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+var p: ^TAnulaDoctoBtn;
+begin
+   New(p);
+   p^:=TAnulaDoctoBtn.create(application);
+   p^.parent:=ObjPadre;
+   p^.id_tipoDocto:=Valor;
+   SetPropBtn(P^,nombre,Descripcion,
+    Ancho,Alto,Fila,Col,Valor,
+    BitmapFile,Bitmaplayout,Fontname,fontStyle,fontcolor,fontsize);
+
+end;
+
+Procedure CreaRepFpagoBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile:TBitmap;Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+var p: ^TRepFpagoBtn;
+begin
+   New(p);
+   p^:=TRepFpagoBtn.create(application);
+   p^.parent:=ObjPadre;
+   SetPropBtn(P^,nombre,Descripcion,
+    Ancho,Alto,Fila,Col,Valor,
+    BitmapFile,Bitmaplayout,Fontname,fontStyle,fontcolor,fontsize);
+
+end;
+
+
+Procedure CreaCuadraturaBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile:TBitmap;Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+var p: ^TCuadraturaBtn;
+begin
+   New(p);
+   p^:=TCuadraturaBtn.create(application);
+   p^.parent:=ObjPadre;
+   SetPropBtn(P^,nombre,Descripcion,
+    Ancho,Alto,Fila,Col,Valor,
+    BitmapFile,Bitmaplayout,Fontname,fontStyle,fontcolor,fontsize);
+
+end;
+
+Procedure CreaSeparaSillaBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile:TBitmap;Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+var p: ^TSeparaSillaBtn;
+begin
+   New(p);
+   p^:=TSeparaSillaBtn.create(application);
+   p^.parent:=ObjPadre;
+   SetPropBtn(P^,nombre,Descripcion,
+    Ancho,Alto,Fila,Col,Valor,
+    BitmapFile,Bitmaplayout,Fontname,fontStyle,fontcolor,fontsize);
+
+end;
+
+Procedure CreaPagoInfoBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile:TBitmap;Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+var p: ^TPagoInfoBtn;
+begin
+   New(p);
+   p^:=TPagoInfoBtn.create(application);
+   p^.parent:=ObjPadre;
+   p^.id_tipoPago:=Valor;
+   SetPropBtn(P^,nombre,Descripcion,
+    Ancho,Alto,Fila,Col,Valor,
+    BitmapFile,Bitmaplayout,Fontname,fontStyle,fontcolor,fontsize);
+
+end;
+
+
+Procedure CreaShowPantallaBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile:TBitmap;Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+var p: ^TShowpantallaBtn;
+    Pantalla:String;
+begin
+   New(p);
+   p^:=TShowPantallaBtn.create(application);
+   p^.parent:=ObjPadre;
+   with Modulobd.query1 do begin
+      sql.clear;
+       sql.add('Select nombre from pantalla where id_Pantalla='
+                +IntToStr(Valor));
+       open;
+       pantalla:=fieldbyname('nombre').asString;
+       close;
+   end;
+   p^.pantalla:=pantalla;
+   SetPropBtn(P^,nombre,Descripcion,
+    Ancho,Alto,Fila,Col,Valor,
+    BitmapFile,Bitmaplayout,Fontname,fontStyle,fontcolor,fontsize);
+
+end;
+
+Procedure CreaEliminaProdBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile:TBitmap;Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+var p: ^TEliminaProdBtn;
+begin
+   New(p);
+   p^:=TEliminaProdBtn.create(application);
+   p^.parent:=ObjPadre;
+   SetPropBtn(P^,nombre,Descripcion,
+    Ancho,Alto,Fila,Col,Valor,
+    BitmapFile,Bitmaplayout,Fontname,fontStyle,fontcolor,fontsize);
+
+end;
+
+Procedure CreaPrintCuentaBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile:TBitmap;Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+var p: ^TPrintCuentaBtn;
+begin
+   New(p);
+   p^:=TPrintCuentaBtn.create(application);
+   p^.parent:=ObjPadre;
+   SetPropBtn(P^,nombre,Descripcion,
+    Ancho,Alto,Fila,Col,Valor,
+    BitmapFile,Bitmaplayout,Fontname,fontStyle,fontcolor,fontsize);
+
+end;
+
+Procedure CreaPrintCuentaSBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile:TBitmap;Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+var p: ^TPrintCuentaSBtn;
+begin
+   New(p);
+   p^:=TPrintCuentaSBtn.create(application);
+   p^.parent:=ObjPadre;
+   SetPropBtn(P^,nombre,Descripcion,
+    Ancho,Alto,Fila,Col,Valor,
+    BitmapFile,Bitmaplayout,Fontname,fontStyle,fontcolor,fontsize);
+
+end;
+
+Procedure CreaSetSillaBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile:TBitmap;Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+var p: ^TSetSillaBtn;
+begin
+   New(p);
+   p^:=TSetSillaBtn.create(application);
+   p^.parent:=ObjPadre;
+   SetPropBtn(P^,nombre,Descripcion,
+    Ancho,Alto,Fila,Col,Valor,
+    BitmapFile,Bitmaplayout,Fontname,fontStyle,fontcolor,fontsize);
+
+end;
+
+Procedure CreaSetCorrelativoBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile:TBitmap;Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+var p: ^TSetCorrelativoBtn;
+begin
+   New(p);
+   p^:=TSetCorrelativoBtn.create(application);
+   p^.parent:=ObjPadre;
+   p^.id_tipoDocto:=Valor;
+   SetPropBtn(P^,nombre,Descripcion,
+    Ancho,Alto,Fila,Col,Valor,
+    BitmapFile,Bitmaplayout,Fontname,fontStyle,fontcolor,fontsize);
+
+end;
+
+Procedure ShutdownBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile:TBitmap;Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+var p: ^TShutdownBtn;
+begin
+   New(p);
+   p^:=TShutdownBtn.create(application);
+   p^.parent:=ObjPadre;
+   SetPropBtn(P^,nombre,Descripcion,
+    Ancho,Alto,Fila,Col,Valor,
+    BitmapFile,Bitmaplayout,Fontname,fontStyle,fontcolor,fontsize);
+
+end;
+
+function ExecuteFile(const FileName, Params, DefaultDir: string;
+  ShowCmd: Integer): THandle;
+var
+  zFileName, zParams, zDir: array[0..79] of Char;
+begin
+  Result := ShellExecute(Application.MainForm.Handle, nil,
+    StrPCopy(zFileName, FileName), StrPCopy(zParams, Params),
+    StrPCopy(zDir, DefaultDir), ShowCmd);
+end;
+
+procedure TEgresoCajaBtn.Click;
+var
+ StringList:TStringList;
+ isOK:boolean;
+begin
+ inherited Click;
+ isOK:=false;
+ NombreGlobal:=Caption;
+ gid_tipoPago:=id_tipoPAgo;
+ If (Accion <>-1) then exit;
+ if (id_TipoPago=0) then begin
+  MessageDlg('Error en Configuración de pantalla.' +CHR(VK_RETURN)
+  +'Debe asignar tipo de egreso' , mtInformation,
+      [mbOk], 0);
+  exit;
+ end;
+ if Operador.Privilegio[EGRESOCAJA] then isOK:=true
+ else
+    if (AutoReq(EGRESOCAJA)=1) then
+            isOK:=true
+    else isOK:=false;
+ if (isOK) then begin
+   if (FrmOperacion.Einput.text<>'') then begin
+        FrmInfoFPAgo.showmodal;
+        PSetEgresoCaja(caption+ ' '+ FrmOPeracion.Einput.text,id_tipoPago)
+       //showmessage(infoDocto);
+   end
+   else begin
+      FrmOperacion.caption:='INGRESE MONTO EGRESO';
+      Accion:=aMONTOEGRESO;
+
+   end;
+ end;
+end;
+
+Procedure CreaEGresoCajaBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile:TBitmap;Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+var p: ^TEgresoCajaBtn;
+begin
+   New(p);
+   p^:=TEGresoCajaBtn.create(application);
+   p^.parent:=ObjPadre;
+   p^.id_tipoPago:=Valor;
+   SetPropBtn(P^,nombre,Descripcion,
+    Ancho,Alto,Fila,Col,Valor,
+    BitmapFile,Bitmaplayout,Fontname,fontStyle,fontcolor,fontsize);
+
+end;
+
+procedure TPagarSillaBtn.Click;
+var
+ P,S: PChar;
+ id_operador,HApertura,id_Mesa:string;
+ silla,Nmesa,i:integer;
+ id_producto:string;
+begin
+ inherited Click;
+  //SELECCIONO SILLA A CERRAR
+  if (not FrmOperacion.gSplit.visible) then exit;
+
+  s:=Pchar(FrmOperacion.gSplit.cells[dCol,0]);
+  P := StrScan(S, ' ');
+  silla:=StrToInt(P);
+  with ModuloBD.QSilla do Begin
+   PSetEstadoCta(MesaACtiva.numero,CTALIBRE);
+   Nmesa:=StrToInt(FrmOperacion.LblNMesa.caption+'00'+IntToStr(Silla));
+   //VERIFICO EXISTENCIA DE MISMA SILLA SIN PAGAR
+   sql.Clear;
+   sql.add('select * from Mesa where Numero='+ IntToStr(Nmesa)
+    +' and Cerrada is Null');
+   open;
+   if (not eof) then begin
+     Showmessage('Primero debe pagar Mesa:'+IntToStr(Nmesa)+' Pendiente');
+     exit;
+   end;
+   close;
+   ///
+   sql.Clear;
+   sql.add('select * from Mesa where id_mesa='
+    +FrmOperacion.lblId_mesa.caption);
+   open;
+   id_operador:=fieldbyname('Creador').asString;
+   HApertura:=fieldbyname('Abierta').asString;
+   close;
+   Sql.Clear;
+   Sql.Add('select max(id_mesa) as mesas from mesa');
+   open;
+   id_Mesa:=IntToStr(Fieldbyname('mesas').AsInteger+1);
+   close;
+   sql.Clear;
+   sql.add('Insert into Mesa (Id_mesa,Numero,Creador,invitados,Abierta) values ('
+      +id_Mesa+','
+      +IntToStr(NMesa)+','
+      +id_operador+','
+      +'1,'
+      +'"'+HApertura+'")'
+      );
+   execsql;
+   PSetEstadoCta(NMesa,CTAACTIVA);
+   for i:=1 to FrmOperacion.gsplit.cols[Silla].count do begin
+     if (FrmOperacion.gsplit.cells[Silla-1,i]<>'') then begin
+          s:=Pchar(FrmOperacion.gSplit.cells[Silla-1,i]);
+          P := StrRScan(S, ' ');
+          id_producto:=P;
+        sql.clear;
+        sql.add('update Pedido set id_mesa='+id_mesa+' where '
+          +'id_producto='+id_producto+' and '
+          +'id_mesa='+FrmOperacion.lblId_mesa.caption+' and '
+          +'nsilla='+IntToStr(silla)
+          );
+        execsql;
+
+     end;
+   end;
+  end;
+  
+  MesaActiva.Numero:=NMesa;
+  MesaActiva.id:=StrToInt(id_mesa);
+  FrmOperacion.gSplit.visible:=false;
+  CleanTotalesMesa;
+  FrmOperacion.FormActivate(FrmLogin.BtnApagar);
+end;
+
+Procedure CreaPagarSillaBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile:TBitmap;Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+var p: ^TPagarSillaBtn;
+begin
+   New(p);
+   p^:=TPagarSillaBtn.create(application);
+   p^.parent:=ObjPadre;
+   SetPropBtn(P^,nombre,Descripcion,
+    Ancho,Alto,Fila,Col,Valor,
+    BitmapFile,Bitmaplayout,Fontname,fontStyle,fontcolor,fontsize);
+
+end;
+
+procedure TRePgBtn.Click;
+begin
+ inherited Click;
+ if ( (ProdIdx1 = nil) or (ProdIdx2 = nil)) then 
+ OrdenarFam(FamIdx1,FamIdx2,-1)
+ else
+ OrdenarProd(ProdIdx1,ProdIdx2,-1);
+end;
+
+procedure TAvPgBtn.Click;
+begin
+ inherited Click;
+ if ( (ProdIdx1 = nil) or (ProdIdx2 = nil)) then
+ OrdenarFam(FamIdx1,FamIdx2,1)
+ else
+ OrdenarProd(ProdIdx1,ProdIdx2,1);
+
+end;
+
+Procedure CreaBorraPedidoFFBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile:TBitmap;Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+var p: ^TBorraPedidoFFBtn;
+begin
+   New(p);
+   p^:=TBorraPedidoFFBtn.create(application);
+   p^.parent:=ObjPadre;
+   SetPropBtn(P^,nombre,Descripcion,
+    Ancho,Alto,Fila,Col,Valor,
+    BitmapFile,Bitmaplayout,Fontname,fontStyle,fontcolor,fontsize);
+end;
+
+Procedure CreaAnulaTransFFBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile:TBitmap;Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+var p: ^TSalirBtn;
+begin
+   New(p);
+   p^:=TSalirBtn.create(application);
+   p^.parent:=ObjPadre;
+   p^.pantalla:=0;
+   SetPropBtn(P^,nombre,Descripcion,
+    Ancho,Alto,Fila,Col,Valor,
+    BitmapFile,Bitmaplayout,Fontname,fontStyle,fontcolor,fontsize);
+end;
+
+
+Procedure CreaRePgBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile:TBitmap;Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+var p: ^TRePgBtn;
+begin
+   New(p);
+   p^:=TRePgBtn.create(application);
+   p^.parent:=ObjPadre;
+   SetPropBtn(P^,nombre,Descripcion,
+    Ancho,Alto,Fila,Col,Valor,
+    BitmapFile,Bitmaplayout,Fontname,fontStyle,fontcolor,fontsize);
+end;
+
+Procedure CreaAvPgBtn(ObjPadre:TWinControl;nombre,descripcion:string;
+          Ancho,Alto,Fila,Col,Valor:integer;BitmapFile:TBitmap;Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+var p: ^TAvPgBtn;
+begin
+   New(p);
+   p^:=TAvPgBtn.create(application);
+   p^.parent:=ObjPadre;
+   SetPropBtn(P^,nombre,Descripcion,
+    Ancho,Alto,Fila,Col,Valor,
+    BitmapFile,Bitmaplayout,Fontname,fontStyle,fontcolor,fontsize);
+end;
+
+procedure TSalirBtn.Click;
+var
+    AT:TAnulaTransFFbtn;
+    i:integer;
+    ProdXEnviar,salir,borrar_descuento:boolean;
+    squery:string;
+begin
+ inherited Click;
+ if (ACCION<>aVacia) and (ACCION<>aSalir) then exit;
+ salir:=true;
+ ProdXEnviar:=false;
+ for i:=LbProdIdx to FrmOperacion.ProdLb.Items.count-1 do begin
+  if Pedido[i].estado<>'E' then
+    ProdXEnviar:=true;
+ end;
+// if ((LbProdIdx<FrmOperacion.ProdLb.Items.count)) then
+if (ProdXEnviar) then
+  if MessageDlg('Existe un pedido sin enviar que se perderá. Desea salir de todas maneras?',
+    mtConfirmation, [mbYes, mbNo], 0) = mrNo then
+       Salir:=false;
+  if (Salir) then begin
+   If not frmOperacion.DELIVERY_CREADO then
+     PSetEstadoCta(MesaACtiva.numero,CTALIBRE);   // LA PONE EN ESTADO L, NADA MAS
+
+   if ((PDVMODO=FASTFOOD) OR (MODOVENTADIRECTA)) then begin
+
+    // AT:=TAnulaTransFFBtn.create(application); // deja la mesa con CONSUMO.. malo malo
+    // At.Click;
+    // at.free;
+
+     squery:='Update Mesa set Cerrada="'+TimeToStr(Time)+'",'
+             +'Consumo="0",'
+             +'Propina="0",'
+             +'Tipo_Docto="S/D",'
+             +'estado="A",'
+             +'Descuento="0"'
+             +' where id_mesa='
+             +IntToStr(MesaActiva.id)+' and Cerrada IS NULL';
+     PQuery(ModuloBD.qvacia,squery,'e','Elimina descuentos');
+
+     if (MODOVENTADIRECTA) then
+       SetTitulosOperacion;
+
+     MODOVENTADIRECTA:=FALSE;
+     FrmLayout.VDirecta.enabled:=true;
+   end;
+   LimpiaListaPagos;
+
+   //----- borrar descuentos -----------
+   borrar_descuento := true;
+   For i:=0 to frmOperacion.ProdLb.Items.Count-1 do begin
+     If (Pedido[i].Estado = 'E') and (Pedido[i].cantidad >= 0) then
+       borrar_descuento := false;
+   end;
+   if borrar_descuento then begin
+     squery:='delete from fpago_mesa where id_mesa='+IntToStr(MesaActiva.id)+' and monto<=0';
+     PQuery(ModuloBD.qvacia,squery,'e','Elimina descuentos');
+   end;
+   //-----------------------------------
+
+   FrmOperacion.hide;
+   FrmOperacion.Pagos.visible:=false;
+   FrmOperacion.PaPrincipal.visible:=true;
+   indentacion:='';
+   if (Pantalla=PANTALLA_SALON) then
+     FrmLayout.Show
+   else begin
+     FrmLogin.show;
+   end;
+  end;
+end;
+
+procedure TSalonBtn.Click;
+var salir:boolean;
+    squery:string;
+    AT:TAnulaTransFFbtn;
+begin
+ inherited Click;
+ if (ACCION<>aVacia) then exit;
+ salir:=true;
+ if ((LbProdIdx<FrmOperacion.ProdLb.Items.count)) then
+  if MessageDlg('Existe un pedido sin enviar que se perderá. Desea salir de todas maneras?',
+    mtConfirmation, [mbYes, mbNo], 0) = mrNo then
+     salir:=false;
+ if (salir) then   begin
+ PSetEstadoCta(MesaACtiva.numero,CTALIBRE);
+ if ((PDVMODO=FASTFOOD) OR (MODOVENTADIRECTA)) then begin
+   with MOduloBD.qVacia do begin
+     FrmOperacion.ProdLb.clear;
+     MesaActiva.consumo:=0;
+     MesaActiva.propina:=0;
+     MesaActiva.descuento:=0;
+     MesaActiva.Total:=0;
+     MesaActiva.Cambio:=0;
+       sql.clear;
+       sql.add('Update Mesa set Cerrada="'+TimeToStr(Time)+'",'
+             +'Consumo="'+FloatToStr(MesaActiva.Consumo)+'",'
+             +'Propina="'+FloatToStr(MesaActiva.Propina)+'",'
+             +'Tipo_Docto="S/D",'
+             +'Descuento="'+FloatToStr(MesaACtiva.Descuento)+'"'
+             +' where id_mesa='
+             +IntToStr(MesaActiva.id)+' and Cerrada IS NULL');
+       ExecSql;
+   end;
+   if (MODOVENTADIRECTA) then
+     SetTitulosOperacion;
+   MODOVENTADIRECTA:=FALSE;
+   FrmLayout.VDirecta.enabled:=true;
+ end;
+ FrmLayout.show;
+ FrmOperacion.hide;
+ FrmOperacion.Pagos.visible:=false;
+ FrmOperacion.PaPrincipal.visible:=true;
+ indentacion:='';
+// ShowPantalla(parent.name,false);
+ end;
+
+end;
+
+
+Procedure CreaSalirBtn(ObjPadre:TWinControl;nombre,Etiqueta:string;
+          Ancho,Alto,Fila,Col:integer;Valor:integer;BitmapFile:TBitmap;Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+var p: ^TSalirBtn;
+begin
+   New(p);
+   p^:=TSalirBtn.create(application);
+   p^.parent:=ObjPadre;
+   p^.Pantalla:=Valor;
+   SetPropBtn(P^,nombre,Etiqueta,
+    Ancho,Alto,Fila,Col,Valor,
+    BitmapFile,Bitmaplayout,Fontname,fontStyle,fontcolor,fontsize);
+
+end;
+
+Procedure CreaSalonBtn(ObjPadre:TWinControl;nombre,Etiqueta:string;
+          Ancho,Alto,Fila,Col:integer;Valor:integer;BitmapFile:TBitmap;Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+var p: ^TSalirBtn;
+begin
+   New(p);
+   p^:=TSalirBtn.create(application);
+   p^.parent:=ObjPadre;
+   p^.pantalla:=1;
+   SetPropBtn(P^,nombre,Etiqueta,
+    Ancho,Alto,Fila,Col,Valor,
+    BitmapFile,Bitmaplayout,Fontname,fontStyle,fontcolor,fontsize);
+
+end;
+
+
+Procedure CreaPagarMesaBtn(ObjPadre:TWinControl;nombre,Etiqueta:string;
+          Ancho,Alto,Fila,Col:integer;Valor:integer;BitmapFile:TBitmap;Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer;
+          VSigPantalla:String);
+var p: ^TPagarMesaBtn;
+begin
+   New(p);
+   p^:=TPagarMesaBtn.create(application);
+   p^.parent:=ObjPadre;
+   p^.id_TipoDocto:=Valor;
+   SetPropBtn(P^,nombre,Etiqueta,
+    Ancho,Alto,Fila,Col,Valor,
+    BitmapFile,Bitmaplayout,Fontname,fontStyle,fontcolor,fontsize);
+   p^.SigPantalla:=VSigPantalla;
+
+end;
+Procedure CreaClienteBtn(ObjPadre:TWinControl;nombre,Etiqueta:string;
+          Ancho,Alto,Fila,Col:integer;Valor:integer;BitmapFile:TBitmap;Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+var p: ^TClienteBtn;
+begin
+   New(p);
+   p^:=TClienteBtn.create(application);
+   p^.parent:=ObjPadre;
+   SetPropBtn(P^,nombre,Etiqueta,
+    Ancho,Alto,Fila,Col,Valor,
+    BitmapFile,Bitmaplayout,Fontname,fontStyle,fontcolor,fontsize);
+
+end;
+
+Procedure CreaProductoLibreBtn(ObjPadre:TWinControl;nombre,Etiqueta:string;
+          Ancho,Alto,Fila,Col:integer;Valor:integer;BitmapFile:TBitmap;
+          Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+var p: ^TProductolibreBtn;
+begin
+   New(p);
+   p^:=TProductoLibreBtn.create(application);
+   p^.parent:=ObjPadre;
+   if (Valor<=0) then begin
+     Showmessage('Definición de producto Libre: '+uppercase(etiqueta)+' requiere de identificador de Familia');
+     exit;
+   end;
+   SetPropBtn(P^,nombre,Etiqueta,
+    Ancho,Alto,Fila,Col,Valor,
+    BitmapFile,Bitmaplayout,Fontname,fontStyle,fontcolor,fontsize);
+
+   with ModuloBD.qProducto do begin
+     sql.clear;
+     sql.Add('select f.id_familia, p.claseproducto from Producto p, familia f '
+       +' where p.id_familia=f.id_familia and f.id_familia='
+       +inttoStr(valor));
+     open;
+     if (not eof) then begin
+     p^.Fid:=fieldbyname('id_familia').asinteger;
+     P^.ClaseProducto:=fieldbyname('ClaseProducto').asInteger;
+     end
+     else begin showmessage('Producto Libre'+ uppercase(etiqueta)+' tiene asociado ID_Familia: '
+     +IntToStr(valor)
+     +' sin productos válidos');
+     close;
+     p^.free;
+     end;
+   end;
+end;
+
+Procedure CreaProductoBtn(ObjPadre:TWinControl;nombre,Etiqueta:string;
+          Ancho,Alto,Fila,Col:integer;Valor:integer;BitmapFile:TBitmap;
+          Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer;
+          vSigPantalla:String);
+var p: ^TProductoBtn;
+begin
+   New(p);
+   p^:=TProductoBtn.create(application);
+   p^.parent:=ObjPadre;
+   if (Valor<=0) then begin
+     Showmessage('Definición de producto requiere de identificador');
+     exit;
+   end;
+   SetPropBtn(P^,nombre,Etiqueta,
+    Ancho,Alto,Fila,Col,Valor,
+    BitmapFile,Bitmaplayout,Fontname,fontStyle,fontcolor,fontsize);
+
+   with ModuloBD.qProducto do begin
+     sql.clear;
+     sql.Add('select * from Producto where id_producto='
+     + IntToStr(Valor));
+     open;
+     p^.uid:=Valor;
+     p^.caption:=fieldbyname('Descripcion').asString;
+     p^.descripcion:=fieldbyname('Descripcion').asString;
+     p^.precio1:=fieldbyname('Precio1').asFloat;
+     p^.precio2:=fieldbyname('Precio2').asFloat;
+     p^.precio3:=fieldbyname('Precio3').asFloat;
+     P^.ProdFamReq:=fieldbyname('ProdFamReq').asInteger;
+     P^.ClaseProducto:=fieldbyname('ClaseProducto').asInteger;
+     p^.SigPantalla:=VSigPantalla;
+     //p^.codbarra:=fieldbyname('codbarra').asstring;
+     close;
+   end;
+end;
+
+Procedure CreaInicioCajaBtn(ObjPadre:TWinControl;nombre,Etiqueta:string;
+          Ancho,Alto,Fila,Col:integer;Valor:integer;BitmapFile:TBitmap;
+          Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+var p: ^TInicioCajaBtn;
+begin
+   New(p);
+   p^:=TInicioCajaBtn.create(application);
+   p^.parent:=ObjPadre;
+   SetPropBtn(P^,nombre,Etiqueta,
+    Ancho,Alto,Fila,Col,Valor,
+    BitmapFile,Bitmaplayout,Fontname,fontStyle,fontcolor,fontsize);
+
+end;
+Procedure CreaPagoTotalBtn(ObjPadre:TWinControl;nombre,Etiqueta:string;
+          Ancho,Alto,Fila,Col:integer;Valor:integer;BitmapFile:TBitmap;
+          Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+var p: ^TPagoTotalBtn;
+begin
+   New(p);
+   p^:=TPagoTotalBtn.create(application);
+   p^.parent:=ObjPadre;
+   p^.id_TipoPago:=Valor;
+   SetPropBtn(P^,nombre,Etiqueta,
+    Ancho,Alto,Fila,Col,Valor,
+    BitmapFile,Bitmaplayout,Fontname,fontStyle,fontcolor,fontsize);
+
+end;
+Procedure CreaPagoCh_RestBtn(ObjPadre:TWinControl;nombre,Etiqueta:string;
+          Ancho,Alto,Fila,Col:integer;Valor:integer;BitmapFile:TBitmap;
+          Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+var p: ^TPagoCH_RestBtn;
+begin
+   New(p);
+   p^:=TPagoCh_RestBtn.create(application);
+   p^.parent:=ObjPadre;
+   p^.id_TipoPago:=Valor;
+   SetPropBtn(P^,nombre,Etiqueta,
+    Ancho,Alto,Fila,Col,Valor,
+    BitmapFile,Bitmaplayout,Fontname,fontStyle,fontcolor,fontsize);
+
+end;
+Procedure CreaCuadraturaGBtn(ObjPadre:TWinControl;nombre,Etiqueta:string;
+          Ancho,Alto,Fila,Col:integer;Valor:integer;BitmapFile:TBitmap;
+          Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+var p: ^TCuadraturaGBtn;
+begin
+   New(p);
+   p^:=TCuadraturaGBtn.create(application);
+   p^.parent:=ObjPadre;
+   SetPropBtn(P^,nombre,Etiqueta,
+    Ancho,Alto,Fila,Col,Valor,
+    BitmapFile,Bitmaplayout,Fontname,fontStyle,fontcolor,fontsize);
+
+end;
+
+Procedure CreaDescargaOpBtn(ObjPadre:TWinControl;nombre,Etiqueta:string;
+          Ancho,Alto,Fila,Col:integer;Valor:integer;BitmapFile:TBitmap;
+          Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+var p: ^TDescargaOpBtn;
+begin
+   New(p);
+   p^:=TDescargaOpBtn.create(application);
+   p^.parent:=ObjPadre;
+   SetPropBtn(P^,nombre,Etiqueta,
+    Ancho,Alto,Fila,Col,Valor,
+    BitmapFile,Bitmaplayout,Fontname,fontStyle,fontcolor,fontsize);
+
+end;
+Procedure CreaPagarMesaEfectivoBtn(ObjPadre:TWinControl;nombre,Etiqueta:string;
+          Ancho,Alto,Fila,Col:integer;Valor:integer;BitmapFile:TBitmap;
+          Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+var p: ^TPagarMesaEfectivoBtn;
+begin
+   New(p);
+   p^:=TPagarMesaEfectivoBtn.create(application);
+   p^.parent:=ObjPadre;
+   if (Valor<=0) then begin
+    Showmessage('Botón '+ UPPERcase(Etiqueta)+' en pantalla '+ uppercase(Objpadre.name)
+    +' requiere id_Tipodocto en campo Valor.'+chr(13)+'       '
+    +' Debe asociarlo a través del Backoffice');
+    exit;
+   end;
+   p^.id_tipoDocto:=valor;
+   SetPropBtn(P^,nombre,Etiqueta,
+    Ancho,Alto,Fila,Col,Valor,
+    BitmapFile,Bitmaplayout,Fontname,fontStyle,fontcolor,fontsize);
+
+end;
+Procedure CreaComparteProductoBtn(ObjPadre:TWinControl;nombre,Etiqueta:string;
+          Ancho,Alto,Fila,Col:integer;Valor:integer;BitmapFile:TBitmap;
+          Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+var p: ^TComparteProductoBtn;
+begin
+   New(p);
+   p^:=TComparteProductoBtn.create(application);
+   p^.parent:=ObjPadre;
+   SetPropBtn(P^,nombre,Etiqueta,
+    Ancho,Alto,Fila,Col,Valor,
+    BitmapFile,Bitmaplayout,Fontname,fontStyle,fontcolor,fontsize);
+
+end;
+
+Procedure CreaImprimeGuiaTRBtn(ObjPadre:TWinControl;nombre,Etiqueta:string;
+          Ancho,Alto,Fila,Col:integer;Valor:integer;BitmapFile:TBitmap;
+          Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+var p: ^TImprimeGuiaTRBtn;
+begin
+   New(p);
+   p^:=TImprimeGuiaTRBtn.create(application);
+   p^.parent:=ObjPadre;
+   p^.id_tipopago:=valor;
+   SetPropBtn(P^,nombre,Etiqueta,
+    Ancho,Alto,Fila,Col,Valor,
+    BitmapFile,Bitmaplayout,Fontname,fontStyle,fontcolor,fontsize);
+
+end;
+
+Procedure CreaDesctoGrupoMBtn(ObjPadre:TWinControl;nombre,Etiqueta:string;
+          Ancho,Alto,Fila,Col:integer;Valor:integer;BitmapFile:TBitmap;
+          Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+var p: ^TDesctoGrupomBtn;
+begin
+   New(p);
+   p^:=TDesctoGrupomBtn.create(application);
+   p^.parent:=ObjPadre;
+   p^.id_descuento:=valor;
+   SetPropBtn(P^,nombre,Etiqueta,
+    Ancho,Alto,Fila,Col,Valor,
+    BitmapFile,Bitmaplayout,Fontname,fontStyle,fontcolor,fontsize);
+
+end;
+Procedure CreaDoctoFiscalBtn(ObjPadre:TWinControl;nombre,Etiqueta:string;
+          Ancho,Alto,Fila,Col:integer;Valor:integer;BitmapFile:TBitmap;
+          Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+var p: ^TDoctoFiscalBtn;
+begin
+   New(p);
+   p^:=TDoctoFiscalBtn.create(application);
+   p^.parent:=ObjPadre;
+   SetPropBtn(P^,nombre,Etiqueta,
+    Ancho,Alto,Fila,Col,Valor,
+    BitmapFile,Bitmaplayout,Fontname,fontStyle,fontcolor,fontsize);
+
+end;
+Procedure CreaPrintAllCtasBtn(ObjPadre:TWinControl;nombre,Etiqueta:string;
+          Ancho,Alto,Fila,Col:integer;Valor:integer;BitmapFile:TBitmap;
+          Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+var p: ^TPrintAllCtasBtn;
+begin
+   New(p);
+   p^:=TPrintAllCtasBtn.create(application);
+   p^.parent:=ObjPadre;
+   SetPropBtn(P^,nombre,Etiqueta,
+    Ancho,Alto,Fila,Col,Valor,
+    BitmapFile,Bitmaplayout,Fontname,fontStyle,fontcolor,fontsize);
+
+end;
+Procedure CreaSetDiaFiscalBtn(ObjPadre:TWinControl;nombre,Etiqueta:string;
+          Ancho,Alto,Fila,Col:integer;Valor:integer;BitmapFile:TBitmap;
+          Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+var p: ^TSetDiaFiscalBtn;
+begin
+   New(p);
+   p^:=TSetDiaFiscalBtn.create(application);
+   p^.parent:=ObjPadre;
+   SetPropBtn(P^,nombre,Etiqueta,
+    Ancho,Alto,Fila,Col,Valor,
+    BitmapFile,Bitmaplayout,Fontname,fontStyle,fontcolor,fontsize);
+
+end;
+Procedure CreaOpenCashBtn(ObjPadre:TWinControl;nombre,Etiqueta:string;
+          Ancho,Alto,Fila,Col:integer;Valor:integer;BitmapFile:TBitmap;
+          Bitmaplayout,Fontname,fontStyle:String;fontcolor,fontsize:integer);
+var p: ^TOpenCashBtn;
+begin
+   New(p);
+   p^:=TOpenCashBtn.create(application);
+   p^.parent:=ObjPadre;
+   SetPropBtn(P^,nombre,Etiqueta,
+    Ancho,Alto,Fila,Col,Valor,
+    BitmapFile,Bitmaplayout,Fontname,fontStyle,fontcolor,fontsize);
+
+end;
+
+Function ProcesaboletaInterrumpida(id_tipodocto,ndocto:Integer;montoboleta:real):integer;
+var
+squery:string;
+ncuenta,status:integer;
+begin
+          //recuperar datos de mesa cerrada con boleta incompleta
+          Squery:='select id_mesa from docto_cliente where ndocto='+IntTostr(ndocto)
+             +' and id_tipodocto='+IntToStr(id_tipodocto);
+          PQuery(ModuloBD.qvacia,squery,'o','AnulaDocto:Insertando Anulacion en Tabla Doctos_anul');
+          ncuenta:=ModuloBD.qvacia.fieldbyname('id_mesa').asInteger;
+          //agregar registro de docto nulo
+          Squery:='insert into Doctos_Anul (id_tipoDocto,numero,fecha,nmesa,id_mesa,id_operador,monto) values ('
+               +IntToStr(id_tipodocto)+','
+               +IntToStr(ndocto)+',"'
+               +DiaFiscalBD+'",'
+               +IntToStr(ncuenta)+','
+               +IntToStr(ncuenta)+','
+               +IntToStr(Operador.id)+','
+               + FloatToStr(montoboleta)
+               +')'
+               ;
+          PQuery(ModuloBD.qvacia,squery,'e','AnulaDocto:Insertando Anulacion en Tabla Doctos_anul');
+          //ProcesarBoletaInterrumpida
+          ProcesaBoletaInterrumpida:=FrmDoctoFiscal.imprimeBoleta_v2(IntToStr(ncuenta));
+end;
+
+
+Function ExentosOk:boolean;
+var s:string;
+    total_productos_exento, total_fpago_exenta:real;
+    i:integer;
+begin
+
+// --- verifica si el consumo de productos exentos esta satisfecho
+// por la forma de pago exenta (forma pago factor 10) ----------------
+
+  s:=' select sum(ped.preciounit*ped.cantidad) as total_exento from '
+    +' pedido ped inner join producto pro on (ped.id_producto=pro.id_producto)'
+    +' inner join familia fam on (pro.id_familia=fam.id_familia)'
+    +' where fam.exenta=1 and id_mesa='+IntToStr(MesaActiva.id);
+  PQuery(ModuloBd.qvacia,s,'o','buscando totales exentos productos');
+
+
+  If not MOduloBD.qVacia.Eof then begin
+    total_productos_exento:=round(MOduloBD.qVacia.fieldbyname('total_exento').asfloat);
+    total_fpago_exenta:=0;
+    for i:=1 to FrmOperacion.ListaPagos.RowCount-2 do begin
+      s:=' select factor FROM tipo_pago where id_tipopago='+FrmOperacion.ListaPagos.Rows[i].strings[2];
+      PQuery(ModuloBd.qvacia,s,'o','buscando totales exentos productos');
+
+      If MOduloBD.qVacia.fieldbyname('factor').asinteger=TPEXENTO then begin
+         total_fpago_exenta:=total_fpago_exenta + StrToFloat(FrmOperacion.ListaPagos.Rows[i].strings[1]);
+      end;
+    end;
+
+    If total_fpago_exenta < total_productos_exento then begin
+      FrmOperacion.caption:='FALTA PAGO DE EXENTOS ('+IntTostr(round(total_productos_exento - total_fpago_exenta))+')';
+      ExentosOk := false;
+    end else
+      ExentosOk := true;
+
+  end;
+
+
+end;
+
+Procedure OcultarPanel(panel:TPanel);
+var i: integer;
+begin
+  panel.visible:=false;
+  frmOperacion.pnl_sombra.visible:=false;
+
+
+  for i:=0 to panel.parent.ControlCount-1 do
+    panel.parent.Controls[i].enabled:=true;
+end;
+
+
+Procedure MostrarPanel(panel:TPanel);
+var i:integer;
+begin
+
+  for i:=0 to panel.parent.ControlCount-1 do
+    panel.parent.Controls[i].enabled:=false;
+
+  panel.Enabled:=true;
+
+  //-----------------------------------
+
+  panel.BevelInner:=bvLowered;
+  panel.BevelOuter:=bvRaised;
+  panel.BevelWidth:=1;
+  panel.BorderStyle:=bsNone;
+  panel.BorderWidth:=3;
+
+  frmOperacion.pnl_sombra.left:=panel.left+6;
+  frmOperacion.pnl_sombra.top:=panel.top+6;
+  frmOperacion.pnl_sombra.Width:=panel.width;
+  frmOperacion.pnl_sombra.Height:=panel.height;
+
+  frmOperacion.pnl_sombra.visible:=true;
+  panel.visible:=true;
+
+  frmOperacion.pnl_sombra.BringToFront;
+  panel.BringToFront;
+end;
+
+end.

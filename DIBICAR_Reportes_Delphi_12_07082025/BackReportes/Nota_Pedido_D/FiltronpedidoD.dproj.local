@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<BorlandProject>
+  <Transactions>
+    <Transaction>2025/08/26 12:04:05.969,=C:\Users\pollo\Documents\Embarcadero\Studio\Projects\Unit1.pas</Transaction>
+    <Transaction>2025/08/26 12:06:11.866,C:\codigo Sebas\DIBICAR_Reportes_Delphi_12_07082025\BackReportes\Nota_Pedido_D\Filtronpedido.dfm=C:\Users\pollo\Documents\Embarcadero\Studio\Projects\Unit1.dfm</Transaction>
+    <Transaction>2025/08/26 12:06:11.866,C:\codigo Sebas\DIBICAR_Reportes_Delphi_12_07082025\BackReportes\Nota_Pedido_D\Filtronpedido.pas=C:\Users\pollo\Documents\Embarcadero\Studio\Projects\Unit1.pas</Transaction>
+    <Transaction>2025/08/26 12:08:16.160,C:\codigo Sebas\DIBICAR_Reportes_Delphi_12_07082025\BackReportes\Nota_Pedido_D\FiltronpedidoD.dproj=C:\Users\pollo\Documents\Embarcadero\Studio\Projects\Project1.dproj</Transaction>
+  </Transactions>
+</BorlandProject>

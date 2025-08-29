@@ -1,0 +1,105 @@
+unit UFrmGrupoMay;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  StdCtrls, Mask, DBCtrls, Vcl.ExtCtrls, cxGraphics, dxUIAClasses, cxLookAndFeels, cxLookAndFeelPainters, Vcl.Menus,
+  cxButtons;
+
+type
+  TFrmgrupMay = class(TForm)
+    Label1: TLabel;
+    Label2: TLabel;
+    Label3: TLabel;
+    txt_Nombre: TEdit;
+    txt_Descripcion: TEdit;
+    txt_IdGrupoMayor: TEdit;
+    bt_cancelar: TcxButton;
+    bt_grabar: TcxButton;
+    procedure CancelarClick(Sender: TObject);
+    function Text2BD(S:String):String;
+    procedure bt_grabarClick(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+
+    Edicion : boolean;
+
+  end;
+
+var
+  FrmgrupMay: TFrmgrupMay;
+
+implementation
+uses UfrmMGrupomay;
+{$R *.DFM}
+
+function TFrmgrupMay.Text2BD(S:String):String;
+var
+  I,Largo:Integer;
+  M:Char;
+  Palabra:String;
+begin
+   Palabra:='';
+   I:=1;
+   Largo:=Length(S);
+   while (I <= Largo) do
+    begin
+      M:=S[I];
+      if ((((Ord(M)>=33) and (Ord(M)<=41) and (Ord(M)<>37)) or ((Ord(M)>=58) and (Ord(M)<=64))) or (((Ord(M)>=91) and (Ord(M)<=96)) or ((M='¿') or (M='¡'))) or
+         (((Ord(M)>=123) and (Ord(M)<=163)) or ((Ord(M)>=166) and (Ord(M)<=208)))) or ((((Ord(M)>=210) and (Ord(M)<=240)) or ((Ord(M)>=242) and (Ord(M)<=254)))) then
+        begin
+           Palabra:=M+Palabra;
+           Delete(S,I,1); //Borra del String S, la Posicion I un caracter
+           Dec(Largo);  //Disminuye el Tamaño(Cifra) del String S
+        end
+       else
+        Inc(I);
+    end;
+
+   Text2BD:=S;
+end;
+
+procedure TFrmgrupMay.bt_grabarClick(Sender: TObject);
+var
+
+   s : string;
+
+begin
+
+   if Trim(txt_Nombre.Text) = '' then begin
+
+      ShowMessage('Debe escribir el nombre del grupo mayor');
+
+      Exit;
+
+   end;
+
+   if not(Edicion) then begin
+
+      s := 'insert into grupomayor (id_grupomayor, nombre, descripcion, subida_cloud, activo) values '
+         + txt_IdGrupomayor.Text + ','
+         + '"' +
+
+   end
+   else begin
+
+
+
+
+   end;
+
+
+
+
+end;
+
+procedure TFrmgrupMay.CancelarClick(Sender: TObject);
+begin
+UfrmMGrupomay.FrmMgrupomay.tSSgrupmay.cancel;
+close;
+end;
+
+end.

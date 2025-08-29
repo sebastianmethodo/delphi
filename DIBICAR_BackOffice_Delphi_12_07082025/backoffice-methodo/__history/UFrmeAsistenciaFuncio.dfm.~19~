@@ -1,0 +1,334 @@
+object frmeAsistenciaFuncio: TfrmeAsistenciaFuncio
+  Left = 307
+  Top = 187
+  Caption = 'Editor Asistencia Funcionarios'
+  ClientHeight = 409
+  ClientWidth = 453
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -12
+  Font.Name = 'MS Sans Serif'
+  Font.Style = []
+  OldCreateOrder = False
+  Position = poMainFormCenter
+  OnActivate = FormActivate
+  PixelsPerInch = 96
+  TextHeight = 13
+  object Label1: TLabel
+    Left = 10
+    Top = 14
+    Width = 41
+    Height = 14
+    Caption = 'C'#243'digo:'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -12
+    Font.Name = 'Tahoma'
+    Font.Style = []
+    ParentFont = False
+  end
+  object Label2: TLabel
+    Left = 10
+    Top = 42
+    Width = 47
+    Height = 14
+    Caption = 'Nombre:'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -12
+    Font.Name = 'Tahoma'
+    Font.Style = []
+    ParentFont = False
+  end
+  object Label3: TLabel
+    Left = 10
+    Top = 96
+    Width = 79
+    Height = 14
+    Caption = 'Departamento'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -12
+    Font.Name = 'Tahoma'
+    Font.Style = []
+    ParentFont = False
+  end
+  object Salir: TButton
+    Left = 232
+    Top = 345
+    Width = 75
+    Height = 25
+    Caption = '&Salir'
+    TabOrder = 2
+    OnClick = SalirClick
+  end
+  object Grabar: TButton
+    Left = 130
+    Top = 345
+    Width = 75
+    Height = 25
+    Caption = '&Grabar'
+    TabOrder = 1
+    OnClick = GrabarClick
+  end
+  object txt_id: TEdit
+    Left = 72
+    Top = 10
+    Width = 81
+    Height = 24
+    Color = clBtnFace
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -13
+    Font.Name = 'MS Sans Serif'
+    Font.Style = []
+    ParentFont = False
+    ReadOnly = True
+    TabOrder = 0
+    Text = 'txt_id'
+  end
+  object cbfuncionario: TDBLookupComboBox
+    Left = 11
+    Top = 61
+    Width = 266
+    Height = 21
+    KeyField = 'id_cliente'
+    ListField = 'NOMBRE'
+    ListSource = DataSource1
+    TabOrder = 3
+  end
+  object GroupBox1: TGroupBox
+    Left = 8
+    Top = 213
+    Width = 425
+    Height = 105
+    Caption = 'DIAS ASISTENCIA '
+    TabOrder = 4
+    object Label5: TLabel
+      Left = 40
+      Top = 36
+      Width = 15
+      Height = 13
+      Caption = 'Lu'
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clMaroon
+      Font.Height = -11
+      Font.Name = 'MS Sans Serif'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object Label6: TLabel
+      Left = 70
+      Top = 36
+      Width = 18
+      Height = 13
+      Caption = 'Ma'
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clMaroon
+      Font.Height = -11
+      Font.Name = 'MS Sans Serif'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object Label7: TLabel
+      Left = 100
+      Top = 36
+      Width = 14
+      Height = 13
+      Caption = 'Mi'
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clMaroon
+      Font.Height = -11
+      Font.Name = 'MS Sans Serif'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object Label8: TLabel
+      Left = 130
+      Top = 36
+      Width = 14
+      Height = 13
+      Caption = 'Ju'
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clMaroon
+      Font.Height = -11
+      Font.Name = 'MS Sans Serif'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object Label9: TLabel
+      Left = 160
+      Top = 36
+      Width = 12
+      Height = 13
+      Caption = 'Vi'
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clMaroon
+      Font.Height = -11
+      Font.Name = 'MS Sans Serif'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object Label10: TLabel
+      Left = 190
+      Top = 36
+      Width = 16
+      Height = 13
+      Caption = 'Sa'
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clMaroon
+      Font.Height = -11
+      Font.Name = 'MS Sans Serif'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object Label11: TLabel
+      Left = 220
+      Top = 36
+      Width = 17
+      Height = 13
+      Caption = 'Do'
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clMaroon
+      Font.Height = -11
+      Font.Name = 'MS Sans Serif'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object ckLun: TCheckBox
+      Left = 40
+      Top = 50
+      Width = 25
+      Height = 17
+      TabOrder = 0
+    end
+    object ckMar: TCheckBox
+      Left = 70
+      Top = 50
+      Width = 25
+      Height = 17
+      TabOrder = 1
+    end
+    object ckMie: TCheckBox
+      Left = 100
+      Top = 50
+      Width = 25
+      Height = 17
+      TabOrder = 2
+    end
+    object ckJue: TCheckBox
+      Left = 130
+      Top = 50
+      Width = 25
+      Height = 17
+      TabOrder = 3
+    end
+    object ckSab: TCheckBox
+      Left = 190
+      Top = 50
+      Width = 25
+      Height = 17
+      TabOrder = 4
+    end
+    object ckVie: TCheckBox
+      Left = 160
+      Top = 50
+      Width = 25
+      Height = 17
+      TabOrder = 5
+    end
+    object ckDom: TCheckBox
+      Left = 220
+      Top = 50
+      Width = 25
+      Height = 17
+      TabOrder = 6
+    end
+  end
+  object cbcentrocosto: TDBLookupComboBox
+    Left = 10
+    Top = 115
+    Width = 269
+    Height = 21
+    KeyField = 'ID_CENTROCOSTO'
+    ListField = 'NOMBRE'
+    ListSource = DataSource2
+    TabOrder = 5
+  end
+  object rgdieta: TRadioGroup
+    Left = 10
+    Top = 149
+    Width = 222
+    Height = 51
+    Caption = 'DIETA'
+    Columns = 2
+    Items.Strings = (
+      'Hipocalorico'
+      'Normal')
+    TabOrder = 6
+  end
+  object rgtipo: TRadioGroup
+    Left = 238
+    Top = 150
+    Width = 195
+    Height = 50
+    Caption = 'TIPO'
+    Columns = 2
+    Items.Strings = (
+      'Administrativo'
+      'Operativo')
+    TabOrder = 7
+  end
+  object QryClientes: TADOQuery
+    Connection = ModuloBD.bd_sqlserver
+    CursorType = ctStatic
+    Parameters = <>
+    SQL.Strings = (
+      'select id_cliente, nombre from clientes where derecho_rancho=1')
+    Left = 253
+    object QryClientesnombre: TWideStringField
+      FieldName = 'nombre'
+      Size = 250
+    end
+    object QryClientesid_cliente: TAutoIncField
+      FieldName = 'id_cliente'
+      ReadOnly = True
+    end
+  end
+  object DataSource1: TDataSource
+    DataSet = QryClientes
+    Left = 176
+    Top = 8
+  end
+  object QryCentroCosto: TADOQuery
+    Connection = ModuloBD.bd_sqlserver
+    CursorType = ctStatic
+    Parameters = <>
+    SQL.Strings = (
+      'select * from centro_costo')
+    Left = 357
+    object QryCentroCostoID_CENTROCOSTO: TAutoIncField
+      FieldName = 'ID_CENTROCOSTO'
+      ReadOnly = True
+    end
+    object QryCentroCostoID_CLIENTE: TIntegerField
+      FieldName = 'ID_CLIENTE'
+    end
+    object QryCentroCostoNOMBRE: TWideStringField
+      FieldName = 'NOMBRE'
+      Size = 50
+    end
+    object QryCentroCostoACTIVO: TIntegerField
+      FieldName = 'ACTIVO'
+    end
+    object QryCentroCostocodigo: TWideStringField
+      FieldName = 'codigo'
+      Size = 25
+    end
+  end
+  object DataSource2: TDataSource
+    DataSet = QryCentroCosto
+    Left = 296
+  end
+end

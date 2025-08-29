@@ -1,0 +1,120 @@
+unit UfrmCentro_Gasto_New;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.StdCtrls, Data.DB, Bde.DBTables;
+
+type
+  TFrmCentro_Gasto_New = class(TForm)
+    Label2: TLabel;
+    Edit1: TEdit;
+    Button1: TButton;
+    Button2: TButton;
+    txt_estado: TEdit;
+    Edit2: TEdit;
+    Label1: TLabel;
+    procedure Button1Click(Sender: TObject);
+    procedure Button2Click(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmCentro_Gasto_New: TFrmCentro_Gasto_New;
+
+implementation
+
+{$R *.dfm}
+uses
+UFrmCentroEntrega, DmBD;
+
+procedure TFrmCentro_Gasto_New.Button1Click(Sender: TObject);
+var
+  sql:string;
+begin
+
+
+ if edit1.Text='' then
+  begin
+   ShowMessage('Debe ingresar Centro Gasto');
+   exit;
+  end;
+
+
+  sql:='select nombre from centro_gasto where nombre='''+edit1.Text+'''';
+     ModuloBD.qSS_QId_Centro.Close;
+     ModuloBD.qSS_QId_Centro.SQL.Clear;
+     ModuloBD.qSS_QId_Centro.SQL.Add(sql);
+     ModuloBD.qSS_QId_Centro.Open;
+
+     if not ModuloBD.qSS_QId_Centro.Eof then
+       begin
+           ShowMessage('Centro Gasto ya existe');
+           exit;
+       end;
+
+if txt_estado.Text='Nuevo' then
+begin
+
+sql:='select nombre from centro_gasto where nombre='''+Uppercase(edit1.Text)+'''';
+     ModuloBD.qSS_QId_Centro.Close;
+     ModuloBD.qSS_QId_Centro.SQL.Clear;
+     ModuloBD.qSS_QId_Centro.SQL.Add(sql);
+     ModuloBD.qSS_QId_Centro.Open;
+
+     if not ModuloBD.qSS_QId_Centro.Eof then
+       begin
+           ShowMessage('Centro Gasto ya existe');
+           Edit1.Text:='';
+           exit;
+       end;
+
+
+sql:='Insert into centro_gasto (nombre) '
+     +' values ('''+Uppercase(edit1.Text)+''')';
+     ModuloBD.qSS_QId_Centro.Close;
+     ModuloBD.qSS_QId_Centro.SQL.Clear;
+     ModuloBD.qSS_QId_Centro.SQL.Add(sql);
+
+end;
+if txt_estado.Text='Editar' then
+begin
+
+ if edit1.Text='' then
+  begin
+   ShowMessage('Debe ingresar Centro gasto');
+   exit;
+  end;
+
+
+sql:='update centro_gasto set nombre='''+Uppercase(edit1.text)+''' where id_centroentrega='''+edit2.Text+'''';
+     ModuloBD.qSS_QId_Centro.Close;
+     ModuloBD.qSS_QId_Centro.SQL.Clear;
+     ModuloBD.qSS_QId_Centro.SQL.Add(sql);
+end;
+
+try
+  ModuloBD.qSS_QId_Centro.ExecSQL;
+  ShowMessage('Datos Actualizados');
+  FmrCentroEntrega.qSS_QCEntrega.Close;
+  FmrCentroEntrega.qSS_QCEntrega.Open;
+  close;
+ except
+   ShowMessage('Ocurrio Un error');
+   exit;
+   close;
+end;
+
+
+end;
+
+procedure TFrmCentro_Gasto_New.Button2Click(Sender: TObject);
+begin
+  close;
+end;
+
+end.

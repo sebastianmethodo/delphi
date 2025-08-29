@@ -1,0 +1,89 @@
+unit UFrmRptVentaXReceta;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
+  Dialogs, DB, DBTables, QuickRpt, QRCtrls, ExtCtrls;
+
+type
+  TRptRebajeXVenta = class(TForm)
+    QR: TQuickRep;
+    QRBand4: TQRBand;
+    QRExpr12: TQRExpr;
+    QRExpr13: TQRExpr;
+    QRExpr21: TQRExpr;
+    QRBand1: TQRBand;
+    QRLabel1: TQRLabel;
+    QRDBImage1: TQRDBImage;
+    QRDBText7: TQRDBText;
+    QRDBText8: TQRDBText;
+    QRDBText9: TQRDBText;
+    QRDBText10: TQRDBText;
+    fecha: TQRLabel;
+    QRBand2: TQRBand;
+    QRLabel8: TQRLabel;
+    QRSysData2: TQRSysData;
+    QRSysData3: TQRSysData;
+    QRSysData4: TQRSysData;
+    Pag: TQRLabel;
+    QRBand3: TQRBand;
+    ga: TQRGroup;
+    QRExpr14: TQRExpr;
+    fga: TQRBand;
+    QRGroup1: TQRGroup;
+    QRExpr11: TQRExpr;
+    QRGroup2: TQRGroup;
+    QRExpr9: TQRExpr;
+    QRLabel11: TQRLabel;
+    QRLabel2: TQRLabel;
+    QRLabel3: TQRLabel;
+    fgma: TQRBand;
+    fgm: TQRBand;
+    Query1: TQuery;
+    Table1: TTable;
+    Table1Id_Conf: TAutoIncField;
+    Table1Rut: TStringField;
+    Table1Nombre: TStringField;
+    Table1Direccion: TStringField;
+    Table1Telefono: TStringField;
+    Table1Fax: TStringField;
+    Table1Email: TStringField;
+    Table1Logo: TGraphicField;
+    Table1RutContacto: TStringField;
+    Table1Contacto: TStringField;
+    Table1Tel_contacto: TStringField;
+    Table1Observacion: TStringField;
+    Table1DiaFiscal: TDateField;
+    QRExpr19: TQRExpr;
+    QRExpr5: TQRExpr;
+    Query1FECHA: TDateField;
+    Query1ID_ARTICULO: TIntegerField;
+    Query1NOMBRE: TStringField;
+    Query1CANT_REBAJE: TFloatField;
+    Query1NOM_GRUPO: TStringField;
+    Query1NOM_GRUPOMAYOR: TStringField;
+    Query1NOM_SUBGRUPO: TStringField;
+    Query1ABREV: TStringField;
+    Query1ID_GRUPOMAYOR: TIntegerField;
+    Query1ID_GMAYOR_ART: TIntegerField;
+    Query1ID_GRUPO: TIntegerField;
+    Query1CANT_CONSUMOS: TFloatField;
+    QRLabel4: TQRLabel;
+    QRExpr1: TQRExpr;
+    QRLabel5: TQRLabel;
+    QRExpr2: TQRExpr;
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  RptRebajeXVenta: TRptRebajeXVenta;
+
+implementation
+
+{$R *.dfm}
+
+end.

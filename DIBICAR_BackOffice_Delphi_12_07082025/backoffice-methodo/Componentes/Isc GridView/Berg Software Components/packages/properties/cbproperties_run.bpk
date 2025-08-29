@@ -1,0 +1,192 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<!-- C++Builder XML Project -->
+<PROJECT>
+  <MACROS>
+    <VERSION value="BCB.06.00"/>
+    <PROJECT value="cbproperties_run.bpl"/>
+    <OBJFILES value="cbproperties_run.obj ..\..\source\properties\DBPropertiesView.obj 
+      ..\..\source\properties\DBPropertyItems.obj 
+      ..\..\source\properties\PropertiesCommon.obj 
+      ..\..\source\properties\PropertiesView.obj 
+      ..\..\source\properties\PropertyItemClasses.obj 
+      ..\..\source\properties\PropertyItemDisplay.obj 
+      ..\..\source\properties\PropertyItems.obj 
+      ..\..\source\properties\PropertyUtils.obj"/>
+    <RESFILES value="cbproperties_run.res ..\..\source\properties\PropertiesView.dcr"/>
+    <IDLFILES value=""/>
+    <IDLGENFILES value=""/>
+    <DEFFILE value=""/>
+    <RESDEPEN value="$(RESFILES)"/>
+    <LIBFILES value=""/>
+    <LIBRARIES value=""/>
+    <SPARELIBS value="rtl.lib"/>
+    <PACKAGES value="rtl.bpi vcl.bpi cbcommon_run.bpi dbrtl.bpi"/>
+    <PATHCPP value=".;"/>
+    <PATHPAS value=".;..\..\source\properties;..\..\source\properties;..\..\source\properties;..\..\source\properties;..\..\source\properties;..\..\source\properties;..\..\source\properties;..\..\source\properties"/>
+    <PATHRC value=".;"/>
+    <PATHASM value=".;"/>
+    <DEBUGLIBPATH value="$(BCB)\lib\debug"/>
+    <RELEASELIBPATH value="$(BCB)\lib\release"/>
+    <LINKER value="ilink32"/>
+    <USERDEFINES value="_DEBUG;STRICT;NO_WIN32_LEAN_AND_MEAN"/>
+    <SYSDEFINES value="_RTLDLL;NO_STRICT;USEPACKAGES"/>
+    <MAINSOURCE value="cbproperties_run.cpp"/>
+    <INCLUDEPATH value="..\..\source\properties;..\..\source;$(BCB)\include;$(BCB)\include\vcl"/>
+    <LIBPATH value="$(BCB)\Projects\Lib;$(BCB)\lib\obj;$(BCB)\lib;..\..\source\properties;..\..\source;..\..\lib"/>
+    <WARNINGS value="-w-par"/>
+    <OTHERFILES value=""/>
+  </MACROS>
+  <OPTIONS>
+    <IDLCFLAGS value="-I..\..\source\properties -I..\..\source -I$(BCB)\include 
+      -I$(BCB)\include\vcl -src_suffix cpp -D_DEBUG -DSTRICT 
+      -DNO_WIN32_LEAN_AND_MEAN -boa"/>
+    <CFLAG1 value="-Od -H=gridvw -Hc -Vx -Ve -X- -r- -a8 -b- -k -y -v -vi- -c -tWM"/>
+    <PFLAGS value="-$YD -$W -$O- -$A8 -v -JPHNE -M"/>
+    <RFLAGS value=""/>
+    <AFLAGS value="/mx /w2 /zd"/>
+    <LFLAGS value="-l..\..\lib -D&quot;BergSoftware PropertiesView [Run]&quot; -aa -Tpp -x -Gn -Gl -Gi -v"/>
+    <OTHERFILES value=""/>
+  </OPTIONS>
+  <LINKER>
+    <ALLOBJ value="c0pkg32.obj $(PACKAGES) Memmgr.Lib sysinit.obj $(OBJFILES)"/>
+    <ALLRES value="$(RESFILES)"/>
+    <ALLLIB value="$(LIBFILES) $(LIBRARIES) import32.lib cp32mti.lib"/>
+    <OTHERFILES value=""/>
+  </LINKER>
+  <FILELIST>
+      <FILE FILENAME="cbproperties_run.res" FORMNAME="" UNITNAME="cbproperties_run.res" CONTAINERID="ResTool" DESIGNCLASS="" LOCALCOMMAND=""/>
+      <FILE FILENAME="cbproperties_run.cpp" FORMNAME="" UNITNAME="cbproperties_run" CONTAINERID="CCompiler" DESIGNCLASS="" LOCALCOMMAND=""/>
+      <FILE FILENAME="rtl.bpi" FORMNAME="" UNITNAME="rtl" CONTAINERID="BPITool" DESIGNCLASS="" LOCALCOMMAND=""/>
+      <FILE FILENAME="vcl.bpi" FORMNAME="" UNITNAME="vcl" CONTAINERID="BPITool" DESIGNCLASS="" LOCALCOMMAND=""/>
+      <FILE FILENAME="cbcommon_run.bpi" FORMNAME="" UNITNAME="cbcommon_run" CONTAINERID="BPITool" DESIGNCLASS="" LOCALCOMMAND=""/>
+      <FILE FILENAME="dbrtl.bpi" FORMNAME="" UNITNAME="dbrtl" CONTAINERID="BPITool" DESIGNCLASS="" LOCALCOMMAND=""/>
+      <FILE FILENAME="..\..\source\properties\DBPropertiesView.pas" FORMNAME="" UNITNAME="DBPropertiesView" CONTAINERID="PascalCompiler" DESIGNCLASS="" LOCALCOMMAND=""/>
+      <FILE FILENAME="..\..\source\properties\DBPropertyItems.pas" FORMNAME="" UNITNAME="DBPropertyItems" CONTAINERID="PascalCompiler" DESIGNCLASS="" LOCALCOMMAND=""/>
+      <FILE FILENAME="..\..\source\properties\PropertiesCommon.pas" FORMNAME="" UNITNAME="PropertiesCommon" CONTAINERID="PascalCompiler" DESIGNCLASS="" LOCALCOMMAND=""/>
+      <FILE FILENAME="..\..\source\properties\PropertiesView.pas" FORMNAME="" UNITNAME="PropertiesView" CONTAINERID="PascalCompiler" DESIGNCLASS="" LOCALCOMMAND=""/>
+      <FILE FILENAME="..\..\source\properties\PropertiesView.dcr" FORMNAME="" UNITNAME="" CONTAINERID="DcrTool" DESIGNCLASS="" LOCALCOMMAND=""/>
+      <FILE FILENAME="..\..\source\properties\PropertyItemClasses.pas" FORMNAME="" UNITNAME="PropertyItemClasses" CONTAINERID="PascalCompiler" DESIGNCLASS="" LOCALCOMMAND=""/>
+      <FILE FILENAME="..\..\source\properties\PropertyItemDisplay.pas" FORMNAME="" UNITNAME="PropertyItemDisplay" CONTAINERID="PascalCompiler" DESIGNCLASS="" LOCALCOMMAND=""/>
+      <FILE FILENAME="..\..\source\properties\PropertyItems.pas" FORMNAME="" UNITNAME="PropertyItems" CONTAINERID="PascalCompiler" DESIGNCLASS="" LOCALCOMMAND=""/>
+      <FILE FILENAME="..\..\source\properties\PropertyUtils.pas" FORMNAME="" UNITNAME="PropertyUtils" CONTAINERID="PascalCompiler" DESIGNCLASS="" LOCALCOMMAND=""/>
+  </FILELIST>
+  <BUILDTOOLS>
+  </BUILDTOOLS>
+
+  <IDEOPTIONS>
+[Version Info]
+IncludeVerInfo=1
+AutoIncBuild=0
+MajorVer=1
+MinorVer=0
+Release=0
+Build=0
+Debug=0
+PreRelease=0
+Special=0
+Private=0
+DLL=0
+Locale=1033
+CodePage=1252
+
+[Version Info Keys]
+CompanyName=
+FileDescription=
+FileVersion=1.0.0.0
+InternalName=
+LegalCopyright=
+LegalTrademarks=
+OriginalFilename=
+ProductName=
+ProductVersion=1.0.0.0
+Comments=
+
+[Excluded Packages]
+C:\Program Files\Borland\CBuilder6\Projects\Bpl\NexusDB107dv61.bpl=NexusDB 1.07 - designtime - VCL61
+
+[HistoryLists\hlIncludePath]
+Count=10
+Item0=..\..\source\properties;..\..\source;$(BCB)\include;$(BCB)\include\vcl
+Item1=..\..\source;$(BCB)\include;$(BCB)\include\vcl
+Item2=..\..\source\properties;..\gridview;..\..\source\gridview;$(BCB)\include;$(BCB)\include\vcl;C:\Components\Berg\source
+Item3=..\..\source\gridview;$(BCB)\include;$(BCB)\include\vcl;C:\Components\Berg\source
+Item4=$(BCB)\include;$(BCB)\include\vcl;C:\Components\Berg\source
+Item5=..\..\source\gridview;$(BCB)\include;$(BCB)\include\vcl
+Item6=..\..\source\gridview;..\..\..\bcb\components;$(BCB)\include;$(BCB)\include\vcl
+Item7=$(BCB)\include;$(BCB)\include\vcl
+Item8=..\..\Bin;$(BCB)\include;$(BCB)\include\vcl
+Item9=$(BCB)\source\toolsapi;$(BCB)\include;$(BCB)\include\vcl
+
+[HistoryLists\hlLibraryPath]
+Count=15
+Item0=$(BCB)\Projects\Lib;$(BCB)\lib\obj;$(BCB)\lib;..\..\source\properties;..\..\source;..\..\lib
+Item1=$(BCB)\lib\obj;$(BCB)\lib;..\..\source\properties;..\..\source;..\..\lib;$(BCB)\Projects\Lib
+Item2=$(BCB)\Projects\Lib;$(BCB)\lib\obj;$(BCB)\lib;..\..\source\properties;..\..\source;..\..\lib\bcb
+Item3=$(BCB)\Projects\Lib;$(BCB)\lib\obj;$(BCB)\lib;..\..\source\properties;..\..\source
+Item4=$(BCB)\lib\obj;$(BCB)\lib;..\..\source\properties;..\..\source
+Item5=..\..\source\properties;..\gridview;..\..\source\gridview;$(BCB)\Projects\Lib;$(BCB)\lib\obj;$(BCB)\lib;C:\Components\Berg\source
+Item6=..\..\source\gridview;$(BCB)\Projects\Lib;$(BCB)\lib\obj;$(BCB)\lib;C:\Components\Berg\source
+Item7=..\..\source\gridview;..;$(BCB)\Projects\Lib;$(BCB)\lib\obj;$(BCB)\lib
+Item8=..\..\source\gridview;..\;$(BCB)\Projects\Lib;$(BCB)\lib\obj;$(BCB)\lib
+Item9=..\..\source\gridview;..\;..\..\..\bcb\components;$(BCB)\Projects\Lib;$(BCB)\lib\obj;$(BCB)\lib
+Item10=$(BCB)\Projects\Lib;$(BCB)\lib\obj;$(BCB)\lib
+Item11=..\thememanager;$(BCB)\Projects\Lib;..\..\Bin;$(BCB)\lib\obj;$(BCB)\lib
+Item12=..\..\Bin;$(BCB)\lib\obj;$(BCB)\lib
+Item13=$(BCB)\lib\obj;$(BCB)\lib
+Item14=$(BCB)\source\toolsapi;$(BCB)\lib\obj;$(BCB)\lib
+
+[HistoryLists\hlDebugSourcePath]
+Count=1
+Item0=$(BCB)\source\vcl
+
+[HistoryLists\hlConditionals]
+Count=3
+Item0=_DEBUG;STRICT;NO_WIN32_LEAN_AND_MEAN
+Item1=_DEBUG;NO_WIN32_LEAN_AND_MEAN
+Item2=_DEBUG
+
+[HistoryLists\hlFinalOutputDir]
+Count=3
+Item0=.\
+Item1=$(BCB)\components\minitab\
+Item2=$(BCB)\components\minitab
+
+[HistoryLists\hIBPIOutputDir]
+Count=5
+Item0=..\..\lib
+Item1=..\..\lib\bcb
+Item2=.
+Item3=.\
+Item4=$(BCB)\components\minitab
+
+[Debugging]
+DebugSourceDirs=$(BCB)\source\vcl
+
+[Parameters]
+RunParams=
+Launcher=
+UseLauncher=0
+DebugCWD=
+HostApplication=
+RemoteHost=
+RemotePath=
+RemoteLauncher=
+RemoteCWD=
+RemoteDebug=0
+
+[Compiler]
+ShowInfoMsgs=0
+LinkDebugVcl=0
+LinkCGLIB=0
+
+[CORBA]
+AddServerUnit=1
+AddClientUnit=1
+PrecompiledHeaders=1
+
+[Linker]
+LibPrefix=
+LibSuffix=
+LibVersion=
+  </IDEOPTIONS>
+</PROJECT>

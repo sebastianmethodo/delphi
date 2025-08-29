@@ -1,0 +1,31 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<HTML>
+<HEAD>
+<META NAME="GENERATOR" Content="Time2HELP 1.0; Standard Template">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html;CHARSET=iso-8859-1">
+<TITLE>ParseFromString Method</TITLE>
+<Style>Body, TD {font-family: "Verdana"; font-size: 10pt};
+PRE {font-size: 10pt; margin-top: 0; margin-bottom: 0}</Style>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<BASEFONT NAME="verdana" Size="2">
+<TABLE BGCOLOR="#FFFF00" BORDER="0" WIDTH="100%">
+<TR>
+<TD><Font Color="#000000F"><B>ParseFromString method</B></Font></TD></TR></Table><P><B>Applies to</B><Br><A HREF="IDH_Class_TContentModelParser.htm">TContentModelParser</A><P><B>Declaration</B><Br><Font Face="Courier New"><B>Procedure</B> ParseFromString(stringModel : <B>string</B>; <B>var</B> cm : <A HREF="IDH_Class_TIcContentModel.htm">TIcContentModel</A>; doc : <A HREF="IDH_Class_TIcXMLDocument.htm">TIcXMLDocument</A>);</Font><P><B>Description</B><Br>Parses declaration of content model. It creates new TIcContentModel object and
+    appends to XML document. After calling this method variable cm contains
+    new created content model.
+<P>
+<TABLE BGCOLOR="#000000" BORDER="0" WIDTH="100%">
+<TR>
+<TD><Font Color="#FFFFFF"><B>Parameters</B></Font></TD></TR></Table>
+<Table BGCOLOR="#EEEEEE" CellSpacing="0" Width="100%">
+<TR>
+<TD><Font Color=Blue>stringModel&nbsp;</Font></TD>
+<TD>Declaration of content model.</TD></TR>
+<TR>
+<TD><Font Color=Blue>cm&nbsp;</Font></TD>
+<TD>Output parameter, so initially value hasn't meaning. If isn't
+                        nil then memory is disposed and is recreated.</TD></TR>
+<TR>
+<TD><Font Color=Blue>doc&nbsp;</Font></TD>
+<TD>Document, to which parser appends content model. </TD></TR></Table>

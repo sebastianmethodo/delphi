@@ -1,0 +1,78 @@
+unit UFrmRptRankingProductos;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
+  Dialogs, DB, DBTables, QRCtrls, QuickRpt, ExtCtrls, Data.Win.ADODB;
+
+type
+  TFrmRptRankingProd = class(TForm)
+    ListadoProd: TQuickRep;
+    QRBand4: TQRBand;
+    QRLabel1: TQRLabel;
+    QRDBImage1: TQRDBImage;
+    QRDBText6: TQRDBText;
+    QRDBText7: TQRDBText;
+    QRDBText8: TQRDBText;
+    QRDBText9: TQRDBText;
+    QRGroup1: TQRGroup;
+    QRLabel2: TQRLabel;
+    QRLabel3: TQRLabel;
+    QRLabel4: TQRLabel;
+    QRLabel8: TQRLabel;
+    QRLabel9: TQRLabel;
+    QRLabel10: TQRLabel;
+    QRLabel5: TQRLabel;
+    QRBand3: TQRBand;
+    QRDBText1: TQRDBText;
+    QRDBText2: TQRDBText;
+    QRDBText3: TQRDBText;
+    QRDBText4: TQRDBText;
+    QRDBText11: TQRDBText;
+    QRDBText12: TQRDBText;
+    QRDBText13: TQRDBText;
+    QRBand2: TQRBand;
+    QRSysData1: TQRSysData;
+    QRSysData2: TQRSysData;
+    QRSysData3: TQRSysData;
+    QRBand1: TQRBand;
+    QRBand5: TQRBand;
+    QRLabel6: TQRLabel;
+    QRExpr1: TQRExpr;
+    QRLabel14: TQRLabel;
+    QRLabel7: TQRLabel;
+    Fecha: TQRLabel;
+    desde: TQRLabel;
+    QRLabel11: TQRLabel;
+    hasta: TQRLabel;
+    QRLabel12: TQRLabel;
+    ADOQuery1: TADOQuery;
+    ADOTable1: TADOTable;
+    ADOTable1ID_CONF: TAutoIncField;
+    ADOTable1RUT: TWideStringField;
+    ADOTable1NOMBRE: TWideStringField;
+    ADOTable1DIRECCION: TWideStringField;
+    ADOTable1TELEFONO: TWideStringField;
+    ADOTable1FAX: TWideStringField;
+    ADOTable1email: TWideStringField;
+    ADOTable1LOGO: TBlobField;
+    ADOTable1RUTCONTACTO: TWideStringField;
+    ADOTable1CONTACTO: TWideStringField;
+    ADOTable1TEL_CONTACTO: TWideStringField;
+    ADOTable1OBSERVACION: TWideStringField;
+    ADOTable1DIAFISCAL: TDateField;
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmRptRankingProd: TFrmRptRankingProd;
+
+implementation
+
+{$R *.dfm}
+
+end.

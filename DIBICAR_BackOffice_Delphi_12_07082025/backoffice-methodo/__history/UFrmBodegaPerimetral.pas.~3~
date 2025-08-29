@@ -1,0 +1,28 @@
+unit UFrmBodegaPerimetral;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, StrUtils,Math, Vcl.ExtCtrls;
+
+type
+  TFrmBodegaPerimetral = class(TForm)
+    Panel1: TPanel;
+    Panel2: TPanel;
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmBodegaPerimetral: TFrmBodegaPerimetral;
+
+implementation
+
+{$R *.dfm}
+
+uses DmBD, DecGral, Shared;
+
+end.

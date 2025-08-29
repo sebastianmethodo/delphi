@@ -1,0 +1,17 @@
+program Sample;
+
+uses
+  Forms,
+  Main in 'Main.pas' {MainForm},
+  ValidInfo in 'ValidInfo.pas' {ValidDlg},
+  ParseInfo in 'ParseInfo.pas' {ParseDlg};
+
+{$R *.RES}
+
+begin
+  Application.Initialize;
+  Application.CreateForm(TMainForm, MainForm);
+  Application.CreateForm(TValidDlg, ValidDlg);
+  Application.CreateForm(TParseDlg, ParseDlg);
+  Application.Run;
+end.

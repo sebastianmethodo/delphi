@@ -1,0 +1,30 @@
+
+                                 DrLabel V1.0
+
+                             Freeware with source
+
+                  (c) Copyright 1997 Droid Informatica ltda
+                           Rio de Janeiro - Brazil
+
+
+    This component shows a 3D label with several effects. This label can appear
+blinking, alternating colors, having border, it can be Raised or Lowered... The
+full source code is included!
+
+Please, visit our home-page to see our products.
+
+   http://www.di.com.br
+
+Files in drlabel.zip
+   drlabel.txt     -> this file
+   drlabel.pas     -> Source code
+
+   d1\drlabel.dcr  -> resource file for Delphi 1
+   d3\drlabel.dcr  -> resource file for Delphi 3
+
+   Note: demo directory contains the demo program for the
+         DrLabel.
+
+home-page : http://www.di.com.br
+e-mail    : comp@di.com.br
+fax       : 055 021 224-0331

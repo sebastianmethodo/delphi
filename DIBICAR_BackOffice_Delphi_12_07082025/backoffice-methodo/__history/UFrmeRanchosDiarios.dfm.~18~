@@ -1,0 +1,169 @@
+object frmeRanchosDiarios: TfrmeRanchosDiarios
+  Left = 307
+  Top = 187
+  Caption = 'Ranchos Diarios'
+  ClientHeight = 317
+  ClientWidth = 422
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -12
+  Font.Name = 'MS Sans Serif'
+  Font.Style = []
+  OldCreateOrder = False
+  Position = poMainFormCenter
+  OnShow = FormShow
+  PixelsPerInch = 96
+  TextHeight = 13
+  object Label3: TLabel
+    Left = 10
+    Top = 10
+    Width = 32
+    Height = 14
+    Caption = 'Fecha'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -12
+    Font.Name = 'Tahoma'
+    Font.Style = []
+    ParentFont = False
+  end
+  object Label1: TLabel
+    Left = 10
+    Top = 75
+    Width = 153
+    Height = 14
+    Caption = 'Cantidad Ranchos Normales:'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -12
+    Font.Name = 'Tahoma'
+    Font.Style = []
+    ParentFont = False
+  end
+  object Label4: TLabel
+    Left = 10
+    Top = 115
+    Width = 173
+    Height = 14
+    Caption = 'Cantidad Ranchos Hipocaloricos:'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -12
+    Font.Name = 'Tahoma'
+    Font.Style = []
+    ParentFont = False
+  end
+  object Label5: TLabel
+    Left = 10
+    Top = 150
+    Width = 144
+    Height = 14
+    Caption = 'Total Ranchos, para el d'#237'a:'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -12
+    Font.Name = 'Tahoma'
+    Font.Style = []
+    ParentFont = False
+  end
+  object Salir: TButton
+    Left = 285
+    Top = 265
+    Width = 75
+    Height = 25
+    Caption = '&Salir'
+    TabOrder = 1
+    OnClick = SalirClick
+  end
+  object Grabar: TButton
+    Left = 90
+    Top = 265
+    Width = 75
+    Height = 25
+    Caption = '&Aceptar'
+    TabOrder = 0
+    OnClick = GrabarClick
+  end
+  object Fecha: TDateTimePicker
+    Left = 10
+    Top = 29
+    Width = 82
+    Height = 21
+    Date = 36525.876870833330000000
+    Time = 36525.876870833330000000
+    TabOrder = 2
+  end
+  object canrranchosnorm: TEdit
+    Left = 196
+    Top = 72
+    Width = 73
+    Height = 21
+    CharCase = ecUpperCase
+    MaxLength = 20
+    ReadOnly = True
+    TabOrder = 3
+  end
+  object cantranchoshipo: TEdit
+    Left = 196
+    Top = 111
+    Width = 73
+    Height = 21
+    CharCase = ecUpperCase
+    MaxLength = 20
+    ReadOnly = True
+    TabOrder = 4
+  end
+  object totalranchos: TEdit
+    Left = 196
+    Top = 147
+    Width = 73
+    Height = 21
+    CharCase = ecUpperCase
+    MaxLength = 20
+    ReadOnly = True
+    TabOrder = 5
+  end
+  object Button1: TButton
+    Left = 187
+    Top = 265
+    Width = 75
+    Height = 25
+    Caption = '&Imprimir'
+    TabOrder = 6
+    OnClick = Button1Click
+  end
+  object Qryvalores: TADOQuery
+    Connection = ModuloBD.bd_sqlserver
+    CursorType = ctStatic
+    Parameters = <>
+    Left = 325
+    Top = 144
+  end
+  object DataSource1: TDataSource
+    DataSet = Qryvalores
+    Left = 320
+    Top = 80
+  end
+  object memranchos: TFDMemTable
+    FetchOptions.AssignedValues = [evMode]
+    FetchOptions.Mode = fmAll
+    ResourceOptions.AssignedValues = [rvSilentMode]
+    ResourceOptions.SilentMode = True
+    UpdateOptions.AssignedValues = [uvCheckRequired]
+    UpdateOptions.CheckRequired = False
+    AutoCommitUpdates = False
+    Left = 360
+    Top = 64
+    object memranchosDIA: TStringField
+      FieldName = 'DIA'
+      Size = 15
+    end
+    object memranchosCANTHIPO: TIntegerField
+      FieldName = 'CANTHIPO'
+    end
+    object memranchosCANTNORMAL: TIntegerField
+      FieldName = 'CANTNORMAL'
+    end
+  end
+end

@@ -1,0 +1,4 @@
+************************************************
+Fecha: 23-08-2010 12:03:03
+Nombre Query: qVacia
+Sentencia: update conf_sistema set nombre = "Oh! Salad Garden",rut = "99.533.970-6",direccion = "San Sebastian 2948, Local  B",telefono = "3345314",fax = "",email = "",contacto = "",rutcontacto = "",tel_contacto = "",observacion = "",pie1 = "",pie2 = "",pie3 = "Gracias por preferirno

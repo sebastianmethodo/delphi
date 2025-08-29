@@ -1,0 +1,58 @@
+unit FrmListadoArt;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
+  Dialogs, QuickRpt, ExtCtrls, QRCtrls, DB, DBTables, QRExport;
+
+type
+  TFrmListaArt = class(TForm)
+    lista_art: TQuickRep;
+    QRBand2: TQRBand;
+    QRSysData1: TQRSysData;
+    QRSysData2: TQRSysData;
+    QRSysData3: TQRSysData;
+    QRBand3: TQRBand;
+    QRGroup1: TQRGroup;
+    QRLabel2: TQRLabel;
+    QRDBText1: TQRDBText;
+    Query1: TQuery;
+    QRBand4: TQRBand;
+    QRLabel1: TQRLabel;
+    QRDBImage1: TQRDBImage;
+    QRDBText6: TQRDBText;
+    QRDBText7: TQRDBText;
+    QRDBText8: TQRDBText;
+    QRDBText9: TQRDBText;
+    QRDBText14: TQRDBText;
+    QRLabel3: TQRLabel;
+    QRDBText2: TQRDBText;
+    QRLabel4: TQRLabel;
+    QRLabel5: TQRLabel;
+    QRDBText3: TQRDBText;
+    QRDBText4: TQRDBText;
+    QRLabel6: TQRLabel;
+    QRDBText5: TQRDBText;
+    QRLabel7: TQRLabel;
+    QRDBText10: TQRDBText;
+    QRLabel9: TQRLabel;
+    QRDBText12: TQRDBText;
+    QRLabel10: TQRLabel;
+    QRDBText13: TQRDBText;
+    Table1: TTable;
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmListaArt: TFrmListaArt;
+
+implementation
+
+
+{$R *.dfm}
+
+end.

@@ -1,0 +1,555 @@
+object FrmFiltroConsumoMesa: TFrmFiltroConsumoMesa
+  Left = 329
+  Top = 205
+  Width = 536
+  Height = 361
+  Caption = 'Reporte Consumo Mesas'
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'MS Sans Serif'
+  Font.Style = []
+  OldCreateOrder = False
+  Position = poScreenCenter
+  OnActivate = FormActivate
+  OnCreate = FormCreate
+  OnShow = FormShow
+  PixelsPerInch = 96
+  TextHeight = 13
+  object Button1: TButton
+    Left = 151
+    Top = 250
+    Width = 75
+    Height = 26
+    Caption = '&Procesar'
+    TabOrder = 0
+    OnClick = Button1Click
+  end
+  object Button2: TButton
+    Left = 279
+    Top = 250
+    Width = 75
+    Height = 26
+    Caption = '&Salir'
+    TabOrder = 1
+    OnClick = Button2Click
+  end
+  object Panel4: TPanel
+    Left = 8
+    Top = 8
+    Width = 489
+    Height = 185
+    BevelInner = bvLowered
+    TabOrder = 2
+    object Label4: TLabel
+      Left = 112
+      Top = 72
+      Width = 55
+      Height = 13
+      Caption = 'Documento'
+    end
+    object Label5: TLabel
+      Left = 264
+      Top = 72
+      Width = 70
+      Height = 13
+      Caption = 'N'#186' Documento'
+    end
+    object Label1: TLabel
+      Left = 202
+      Top = 16
+      Width = 9
+      Height = 13
+      Caption = '---'
+    end
+    object CheckBox4: TCheckBox
+      Left = 16
+      Top = 88
+      Width = 97
+      Height = 17
+      Caption = 'Documento'
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'MS Sans Serif'
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 0
+      OnClick = CheckBox4Click
+    end
+    object fecha: TDateTimePicker
+      Left = 106
+      Top = 13
+      Width = 89
+      Height = 21
+      Date = 36882.783767708300000000
+      Time = 36882.783767708300000000
+      TabOrder = 1
+    end
+    object CBNCuenta: TCheckBox
+      Left = 16
+      Top = 51
+      Width = 97
+      Height = 17
+      Caption = 'N'#186' Cuenta'
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'MS Sans Serif'
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 2
+      OnClick = CheckBox4Click
+    end
+    object ENCuenta: TEdit
+      Left = 106
+      Top = 47
+      Width = 121
+      Height = 21
+      TabOrder = 3
+    end
+    object cbFecha: TCheckBox
+      Left = 16
+      Top = 18
+      Width = 73
+      Height = 17
+      Caption = 'Fecha'
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'MS Sans Serif'
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 4
+      OnClick = CheckBox4Click
+    end
+    object ndoc: TEdit
+      Left = 264
+      Top = 88
+      Width = 121
+      Height = 21
+      TabOrder = 5
+    end
+    object fechafin: TDateTimePicker
+      Left = 218
+      Top = 13
+      Width = 89
+      Height = 21
+      Date = 36882.783767708300000000
+      Time = 36882.783767708300000000
+      TabOrder = 6
+    end
+    object chk_Operador: TCheckBox
+      Left = 16
+      Top = 122
+      Width = 81
+      Height = 17
+      Caption = 'Operador'
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'MS Sans Serif'
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 7
+    end
+    object cbx_ope: TDBLookupComboBox
+      Left = 104
+      Top = 122
+      Width = 281
+      Height = 21
+      KeyField = 'id_operador'
+      ListField = 'nombre'
+      ListSource = DSope
+      TabOrder = 8
+    end
+    object chk_turno: TCheckBox
+      Left = 16
+      Top = 152
+      Width = 89
+      Height = 25
+      Caption = 'Turno'
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'MS Sans Serif'
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 9
+    end
+    object cbx_turno: TComboBox
+      Left = 104
+      Top = 152
+      Width = 105
+      Height = 21
+      Style = csDropDownList
+      ItemHeight = 13
+      TabOrder = 10
+      Items.Strings = (
+        '1'
+        '2'
+        '3'
+        '4'
+        '5')
+    end
+  end
+  object pBAR: TProgressBar
+    Left = 8
+    Top = 230
+    Width = 487
+    Height = 16
+    Max = 900
+    Step = 1
+    TabOrder = 3
+  end
+  object Panel1: TPanel
+    Left = 8
+    Top = 200
+    Width = 489
+    Height = 25
+    BevelInner = bvLowered
+    TabOrder = 4
+    object RadioButton1: TRadioButton
+      Left = 296
+      Top = 5
+      Width = 113
+      Height = 17
+      Caption = 'Datos On-line'
+      TabOrder = 0
+      OnClick = RadioButton1Click
+    end
+    object RadioButton2: TRadioButton
+      Left = 80
+      Top = 5
+      Width = 113
+      Height = 17
+      Caption = 'Datos Hist'#243'ricos'
+      Checked = True
+      TabOrder = 1
+      TabStop = True
+      OnClick = RadioButton2Click
+    end
+  end
+  object cbDocto: TDBLookupComboBox
+    Left = 112
+    Top = 96
+    Width = 145
+    Height = 21
+    KeyField = 'id_tipodocto'
+    ListField = 'documento'
+    ListSource = DSdocto
+    TabOrder = 5
+  end
+  object mesa: TTable
+    DatabaseName = 'bdpos'
+    TableName = 'MesaHist'
+    Left = 402
+    Top = 182
+    object mesaId_Mesa: TIntegerField
+      FieldName = 'Id_Mesa'
+    end
+    object mesaCreador: TIntegerField
+      FieldName = 'Creador'
+    end
+    object mesaAbierta: TTimeField
+      FieldName = 'Abierta'
+    end
+    object mesaCerrada: TTimeField
+      FieldName = 'Cerrada'
+    end
+    object mesaNumero: TIntegerField
+      FieldName = 'Numero'
+    end
+    object mesaInvitados: TIntegerField
+      FieldName = 'Invitados'
+    end
+    object mesaConsumo: TIntegerField
+      FieldName = 'Consumo'
+    end
+    object mesaPropina: TIntegerField
+      FieldName = 'Propina'
+    end
+    object mesaFecha: TDateField
+      FieldName = 'Fecha'
+    end
+    object mesaDescuento: TFloatField
+      FieldName = 'Descuento'
+    end
+    object mesaTipo_Docto: TStringField
+      FieldName = 'Tipo_Docto'
+    end
+    object mesaNdoc: TStringField
+      FieldName = 'Ndoc'
+      Size = 30
+    end
+    object mesaid_centroIngreso: TIntegerField
+      FieldName = 'id_centroIngreso'
+    end
+    object mesaid_Tipoventa: TIntegerField
+      FieldName = 'id_Tipoventa'
+    end
+    object mesaid_turno: TIntegerField
+      FieldName = 'id_turno'
+    end
+    object mesaId_cliente: TIntegerField
+      FieldName = 'Id_cliente'
+    end
+    object mesatDocto: TFloatField
+      FieldName = 'tDocto'
+    end
+  end
+  object Query1: TQuery
+    DatabaseName = 'bdpos'
+    Left = 336
+    Top = 42
+  end
+  object tmp: TTable
+    DatabaseName = 'bdpos'
+    TableName = 'TmpConsumoMesa'
+    Left = 480
+    Top = 150
+    object tmpCodigo: TStringField
+      FieldName = 'Codigo'
+    end
+    object tmpCant: TStringField
+      FieldName = 'Cant'
+      Size = 7
+    end
+    object tmpDescripcion: TStringField
+      FieldName = 'Descripcion'
+      Size = 100
+    end
+    object tmpPreciounit: TIntegerField
+      FieldName = 'Preciounit'
+    end
+    object tmpPrecioTOTAL: TIntegerField
+      FieldName = 'PrecioTOTAL'
+    end
+    object tmpId_mesa: TIntegerField
+      FieldName = 'Id_mesa'
+    end
+    object tmpInvitados: TIntegerField
+      FieldName = 'Invitados'
+    end
+    object tmpOperador: TStringField
+      FieldName = 'Operador'
+      Size = 50
+    end
+    object tmpFecha: TDateField
+      FieldName = 'Fecha'
+    end
+    object tmpNmesa: TIntegerField
+      FieldName = 'Nmesa'
+    end
+    object tmpHora: TTimeField
+      FieldName = 'Hora'
+    end
+    object tmpApertura: TTimeField
+      FieldName = 'Apertura'
+    end
+    object tmpCierre: TTimeField
+      FieldName = 'Cierre'
+    end
+    object tmpTipo_docto: TStringField
+      FieldName = 'Tipo_docto'
+      Size = 25
+    end
+    object tmpN_docto: TStringField
+      FieldName = 'N_docto'
+    end
+  end
+  object Query2: TQuery
+    DatabaseName = 'bdpos'
+    SQL.Strings = (
+      
+        'select  distinct(numero) as nmesa,tipo_docto,id_mesa, fecha,ndoc' +
+        ' '
+      'from mesahist')
+    Left = 375
+    Top = 41
+    object Query2nmesa: TIntegerField
+      FieldName = 'nmesa'
+      Origin = 'BDPOS."MesaHist.DB".Numero'
+    end
+    object Query2id_mesa: TIntegerField
+      FieldName = 'id_mesa'
+      Origin = 'BDPOS."MesaHist.DB".Id_Mesa'
+    end
+    object Query2fecha: TDateField
+      FieldName = 'fecha'
+      Origin = 'BDPOS."MesaHist.DB".Fecha'
+    end
+    object Query2ndoc: TStringField
+      FieldName = 'ndoc'
+      Origin = 'BDPOS."MesaHist.DB".Ndoc'
+      Size = 30
+    end
+    object Query2tipo_docto: TStringField
+      FieldName = 'tipo_docto'
+      Origin = 'BDPOS."MesaHist.DB".Tipo_docto'
+    end
+  end
+  object fpago1: TTable
+    DatabaseName = 'bdpos'
+    TableName = 'FPago_mesaHist'
+    Left = 432
+    Top = 145
+    object fpago1Id_mesa: TIntegerField
+      FieldName = 'Id_mesa'
+    end
+    object fpago1Tipo_Pago: TStringField
+      FieldName = 'Tipo_Pago'
+      Size = 25
+    end
+    object fpago1Monto: TCurrencyField
+      FieldName = 'Monto'
+    end
+    object fpago1Fecha: TDateField
+      FieldName = 'Fecha'
+    end
+    object fpago1Id_tipopago: TIntegerField
+      FieldName = 'Id_tipopago'
+    end
+    object fpago1infopago: TStringField
+      FieldName = 'infopago'
+      Size = 50
+    end
+    object fpago1id_centroIngreso: TIntegerField
+      FieldName = 'id_centroIngreso'
+    end
+    object fpago1id_turno: TIntegerField
+      FieldName = 'id_turno'
+    end
+    object fpago1Id_cliente: TIntegerField
+      FieldName = 'Id_cliente'
+    end
+  end
+  object mesaon: TTable
+    DatabaseName = 'bdpos'
+    TableName = 'mesa'
+    Left = 458
+    Top = 78
+    object mesaonId_Mesa: TIntegerField
+      FieldName = 'Id_Mesa'
+    end
+    object mesaonCreador: TIntegerField
+      FieldName = 'Creador'
+    end
+    object mesaonAbierta: TTimeField
+      FieldName = 'Abierta'
+    end
+    object mesaonCerrada: TTimeField
+      FieldName = 'Cerrada'
+    end
+    object mesaonNumero: TIntegerField
+      FieldName = 'Numero'
+    end
+    object mesaonInvitados: TIntegerField
+      FieldName = 'Invitados'
+    end
+    object mesaonConsumo: TIntegerField
+      FieldName = 'Consumo'
+    end
+    object mesaonDescuento: TFloatField
+      FieldName = 'Descuento'
+    end
+    object mesaonPropina: TIntegerField
+      FieldName = 'Propina'
+    end
+    object mesaonTipo_Docto: TMemoField
+      FieldName = 'Tipo_Docto'
+      BlobType = ftMemo
+      Size = 1
+    end
+    object mesaonNDoc: TMemoField
+      FieldName = 'NDoc'
+      BlobType = ftMemo
+      Size = 1
+    end
+    object mesaonEstado: TMemoField
+      FieldName = 'Estado'
+      BlobType = ftMemo
+      Size = 1
+    end
+    object mesaonid_cliente: TIntegerField
+      FieldName = 'id_cliente'
+    end
+    object mesaonid_Tipoventa: TIntegerField
+      FieldName = 'id_Tipoventa'
+    end
+    object mesaontdocto: TFloatField
+      FieldName = 'tdocto'
+    end
+  end
+  object fpagoon: TTable
+    DatabaseName = 'bdpos'
+    TableName = 'fpago_mesa'
+    Left = 456
+    Top = 122
+    object fpagoonId_mesa: TIntegerField
+      FieldName = 'Id_mesa'
+    end
+    object fpagoonTipo_Pago: TStringField
+      FieldName = 'Tipo_Pago'
+      Size = 25
+    end
+    object fpagoonMonto: TCurrencyField
+      FieldName = 'Monto'
+    end
+    object fpagoonId_tipopago: TIntegerField
+      FieldName = 'Id_tipopago'
+    end
+    object fpagoonInfoPago: TStringField
+      FieldName = 'InfoPago'
+      Size = 50
+    end
+    object fpagoonid_centroIngreso: TIntegerField
+      FieldName = 'id_centroIngreso'
+    end
+  end
+  object fpago: TQuery
+    DatabaseName = 'BDPOS'
+    Left = 440
+    Top = 192
+  end
+  object otrans: TQuery
+    DatabaseName = 'BDPOS'
+    Left = 400
+    Top = 208
+  end
+  object Qdocto: TQuery
+    Active = True
+    DatabaseName = 'bdpos'
+    SQL.Strings = (
+      'select id_tipodocto,documento from tipo_docto order by documento')
+    Left = 64
+    Top = 104
+    object Qdoctoid_tipodocto: TIntegerField
+      FieldName = 'id_tipodocto'
+    end
+    object Qdoctodocumento: TStringField
+      FieldName = 'documento'
+    end
+  end
+  object DSdocto: TDataSource
+    DataSet = Qdocto
+    Left = 96
+    Top = 104
+  end
+  object DSope: TDataSource
+    DataSet = Qope
+    Left = 416
+    Top = 40
+  end
+  object Qope: TQuery
+    Active = True
+    DatabaseName = 'bdpos'
+    SQL.Strings = (
+      
+        'SELECT id_operador, nombre FROM operador WHERE activo=1 ORDER BY' +
+        ' nombre')
+    Left = 448
+    Top = 40
+  end
+end

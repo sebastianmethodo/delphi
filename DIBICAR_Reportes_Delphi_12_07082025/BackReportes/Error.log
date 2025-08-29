@@ -1,0 +1,33 @@
+2022-03-14 18:15:31  ==> FrmRegistra: I/O error 104
+2022-03-15 9:52:44  ==> FrmRegistra: I/O error 104
+2022-03-15 9:58:06  ==> FrmRegistra: I/O error 104
+2022-03-15 10:58:21  ==> FrmRegistra: I/O error 104
+2022-03-15 11:08:25  ==> FrmRegistra: I/O error 104
+18-03-2022 11:24:11  ==> FrmMostrarCierresDispo: Invalid floating point operation
+18-03-2022 11:24:13  ==> FrmMostrarCierresDispo: Floating point division by zero
+18-03-2022 11:24:14  ==> FrmMostrarCierresDispo: Floating point division by zero
+18-03-2022 11:24:15  ==> FrmMostrarCierresDispo: Floating point division by zero
+18-03-2022 11:24:16  ==> FrmMostrarCierresDispo: Floating point division by zero
+18-03-2022 11:24:18  ==> FrmMostrarCierresDispo: Floating point division by zero
+18-03-2022 11:24:19  ==> FrmMostrarCierresDispo: Floating point division by zero
+18-03-2022 11:24:20  ==> FrmMostrarCierresDispo: Floating point division by zero
+2022-03-18 11:43:18  ==> FrmRptCDiariaHist: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Executing SQL directly; no cursor
+2022-03-18 11:44:01  ==> FrmRptCDiariaHist: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Executing SQL directly; no cursor
+25-05-2022 17:51:39  ==> FrmRegistra: Named Pipes Provider: Could not open a connection to SQL Server [53]
+05-28-2022 13:46:06  ==> MainForm: Invalid pointer operation
+05-28-2022 13:54:27  ==> MainForm: Invalid pointer operation
+28-05-2022 13:57:26  ==> MainForm: Invalid pointer operation
+28-05-2022 13:59:03  ==> MainForm: Invalid pointer operation
+2022-05-28 14:15:12  ==> MainForm: Invalid pointer operation
+2022-05-28 14:18:15  ==> MainForm: Invalid pointer operation
+28-05-2022 14:57:54  ==> FrmFiltroKardex: The multi-part identifier "fi.id_mov" could not be bound
+28-05-2022 14:58:05  ==> FrmFiltroKardex: The multi-part identifier "fi.id_mov" could not be bound
+28-05-2022 15:34:34  ==> FrmRptCDiariaHist: Access violation at address 01072FCC in module 'Reportes.exe'. Read of address 000003B0
+28-05-2022 15:53:26  ==> FrmFiltroArtxRec: Could not convert variant of type (Null) into type (Int64)
+28-05-2022 16:07:10  ==> FrmFiltroKardex: The multi-part identifier "fi.id_mov" could not be bound
+28-05-2022 16:08:15  ==> FrmFiltroKardex: The multi-part identifier "fi.id_mov" could not be bound
+28-05-2022 16:16:06  ==> FrmFiltroKardex: The multi-part identifier "fi.id_mov" could not be bound
+28-05-2022 16:18:54  ==> FrmFiltroKardex: The multi-part identifier "fi.id_mov" could not be bound
+28-05-2022 16:26:49  ==> FrmFiltroKardex: The multi-part identifier "f.id_mov" could not be bound
+28-05-2022 16:27:39  ==> FrmFiltroKardex: The multi-part identifier "f.id_mov" could not be bound
+28-05-2022 16:30:41  ==> FrmFiltroKardex: The multi-part identifier "i.id_mov" could not be bound

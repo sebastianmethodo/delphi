@@ -1,0 +1,37 @@
+unit UFrmGrafVtaGrupo;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  StdCtrls, TeEngine, Series, ExtCtrls, TeeProcs, Chart, DBChart, QrTee,
+  quickrpt, Db, DBTables;
+
+type
+  TFrmGrafVtaGrupo = class(TForm)
+    Query1: TQuery;
+    QRChart2: TQRChart;
+    QRDBChart2: TQRDBChart;
+    PieSeries1: TPieSeries;
+    Button1: TButton;
+    procedure Button1Click(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmGrafVtaGrupo: TFrmGrafVtaGrupo;
+
+implementation
+
+{$R *.DFM}
+
+
+procedure TFrmGrafVtaGrupo.Button1Click(Sender: TObject);
+begin
+close;
+end;
+
+end.

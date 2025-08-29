@@ -1,0 +1,14 @@
+program Prj_CostoRecetasUpdate;
+
+uses
+  Forms,
+  Unit2 in 'Unit2.pas' {CostoUpdate};
+
+{$R *.RES}
+
+begin
+  Application.Initialize;
+  Application.Title := 'CostoUpdate';
+  Application.CreateForm(TCostoUpdate, CostoUpdate);
+  Application.Run;
+end.

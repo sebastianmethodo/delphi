@@ -1,0 +1,48 @@
+package gridview_run;
+
+{$R *.res}
+{$R '..\..\source\gridview\GridView.dcr'}
+{$ALIGN 8}
+{$ASSERTIONS ON}
+{$BOOLEVAL OFF}
+{$DEBUGINFO ON}
+{$EXTENDEDSYNTAX ON}
+{$IMPORTEDDATA ON}
+{$IOCHECKS ON}
+{$LOCALSYMBOLS ON}
+{$LONGSTRINGS ON}
+{$OPENSTRINGS ON}
+{$OPTIMIZATION ON}
+{$OVERFLOWCHECKS OFF}
+{$RANGECHECKS OFF}
+{$REFERENCEINFO ON}
+{$SAFEDIVIDE OFF}
+{$STACKFRAMES OFF}
+{$TYPEDADDRESS OFF}
+{$VARSTRINGCHECKS ON}
+{$WRITEABLECONST OFF}
+{$MINENUMSIZE 1}
+{$IMAGEBASE $400000}
+{$DESCRIPTION 'BergSoftware GridView (Run)'}
+{$IMPLICITBUILD OFF}
+
+requires
+  rtl,
+  vcl,
+  common_run;
+
+contains
+  GridView in '..\..\source\gridview\GridView.pas',
+  Columns in '..\..\source\gridview\Columns.pas',
+  ColumnClasses in '..\..\source\gridview\ColumnClasses.pas',
+  CustomGridView in '..\..\source\gridview\CustomGridView.pas',
+  GridCommon in '..\..\source\gridview\GridCommon.pas',
+  ColumnDragBox in '..\..\source\gridview\ColumnDragBox.pas',
+  CustomGridViewControl in '..\..\source\gridview\CustomGridViewControl.pas',
+  Displays in '..\..\source\gridview\Displays.pas',
+  CellClasses in '..\..\source\gridview\CellClasses.pas',
+  Cells in '..\..\source\gridview\Cells.pas',
+  Rows in '..\..\source\gridview\Rows.pas',
+  VirtualColumn in '..\..\source\gridview\VirtualColumn.pas';
+
+end.

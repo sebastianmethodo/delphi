@@ -1,0 +1,1722 @@
+unit UFrmMArticulosFD;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  UFrmMtpl, Menus, Grids, StdCtrls, Buttons, ExtCtrls, Db, DBTables, shared,
+  DBGrids, FireDAC.Stan.Intf, FireDAC.Stan.Option, FireDAC.Stan.Param, strutils,
+  cxGridExportLink,
+  FireDAC.Stan.Error, FireDAC.DatS, FireDAC.Phys.Intf, FireDAC.DApt.Intf,
+  FireDAC.Stan.Async, FireDAC.DApt, FireDAC.Comp.DataSet, FireDAC.Comp.Client,
+  cxGraphics, cxLookAndFeels, cxLookAndFeelPainters, cxButtons, cxControls,
+  cxStyles, cxCustomData, cxFilter, cxData, cxDataStorage, cxEdit, cxNavigator,
+  dxDateRanges, dxScrollbarAnnotations, cxDBData, cxTextEdit, dxPSGlbl, dxPSUtl,
+  dxPSEngn, dxPrnPg, dxBkgnd, dxWrap, dxPrnDev, dxPSCompsProvider,
+  dxPSFillPatterns, dxPSEdgePatterns, dxPSPDFExportCore, dxPSPDFExport,
+  cxDrawTextUtils, dxPSPrVwStd, dxPSPrVwAdv, dxPSPrVwRibbon,
+  dxPScxPageControlProducer, dxPScxGridLnk, dxPScxGridLayoutViewLnk,
+  dxPScxEditorProducers, dxPScxExtEditorProducers, dxPSCore, dxPScxCommon,
+  cxClasses, cxGridLevel, cxGridCustomTableView, cxGridTableView,
+  cxGridDBTableView, cxGridCustomView, cxGrid, dxSkinsCore, dxSkinBasic,
+  dxSkinBlack, dxSkinBlue, dxSkinBlueprint, dxSkinCaramel, dxSkinCoffee,
+  dxSkinDarkroom, dxSkinDarkSide, dxSkinDevExpressDarkStyle,
+  dxSkinDevExpressStyle, dxSkinFoggy, dxSkinGlassOceans, dxSkinHighContrast,
+  dxSkiniMaginary, dxSkinLilian, dxSkinLiquidSky, dxSkinLondonLiquidSky,
+  dxSkinMcSkin, dxSkinMetropolis, dxSkinMetropolisDark, dxSkinMoneyTwins,
+  dxSkinOffice2007Black, dxSkinOffice2007Blue, dxSkinOffice2007Green,
+  dxSkinOffice2007Pink, dxSkinOffice2007Silver, dxSkinOffice2010Black,
+  dxSkinOffice2010Blue, dxSkinOffice2010Silver, dxSkinOffice2013DarkGray,
+  dxSkinOffice2013LightGray, dxSkinOffice2013White, dxSkinOffice2016Colorful,
+  dxSkinOffice2016Dark, dxSkinOffice2019Black, dxSkinOffice2019Colorful,
+  dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinPumpkin, dxSkinSeven,
+  dxSkinSevenClassic, dxSkinSharp, dxSkinSharpPlus, dxSkinSilver,
+  dxSkinSpringtime, dxSkinStardust, dxSkinSummer2008, dxSkinTheAsphaltWorld,
+  dxSkinTheBezier, dxSkinsDefaultPainters, dxSkinValentine,
+  dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
+  dxSkinVisualStudio2013Light, dxSkinVS2010, dxSkinWhiteprint,
+  dxSkinXmas2008Blue, cxFindPanel, dxSkinWXI, DmBD, dxShellDialogs, dxUIAClasses, UFrmIngArt,
+  UFrmERecetas, UFrmESubRecetas, UFrmNFacturaSG, UFormArticulo1,
+  UFormcompraarticulo, UFormCotizacion, UFormAGProductos, UFrmMProv,
+  UFormActualizaProv, UFormPro, UFormEProv, UFrmConsumodirecto,
+  UFrmNotaAjuste, UGuias, UfrmNuevaGuia, Main, UFormAcOrden1, UFormAcOrden,
+  ufrmutilitarios, FuncionesGenericasMethodo, UFrmMArticulos, UFrmEArticulos,
+  UFrmSubRecetas;
+
+type
+  TFrmMArticulosFD = class(TFrmMtpl)
+    QARt: TFDQuery;
+    DataSource1: TDataSource;
+    QARtid_articulo: TIntegerField;
+    QARtnombre: TStringField;
+    QARtdescripcion: TStringField;
+    QARtprecio: TCurrencyField;
+    Qinserta: TFDQuery;
+    QARtImpuesto2: TFloatField;
+    QARtImpuesto1: TFloatField;
+    QARtUltPrecio: TFloatField;
+    chkActivos: TCheckBox;
+    QARtactivo: TIntegerField;
+    QARtArtActivo: TStringField;
+    chkElaborados: TCheckBox;
+    QARtElaborado: TStringField;
+    Txt_Estado: TEdit;
+    qDelArt1: TFDQuery;
+    qDelArt2: TFDQuery;
+    qDelArt3: TFDQuery;
+    QARtflete: TFloatField;
+    QARtdias_vencimiento: TIntegerField;
+    Q3: TFDQuery;
+    Panel2: TPanel;
+    btnimprimir: TcxButton;
+    btnexportxls: TcxButton;
+    cxGrid1: TcxGrid;
+    cxGrid1DBTableView1: TcxGridDBTableView;
+    cxGrid1DBTableView1id_articulo: TcxGridDBColumn;
+    cxGrid1DBTableView1nombre: TcxGridDBColumn;
+    cxGrid1DBTableView1ArtActivo: TcxGridDBColumn;
+    cxGrid1DBTableView1descripcion: TcxGridDBColumn;
+    cxGrid1DBTableView1activo: TcxGridDBColumn;
+    cxGrid1DBTableView1precio: TcxGridDBColumn;
+    cxGrid1DBTableView1Impuesto2: TcxGridDBColumn;
+    cxGrid1DBTableView1Impuesto1: TcxGridDBColumn;
+    cxGrid1DBTableView1UltPrecio: TcxGridDBColumn;
+    cxGrid1DBTableView1Elaborado: TcxGridDBColumn;
+    cxGrid1Level1: TcxGridLevel;
+    dxComponentPrinter1: TdxComponentPrinter;
+    dxComponentPrinter1Link1: TdxGridReportLink;
+    cxStyleRepository1: TcxStyleRepository;
+    cxStyle1: TcxStyle;
+    cxStyle2: TcxStyle;
+    cxStyle3: TcxStyle;
+    cxStyle4: TcxStyle;
+    ArchivoSeleccion: TdxSaveFileDialog;
+    QARtfechavencimiento: TDateField;
+    cxGrid1DBTableView1fechavencimiento: TcxGridDBColumn;
+    procedure NuevoClick(Sender: TObject);
+    procedure BorrarClick(Sender: TObject);
+    procedure BtnSalirClick(Sender: TObject);
+    procedure QARtCalcFields(DataSet: TDataSet);
+    procedure chkActivosClick(Sender: TObject);
+    procedure chkElaboradosClick(Sender: TObject);
+    procedure btnexportxlsClick(Sender: TObject);
+    procedure btnimprimirClick(Sender: TObject);
+    procedure EditarClick(Sender: TObject);
+    procedure cxGrid1DBTableView1DblClick(Sender: TObject);
+    procedure FormCreate(Sender: TObject);
+    procedure cxGrid1DBTableView1KeyDown(Sender: TObject; var Key: Word;
+      Shift: TShiftState);
+    procedure FormActivate(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+    procedure Editarbtn;
+  end;
+
+var
+  FrmMArticulosFD: TFrmMArticulosFD;
+  Habilita: boolean;
+
+implementation
+
+
+{$R *.DFM}
+
+procedure ValidaConexion;
+begin
+
+   Habilita := True;
+
+end;
+
+procedure TFrmMArticulosFD.NuevoClick(Sender: TObject);
+begin
+
+   Habilita := True;
+
+   ValidaConexion;
+
+   if Habilita = False
+   then Exit;
+
+   if not IsForm('FrmArticulos')
+   then Application.Createform(TFrmArticulos, FrmArticulos);
+
+   Txt_Estado.Text := 'Nuevo';
+
+   FrmArticulos.ShowModal;
+
+   QARt.Filtered := False;
+
+   QARt.Refresh;
+
+   // Buscamos ultimo agregado
+
+ //  if   IntToStr(FrmArticulos.idarticulo) <> ''
+ //  then QARt.Locate('Id_Articulo', FrmArticulos.idarticulo, []);
+
+end;
+
+procedure TFrmMArticulosFD.BorrarClick(Sender: TObject);
+var
+   id_receta, id_subreceta, s: string;
+begin
+
+   Habilita := True;
+   ValidaConexion;
+
+   if Habilita = False
+   then Exit;
+
+   if QARt.RecordCount = 0 then begin
+
+      Application.MessageBox('¡Primero debe seleccionar el artículo!', 'Error', MB_OK + MB_ICONEXCLAMATION);
+
+      Exit;
+
+   end;
+
+   with ModuloBD.fdQvacia do begin
+
+        Sql.Clear;
+
+        Sql.Add('select * from detalle_factura where activo = 1 and id_articulo = ' + FrmMArticulosFD.cxGrid1DBTableView1id_articulo.DataBinding.Field.AsString);
+
+        open;
+
+        if RecordCount > 0 then begin
+
+           ShowMessage('Articulo presente en Facturas');
+
+           Exit
+
+        end;
+
+        Close;
+
+        Sql.Clear;
+
+        Sql.Add('select * from detalle_orden where activo = 1 and id_articulo = ' + FrmMArticulosFD.cxGrid1DBTableView1id_articulo.DataBinding.Field.AsString);
+
+        Open;
+
+        if RecordCount > 0 then begin
+
+           ShowMessage('Articulo presente en Ordenes');
+
+           Exit
+
+        end;
+
+        Close;
+
+        Sql.Clear;
+
+        Sql.Add('select * from detalle_transferencia where activo = 1 and id_articulo = ' + FrmMArticulosFD.cxGrid1DBTableView1id_articulo.DataBinding.Field.AsString);
+
+        Open;
+
+        if RecordCount > 0 then begin
+
+           ShowMessage('Articulo presente en Transferecias');
+
+           Exit
+
+        end;
+
+        Close;
+
+        Sql.Clear;
+
+        Sql.Add('select * from det_transferhist where activo = 1 and id_articulo = ' + FrmMArticulosFD.cxGrid1DBTableView1id_articulo.DataBinding.Field.AsString);
+
+        Open;
+
+        if RecordCount > 0 then begin
+
+           ShowMessage('Articulo presente en Transferecias');
+
+           Exit
+
+        end;
+
+        Close;
+
+        Sql.Clear;
+
+        Sql.Add('select * from detalle_cotizacion where activo = 1 and id_articulo = ' + FrmMArticulosFD.cxGrid1DBTableView1id_articulo.DataBinding.Field.AsString);
+
+        Open;
+
+        if RecordCount > 0 then begin
+
+           ShowMessage('Articulo presente en Cotizaciones');
+
+           Exit
+
+        end;
+
+        Close;
+
+        Sql.Clear;
+
+        Sql.Add('select * from detalle_facturahist where activo = 1 and id_articulo = ' + FrmMArticulosFD.cxGrid1DBTableView1id_articulo.DataBinding.Field.AsString);
+
+        Open;
+
+        if RecordCount > 0 then begin
+
+           ShowMessage('Articulo presente en Facturas Históricas');
+
+           Exit
+
+        end;
+
+        Close;
+
+        Sql.Clear;
+
+        Sql.Add('select * from detalle_ordenhist where activo = 1 and id_articulo = ' + FrmMArticulosFD.cxGrid1DBTableView1id_articulo.DataBinding.Field.AsString);
+
+        Open;
+
+        if RecordCount > 0 then begin
+
+           ShowMessage('Articulo presente en Ordenes Históricas');
+
+           Exit
+
+        end;
+
+        Close;
+
+        Sql.Clear;
+
+        Sql.Add('select * from receta_ingrediente where activo = 1 and id_articulo = ' + FrmMArticulosFD.cxGrid1DBTableView1id_articulo.DataBinding.Field.AsString);
+
+        Open;
+
+        if RecordCount > 0
+        then ShowMessage('Articulo presente en Recetas');
+
+        Close;
+
+        Sql.Clear;
+
+        Sql.Add('select * from subreceta_ingrediente where activo = 1 and id_articulo = ' + FrmMArticulosFd.cxGrid1DBTableView1id_articulo.DataBinding.Field.AsString);
+
+        Open;
+
+        if RecordCount > 0
+        then ShowMessage('Articulo presente en Sub Recetas');
+
+        Close;
+
+   end;
+
+   if MessageDlg('Las recetas que incluyan este artículo se modificarán.  Desea Continuar?', mtWarning, [mbYes, mbNo], 0) = mrYes then begin
+
+      try
+
+         ModuloBD.FD_SqlServer.StartTransaction;
+
+         with ModuloBD.FdqVacia do begin
+
+              Sql.Clear;
+
+              Sql.Add('update articulo set activo = 0 where id_articulo = "' + FrmMArticulosFD.cxGrid1DBTableView1id_articulo.DataBinding.Field.AsString + '"');
+
+              ExecSql;
+
+              Sql.Clear;
+
+              Sql.Add('update conversion_unid set activo = 0 where id_articulo = "' + FrmMArticulosFD.cxGrid1DBTableView1id_articulo.DataBinding.Field.AsString + '"');
+
+              ExecSql;
+
+              Sql.Clear;
+
+              Sql.Add('update stock_bodega set activo = 0 where id_articulo = "' + FrmMArticulosFD.cxGrid1DBTableView1id_articulo.DataBinding.Field.AsString + '"');
+
+              ExecSql;
+
+              Sql.Clear;
+
+              Sql.Add('update Cingreso_bodega set activo = 0 where id_articulo = "' + FrmMArticulosFD.cxGrid1DBTableView1id_articulo.DataBinding.Field.AsString + '"');
+
+              ExecSql;
+
+         end;
+
+         // Procesamos Recetas y Subrecetas
+
+         s := 'select id_receta from receta_ingrediente where activo = 1 and id_articulo = ' + FrmMArticulosFD.cxGrid1DBTableView1id_articulo.DataBinding.Field.AsString;
+
+         qDelArt1.open;
+
+         while not qDelArt1.Eof do begin
+
+            id_receta := qDelArt1.FieldByName('id_receta').AsString;
+
+            s := 'update receta_ingrediente set activo = 0 where id_articulo = ' + FrmMArticulosFd.cxGrid1DBTableView1id_articulo.DataBinding.Field.AsString + ' and id_receta = ' + id_receta;
+
+            qDelArt2.ExecSQL;
+
+            s := 'select count(id_receta) as cuantos from receta_ingrediente where activo = 1 and id_receta = ' + id_receta;
+
+            qDelArt2.open;
+
+            if qDelArt2.FieldByName('cuantos').AsInteger = 0 then begin // Elimino la receta
+
+               s := 'update receta set activo = 0 where id_receta = ' + id_receta;
+
+               qDelArt2.ExecSQL;
+
+            end
+            else begin // Actualizo Costos
+
+               ActualizarCostoReceta(id_receta);
+
+               s := 'update receta set costo_inicial = costoporcion, subida_cloud = 0, activo = 0 where id_receta = ' + id_receta;
+
+               qDelArt2.ExecSQL;
+
+            end;
+
+            qDelArt1.Next;
+
+         end;
+
+         s := 'select id_subreceta from subreceta_ingrediente where activo = 1 and id_articulo = ' + FrmMArticulosFD.cxGrid1DBTableView1id_articulo.DataBinding.Field.AsString;
+
+         qDelArt1.open;
+
+         while not qDelArt1.Eof do begin
+
+            id_subreceta := qDelArt1.FieldByName('id_subreceta').AsString;
+
+            s := 'update subreceta_ingrediente where activo = 0 and id_articulo=' + FrmMArticulosFD.cxGrid1DBTableView1id_articulo.DataBinding.Field.AsString + ' and id_subreceta = ' + id_subreceta;
+
+            qDelArt2.ExecSQL;
+
+            s := 'select count(id_subreceta) as cuantos from subreceta_ingrediente where id_subreceta = ' + id_subreceta;
+
+            qDelArt2.open;
+
+            if qDelArt2.FieldByName('cuantos').AsInteger = 0 then begin
+
+               s := 'update subreceta set activo = 0 where id_subreceta = ' + id_subreceta;
+
+               qDelArt2.ExecSQL;
+
+               s := 'select id_receta from receta_ingrediente where id_subreceta = ' + id_subreceta;
+
+               qDelArt2.open;
+
+               while not qDelArt2.Eof do begin
+
+                  id_receta := qDelArt2.FieldByName('id_receta').AsString;
+
+                  s := 'update receta_ingrediente set activo = 0 where id_subreceta = ' + id_subreceta + ' and id_receta = ' + id_receta;
+
+                  qDelArt3.ExecSQL;
+
+                  s := 'select count(id_receta) as cuantos from receta_ingrediente where id_receta = ' + id_receta;
+
+                  qDelArt3.open;
+
+                  if qDelArt3.FieldByName('cuantos').AsInteger = 0 then begin // Elimino la receta
+
+                     s := 'update receta set activo = 0 where id_receta = ' + id_receta;
+
+                     qDelArt3.ExecSQL;
+
+                  end
+                  else begin // Actualizo Costos
+
+                     ActualizarCostoReceta(id_receta);
+
+                     s := 'update receta set costo_inicial = costoporcion, subida_cloud = 0 where id_receta = ' + id_receta;
+
+                     qDelArt3.ExecSQL;
+
+                  end;
+
+                  qDelArt2.Next;
+
+               end;
+
+            end;
+
+           qDelArt1.Next;
+
+         end;
+
+         Modulobd.FD_SqlServer.commit;
+
+      except
+
+         on E: Exception do begin
+
+            LogException(E);
+
+            ModuloBD.FD_SqlServer.Rollback;
+
+            ShowMessage('Error al grabar datos');
+
+         end;
+
+      end;
+
+   end;
+
+   QARt.Filtered := False;
+
+   chkActivosClick(nil);
+
+end;
+
+procedure TFrmMArticulosFD.btnexportxlsClick(Sender: TObject);
+var
+   Archivo: widestring;
+   Hora, Fecha: string;
+begin
+
+   try
+
+      Hora := Copy(TimeToStr(Time), 1, 8);
+
+      DateTimeToString(Fecha, 'yyyymmdd', Date);
+
+      Archivo := 'Artículos_Normales_' + AnsiReplaceStr(Fecha, '/', '') + AnsiReplaceStr(Hora, ':', '') + '.xls';
+
+      ArchivoSeleccion.FileName := Archivo;
+
+      ArchivoSeleccion.InitialDir := ExtractFilePath(ParamStr(0)) + 'export\';
+
+      ArchivoSeleccion.Filter := 'All files (*.xls)|*.xls';
+
+      if ArchivoSeleccion.Execute then begin
+
+         Archivo := ArchivoSeleccion.FileName;
+
+         if Archivo <> '' then begin
+
+            ExportGridToExcel(archivo, cxGrid1, True, True, True, 'xls');
+
+            ShowMessage('Exportacion Existosa!!!. El archivo lo puede encontrar en la siguiente ubicacion: "' + Archivo + '"');
+
+         end
+         else ShowMessage('Debe indicar nombre de archivo');
+
+      end;
+
+   finally
+
+   end;
+
+end;
+
+procedure TFrmMArticulosFD.btnimprimirClick(Sender: TObject);
+begin
+
+   FormatSettings.ShortDateFormat := 'DD/MM/YYYY';
+
+   FormatSettings.LongDateFormat := 'DD/MM/YYYY';
+
+   dxComponentPrinter1Link1.ReportTitle.Text := 'LISTADO DE ARTICULOS NORMALES - ' + DateToStr(Date) + ' - ' + TimeToStr(Time);
+
+   dxComponentPrinter1.Preview(True, nil);
+
+end;
+
+procedure TFrmMArticulosFD.BtnSalirClick(Sender: TObject);
+begin
+
+   if _frmGuias
+   then frmGuias.articulos_salir := True;
+
+   if _frmNuevaGuia
+   then FrmNuevaGuia.articulos_salir := True;
+
+   if _FrmnFacturaSG
+   then FrmnFacturaSG.articulos_salir := True;
+
+   Close;
+
+end;
+
+procedure TFrmMArticulosFD.FormActivate(Sender: TObject);
+begin
+  inherited;
+
+   chkActivosClick(nil);
+
+end;
+
+procedure TFrmMArticulosFD.FormCreate(Sender: TObject);
+begin
+
+   // Variable para usar UFrmEArticulos desde UFrmMArticulos o UFrmMArtProd
+
+  // MainForm.EditaProducto := False;
+
+end;
+
+procedure TFrmMArticulosFD.QARtCalcFields(DataSet: TDataSet);
+begin
+
+   if   QARtactivo.Value = 1
+   then QARtArtActivo.Value := 'SI'
+   else QARtArtActivo.Value := 'NO';
+
+end;
+
+procedure TFrmMArticulosFD.chkActivosClick(Sender: TObject);
+begin
+
+   chkElaboradosClick(Sender);
+
+   QARt.Close;
+
+   if chkActivos.Checked = True then begin
+
+      QARt.Sql.Clear;
+
+      QARt.Sql.Add('SELECT id_articulo, nombre, descripcion, precio, Impuesto1, Impuesto2, UltPrecio, activo, IF(id_receta is null, "NO", "SI") as Elaborado, flete, dias_vencimiento, fechavencimiento '
+                 + 'FROM articulo '
+                 + 'WHERE activo = 1 '
+                 + 'ORDER BY Nombre');
+
+      QARt.Open;
+
+   end
+   else begin
+
+      QARt.Sql.Clear;
+
+      QARt.Sql.Add('SELECT id_articulo, nombre, descripcion, precio, Impuesto1, Impuesto2, UltPrecio, activo, IF(id_receta is null, "NO", "SI") as Elaborado, flete, dias_vencimiento, fechavencimiento '
+                 + 'FROM articulo '
+                 + 'ORDER BY Nombre');
+
+      QARt.Open;
+
+   end;
+
+end;
+
+procedure TFrmMArticulosFD.chkElaboradosClick(Sender: TObject);
+begin
+
+   QARt.Close;
+
+   // MUESTRA SOLO ELABORADOS
+
+   if (chkElaborados.Checked = True) and (chkActivos.Checked = True) then begin
+
+      QARt.Sql.Clear;
+
+      QARt.Sql.Add('SELECT id_articulo, nombre, descripcion, precio, Impuesto1, Impuesto2, UltPrecio, activo, IF(id_receta is null, "NO", "SI") as Elaborado, flete, dias_vencimiento, fechavencimiento '
+                 + 'FROM articulo '
+                 + 'WHERE id_receta <> "" '
+                 + 'AND activo = 1 '
+                 + 'ORDER BY nombre');
+
+      QARt.Open;
+
+   end;
+
+   if (chkElaborados.Checked = True) and (chkActivos.Checked = False) then begin
+
+      QARt.Sql.Clear;
+
+      QARt.Sql.Add('SELECT id_articulo, nombre, descripcion, precio, Impuesto1, Impuesto2, UltPrecio, activo, IF(id_receta is null, "NO", "SI") as Elaborado, flete, dias_vencimiento, fechavencimiento '
+                 + 'FROM articulo '
+                 + 'WHERE id_receta <> "" '
+                 + 'AND id_artpadre is null '
+                 + 'ORDER BY nombre');
+
+      QARt.Open;
+
+   end;
+
+   if (chkElaborados.Checked = False) and (chkActivos.Checked = True) then begin
+
+      QARt.Sql.Clear;
+
+      QARt.Sql.Add('SELECT id_articulo, nombre, descripcion, precio, Impuesto1, Impuesto2, UltPrecio, activo, IF(id_receta is null, "NO", "SI") as Elaborado, flete, dias_vencimiento, fechavencimiento '
+                 + 'FROM articulo '
+                 + 'WHERE activo = 1 '
+                 + 'ORDER BY nombre');
+
+      QARt.Open;
+
+   end;
+
+   if (chkElaborados.Checked = False) and (chkActivos.Checked = False) then begin
+
+      QARt.Sql.Clear;
+
+      QARt.Sql.Add('SELECT id_articulo, nombre, descripcion, precio, Impuesto1, Impuesto2, UltPrecio, activo, IF(id_receta is null, "NO", "SI") as Elaborado, flete, dias_vencimiento, fechavencimiento '
+                 + 'FROM articulo '
+                 + 'ORDER BY nombre');
+
+      QARt.Open;
+
+   end;
+
+end;
+
+procedure TFrmMArticulosFD.cxGrid1DBTableView1DblClick(Sender: TObject);
+begin
+
+   Editarbtn;
+
+end;
+
+procedure TFrmMArticulosFD.cxGrid1DBTableView1KeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
+begin
+  inherited;
+
+   if (Key = VK_RETURN)  then begin
+
+      Editarbtn;
+
+      Close;
+
+   end;
+
+end;
+
+procedure TFrmMArticulosFD.Editarbtn;
+var
+   s, elprecio, abrev, id_proveedor: string;
+   invxcompra, Impues2: real;
+   i, FilaActual, Cont, j: integer;
+begin
+
+   Habilita := True;
+   ValidaConexion;
+
+   if Habilita = False
+   then Exit;
+
+   if QARt.RecordCount = 0 then begin
+
+      Application.MessageBox('¡Primero debe seleccionar el artículo!', 'Error', MB_OK + MB_ICONEXCLAMATION);
+
+      Exit;
+
+   end;
+
+   if not IsForm('TFrmEArticulos')
+   then Application.Createform(TFrmEArticulos, FrmEArticulos);
+
+   Txt_Estado.Text := 'Edicion';
+
+   if _FormArticulo1 then begin
+
+      with FormArticulo1 do begin
+
+           if   marca.Text = '2'
+           then id_proveedor := FormAcOrden1.codigo.Text
+           else
+
+           if marca.Text = '3'
+           then id_proveedor := FormAcOrden.codigo.Text
+
+           else id_proveedor := FormcompraArticulo.Prov.Text;
+
+           s := 'select id_articulo from artprov where id_articulo = ' + QARtid_articulo.AsString + ' and id_proveedor = ' + id_proveedor;
+
+           Qinserta.Close;
+
+           Qinserta.Sql.Clear;
+
+           Qinserta.Sql.Add(s);
+
+           Qinserta.Open;
+
+           if Qinserta.FieldByName('id_articulo').AsString = '' then begin
+
+              Qinserta.Sql.Clear;
+
+              Qinserta.Sql.Add('insert into artprov(id_articulo, id_proveedor, precio, activo) values('
+                              + QARtid_articulo.AsString + ', '
+                              + id_proveedor + ', '
+                              + QARtUltPrecio.AsString
+                              + ', 1)');
+
+              Qinserta.Sql.Text;
+
+              Qinserta.ExecSql;
+
+           end
+           else MessageDlg('Articulo ya existe', mtInformation, [mbOk], 0);
+
+      end;
+
+      FrmMArticulos.Close;
+
+   end
+   else
+
+   if _FrmnFacturaSG then begin
+
+      chkActivos.Visible := False;
+
+      // HSB MODIFICAR
+
+      FrmnFacturaSG.CodArtBuscar := QARtid_articulo.AsString;
+
+      Close;
+
+   end ;
+//end
+
+
+//   else
+
+//   if (_FrmSubRecetas) then begin
+
+      // Esta activo
+
+//      if QArt.FieldByName('Activo').AsInteger = 1 then begin
+//
+//         with FrmSubRecetas do begin
+//
+//              FrmSubRecetas.SgIngredientes.Cells[0, FrmSubRecetas.SgIngredientes.Row] := cxGrid1DBTableView1id_articulo.DataBinding.Field.AsString;
+//
+//              FrmSubRecetas.SgIngredientes.Cells[1, FrmSubRecetas.SgIngredientes.Row] := cxGrid1DBTableView1nombre.DataBinding.Field.AsString;
+//
+//             ModuloBD.qSS_QueryArt.Sql.Clear;
+//
+//              s := 'select c.id_unid_receta '
+//                 + 'from conversion_unid c, articulo a '
+//                 + 'where a.Id_articulo=c.Id_articulo '
+//                 + 'and a.id_articulo = ' +
+//
+//              cxGrid1DBTableView1id_articulo.DataBinding.Field.AsString;
+//
+//              ModuloBD.fdqVacia.open;
+//
+//              s := 'select u.Abrev from Unidad u where u.Id_unidad=' +
+//
+//              Archivos.qVacia.FieldByName('id_unid_receta').AsString;
+//
+//              Archivos.QueryArt.Sql.Add(s);
+//
+//              Archivos.QueryArt.Open;
+//
+//              unidad.Clear;
+//
+//              while not Archivos.QueryArt.Eof do begin
+//
+//                 unidad.items.Add(Archivos.QueryArt.FieldByName('Abrev').AsString);
+//
+//                 unidad.Text := Archivos.QueryArt.FieldByName('Abrev').AsString;
+//
+//                 SgIngredientes.Rows[SgIngredientes.Row].Strings[3] := Archivos.QueryArt.FieldByName('Abrev').AsString;
+//
+//                 Archivos.QueryArt.Next;
+//
+//              end;
+//
+//         end;
+//
+//         FrmMArticulos.Close;
+//
+//      end;
+
+      // No esta activo
+//
+//      if QArt.FieldByName('Activo').AsInteger = 0 then begin
+//
+//         ShowMessage('Articulo desactivado. Activelo');
+//
+//         FrmEArticulos.ShowModal;
+//
+//      end;
+
+//   end
+//   else
+//
+//   if (_FrmESubRecetas) then begin
+
+      // Esta activo
+
+//      if QArt.FieldByName('Activo').AsInteger = 1 then begin
+//
+//         with FrmESubRecetas do begin
+//
+//              SgIngredientes.Rows[SgIngredientes.Row].Strings[0] := cxGrid1DBTableView1id_articulo.DataBinding.Field.AsString;
+//
+//              SgIngredientes.Rows[SgIngredientes.Row].Strings[1] := cxGrid1DBTableView1nombre.DataBinding.Field.AsString;
+//
+//              Archivos.QueryArt.Sql.Clear;
+//
+//              s := 'select c.id_unid_receta from conversion_unid c, articulo a '
+//                 + 'where a.Id_articulo = c.Id_articulo '
+//                 + 'and a.id_articulo = ' + cxGrid1DBTableView1id_articulo.DataBinding.Field.AsString;
+//
+//              PQuery(Archivos.qVacia, s, 'o', 'Edición Artículo:seleccionando max secuencia');
+//
+//              s := 'select u.Abrev from Unidad u where u.Id_unidad=' + Archivos.qVacia.FieldByName('id_unid_receta').AsString;
+//
+//              Archivos.QueryArt.Sql.Add(s);
+//
+//              Archivos.QueryArt.Open;
+//
+//              unidad.Clear;
+//
+//              while not Archivos.QueryArt.Eof do begin
+//
+//                 unidad.items.Add(Archivos.QueryArt.FieldByName('Abrev').AsString);
+//
+//                 unidad.Text := Archivos.QueryArt.FieldByName('Abrev').AsString;
+//
+//                 SgIngredientes.Rows[SgIngredientes.Row].Strings[3] := Archivos.QueryArt.FieldByName('Abrev').AsString;
+//
+//                 Archivos.QueryArt.Next;
+//
+//              end;
+//
+//              FrmMArticulos.Close;
+//
+//         end;
+//
+//      end;
+//
+//      // No esta activo
+//
+//      if QArt.FieldByName('Activo').AsInteger = 0 then begin
+//
+//         ShowMessage('Articulo desactivado. Activelo');
+//
+//         FrmEArticulos.ShowModal;
+//
+//      end;
+//
+//   end
+//   else
+//
+//   if (_FrmRecetas) then begin
+//
+//      if QArt.FieldByName('Activo').AsInteger = 0 then begin
+//
+//         ShowMessage('Articulo desactivado. Activelo');
+//
+//         FrmEArticulos.ShowModal;
+//
+//      end
+//      else begin
+//
+//         with FrmRecetas do begin
+//
+//              FrmRecetas.SgIngredientes.Rows[FrmRecetas.SgIngredientes.Row].Strings[1] := cxGrid1DBTableView1id_articulo.DataBinding.Field.AsString;
+//
+//              FrmRecetas.SgIngredientes.Rows[FrmRecetas.SgIngredientes.Row].Strings[2] := cxGrid1DBTableView1nombre.DataBinding.Field.AsString;
+//
+//              // VALIDO EL INGRESO POR NOMBRE
+//
+//              FilaActual := FrmRecetas.SgIngredientes.Row;
+//
+//              Cont := 0;
+//
+//              for j := 1 to SgIngredientes.RowCount - 1 do
+//              if  (Trim(FrmRecetas.SgIngredientes.Rows[FilaActual].Strings[1]) = Trim(FrmRecetas.SgIngredientes.Rows[j].Strings[1]))
+//              and (Uppercase(FrmRecetas.SgIngredientes.Rows[j].Strings[0]) = 'I')
+//              then Cont := Cont + 1;
+//
+//              if Cont > 1 then begin
+//
+//                 ShowMessage('Este Artículo ya fue ingresado en la receta');
+//
+//                 FrmRecetas.SgIngredientes.Rows[FilaActual].Strings[1] := '';
+//
+//                 FrmRecetas.SgIngredientes.Rows[FilaActual].Strings[2] := '';
+//
+//                 FrmRecetas.Button1.Click;
+//
+//                 Exit;
+//
+//              end;
+//
+//              if (FrmRecetas.SgIngredientes.Rows[SgIngredientes.Row].Strings[0] = 'I') then begin
+//
+//                 Archivos.QueryArt.Sql.Clear;
+//
+//                 s := 'select c.id_unid_receta from conversion_unid c, articulo a '
+//                    + 'where a.Id_articulo = c.Id_articulo '
+//                    + 'and a.id_articulo = ' + cxGrid1DBTableView1id_articulo.DataBinding.Field.AsString;
+//
+//                 PQuery(Archivos.qVacia, s, 'o', 'Edición Artículo:seleccionando max secuencia');
+//
+//                 s := 'select u.Abrev from Unidad u where u.Id_unidad = ' + Archivos.qVacia.FieldByName('id_unid_receta').AsString;
+//
+//                 Archivos.QueryArt.Sql.Add(s);
+//
+//                 Archivos.QueryArt.Open;
+//
+//                 unidad.Clear;
+//
+//                 while not Archivos.QueryArt.Eof do begin
+//
+//                    unidad.items.Add(Archivos.QueryArt.FieldByName('Abrev').AsString);
+//                    unidad.Text := Archivos.QueryArt.FieldByName('Abrev').AsString;
+//
+//                    FrmRecetas.SgIngredientes.Rows[FrmRecetas.SgIngredientes.Row].Strings[4] := Archivos.QueryArt.FieldByName('Abrev').AsString;
+//
+//                    Archivos.QueryArt.Next;
+//
+//                 end;
+//
+//                 FrmRecetas.SgIngredientes.Col := 3;
+//                 FrmRecetas.SgIngredientes.SetFocus;
+//
+//              end;
+//
+//              if (FrmRecetas.SgIngredientes.Rows[FrmRecetas.SgIngredientes.Row].Strings[0] = 'R') then begin
+//
+//                 Archivos.QueryArt.Sql.Clear;
+//
+//                 s := 'select UnidProd from SubReceta where id_subreceta= ' + cxGrid1DBTableView1id_articulo.DataBinding.Field.AsString;
+//
+//                 PQuery(Archivos.qVacia, s, 'o', 'Edición Artículo:seleccionando max secuencia');
+//
+//                 s := 'select u.Abrev from Unidad u where u.Id_unidad=' + Archivos.qVacia.FieldByName('unidprod').AsString;
+//
+//                 Archivos.QueryArt.Sql.Add(s);
+//
+//                 Archivos.QueryArt.Open;
+//
+//                 unidad.Clear;
+//
+//                 while not Archivos.QueryArt.Eof do begin
+//
+//                    unidad.items.Add(Archivos.QueryArt.FieldByName('Abrev').AsString);
+//
+//                    unidad.Text := Archivos.QueryArt.FieldByName('Abrev').AsString;
+//
+//                    FrmRecetas.SgIngredientes.Rows[FrmRecetas.SgIngredientes.Row].Strings[4] := Archivos.QueryArt.FieldByName('Abrev').AsString;
+//
+//                    Archivos.QueryArt.Next;
+//
+//                 end;
+//
+//              end;
+//
+//         end;
+//
+//        FrmMArticulos.Close;
+//
+//      end;
+//
+//      FrmRecetas.SwOk := True;
+
+//   end
+//   else
+//
+//   if (_FrmERecetas) then begin
+//
+//{      if chkActivos.Checked = True then begin
+//
+//         FrmEArticulos.ShowModal;
+//
+//         if not FrmEArticulos.cbActivo.Checked
+//         then Exit;
+//
+//      end;
+//}
+//      with FrmERecetas do begin
+//
+//           FrmERecetas.SgIngredientes.Rows[FrmERecetas.SgIngredientes.Row].Strings[1] := cxGrid1DBTableView1id_articulo.DataBinding.Field.AsString;
+//           FrmERecetas.SgIngredientes.Rows[FrmERecetas.SgIngredientes.Row].Strings[2] := cxGrid1DBTableView1nombre.DataBinding.Field.AsString;
+//
+//           // VALIDO EL INGRESO POR NOMBRE
+//
+//           FilaActual := FrmERecetas.SgIngredientes.Row;
+//
+//           Cont := 0;
+//
+//           for j := 1 to SgIngredientes.RowCount - 1 do
+//           if  (Trim(FrmERecetas.SgIngredientes.Rows[FilaActual].Strings[1]) = Trim(FrmERecetas.SgIngredientes.Rows[j].Strings[1]))
+//           and (Uppercase(FrmERecetas.SgIngredientes.Rows[j].Strings[0]) = 'I')
+//           then Cont := Cont + 1;
+//
+//           if Cont > 1 then begin
+//
+//             ShowMessage('Este Artículo ya fue ingresado en la receta');
+//
+//             FrmERecetas.SgIngredientes.Rows[FilaActual].Strings[1] := '';
+//
+//             FrmERecetas.SgIngredientes.Rows[FilaActual].Strings[2] := '';
+//
+//             FrmERecetas.BotonEliminar.Click;
+//
+//             Exit;
+//
+//           end;
+//
+//           if (FrmERecetas.SgIngredientes.Rows[FrmERecetas.SgIngredientes.Row].Strings[0] = 'I') then begin
+//
+//              Archivos.QueryArt.Sql.Clear;
+//
+//              s := 'select c.id_unid_receta from conversion_unid c, articulo a '
+//                 + 'where a.Id_articulo = c.Id_articulo '
+//                 + 'and a.id_articulo = ' + cxGrid1DBTableView1id_articulo.DataBinding.Field.AsString;
+//
+//              PQuery(Archivos.qVacia, s, 'o', 'Edición Artículo:seleccionando max secuencia');
+//
+//              s := 'select u.Abrev from Unidad u where u.Id_unidad = ' + Archivos.qVacia.FieldByName('id_unid_receta').AsString;
+//
+//              Archivos.QueryArt.Sql.Add(s);
+//
+//              Archivos.QueryArt.Open;
+//
+//              unidad.Clear;
+//
+//              while not Archivos.QueryArt.Eof do begin
+//
+//                 unidad.items.Add(Archivos.QueryArt.FieldByName('Abrev').AsString);
+//
+//                 unidad.Text := Archivos.QueryArt.FieldByName('Abrev').AsString;
+//
+//                 FrmERecetas.SgIngredientes.Rows[FrmERecetas.SgIngredientes.Row].Strings[4] := Archivos.QueryArt.FieldByName('Abrev').AsString;
+//
+//                 Archivos.QueryArt.Next;
+//
+//              end;
+//
+//           end;
+//
+//      end;
+//
+//      FrmMArticulos.Close;
+//
+//   end
+//   else
+//
+//   if _FormAGProductos then begin
+//
+//      with FormAGProductos do begin
+//
+//           s := 'select id_articulo from artprov where id_articulo = ' + FrmMArticulos.QARtid_articulo.AsString + ' and id_proveedor = ' + FormActualizaProv.Id;
+//
+//           QProducto.Close;
+//
+//           QProducto.Sql.Clear;
+//
+//           QProducto.Sql.Add(s);
+//
+//           QProducto.Open;
+//
+//           if QProducto.FieldByName('id_articulo').AsString <> '' then begin
+//
+//                QProducto.Close;
+//
+//                QProducto.Sql.Clear;
+//
+//                QProducto.Sql.Add('update artprov set activo = 1 where id_articulo = ' + FrmMArticulos.QARtid_articulo.AsString + ' and id_proveedor = ' + FormActualizaProv.Id);
+//
+//                QProducto.ExecSql;
+//
+//           end
+//           else begin
+//
+//                QProducto.Close;
+//
+//                QProducto.Sql.Clear;
+//
+//                QProducto.Sql.Add('insert into artprov(id_articulo, id_proveedor, precio, activo) values('
+//                                + FrmMArticulos.QARtid_articulo.AsString + ', '
+//                                + FormActualizaProv.Id + ', '
+//                                + FrmMArticulos.QARtUltPrecio.AsString + ', 1)');
+//
+//                QProducto.ExecSql;
+//
+//           end;
+//
+//           QProducto.Close;
+//
+//      end;
+//
+//      // para actualiza el formulario de los articulos que compra el proveedor. by Alex - 04/04/2024
+//
+//      FormActualizaProv.QProductos.Params[0].AsInteger := StrToInt(FormActualizaProv.Id);
+//
+//      FormActualizaProv.QProductos.Close;
+//
+//      FormActualizaProv.QProductos.Open;
+//
+//      FrmMArticulos.Close;
+//
+//   end
+//   else
+//
+//   if _FormProd then begin
+//
+//       with FormProd do begin
+//
+//            QProducto.Close;
+//
+//            QProducto.Sql.Clear;
+//
+//            QProducto.Sql.Add('insert into artprov(id_articulo, id_proveedor, precio) values('
+//                            + FrmMArticulos.QARtid_articulo.AsString + ', '
+//                            + FormEProv.Id_Prov + ', '
+//                            + FrmMArticulos.QARtUltPrecio.AsString + ')');
+//
+//            QProducto.ExecSql;
+//
+//            QProducto.Close;
+//
+//       end;
+//
+//       FrmMArticulos.Close;
+//
+//   end
+//
+//   else begin
+//
+//      if (_FrmConsumoDirecto) then begin
+//
+//         chkActivos.Visible := False;
+//
+//         with FrmConsumoDirecto do begin
+//
+//              SgIngredientes.Rows[SgIngredientes.Row].Strings[1] := cxGrid1DBTableView1id_articulo.DataBinding.Field.AsString;
+//
+//              SgIngredientes.Rows[SgIngredientes.Row].Strings[2] := cxGrid1DBTableView1nombre.DataBinding.Field.AsString;
+//
+//              if (SgIngredientes.Rows[SgIngredientes.Row].Strings[0] = 'I') then begin
+//
+//                 s := '(select c.id_unid_inventario '
+//                    + 'from conversion_unid c, articulo a '
+//                    + 'where a.Id_articulo = c.Id_articulo '
+//                    + 'and a.nombre = "' + cxGrid1DBTableView1nombre.DataBinding.Field.AsString + '")';
+//
+//                 PQuery(Archivos.qVacia, s, 'o', 'Edición Artículo:seleccionando max secuencia');
+//
+//                 Archivos.QueryArt.Sql.Clear;
+//
+//                 Archivos.QueryArt.Sql.Add('select u.Abrev from Unidad u where u.Id_unidad = ' + Archivos.qVacia.FieldByName('id_unid_inventario').AsString);
+//
+//                 Archivos.QueryArt.Open;
+//
+//                 unidad.Clear;
+//
+//                 while not Archivos.QueryArt.Eof do begin
+//
+//                    unidad.items.Add(Archivos.QueryArt.FieldByName('Abrev').AsString);
+//
+//                    unidad.Text := Archivos.QueryArt.FieldByName('Abrev').AsString;
+//
+//                    SgIngredientes.Rows[SgIngredientes.Row].Strings[4] := Archivos.QueryArt.FieldByName('Abrev').AsString;
+//
+//                    Archivos.QueryArt.Next;
+//
+//                 end;
+//
+//              end;
+//
+//         end;
+//
+//        FrmMArticulos.Close;
+//
+//      end
+//      else
+//
+//      if (_FrmNotaajuste) then begin
+//
+//         chkActivos.Visible := False;
+//
+//        // HSB MODIFICAR
+//
+//         with FrmNotaAjuste do begin
+//
+//              if TipoNotaAjuste <> 0 then begin
+//
+//                cxGrid1DBTableView1Codigo.DataBinding.Field.value := QARtid_articulo.AsString;
+//
+//                 cxGrid1DBTableView1Nombre.DataBinding.Field.value := QARtnombre.AsString;
+//
+//                 Impues2 := QARtImpuesto2.AsFloat / 100;
+//
+//                 // si es credito cantidad, precio, debito use unid compra
+//
+//                 if (TipoNotaAjuste = NOTA_CREDITO) or (TipoNotaAjuste = NOTA_DEBITO) then begin
+//
+//                    cxGrid1DBTableView1pneto.DataBinding.Field.value := QARtUltPrecio.AsFloat;
+//
+//                 end
+//                 else begin // sino, use la unid de inventario
+//
+//                    s := 'select invxcompra from articulo, conversion_unid '
+//                       + 'where articulo.id_articulo = ' + QARtid_articulo.AsString
+//                       + ' and articulo.id_articulo = conversion_unid.id_articulo';
+//
+//                    PQuery(Archivos.qVacia, s, 'o', 'NotaAjusteArt');
+//
+//                    if not Archivos.qVacia.Eof
+//                    then invxcompra := Archivos.qVacia.FieldByName('invxcompra').AsFloat
+//                    else invxcompra := StrToFloat('1.0');
+//
+//                    cxGrid1DBTableView1pneto.DataBinding.Field.value:= QARtprecio.AsFloat / (1 + Impues2);
+//
+//                   // Ultimo PPP. 25/04/2008. Alex
+//
+//                   PRECIO_ORIGINAL[cxGrid1DBTableView1.Controller.FocusedRowIndex].id_prod := QARtid_articulo.AsString;
+//                   PRECIO_ORIGINAL[cxGrid1DBTableView1.Controller.FocusedRowIndex].Precio := Format('%12.2f', [QARtprecio.AsFloat]);
+//
+//                 end;
+//
+//                 Sw := True;
+//
+//                 // si es credito cantidad, precio, debito use unid compra
+//
+//                 if (TipoNotaAjuste = NOTA_CREDITO) or (TipoNotaAjuste = NOTA_DEBITO) then begin
+//
+//                    qlee.Close;
+//
+//                    qlee.Sql.Clear;
+//
+//                    qlee.Sql.Add('select * from conversion_unid c,unidad u,articulo ar '
+//                               + ' where c.id_articulo=' + QARtid_articulo.AsString +
+//                               ' and id_unid_compra=id_unidad'); // id es un parametro
+//
+//                    qlee.Open;
+//
+//                 end
+//                 else
+//                 begin // sino, use la unid de inventario
+//
+//                    qlee.Close;
+//
+//                    qlee.Sql.Clear;
+//
+//                    qlee.Sql.Add('select * from conversion_unid c,unidad u, articulo ar ' +
+//                                 'where c.id_articulo = ' + QARtid_articulo.AsString +
+//                                 ' and id_unid_inventario = id_unidad'); // id es un parametro
+//
+//                    qlee.Open;
+//
+//                 end;
+//
+//                 cxGrid1DBTableView1unid.DataBinding.Field.Value := Qleenombre.AsString;
+//
+//                 QARt.Close;
+//
+//                 QARt.Open;
+//
+//                cxGrid1DBTableView1.Controller.FocusedColumnIndex := 1;
+//
+//                 Imp1 := QARtImpuesto1.AsFloat;
+//
+//                 Imp2 := QARtImpuesto2.AsFloat;
+//
+//                 Precio := QARtUltPrecio.AsFloat;
+//
+//              end;
+//
+//         end;
+//         /////////////////////
+//
+//
+//        {
+//          buscador del nuevo proceso de ajustes de bodega
+//          31/08/2022
+//          by A.N.
+//        }
+//
+//        if not IsForm('TFrmAjusteBodegaV2')
+//        then Application.Createform(TFrmAjusteBodegaV2, FrmAjusteBodegaV2);
+//
+//        with FrmAjusteBodegaV2 do begin
+//
+//             SgIngredientes.Rows[SgIngredientes.Row].Strings[0] := QARtid_articulo.AsString;
+//
+//             SgIngredientes.Rows[SgIngredientes.Row].Strings[1] := QARtnombre.AsString;
+//
+//             Impues2 := QARtImpuesto2.AsFloat / 100;
+//
+//             s := 'select invxcompra from articulo, conversion_unid '
+//                + 'where articulo.id_articulo = ' + QARtid_articulo.AsString
+//                + ' and articulo.id_articulo = conversion_unid.id_articulo';
+//
+//             PQuery(Archivos.qVacia, s, 'o', 'NotaAjusteArt');
+//
+//             if not Archivos.qVacia.Eof
+//             then invxcompra := Archivos.qVacia.FieldByName('invxcompra').AsFloat
+//             else invxcompra := StrToFloat('1.0');
+//
+//             // BY HSB
+//
+//             SgIngredientes.Rows[SgIngredientes.Row].Strings[5] := Format('%12.2f', [QARtprecio.AsFloat]);
+//             SgIngredientes.Rows[SgIngredientes.Row].Strings[6] := Format('%12.2f', [QARtprecio.AsFloat]);
+//
+//             PRECIO_ORIGINAL[SgIngredientes.Row].id_prod := QARtid_articulo.AsString;
+//             PRECIO_ORIGINAL[SgIngredientes.Row].Precio := Format('%12.2f', [QARtprecio.AsFloat]);
+//
+//             Sw := True;
+//
+//             qlee.Close;
+//
+//             qlee.Sql.Clear;
+//
+//             qlee.Sql.Add('select * from conversion_unid c, unidad u, articulo ar '
+//                        + 'where c.id_articulo = ' + QARtid_articulo.AsString
+//                        + ' and id_unid_inventario = id_unidad'); // id es un parametro
+//
+//             qlee.Open;
+//
+//             SgIngredientes.Rows[SgIngredientes.Row].Strings[4] := Qleenombre.AsString;
+//
+//             QARt.Close;
+//
+//             QARt.Open;
+//
+//             SgIngredientes.Col := 1;
+//
+//             Imp1 := QARtImpuesto1.AsFloat;
+//
+//             Imp2 := QARtImpuesto2.AsFloat;
+//
+//             Precio := QARtUltPrecio.AsFloat;
+//
+//        end;
+//
+//        FrmMArticulos.Close;
+//
+//      end
+//      else
+//
+//      if (_frmGuias) then begin
+//
+//         chkActivos.Visible := False;
+//
+//         elprecio := Format('%12.2f', [QARtUltPrecio.AsFloat]);
+//
+//         FormatSettings.ShortDateFormat := 'DD-MM-YYYY';
+//
+//         if frmGuias.NuevoConBoton then begin
+//
+//            s := 'SELECT `unidad`.`ABREV` FROM `articulo` '
+//               + 'INNER JOIN `conversion_unid` ON `articulo`.`ID_ARTICULO` = `conversion_unid`.`ID_ARTICULO` '
+//               + 'INNER JOIN `unidad` ON `conversion_unid`.`ID_UNID_COMPRA` = `unidad`.`ID_UNIDAD` '
+//               + 'WHERE `articulo`.`ID_ARTICULO` = "' + QARtid_articulo.AsString + '"';
+//
+//            PQuery(Archivos.qVacia, s, 'o', 'Edición Artículo:seleccionando max secuencia');
+//
+//            abrev := '';
+//
+//            if not Archivos.qVacia.Eof
+//            then abrev := Archivos.qVacia.FieldByName('abrev').AsString;
+//
+//            if (Trim(frmGuias.SG1.Cells[0, 0]) = '') then begin
+//
+//               frmGuias.SG1.Cells[0, 0] := QARtid_articulo.AsString;
+//
+//               frmGuias.SG1.Cells[1, 0] := QARtnombre.AsString + ' [' + abrev + ']';
+//
+//               frmGuias.SG1.Cells[2, 0] := '0.00';
+//
+//               frmGuias.SG1.Cells[3, 0] := '0.00';
+//
+//               frmGuias.SG1.Cells[4, 0] := '1';
+//
+//               frmGuias.SG1.Cells[5, 0] := elprecio;
+//
+//               frmGuias.SG1.Cells[9, 0] := QARtflete.AsString;
+//
+//            end
+//            else begin
+//
+//               frmGuias.SG1.Col := 0;
+//
+//               {
+//                 Aqui validar, que el articulo no haya sido ingresado
+//                 12/11/2020
+//                 by A.N.
+//               }
+//
+//               for i := 0 to frmGuias.SG1.RowCount - 2 do
+//
+//               if frmGuias.SG1.Cells[0, i] = QARtid_articulo.AsString then begin
+//
+//                  ShowMessage('Este artículo ya fue ingresado!');
+//
+//                  frmGuias.SG1.Cells[0, frmGuias.SG1.RowCount - 1] := '';
+//
+//                  frmGuias.SG1.Cells[1, frmGuias.SG1.RowCount - 1] := '';
+//
+//                  frmGuias.SG1.Cells[2, frmGuias.SG1.RowCount - 1] := '';
+//
+//                  frmGuias.SG1.Cells[3, frmGuias.SG1.RowCount - 1] := '';
+//
+//                  frmGuias.SG1.Cells[4, frmGuias.SG1.RowCount - 1] := '';
+//
+//                  frmGuias.SG1.Cells[5, frmGuias.SG1.RowCount - 1] := '';
+//
+//                  frmGuias.SG1.Cells[6, frmGuias.SG1.RowCount - 1] := '';
+//
+//                  frmGuias.SG1.Cells[7, frmGuias.SG1.RowCount - 1] := '';
+//
+//                  frmGuias.SG1.Cells[8, frmGuias.SG1.RowCount - 1] := '';
+//
+//                  frmGuias.SG1.Cells[9, frmGuias.SG1.RowCount - 1] := '';
+//
+//                  frmGuias.SG1.Cells[10, frmGuias.SG1.RowCount - 1] := '';
+//
+//                  frmGuias.SG1.Cells[11, frmGuias.SG1.RowCount - 1] := '';
+//
+//                  frmGuias.SG1.Cells[12, frmGuias.SG1.RowCount - 1] := '';
+//
+//                  Exit;
+//
+//               end;
+//
+//               for i := 0 to frmGuias.SG1.RowCount - 1
+//               do frmGuias.SG1.Row := i;
+//
+//               if (Trim(frmGuias.SG1.Cells[0, frmGuias.SG1.Row]) <> '') then begin
+//
+//                  frmGuias.SG1.RowCount := frmGuias.SG1.RowCount + 1;
+//
+//                  frmGuias.SG1.Row := frmGuias.SG1.RowCount - 1;
+//
+//               end;
+//
+//               frmGuias.SG1.Cells[0, frmGuias.SG1.RowCount - 1] := QARtid_articulo.AsString;
+//
+//               frmGuias.SG1.Cells[1, frmGuias.SG1.RowCount - 1] := QARtnombre.AsString + ' [' + abrev + ']';
+//
+//               frmGuias.SG1.Cells[2, frmGuias.SG1.RowCount - 1] := '0.00';
+//
+//               frmGuias.SG1.Cells[3, frmGuias.SG1.RowCount - 1] := '0.00';
+//
+//               frmGuias.SG1.Cells[4, frmGuias.SG1.RowCount - 1] := '1';
+//
+//               frmGuias.SG1.Cells[5, frmGuias.SG1.RowCount - 1] := elprecio;
+//
+//               frmGuias.SG1.Cells[9, frmGuias.SG1.RowCount - 1] := QARtflete.AsString;
+//
+//               if frmGuias.SG1.Cells[12, frmGuias.SG1.Row] = ''
+//               then frmGuias.SG1.Cells[12, frmGuias.SG1.Row] := DateToStr(DATE() + QARtdias_vencimiento.AsInteger);
+//
+//            end;
+//
+//         end
+//         else begin
+//
+//            for i := 0 to frmGuias.SG1.RowCount - 1 do
+//
+//            if frmGuias.SG1.Cells[0, i] = QARtid_articulo.AsString then begin
+//
+//               ShowMessage('Este artículo ya fue ingresado!');
+//
+//               frmGuias.SG1.Cells[0, frmGuias.SG1.RowCount - 1] := '';
+//
+//               frmGuias.SG1.Cells[1, frmGuias.SG1.RowCount - 1] := '';
+//
+//               frmGuias.SG1.Cells[2, frmGuias.SG1.RowCount - 1] := '';
+//
+//               frmGuias.SG1.Cells[3, frmGuias.SG1.RowCount - 1] := '';
+//
+//               frmGuias.SG1.Cells[4, frmGuias.SG1.RowCount - 1] := '';
+//
+//               frmGuias.SG1.Cells[5, frmGuias.SG1.RowCount - 1] := '';
+//
+//               frmGuias.SG1.Cells[6, frmGuias.SG1.RowCount - 1] := '';
+//
+//               frmGuias.SG1.Cells[7, frmGuias.SG1.RowCount - 1] := '';
+//
+//               frmGuias.SG1.Cells[8, frmGuias.SG1.RowCount - 1] := '';
+//
+//               frmGuias.SG1.Cells[9, frmGuias.SG1.RowCount - 1] := '';
+//
+//               frmGuias.SG1.Cells[10, frmGuias.SG1.RowCount - 1] := '';
+//
+//               frmGuias.SG1.Cells[11, frmGuias.SG1.RowCount - 1] := '';
+//
+//               frmGuias.SG1.Cells[12, frmGuias.SG1.RowCount - 1] := '';
+//
+//               Exit;
+//
+//            end;
+//
+//            frmGuias.SG1.Cells[0, frmGuias.SG1.Row] := QARtid_articulo.AsString;
+//
+//            frmGuias.SG1.Cells[1, frmGuias.SG1.Row] := QARtnombre.AsString + ' [' + abrev + ']';
+//
+//            frmGuias.SG1.Cells[2, frmGuias.SG1.Row] := '0.00';
+//
+//            frmGuias.SG1.Cells[3, frmGuias.SG1.Row] := '0.00';
+//
+//            frmGuias.SG1.Cells[4, frmGuias.SG1.Row] := '1';
+//
+//            frmGuias.SG1.Cells[5, frmGuias.SG1.Row] := elprecio;
+//
+//            frmGuias.SG1.Cells[9, frmGuias.SG1.Row] := QARtflete.AsString;
+//
+//            if frmGuias.SG1.Cells[12, frmGuias.SG1.Row] = ''
+//            then frmGuias.SG1.Cells[12, frmGuias.SG1.Row] := DateToStr(DATE() + QARtdias_vencimiento.AsInteger);
+//
+//         end;
+//
+//         frmGuias.SG1.Col := 4;
+//         frmGuias.CalcTotales;
+//         FrmMArticulos.Close;
+//
+//      end
+//      else
+//
+//      if (_frmNuevaGuia) then begin
+//
+//         chkActivos.Visible := False;
+//
+//         FormatSettings.ShortDateFormat := 'DD-MM-YYYY';
+//
+//         s := 'SELECT `unidad`.`ABREV` FROM `articulo` '
+//            + 'INNER JOIN `conversion_unid` ON `articulo`.`ID_ARTICULO` = `conversion_unid`.`ID_ARTICULO` '
+//            + 'INNER JOIN `unidad` ON `conversion_unid`.`ID_UNID_COMPRA` = `unidad`.`ID_UNIDAD` '
+//            + 'WHERE `articulo`.`ID_ARTICULO` =  "' + QARtid_articulo.AsString + '"';
+//
+//         PQuery(Archivos.qVacia, s, 'o', 'Edición Artículo:seleccionando max secuencia');
+//
+//         abrev := '';
+//
+//         if not Archivos.qVacia.Eof
+//         then abrev := Archivos.qVacia.FieldByName('abrev').AsString;
+//
+//         elprecio := Format('%12.2f', [QARtUltPrecio.AsFloat]);
+//
+//        {
+//          Aqui validar, que el articulo no haya sido ingresado
+//          12/11/2020
+//          by A.N.
+//        }
+//
+//         for i := 0 to FrmNuevaGuia.SG1.RowCount - 1 do
+//
+//         if FrmNuevaGuia.SG1.Cells[0, i] = QARtid_articulo.AsString then begin
+//
+//            ShowMessage('Este artículo ya fue ingresado!');
+//
+//            Exit;
+//
+//         end;
+//
+//         if FrmNuevaGuia.NuevoConBoton then begin
+//
+//            If (Trim(FrmNuevaGuia.SG1.Cells[0, 0]) = '') then begin
+//
+//               FrmNuevaGuia.SG1.Cells[0, 0] := QARtid_articulo.AsString;
+//               FrmNuevaGuia.SG1.Cells[1, 0] := QARtnombre.AsString + ' [' + abrev + ']';
+//               FrmNuevaGuia.SG1.Cells[2, 0] := '0.00';
+//               FrmNuevaGuia.SG1.Cells[3, 0] := '0.00';
+//               FrmNuevaGuia.SG1.Cells[4, 0] := '1';
+//               FrmNuevaGuia.SG1.Cells[5, 0] := elprecio;
+//               FrmNuevaGuia.SG1.Cells[9, 0] := QARtflete.AsString;
+//               FrmNuevaGuia.SG1.Cells[12, 0] := DateToStr(DATE() + QARtdias_vencimiento.AsInteger);
+//
+//            end
+//            else begin
+//
+//               {
+//                 no es necesario agregar una fila nueva, pq esto se esta controlando desde el formulario de nuevaguia
+//                 12/11/2020
+//                 by A.N.
+//               }
+//
+//               FrmNuevaGuia.SG1.Cells[0, FrmNuevaGuia.SG1.RowCount - 1] := QARtid_articulo.AsString;
+//               FrmNuevaGuia.SG1.Cells[1, FrmNuevaGuia.SG1.RowCount - 1] := QARtnombre.AsString + ' [' + abrev + ']';
+//               FrmNuevaGuia.SG1.Cells[2, FrmNuevaGuia.SG1.RowCount - 1] := '0.00';
+//               FrmNuevaGuia.SG1.Cells[3, FrmNuevaGuia.SG1.RowCount - 1] := '0.00';
+//               FrmNuevaGuia.SG1.Cells[4, FrmNuevaGuia.SG1.RowCount - 1] := '1';
+//               FrmNuevaGuia.SG1.Cells[5, FrmNuevaGuia.SG1.RowCount - 1] := elprecio;
+//               FrmNuevaGuia.SG1.Cells[9, FrmNuevaGuia.SG1.RowCount - 1] := QARtflete.AsString;
+//               FrmNuevaGuia.SG1.Cells[12, FrmNuevaGuia.SG1.RowCount - 1] := DateToStr(DATE() + QARtdias_vencimiento.AsInteger);
+//
+//            end;
+//
+//         end
+//         else begin
+//
+//            FrmNuevaGuia.SG1.Cells[0, FrmNuevaGuia.SG1.Row] := QARtid_articulo.AsString;
+//
+//            FrmNuevaGuia.SG1.Cells[1, FrmNuevaGuia.SG1.Row] := QARtnombre.AsString + ' [' + abrev + ']';
+//
+//            FrmNuevaGuia.SG1.Cells[2, FrmNuevaGuia.SG1.Row] := '0.00';
+//
+//            FrmNuevaGuia.SG1.Cells[3, FrmNuevaGuia.SG1.Row] := '0.00';
+//
+//            FrmNuevaGuia.SG1.Cells[4, FrmNuevaGuia.SG1.Row] := '1';
+//
+//            FrmNuevaGuia.SG1.Cells[5, FrmNuevaGuia.SG1.Row] := elprecio;
+//
+//            FrmNuevaGuia.SG1.Cells[9, FrmNuevaGuia.SG1.Row] := QARtflete.AsString;
+//
+//            FrmNuevaGuia.SG1.Cells[12, FrmNuevaGuia.SG1.Row] := DateToStr(DATE() + QARtdias_vencimiento.AsInteger);
+//
+//         end;
+//
+//         // FrmNuevaGuia.SG1.Col := 3; { estaba en 4: 05/11/2020 }
+//
+//         FrmNuevaGuia.SG1.Col := 3; { estaba en 4: 05/11/2020 }
+//
+//         FrmNuevaGuia.CalcTotales;
+//
+//         FrmNuevaGuia.SG1.SetFocus;
+//
+//         FrmMArticulos.Close;
+//
+//      end
+//      else begin
+//
+//         s := 'SELECT id_receta FROM articulo WHERE id_articulo = "' + QARt.FieldByName('id_articulo').AsString + '"';
+//
+//         PQuery(FrmEArticulos.QLeerReceta, s, 'o', 'Consulta receta');
+//
+//         if FrmEArticulos.QLeerReceta.FieldByName('id_receta').AsInteger <> 0 then begin
+//
+//            FrmEArticulos.chkArticuloElaborado.Checked := True;
+//
+//            FrmEArticulos.cbxRecetas.KeyValue := FrmEArticulos.QLeerReceta.FieldByName('id_receta').AsString;
+//
+//            FrmEArticulos.cbxRecetas.Enabled := True;
+//
+//            FrmEArticulos.cbxRecetas.Color := clWindow;
+//
+//         end
+//         else begin
+//
+//            FrmEArticulos.chkArticuloElaborado.Checked := False;
+//
+//            FrmEArticulos.cbxRecetas.Enabled := False;
+//
+//            FrmEArticulos.cbxRecetas.Color := clBtnFace;
+//
+//         end;
+//
+//         FrmEArticulos.ShowModal;
+//
+//      end;
+//
+//      FrmEArticulos.Free;
+//
+//   end;
+
+ //  chkActivosClick(nil);
+
+end;
+
+procedure TFrmMArticulosFD.EditarClick(Sender: TObject);
+begin
+
+ //  Editarbtn;
+
+end;
+
+end.

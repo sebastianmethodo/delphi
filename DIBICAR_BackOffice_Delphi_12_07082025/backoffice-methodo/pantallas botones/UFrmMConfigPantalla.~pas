@@ -1,0 +1,295 @@
+unit UFrmMConfigPantalla;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  Db, DBTables, Grids, DBGrids, StdCtrls, Buttons, ExtCtrls,Sndkey32, Menus, shared, DmBD;
+
+type
+  TFrmMConfigPantalla = class(TForm)
+    Panel1: TPanel;
+    Editar: TBitBtn;
+    Nuevo: TBitBtn;
+    Borrar: TBitBtn;
+    BtnSalir: TBitBtn;
+    GroupBox1: TGroupBox;
+    EBus: TEdit;
+    DBPantalla: TDBGrid;
+    Dpan: TDataSource;
+    RadioGroup1: TRadioGroup;
+    RadioButton1: TRadioButton;
+    RadioButton2: TRadioButton;
+    Menu: TMainMenu;
+    Nuevo1: TMenuItem;
+    Nuevo2: TMenuItem;
+    Editar1: TMenuItem;
+    Borrar1: TMenuItem;
+    Ayuda1: TMenuItem;
+    N1: TMenuItem;
+    Salir2: TMenuItem;
+    pantalla_2: TTable;
+    pantalla_2Id_pantalla: TIntegerField;
+    pantalla_2Nombre: TStringField;
+    pantalla_2Descripcion: TStringField;
+    Dpantalla: TTable;
+    DpantallaId_pantalla: TIntegerField;
+    DpantallaNombre: TStringField;
+    DpantallaEtiqueta: TStringField;
+    DpantallaFila: TIntegerField;
+    DpantallaCol: TIntegerField;
+    DpantallaAncho: TIntegerField;
+    DpantallaAlto: TIntegerField;
+    DpantallaFuncion: TIntegerField;
+    DpantallaValor: TStringField;
+    DpantallaFontColor: TStringField;
+    DpantallaFontSize: TIntegerField;
+    DpantallaFontName: TStringField;
+    DpantallaFontStyle: TStringField;
+    DpantallaBitmapFile: TStringField;
+    DpantallaBitmapLayout: TStringField;
+    DpantallaBitmap: TGraphicField;
+    DpantallaSigPantalla: TIntegerField;
+    BitBtn1: TBitBtn;
+    DpantallaCopia: TTable;
+    DpantallaCopiaId_pantalla: TIntegerField;
+    DpantallaCopiaNombre: TStringField;
+    DpantallaCopiaEtiqueta: TStringField;
+    DpantallaCopiaFila: TIntegerField;
+    DpantallaCopiaCol: TIntegerField;
+    DpantallaCopiaAncho: TIntegerField;
+    DpantallaCopiaAlto: TIntegerField;
+    DpantallaCopiaFuncion: TIntegerField;
+    DpantallaCopiaValor: TStringField;
+    DpantallaCopiaFontColor: TStringField;
+    DpantallaCopiaFontSize: TIntegerField;
+    DpantallaCopiaFontName: TStringField;
+    DpantallaCopiaFontStyle: TStringField;
+    DpantallaCopiaBitmapFile: TStringField;
+    DpantallaCopiaBitmapLayout: TStringField;
+    DpantallaCopiaBitmap: TGraphicField;
+    DpantallaCopiaSigpantalla: TIntegerField;
+    pantalla: TQuery;
+    pantallaid_pantalla: TIntegerField;
+    pantallanombre: TStringField;
+    pantalladescripcion: TStringField;
+    Q1: TQuery;
+    Dpan_2: TDataSource;
+    procedure BorrarClick(Sender: TObject);
+    procedure Ayuda1Click(Sender: TObject);
+    procedure BtnSalirClick(Sender: TObject);
+    procedure RadioButton2Click(Sender: TObject);
+    procedure RadioButton1Click(Sender: TObject);
+    procedure EBusChange(Sender: TObject);
+    procedure NuevoClick(Sender: TObject);
+    procedure EditarClick(Sender: TObject);
+    procedure BitBtn1Click(Sender: TObject);
+    procedure FormCreate(Sender: TObject);
+    procedure FormActivate(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmMConfigPantalla: TFrmMConfigPantalla;
+
+implementation
+
+uses UFrmConfigPantalla;
+
+{$R *.DFM}
+
+
+
+procedure TFrmMConfigPantalla.BorrarClick(Sender: TObject);
+begin
+  if MessageDlg('¿Borrar Registro ?',mtConfirmation, [mbYes, mbNo], 0) = mrYes then begin
+    PQuery(ModuloBD.Qvacia,'DELETE FROM pantalla WHERE id_pantalla = "'+pantallaId_pantalla.AsString+'"','e','Borrando pantalla');
+    PQuery(ModuloBD.Qvacia,'DELETE FROM detalle_pantalla WHERE id_pantalla = "'+pantallaId_pantalla.AsString+'"','e','Borrando pantalla');
+    pantalla.close;
+    pantalla.open;
+  end;
+end;
+
+procedure TFrmMConfigPantalla.Ayuda1Click(Sender: TObject);
+begin
+Application.HelpJump('ejemplo');
+end;
+
+procedure TFrmMConfigPantalla.BtnSalirClick(Sender: TObject);
+begin
+close;
+end;
+
+procedure TFrmMConfigPantalla.RadioButton2Click(Sender: TObject);
+begin
+pantalla.SQL.clear;
+pantalla.SQL.add('SELECT id_pantalla, nombre, descripcion FROM pantalla ORDER BY nombre');
+pantalla.open;
+
+if RadioButton2.Checked then
+        pantalla.filter:='nombre='''+EBus.Text+'*'''
+else
+        pantalla.filter:='descripcion='''+EBus.Text+'*''';
+pantalla.filtered:=true;
+if EBus.Text='' then pantalla.filtered:=false;
+end;
+
+procedure TFrmMConfigPantalla.RadioButton1Click(Sender: TObject);
+begin
+pantalla.SQL.clear;
+pantalla.SQL.add('SELECT id_pantalla, nombre, descripcion FROM pantalla ORDER BY descripcion');
+pantalla.open;
+
+if RadioButton2.Checked then
+        pantalla.filter:='nombre='''+EBus.Text+'*'''
+else
+        pantalla.filter:='descripcion='''+EBus.Text+'*''';
+pantalla.filtered:=true;
+if EBus.Text='' then pantalla.filtered:=false;
+end;
+
+procedure TFrmMConfigPantalla.EBusChange(Sender: TObject);
+begin
+if RadioButton2.Checked then
+        pantalla.filter:='nombre='''+EBus.Text+'*'''
+else
+        pantalla.filter:='descripcion='''+EBus.Text+'*''';
+pantalla.filtered:=true;
+if EBus.Text='' then pantalla.filtered:=false;
+end;
+
+procedure TFrmMConfigPantalla.NuevoClick(Sender: TObject);
+begin
+  pantalla_2.active:=false;
+  pantalla_2.active:=true;
+
+  frmConfigPantalla.DBEdit1.DataSource:=Dpan_2;
+  frmConfigPantalla.DBEdit2.DataSource:=Dpan_2;
+
+  FrmMConfigPantalla.pantalla_2.Append;
+
+  
+
+  frmConfigPantalla.accion:='nuevo';
+  frmConfigPantalla.ShowModal;
+end;
+
+procedure TFrmMConfigPantalla.EditarClick(Sender: TObject);
+var
+   seleccion:string;
+   Flag:boolean;
+begin
+
+  //Codigo original
+  {
+  frmConfigPantalla.DBEdit1.DataSource:=Dpan;
+  frmConfigPantalla.DBEdit2.DataSource:=Dpan;
+  }
+
+  pantalla_2.active:=false;
+  pantalla_2.active:=true;
+
+  seleccion:=DbPantalla.Fields[0].AsString;
+
+  FrmMConfigPantalla.pantalla_2.First;
+  Flag:=true;
+  while Flag do begin
+     if FrmMConfigPantalla.pantalla_2Id_Pantalla.AsString = seleccion then
+        Flag:=false
+     else
+        FrmMConfigPantalla.pantalla_2.Next;
+  end;
+
+
+  frmConfigPantalla.DBEdit1.DataSource:=Dpan_2;
+  frmConfigPantalla.DBEdit2.DataSource:=Dpan_2;
+
+  FrmMConfigPantalla.pantalla_2.Edit;
+
+  frmConfigPantalla.accion:='cargar';
+
+  frmConfigPantalla.ShowModal;
+end;
+
+procedure TFrmMConfigPantalla.BitBtn1Click(Sender: TObject);
+var
+  nombre,id_ant,id_nuevo:string;
+begin
+   if (MessageDlg('Ud. va copiar la pantalla llamada '+pantallaNombre.Value+' Esta seguro?',
+    mtConfirmation, [mbYes, mbNo], 0) = mrNo) then
+          exit;
+
+   nombre:=pantallaNombre.Value;
+   id_ant:=pantallaId_pantalla.AsString;
+
+   frmConfigPantalla.Query1.sql.Clear;
+   frmConfigPantalla.Query1.sql.Add('select max(id_pantalla) as maximo from pantalla');
+   frmConfigPantalla.Query1.open;
+   id_nuevo:=IntToStr(frmConfigPantalla.Query1.fieldbyname('maximo').asinteger+1);
+   frmConfigPantalla.Query1.close;
+
+//   pantalla_2.Append;
+//   pantalla_2Id_pantalla.asstring:=id_nuevo;
+//   pantalla_2Nombre.Value:='Copia de '+nombre;
+//   pantalla_2Descripcion.Value:='Descripcion de '+nombre;
+//   pantalla_2.post;
+
+   frmConfigPantalla.Query1.sql.Clear;
+   frmConfigPantalla.Query1.sql.Add(' INSERT INTO pantalla (ID_PANTALLA,NOMBRE,DESCRIPCION) VALUES '
+                                   +' ("'+id_nuevo+'","Copia_'+trim(pantallaNombre.AsString)+'","'+trim(pantallaDescripcion.AsString)+'")');
+   frmConfigPantalla.Query1.ExecSQL;
+
+   frmConfigPantalla.Query1.sql.Clear;
+   frmConfigPantalla.Query1.sql.Add('SELECT * FROM detalle_pantalla WHERE id_pantalla="'+id_ant+'"');
+   frmConfigPantalla.Query1.open;
+
+   DpantallaCopia.Active:=false;
+   DpantallaCopia.Active:=true;
+   DpantallaCopia.Append;
+   frmConfigPantalla.Query1.first;
+   while not frmConfigPantalla.Query1.Eof do
+   begin
+        DpantallaCopia.Append;
+        DpantallaCopiaId_pantalla.asstring:=id_nuevo;
+        DpantallaCopiaNombre.asstring:=frmConfigPantalla.Query1.fieldbyname('Nombre').asstring;
+        DpantallaCopiaEtiqueta.asstring:=frmConfigPantalla.Query1.fieldbyname('Etiqueta').asstring;;
+        DpantallaCopiaFila.asstring:=frmConfigPantalla.Query1.fieldbyname('Fila').asstring;;
+        DpantallaCopiaCol.asstring:=frmConfigPantalla.Query1.fieldbyname('Col').asstring;;
+        DpantallaCopiaAncho.asstring:=frmConfigPantalla.Query1.fieldbyname('Ancho').asstring;;
+        DpantallaCopiaAlto.asstring:=frmConfigPantalla.Query1.fieldbyname('Alto').asstring;;
+        DpantallaCopiaFuncion.asstring:=frmConfigPantalla.Query1.fieldbyname('Funcion').asstring;;
+        DpantallaCopiaValor.asstring:=frmConfigPantalla.Query1.fieldbyname('Valor').asstring;;
+        DpantallaCopiaFontColor.asstring:=frmConfigPantalla.Query1.fieldbyname('FontColor').asstring;;
+        DpantallaCopiaFontSize.asstring:=frmConfigPantalla.Query1.fieldbyname('FontSize').asstring;;
+        DpantallaCopiaFontName.asstring:=frmConfigPantalla.Query1.fieldbyname('FontName').asstring;;
+        DpantallaCopiaFontStyle.asstring:=frmConfigPantalla.Query1.fieldbyname('FontStyle').asstring;;
+        DpantallaCopiaBitmapFile.asstring:=frmConfigPantalla.Query1.fieldbyname('BitmapFile').asstring;;
+        DpantallaCopiaBitmapLayout.asstring:=frmConfigPantalla.Query1.fieldbyname('BitmapLayout').asstring;;
+        DpantallaCopiaBitmap.asstring:=frmConfigPantalla.Query1.fieldbyname('Bitmap').asstring;;
+        DpantallaCopiaSigpantalla.asstring:=frmConfigPantalla.Query1.fieldbyname('SigPantalla').asstring;;
+        DpantallaCopia.Post;
+        frmConfigPantalla.Query1.Next;
+   end;
+
+   DpantallaCopia.Active:=false;
+   frmConfigPantalla.Query1.close;
+   pantalla.Close;
+   pantalla.open;
+end;
+
+procedure TFrmMConfigPantalla.FormCreate(Sender: TObject);
+begin
+Application.CreateForm(TFrmConfigPantalla, FrmConfigPantalla);
+
+end;
+
+procedure TFrmMConfigPantalla.FormActivate(Sender: TObject);
+begin
+  radiobutton2.Checked:=true;
+  radiobutton2Click(sender);
+end;
+
+end.

@@ -1,0 +1,139 @@
+object frmNotaCreditoGL_main: TfrmNotaCreditoGL_main
+  Left = 339
+  Top = 148
+  BorderIcons = [biSystemMenu]
+  BorderStyle = bsDialog
+  Caption = 'Notas de Cr'#233'dito Glosa Libre'
+  ClientHeight = 469
+  ClientWidth = 519
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'MS Sans Serif'
+  Font.Style = []
+  OldCreateOrder = False
+  Position = poScreenCenter
+  OnShow = FormShow
+  PixelsPerInch = 96
+  TextHeight = 13
+  object sg1: TStringAlignGrid
+    Left = 8
+    Top = 48
+    Width = 505
+    Height = 377
+    FixedCols = 0
+    Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goRowSelect]
+    TabOrder = 0
+    OnDblClick = btn_abrirClick
+    ColWidths = (
+      60
+      263
+      69
+      88
+      64)
+    Cells = (
+      0
+      0
+      'N'#186'  NC'
+      1
+      0
+      'Cliente'
+      2
+      0
+      'Total'
+      3
+      0
+      'Fecha'
+      4
+      0
+      'id_mesa')
+    PropCell = ()
+    PropCol = (
+      2
+      1
+      0
+      0)
+    PropRow = ()
+    PropFixedCol = ()
+    PropFixedRow = ()
+  end
+  object btn_abrir: TButton
+    Left = 328
+    Top = 432
+    Width = 89
+    Height = 33
+    Caption = 'Abrir'
+    TabOrder = 1
+    OnClick = btn_abrirClick
+  end
+  object Button2: TButton
+    Left = 424
+    Top = 432
+    Width = 89
+    Height = 33
+    Caption = 'Salir'
+    TabOrder = 2
+    OnClick = Button2Click
+  end
+  object Button3: TButton
+    Left = 8
+    Top = 8
+    Width = 65
+    Height = 33
+    Caption = 'Nueva'
+    TabOrder = 3
+    OnClick = Button3Click
+  end
+  object Button4: TButton
+    Left = 80
+    Top = 8
+    Width = 65
+    Height = 33
+    Caption = 'Anular'
+    TabOrder = 4
+    OnClick = Button4Click
+  end
+  object RadioGroup1: TRadioGroup
+    Left = 8
+    Top = 428
+    Width = 305
+    Height = 38
+    Caption = 'Orden'
+    TabOrder = 5
+  end
+  object chk_numero: TRadioButton
+    Left = 16
+    Top = 444
+    Width = 65
+    Height = 17
+    Caption = 'N'#250'mero'
+    Checked = True
+    TabOrder = 6
+    TabStop = True
+    OnClick = FormShow
+  end
+  object chk_cliente: TRadioButton
+    Left = 96
+    Top = 444
+    Width = 73
+    Height = 17
+    Caption = 'Cliente'
+    TabOrder = 7
+    OnClick = FormShow
+  end
+  object chk_fecha: TRadioButton
+    Left = 171
+    Top = 444
+    Width = 105
+    Height = 17
+    Caption = 'Fecha'
+    TabOrder = 8
+    OnClick = FormShow
+  end
+  object Q1: TQuery
+    DatabaseName = 'bdpos'
+    Left = 16
+    Top = 376
+  end
+end

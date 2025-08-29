@@ -1,0 +1,104 @@
+[Compiler]
+A=1
+B=0
+C=1
+D=1
+E=0
+F=0
+G=1
+H=1
+I=1
+J=1
+K=0
+L=1
+M=0
+N=1
+O=1
+P=1
+Q=0
+R=0
+S=0
+T=0
+U=0
+V=1
+W=0
+X=1
+Y=2
+Z=1
+ShowHints=1
+ShowWarnings=1
+UnitAliases=WinTypes=Windows;WinProcs=Windows;DbiTypes=BDE;DbiProcs=BDE;DbiErrs=BDE;
+[Linker]
+MapFile=0
+OutputObjs=0
+ConsoleApp=1
+DebugInfo=0
+RemoteSymbols=0
+MinStackSize=16384
+MaxStackSize=1048576
+ImageBase=4194304
+ExeDescription=
+[Directories]
+OutputDir=
+UnitOutputDir=
+PackageDLLOutputDir=
+PackageDCPOutputDir=
+SearchPath=D:\Projects\XMLParser\Delphi5\Comp
+Packages=Vcl40;Vclx40;Vcldb40;vcldbx40;VclSmp40;Qrpt40;ibevnt40;Vclmid40;NMFast40;Inetdb40;Inet40;ip40_d4;ip40client;icom;avanti
+Conditionals=
+DebugSourceDirs=
+UsePackages=0
+[Parameters]
+RunParams=
+HostApplication=
+[Language]
+ActiveLang=
+ProjectLang=$00000409
+RootDir=
+[Version Info]
+IncludeVerInfo=1
+AutoIncBuild=1
+MajorVer=1
+MinorVer=0
+Release=0
+Build=7
+Debug=0
+PreRelease=0
+Special=0
+Private=0
+DLL=0
+Locale=1033
+CodePage=1252
+[Version Info Keys]
+CompanyName=
+FileDescription=
+FileVersion=1.0.0.7
+InternalName=
+LegalCopyright=
+LegalTrademarks=
+OriginalFilename=
+ProductName=
+ProductVersion=1.0.0.0
+Comments=
+[Excluded Packages]
+d:\projects\avanti1.5\bin\persistenceLayer.bpl=ICOM persistence Layer
+$(DELPHI)\Bin\Dclqrt50.bpl=QuickReport Components
+$(DELPHI)\Bin\DCLTQR50.bpl=TeeChart 5.0 for QuickReport Components Design Package
+D:\Projects\Avanti1.5\Bin\viewLayer.bpl=ICOM Presentation Layer
+d:\projects\avanti1.5\bin\ShadowModel.bpl=Model of Shadow database
+D:\Projects\Avanti1.5\Bin\AShared.bpl=AVANTI Shared Library
+D:\Projects\Avanti1.5\Bin\ShortMessages.bpl=Short messages
+D:\Projects\Avanti1.5\Bin\PersonalManagement.bpl=ICOM Personal Management
+d:\projects\avanti1.5\bin\AReports.bpl=AVANTI Reports - 14.06.2000
+d:\projects\Avanti1.5\bin\bomCorrmngmt.bpl=ICOM Correspondence Management (BOM)
+d:\projects\avanti1.5\bin\CorrespondenceManagement.bpl=Correspondence management
+d:\projects\avanti1.5\bin\SuppCatalog.bpl=ICOM Supplier catalog import\export
+C:\Program Files\QRDESIGN\dclqrdtools_d5.bpl=QRDesign support components
+C:\Program Files\QRDESIGN\dclqrd_d5.bpl=QRDesign
+D:\Projects\Avanti1.5\Bin\pHardlock.bpl=Hardlock
+[HistoryLists\hlUnitAliases]
+Count=1
+Item0=WinTypes=Windows;WinProcs=Windows;DbiTypes=BDE;DbiProcs=BDE;DbiErrs=BDE;
+[HistoryLists\hlSearchPath]
+Count=1
+Item0=D:\Projects\XMLParser\Delphi5\Comp

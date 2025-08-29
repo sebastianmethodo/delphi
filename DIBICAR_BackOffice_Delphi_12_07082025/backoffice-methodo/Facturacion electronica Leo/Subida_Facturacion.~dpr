@@ -1,0 +1,13 @@
+program Subida_Facturacion;
+
+uses
+  Forms,
+  Frm_Principal in 'Frm_Principal.pas' {FrmPrincipal};
+
+{$R *.res}
+
+begin
+  Application.Initialize;
+  Application.CreateForm(TFrmPrincipal, FrmPrincipal);
+  Application.Run;
+end.

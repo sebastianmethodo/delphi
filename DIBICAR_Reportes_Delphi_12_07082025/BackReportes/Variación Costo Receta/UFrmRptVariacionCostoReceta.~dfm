@@ -1,0 +1,1194 @@
+object FrmRptVariacionCostoReceta: TFrmRptVariacionCostoReceta
+  Left = 167
+  Top = 120
+  Width = 869
+  Height = 655
+  Caption = 'FrmRptVariacionCostoReceta'
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'MS Sans Serif'
+  Font.Style = []
+  OldCreateOrder = False
+  Scaled = False
+  PixelsPerInch = 96
+  TextHeight = 13
+  object QuickRep1: TQuickRep
+    Left = 72
+    Top = 8
+    Width = 653
+    Height = 845
+    Frame.Color = clBlack
+    Frame.DrawTop = False
+    Frame.DrawBottom = False
+    Frame.DrawLeft = False
+    Frame.DrawRight = False
+    DataSet = Query1
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -13
+    Font.Name = 'Arial'
+    Font.Style = []
+    Functions.Strings = (
+      'PAGENUMBER'
+      'COLUMNNUMBER'
+      'REPORTTITLE'
+      'COSTOP')
+    Functions.DATA = (
+      '0'
+      '0'
+      #39#39
+      
+        'sum((Query1.CNeto / Query1.invxcompra / Query1.recetaxinv)*(1+Qu' +
+        'ery1.Impuesto2/100))')
+    Options = [FirstPageHeader, LastPageFooter]
+    Page.Columns = 1
+    Page.Orientation = poPortrait
+    Page.PaperSize = Letter
+    Page.Values = (
+      100.000000000000000000
+      2794.000000000000000000
+      100.000000000000000000
+      2159.000000000000000000
+      100.000000000000000000
+      100.000000000000000000
+      0.000000000000000000)
+    PrinterSettings.Copies = 1
+    PrinterSettings.OutputBin = First
+    PrinterSettings.Duplex = False
+    PrinterSettings.FirstPage = 0
+    PrinterSettings.LastPage = 0
+    PrinterSettings.ExtendedDuplex = 0
+    PrinterSettings.UseStandardprinter = False
+    PrinterSettings.UseCustomBinCode = False
+    PrinterSettings.CustomBinCode = 0
+    PrinterSettings.UseCustomPaperCode = False
+    PrinterSettings.CustomPaperCode = 0
+    PrinterSettings.PrintMetaFile = False
+    PrintIfEmpty = False
+    ReportTitle = 'Variaci'#243'n de Costos en la Receta'
+    SnapToGrid = True
+    Units = MM
+    Zoom = 80
+    PrevFormStyle = fsNormal
+    PreviewInitialState = wsMaximized
+    object QRBand1: TQRBand
+      Left = 30
+      Top = 30
+      Width = 593
+      Height = 66
+      Frame.Color = clBlack
+      Frame.DrawTop = True
+      Frame.DrawBottom = True
+      Frame.DrawLeft = True
+      Frame.DrawRight = True
+      AlignToBottom = False
+      Color = clWhite
+      ForceNewColumn = False
+      ForceNewPage = False
+      Size.Values = (
+        218.281250000000000000
+        1961.223958333333000000)
+      BandType = rbTitle
+      object QRLabel2: TQRLabel
+        Left = 240
+        Top = 6
+        Width = 348
+        Height = 24
+        Frame.Color = clBlack
+        Frame.DrawTop = False
+        Frame.DrawBottom = False
+        Frame.DrawLeft = False
+        Frame.DrawRight = False
+        Size.Values = (
+          79.375000000000000000
+          793.750000000000000000
+          19.843750000000000000
+          1150.937500000000000000)
+        Alignment = taRightJustify
+        AlignToBand = False
+        AutoSize = False
+        AutoStretch = False
+        Caption = 'Reporte Variaci'#243'n de Costos en la Recetas'
+        Color = clWhite
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -19
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = False
+        WordWrap = True
+        FontSize = 14
+      end
+      object QRDBImage1: TQRDBImage
+        Left = 3
+        Top = 3
+        Width = 84
+        Height = 58
+        Frame.Color = clBlack
+        Frame.DrawTop = False
+        Frame.DrawBottom = False
+        Frame.DrawLeft = False
+        Frame.DrawRight = False
+        Size.Values = (
+          191.822916666666700000
+          9.921875000000000000
+          9.921875000000000000
+          277.812500000000000000)
+        DataField = 'Logo'
+        DataSet = Table1
+        Stretch = True
+      end
+      object QRDBText6: TQRDBText
+        Left = 102
+        Top = 7
+        Width = 50
+        Height = 16
+        Frame.Color = clBlack
+        Frame.DrawTop = False
+        Frame.DrawBottom = False
+        Frame.DrawLeft = False
+        Frame.DrawRight = False
+        Size.Values = (
+          52.916666666666660000
+          337.343750000000000000
+          23.151041666666670000
+          165.364583333333300000)
+        Alignment = taLeftJustify
+        AlignToBand = False
+        AutoSize = True
+        AutoStretch = False
+        Color = clWhite
+        DataSet = Table1
+        DataField = 'Nombre'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -16
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = False
+        WordWrap = True
+        FontSize = 12
+      end
+      object QRDBText7: TQRDBText
+        Left = 102
+        Top = 26
+        Width = 42
+        Height = 13
+        Frame.Color = clBlack
+        Frame.DrawTop = False
+        Frame.DrawBottom = False
+        Frame.DrawLeft = False
+        Frame.DrawRight = False
+        Size.Values = (
+          42.994791666666670000
+          337.343750000000000000
+          85.989583333333340000
+          138.906250000000000000)
+        Alignment = taLeftJustify
+        AlignToBand = False
+        AutoSize = True
+        AutoStretch = False
+        Color = clWhite
+        DataSet = Table1
+        DataField = 'Direccion'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -12
+        Font.Name = 'Arial'
+        Font.Style = []
+        ParentFont = False
+        Transparent = False
+        WordWrap = True
+        FontSize = 9
+      end
+      object QRDBText8: TQRDBText
+        Left = 101
+        Top = 39
+        Width = 39
+        Height = 13
+        Frame.Color = clBlack
+        Frame.DrawTop = False
+        Frame.DrawBottom = False
+        Frame.DrawLeft = False
+        Frame.DrawRight = False
+        Size.Values = (
+          42.994791666666670000
+          334.036458333333400000
+          128.984375000000000000
+          128.984375000000000000)
+        Alignment = taLeftJustify
+        AlignToBand = False
+        AutoSize = True
+        AutoStretch = False
+        Color = clWhite
+        DataSet = Table1
+        DataField = 'Telefono'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -12
+        Font.Name = 'Arial'
+        Font.Style = []
+        ParentFont = False
+        Transparent = False
+        WordWrap = True
+        FontSize = 9
+      end
+      object QRDBText9: TQRDBText
+        Left = 174
+        Top = 39
+        Width = 16
+        Height = 13
+        Frame.Color = clBlack
+        Frame.DrawTop = False
+        Frame.DrawBottom = False
+        Frame.DrawLeft = False
+        Frame.DrawRight = False
+        Size.Values = (
+          42.994791666666670000
+          575.468750000000000000
+          128.984375000000000000
+          52.916666666666660000)
+        Alignment = taLeftJustify
+        AlignToBand = False
+        AutoSize = True
+        AutoStretch = False
+        Color = clWhite
+        DataSet = Table1
+        DataField = 'Fax'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -12
+        Font.Name = 'Arial'
+        Font.Style = []
+        ParentFont = False
+        Transparent = False
+        WordWrap = True
+        FontSize = 9
+      end
+    end
+    object QRBand3: TQRBand
+      Left = 30
+      Top = 193
+      Width = 593
+      Height = 18
+      Frame.Color = clBlack
+      Frame.DrawTop = False
+      Frame.DrawBottom = True
+      Frame.DrawLeft = True
+      Frame.DrawRight = True
+      AlignToBottom = False
+      Color = clWhite
+      ForceNewColumn = False
+      ForceNewPage = False
+      Size.Values = (
+        59.531250000000000000
+        1961.223958333333000000)
+      BandType = rbDetail
+      object QRDBText1: TQRDBText
+        Left = 2
+        Top = 1
+        Width = 39
+        Height = 14
+        Frame.Color = clBlack
+        Frame.DrawTop = False
+        Frame.DrawBottom = False
+        Frame.DrawLeft = False
+        Frame.DrawRight = False
+        Size.Values = (
+          46.302083333333340000
+          6.614583333333332000
+          3.307291666666666000
+          128.984375000000000000)
+        Alignment = taRightJustify
+        AlignToBand = False
+        AutoSize = False
+        AutoStretch = False
+        Color = clWhite
+        DataSet = Query1
+        DataField = 'id_articulo'
+        Transparent = False
+        WordWrap = True
+        FontSize = 10
+      end
+      object QRDBText4: TQRDBText
+        Left = 82
+        Top = 1
+        Width = 139
+        Height = 14
+        Frame.Color = clBlack
+        Frame.DrawTop = False
+        Frame.DrawBottom = False
+        Frame.DrawLeft = False
+        Frame.DrawRight = False
+        Size.Values = (
+          46.302083333333340000
+          271.197916666666700000
+          3.307291666666666000
+          459.713541666666800000)
+        Alignment = taLeftJustify
+        AlignToBand = False
+        AutoSize = False
+        AutoStretch = False
+        Color = clWhite
+        DataSet = Query1
+        DataField = 'NomArticulo'
+        Transparent = False
+        WordWrap = True
+        FontSize = 10
+      end
+      object QRDBText15: TQRDBText
+        Left = 384
+        Top = 0
+        Width = 47
+        Height = 14
+        Frame.Color = clBlack
+        Frame.DrawTop = False
+        Frame.DrawBottom = False
+        Frame.DrawLeft = False
+        Frame.DrawRight = False
+        Size.Values = (
+          46.302083333333330000
+          1270.000000000000000000
+          0.000000000000000000
+          155.442708333333300000)
+        Alignment = taLeftJustify
+        AlignToBand = False
+        AutoSize = False
+        AutoStretch = False
+        Color = clWhite
+        DataSet = Query1
+        DataField = 'unidad'
+        Transparent = False
+        WordWrap = True
+        FontSize = 10
+      end
+      object QRDBText5: TQRDBText
+        Left = 232
+        Top = 0
+        Width = 56
+        Height = 14
+        Frame.Color = clBlack
+        Frame.DrawTop = False
+        Frame.DrawBottom = False
+        Frame.DrawLeft = False
+        Frame.DrawRight = False
+        Size.Values = (
+          46.302083333333340000
+          767.291666666666800000
+          0.000000000000000000
+          185.208333333333300000)
+        Alignment = taRightJustify
+        AlignToBand = False
+        AutoSize = False
+        AutoStretch = False
+        Color = clWhite
+        DataSet = Query1
+        DataField = 'costo_articulo'
+        Mask = '#,0.00'
+        Transparent = False
+        WordWrap = True
+        FontSize = 10
+      end
+      object QRDBText3: TQRDBText
+        Left = 442
+        Top = 0
+        Width = 56
+        Height = 14
+        Frame.Color = clBlack
+        Frame.DrawTop = False
+        Frame.DrawBottom = False
+        Frame.DrawLeft = False
+        Frame.DrawRight = False
+        Size.Values = (
+          46.302083333333330000
+          1461.822916666667000000
+          0.000000000000000000
+          185.208333333333300000)
+        Alignment = taRightJustify
+        AlignToBand = False
+        AutoSize = False
+        AutoStretch = False
+        Color = clWhite
+        DataSet = Query1
+        DataField = 'costo'
+        Mask = '#,0.00'
+        Transparent = False
+        WordWrap = True
+        FontSize = 10
+      end
+      object QRDBText11: TQRDBText
+        Left = 334
+        Top = 0
+        Width = 48
+        Height = 14
+        Frame.Color = clBlack
+        Frame.DrawTop = False
+        Frame.DrawBottom = False
+        Frame.DrawLeft = False
+        Frame.DrawRight = False
+        Size.Values = (
+          46.302083333333330000
+          1104.635416666667000000
+          0.000000000000000000
+          158.750000000000000000)
+        Alignment = taRightJustify
+        AlignToBand = False
+        AutoSize = False
+        AutoStretch = False
+        Color = clWhite
+        DataSet = Query1
+        DataField = 'cantidad'
+        Transparent = False
+        WordWrap = True
+        FontSize = 10
+      end
+      object QRExpr3: TQRExpr
+        Left = 523
+        Top = 0
+        Width = 59
+        Height = 14
+        Frame.Color = clBlack
+        Frame.DrawTop = False
+        Frame.DrawBottom = False
+        Frame.DrawLeft = False
+        Frame.DrawRight = False
+        Size.Values = (
+          46.302083333333330000
+          1729.713541666667000000
+          0.000000000000000000
+          195.130208333333300000)
+        Alignment = taRightJustify
+        AlignToBand = False
+        AutoSize = False
+        AutoStretch = False
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = []
+        Color = clWhite
+        ParentFont = False
+        ResetAfterPrint = True
+        Transparent = False
+        WordWrap = True
+        Expression = 'Query1.costo - Query1.costo_articulo'
+        Mask = '#,0.00'
+        FontSize = 10
+      end
+    end
+    object QRBand4: TQRBand
+      Left = 30
+      Top = 211
+      Width = 593
+      Height = 20
+      Frame.Color = clBlack
+      Frame.DrawTop = True
+      Frame.DrawBottom = True
+      Frame.DrawLeft = True
+      Frame.DrawRight = True
+      AlignToBottom = False
+      Color = clWhite
+      ForceNewColumn = False
+      ForceNewPage = False
+      Size.Values = (
+        66.145833333333340000
+        1961.223958333333000000)
+      BandType = rbGroupFooter
+    end
+    object QRGroup1: TQRGroup
+      Left = 30
+      Top = 128
+      Width = 593
+      Height = 65
+      Frame.Color = clBlack
+      Frame.DrawTop = True
+      Frame.DrawBottom = True
+      Frame.DrawLeft = True
+      Frame.DrawRight = True
+      AlignToBottom = False
+      Color = clWhite
+      ForceNewColumn = False
+      ForceNewPage = False
+      Size.Values = (
+        214.973958333333300000
+        1961.223958333333000000)
+      Expression = 'Query1.Id_Receta'
+      FooterBand = QRBand4
+      Master = QuickRep1
+      ReprintOnNewPage = False
+      object QRDBText10: TQRDBText
+        Left = 2
+        Top = 2
+        Width = 39
+        Height = 14
+        Frame.Color = clBlack
+        Frame.DrawTop = False
+        Frame.DrawBottom = False
+        Frame.DrawLeft = False
+        Frame.DrawRight = False
+        Size.Values = (
+          46.302083333333330000
+          6.614583333333334000
+          6.614583333333334000
+          128.984375000000000000)
+        Alignment = taRightJustify
+        AlignToBand = False
+        AutoSize = False
+        AutoStretch = False
+        Color = clWhite
+        DataSet = Query1
+        DataField = 'id_receta'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = False
+        WordWrap = True
+        FontSize = 10
+      end
+      object QRLabel12: TQRLabel
+        Left = 0
+        Top = 49
+        Width = 41
+        Height = 14
+        Frame.Color = clBlack
+        Frame.DrawTop = False
+        Frame.DrawBottom = False
+        Frame.DrawLeft = False
+        Frame.DrawRight = False
+        Size.Values = (
+          46.302083333333330000
+          0.000000000000000000
+          162.057291666666700000
+          135.598958333333300000)
+        Alignment = taRightJustify
+        AlignToBand = False
+        AutoSize = False
+        AutoStretch = False
+        Caption = 'Art'
+        Color = clWhite
+        Transparent = False
+        WordWrap = True
+        FontSize = 10
+      end
+      object QRLabel13: TQRLabel
+        Left = 82
+        Top = 49
+        Width = 37
+        Height = 14
+        Frame.Color = clBlack
+        Frame.DrawTop = False
+        Frame.DrawBottom = False
+        Frame.DrawLeft = False
+        Frame.DrawRight = False
+        Size.Values = (
+          46.302083333333340000
+          271.197916666666700000
+          162.057291666666700000
+          122.369791666666700000)
+        Alignment = taLeftJustify
+        AlignToBand = False
+        AutoSize = True
+        AutoStretch = False
+        Caption = 'Nombre'
+        Color = clWhite
+        Transparent = False
+        WordWrap = True
+        FontSize = 10
+      end
+      object QRDBText2: TQRDBText
+        Left = 54
+        Top = 2
+        Width = 259
+        Height = 14
+        Frame.Color = clBlack
+        Frame.DrawTop = False
+        Frame.DrawBottom = False
+        Frame.DrawLeft = False
+        Frame.DrawRight = False
+        Size.Values = (
+          46.302083333333330000
+          178.593750000000000000
+          6.614583333333332000
+          856.588541666666800000)
+        Alignment = taLeftJustify
+        AlignToBand = False
+        AutoSize = False
+        AutoStretch = False
+        Color = clWhite
+        DataSet = Query1
+        DataField = 'NomReceta'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = False
+        WordWrap = True
+        FontSize = 10
+      end
+      object QRLabel9: TQRLabel
+        Left = 230
+        Top = 49
+        Width = 58
+        Height = 13
+        Frame.Color = clBlack
+        Frame.DrawTop = False
+        Frame.DrawBottom = False
+        Frame.DrawLeft = False
+        Frame.DrawRight = False
+        Size.Values = (
+          42.994791666666670000
+          760.677083333333400000
+          162.057291666666700000
+          191.822916666666700000)
+        Alignment = taLeftJustify
+        AlignToBand = False
+        AutoSize = True
+        AutoStretch = False
+        Caption = 'Costo Inicial'
+        Color = clWhite
+        Transparent = False
+        WordWrap = True
+        FontSize = 10
+      end
+      object QRLabel1: TQRLabel
+        Left = 342
+        Top = 49
+        Width = 42
+        Height = 13
+        Frame.Color = clBlack
+        Frame.DrawTop = False
+        Frame.DrawBottom = False
+        Frame.DrawLeft = False
+        Frame.DrawRight = False
+        Size.Values = (
+          42.994791666666670000
+          1131.093750000000000000
+          162.057291666666700000
+          138.906250000000000000)
+        Alignment = taLeftJustify
+        AlignToBand = False
+        AutoSize = True
+        AutoStretch = False
+        Caption = 'Cantidad'
+        Color = clWhite
+        Transparent = False
+        WordWrap = True
+        FontSize = 10
+      end
+      object QRLabel3: TQRLabel
+        Left = 438
+        Top = 49
+        Width = 61
+        Height = 13
+        Frame.Color = clBlack
+        Frame.DrawTop = False
+        Frame.DrawBottom = False
+        Frame.DrawLeft = False
+        Frame.DrawRight = False
+        Size.Values = (
+          42.994791666666670000
+          1448.593750000000000000
+          162.057291666666700000
+          201.744791666666700000)
+        Alignment = taLeftJustify
+        AlignToBand = False
+        AutoSize = True
+        AutoStretch = False
+        Caption = 'Costo Actual'
+        Color = clWhite
+        Transparent = False
+        WordWrap = True
+        FontSize = 10
+      end
+      object QRLabel4: TQRLabel
+        Left = 537
+        Top = 49
+        Width = 44
+        Height = 13
+        Frame.Color = clBlack
+        Frame.DrawTop = False
+        Frame.DrawBottom = False
+        Frame.DrawLeft = False
+        Frame.DrawRight = False
+        Size.Values = (
+          42.994791666666670000
+          1776.015625000000000000
+          162.057291666666700000
+          145.520833333333300000)
+        Alignment = taLeftJustify
+        AlignToBand = False
+        AutoSize = True
+        AutoStretch = False
+        Caption = 'Variaci'#243'n'
+        Color = clWhite
+        Transparent = False
+        WordWrap = True
+        FontSize = 10
+      end
+      object QRLabel5: TQRLabel
+        Left = 326
+        Top = 2
+        Width = 94
+        Height = 13
+        Frame.Color = clBlack
+        Frame.DrawTop = False
+        Frame.DrawBottom = False
+        Frame.DrawLeft = False
+        Frame.DrawRight = False
+        Size.Values = (
+          42.994791666666670000
+          1078.177083333333000000
+          6.614583333333332000
+          310.885416666666700000)
+        Alignment = taLeftJustify
+        AlignToBand = False
+        AutoSize = True
+        AutoStretch = False
+        Caption = 'Costo Inicial Receta'
+        Color = clWhite
+        Transparent = False
+        WordWrap = True
+        FontSize = 10
+      end
+      object QRDBText12: TQRDBText
+        Left = 426
+        Top = 2
+        Width = 79
+        Height = 14
+        Frame.Color = clBlack
+        Frame.DrawTop = False
+        Frame.DrawBottom = False
+        Frame.DrawLeft = False
+        Frame.DrawRight = False
+        Size.Values = (
+          46.302083333333330000
+          1408.906250000000000000
+          6.614583333333332000
+          261.276041666666700000)
+        Alignment = taRightJustify
+        AlignToBand = False
+        AutoSize = False
+        AutoStretch = False
+        Color = clWhite
+        DataSet = Query1
+        DataField = 'costo_inicial'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        Mask = '#,0.00'
+        ParentFont = False
+        Transparent = False
+        WordWrap = True
+        FontSize = 10
+      end
+      object QRLabel6: TQRLabel
+        Left = 323
+        Top = 21
+        Width = 97
+        Height = 13
+        Frame.Color = clBlack
+        Frame.DrawTop = False
+        Frame.DrawBottom = False
+        Frame.DrawLeft = False
+        Frame.DrawRight = False
+        Size.Values = (
+          42.994791666666670000
+          1068.255208333333000000
+          69.453125000000000000
+          320.807291666666700000)
+        Alignment = taLeftJustify
+        AlignToBand = False
+        AutoSize = True
+        AutoStretch = False
+        Caption = 'Costo Actual Receta'
+        Color = clWhite
+        Transparent = False
+        WordWrap = True
+        FontSize = 10
+      end
+      object QRDBText13: TQRDBText
+        Left = 426
+        Top = 21
+        Width = 79
+        Height = 14
+        Frame.Color = clBlack
+        Frame.DrawTop = False
+        Frame.DrawBottom = False
+        Frame.DrawLeft = False
+        Frame.DrawRight = False
+        Size.Values = (
+          46.302083333333330000
+          1408.906250000000000000
+          69.453125000000000000
+          261.276041666666700000)
+        Alignment = taRightJustify
+        AlignToBand = False
+        AutoSize = False
+        AutoStretch = False
+        Color = clWhite
+        DataSet = Query1
+        DataField = 'costoporcion'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        Mask = '#,0.00'
+        ParentFont = False
+        Transparent = False
+        WordWrap = True
+        FontSize = 10
+      end
+      object QRLabel7: TQRLabel
+        Left = 531
+        Top = 2
+        Width = 54
+        Height = 13
+        Frame.Color = clBlack
+        Frame.DrawTop = False
+        Frame.DrawBottom = False
+        Frame.DrawLeft = False
+        Frame.DrawRight = False
+        Size.Values = (
+          42.994791666666670000
+          1756.171875000000000000
+          6.614583333333332000
+          178.593750000000000000)
+        Alignment = taLeftJustify
+        AlignToBand = False
+        AutoSize = True
+        AutoStretch = False
+        Caption = '% variaci'#243'n'
+        Color = clWhite
+        Transparent = False
+        WordWrap = True
+        FontSize = 10
+      end
+      object QRExpr1: TQRExpr
+        Left = 525
+        Top = 17
+        Width = 59
+        Height = 14
+        Frame.Color = clBlack
+        Frame.DrawTop = False
+        Frame.DrawBottom = False
+        Frame.DrawLeft = False
+        Frame.DrawRight = False
+        Size.Values = (
+          46.302083333333330000
+          1736.328125000000000000
+          56.223958333333330000
+          195.130208333333300000)
+        Alignment = taRightJustify
+        AlignToBand = False
+        AutoSize = False
+        AutoStretch = False
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = []
+        Color = clWhite
+        ParentFont = False
+        ResetAfterPrint = True
+        Transparent = False
+        WordWrap = True
+        Expression = 'Query1.variacion_costo * 100'
+        Mask = '#,0.00'
+        FontSize = 10
+      end
+    end
+    object QRBand2: TQRBand
+      Left = 30
+      Top = 96
+      Width = 593
+      Height = 32
+      Frame.Color = clBlack
+      Frame.DrawTop = True
+      Frame.DrawBottom = False
+      Frame.DrawLeft = False
+      Frame.DrawRight = False
+      AlignToBottom = False
+      Color = clWhite
+      ForceNewColumn = False
+      ForceNewPage = False
+      Size.Values = (
+        105.833333333333300000
+        1961.223958333333000000)
+      BandType = rbColumnHeader
+    end
+    object QRBand5: TQRBand
+      Left = 30
+      Top = 231
+      Width = 593
+      Height = 17
+      Frame.Color = clBlack
+      Frame.DrawTop = False
+      Frame.DrawBottom = False
+      Frame.DrawLeft = False
+      Frame.DrawRight = False
+      AlignToBottom = False
+      Color = clWhite
+      ForceNewColumn = False
+      ForceNewPage = False
+      Size.Values = (
+        56.223958333333340000
+        1961.223958333333000000)
+      BandType = rbPageFooter
+      object QRLabel8: TQRLabel
+        Left = 2
+        Top = 0
+        Width = 81
+        Height = 14
+        Frame.Color = clBlack
+        Frame.DrawTop = False
+        Frame.DrawBottom = False
+        Frame.DrawLeft = False
+        Frame.DrawRight = False
+        Size.Values = (
+          46.302083333333340000
+          6.614583333333332000
+          0.000000000000000000
+          267.890625000000000000)
+        Alignment = taLeftJustify
+        AlignToBand = False
+        AutoSize = True
+        AutoStretch = False
+        Caption = 'Fecha Impresi'#243'n:'
+        Color = clWhite
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = []
+        ParentFont = False
+        Transparent = True
+        WordWrap = True
+        FontSize = 10
+      end
+      object QRSysData2: TQRSysData
+        Left = 86
+        Top = 0
+        Width = 54
+        Height = 14
+        Frame.Color = clBlack
+        Frame.DrawTop = False
+        Frame.DrawBottom = False
+        Frame.DrawLeft = False
+        Frame.DrawRight = False
+        Size.Values = (
+          46.302083333333340000
+          284.427083333333400000
+          0.000000000000000000
+          178.593750000000000000)
+        Alignment = taLeftJustify
+        AlignToBand = False
+        AutoSize = True
+        Color = clWhite
+        Data = qrsDateTime
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = []
+        ParentFont = False
+        Transparent = True
+        FontSize = 10
+      end
+      object QRSysData3: TQRSysData
+        Left = 275
+        Top = 0
+        Width = 58
+        Height = 14
+        Frame.Color = clBlack
+        Frame.DrawTop = False
+        Frame.DrawBottom = False
+        Frame.DrawLeft = False
+        Frame.DrawRight = False
+        Size.Values = (
+          46.302083333333340000
+          909.505208333333400000
+          0.000000000000000000
+          191.822916666666700000)
+        Alignment = taCenter
+        AlignToBand = False
+        AutoSize = True
+        Color = clWhite
+        Data = qrsReportTitle
+        Transparent = True
+        FontSize = 10
+      end
+      object QRSysData4: TQRSysData
+        Left = 554
+        Top = 0
+        Width = 37
+        Height = 14
+        Frame.Color = clBlack
+        Frame.DrawTop = False
+        Frame.DrawBottom = False
+        Frame.DrawLeft = False
+        Frame.DrawRight = False
+        Size.Values = (
+          46.302083333333340000
+          1832.239583333333000000
+          0.000000000000000000
+          122.369791666666700000)
+        Alignment = taRightJustify
+        AlignToBand = False
+        AutoSize = False
+        Color = clWhite
+        Data = qrsPageNumber
+        Transparent = False
+        FontSize = 10
+      end
+      object Pag: TQRLabel
+        Left = 525
+        Top = 0
+        Width = 22
+        Height = 14
+        Frame.Color = clBlack
+        Frame.DrawTop = False
+        Frame.DrawBottom = False
+        Frame.DrawLeft = False
+        Frame.DrawRight = False
+        Size.Values = (
+          46.302083333333340000
+          1736.328125000000000000
+          0.000000000000000000
+          72.760416666666680000)
+        Alignment = taLeftJustify
+        AlignToBand = False
+        AutoSize = True
+        AutoStretch = False
+        Caption = 'Pag:'
+        Color = clWhite
+        Transparent = False
+        WordWrap = True
+        FontSize = 10
+      end
+    end
+  end
+  object Table1: TTable
+    Active = True
+    DatabaseName = 'BDPos'
+    TableName = 'Conf_Sistema'
+    Left = 36
+    Top = 16
+    object Table1Id_Conf: TAutoIncField
+      FieldName = 'Id_Conf'
+    end
+    object Table1Rut: TStringField
+      FieldName = 'Rut'
+      Size = 12
+    end
+    object Table1Nombre: TStringField
+      FieldName = 'Nombre'
+      Size = 50
+    end
+    object Table1Direccion: TStringField
+      FieldName = 'Direccion'
+      Size = 100
+    end
+    object Table1Telefono: TStringField
+      FieldName = 'Telefono'
+    end
+    object Table1Fax: TStringField
+      FieldName = 'Fax'
+    end
+    object Table1Email: TStringField
+      FieldName = 'Email'
+    end
+    object Table1Logo: TGraphicField
+      FieldName = 'Logo'
+      BlobType = ftGraphic
+      Size = 1
+    end
+    object Table1RutContacto: TStringField
+      FieldName = 'RutContacto'
+      Size = 12
+    end
+    object Table1Contacto: TStringField
+      FieldName = 'Contacto'
+      Size = 50
+    end
+    object Table1Tel_contacto: TStringField
+      FieldName = 'Tel_contacto'
+      Size = 15
+    end
+    object Table1Observacion: TStringField
+      FieldName = 'Observacion'
+      Size = 100
+    end
+    object Table1DiaFiscal: TDateField
+      FieldName = 'DiaFiscal'
+    end
+  end
+  object Query1: TQuery
+    DatabaseName = 'BDPOS'
+    SQL.Strings = (
+      
+        'select r.id_receta, r.nombre as "NomReceta", r.costoporcion, r.v' +
+        'ariacion_costo, r.costo_inicial,'
+      
+        '            i.id_articulo, i.costo, i.unidad, i.cantidad, v.cost' +
+        'o_articulo, a.nombre as "NomArticulo"'
+      
+        'from receta r, receta_ingrediente i, variacion_receta v, articul' +
+        'o a'
+      'where r.id_receta = i.id_receta and r.id_receta = v.id_receta'
+      
+        'and i.id_articulo = v.id_articulo and v.id_articulo = a.id_artic' +
+        'ulo'
+      'and r.costoporcion > (r.costo_inicial * (r.variacion_costo + 1))'
+      'and i.costo <> v.costo_articulo')
+    Left = 40
+    Top = 56
+    object Query1id_receta: TIntegerField
+      FieldName = 'id_receta'
+    end
+    object Query1NomReceta: TStringField
+      FieldName = 'NomReceta'
+      Size = 25
+    end
+    object Query1costoporcion: TFloatField
+      FieldName = 'costoporcion'
+    end
+    object Query1variacion_costo: TFloatField
+      FieldName = 'variacion_costo'
+    end
+    object Query1costo_inicial: TFloatField
+      FieldName = 'costo_inicial'
+    end
+    object Query1id_articulo: TIntegerField
+      FieldName = 'id_articulo'
+    end
+    object Query1costo: TFloatField
+      FieldName = 'costo'
+    end
+    object Query1unidad: TStringField
+      FieldName = 'unidad'
+      Size = 5
+    end
+    object Query1costo_articulo: TFloatField
+      FieldName = 'costo_articulo'
+    end
+    object Query1NomArticulo: TStringField
+      FieldName = 'NomArticulo'
+      Size = 40
+    end
+    object Query1cantidad: TFloatField
+      FieldName = 'cantidad'
+    end
+  end
+end

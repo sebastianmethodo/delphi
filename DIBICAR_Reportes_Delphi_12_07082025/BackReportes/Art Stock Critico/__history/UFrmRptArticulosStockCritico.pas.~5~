@@ -1,0 +1,67 @@
+unit UFrmRptArticulosStockCritico;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
+  Dialogs, DB, ExtCtrls, QuickRpt, QRCtrls, QRExport, Data.Win.ADODB;
+
+type
+  TFrmRptArticulosStockCritico = class(TForm)
+    StockCritico: TQuickRep;
+    QRBand4: TQRBand;
+    QRLabel1: TQRLabel;
+    QRDBImage1: TQRDBImage;
+    QRDBText6: TQRDBText;
+    QRDBText7: TQRDBText;
+    QRDBText8: TQRDBText;
+    QRDBText9: TQRDBText;
+    QRDBText14: TQRDBText;
+    QRBand1: TQRBand;
+    QRGroup1: TQRGroup;
+    QRLabel2: TQRLabel;
+    QRLabel6: TQRLabel;
+    QRLabel5: TQRLabel;
+    QRLabel4: TQRLabel;
+    QRBand3: TQRBand;
+    QRDBText1: TQRDBText;
+    QRDBText2: TQRDBText;
+    QRDBText3: TQRDBText;
+    QRDBText4: TQRDBText;
+    QRDBText5: TQRDBText;
+    QRLabel3: TQRLabel;
+    QRLabel7: TQRLabel;
+    QRDBText10: TQRDBText;
+    QRLabel8: TQRLabel;
+    QRLabel9: TQRLabel;
+    QRDBText11: TQRDBText;
+    QRDBText12: TQRDBText;
+    ADOQuery1: TADOQuery;
+    ADOTable1: TADOTable;
+    ADOTable1ID_CONF: TAutoIncField;
+    ADOTable1RUT: TWideStringField;
+    ADOTable1NOMBRE: TWideStringField;
+    ADOTable1DIRECCION: TWideStringField;
+    ADOTable1TELEFONO: TWideStringField;
+    ADOTable1FAX: TWideStringField;
+    ADOTable1email: TWideStringField;
+    ADOTable1LOGO: TBlobField;
+    ADOTable1RUTCONTACTO: TWideStringField;
+    ADOTable1CONTACTO: TWideStringField;
+    ADOTable1TEL_CONTACTO: TWideStringField;
+    ADOTable1OBSERVACION: TWideStringField;
+    ADOTable1DIAFISCAL: TDateField;
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmRptArticulosStockCritico: TFrmRptArticulosStockCritico;
+
+implementation
+
+{$R *.dfm}
+
+end.

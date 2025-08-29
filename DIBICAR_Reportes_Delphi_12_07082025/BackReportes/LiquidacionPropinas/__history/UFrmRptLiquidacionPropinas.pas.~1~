@@ -1,0 +1,24 @@
+unit UFrmRptLiquidacionPropinas;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs;
+
+type
+  TFrmRptLiquidacionPropinas = class(TForm)
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmRptLiquidacionPropinas: TFrmRptLiquidacionPropinas;
+
+implementation
+
+{$R *.dfm}
+
+end.

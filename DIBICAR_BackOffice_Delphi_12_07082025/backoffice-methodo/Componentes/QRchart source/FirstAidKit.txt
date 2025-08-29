@@ -1,0 +1,43 @@
+TeeChart and the QuickReport Troubleshooting for Delphi 4
+=========================================================
+
+
+
+I. I cannot install TeeQR44.dpk package
+---------------------------------------
+
+An error messages you usually get in this case:
+
+- "A class named TQuickRep already exists".
+- "Package TeeQR44 could not be installed because it contains the unit TQRTeeReg which is also contained in teedb40" and simillar.
+
+
+
+The problem is you have different version of Quick Report from the one bundled with Delphi 4. When you try to install TeeQR44.dpk package, some files, that are listed in it, cannot be found. To fix this you have to manually edit the TeeQR44.dpk package and reinstall it. You can follow these steps:
+
+1. Open the TeeQR44.dpk package.
+
+2. There are two folders in TeeQR44.dpk: "Contains" and "Requires". All required files are listed n the "Requires" folder. Among them is also QRpr40.dcp compiled package (The Quick Report compiled package). This is the source of your problems.
+
+3. Remove QRpt40.dcp package from list (the Remove button).
+
+4. Add the Quick Report compiled package you have (the Add button). Usually it's located in the \Lib directory.
+
+5. Now you are ready to install TeeQR44.dpk package. Click the compile and then the install button.
+
+
+
+II. After installing TeeQR44.dpk I get error messages when trying to use TQRChart
+---------------------------------------------------------------------------------
+
+An error messages you usually get in this case:
+- "Error reading QRDBChart1.BackWall.Brush.Color:property does not exist"
+- "QRTee was compiled with an other version of tqrprintable"
+
+
+Most probably there are still some old TeeChart *.dcu files in your directores. The solution is to remove all old TeeChart files (the Remove button in Components->Install packages) and then check if they are actually removed from your directories. When you've succesfully removed old *.dcu files, you can reinstall TeeChart.
+
+
+
+
+

@@ -1,0 +1,13 @@
+program NC;
+
+uses
+  Forms,
+  ufrmRptNC in 'ufrmRptNC.pas' {frmRptNotaCredito};
+
+{$R *.RES}
+
+begin
+  Application.Initialize;
+  Application.CreateForm(TfrmRptNotaCredito, frmRptNotaCredito);
+  Application.Run;
+end.

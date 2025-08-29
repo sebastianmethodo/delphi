@@ -1,0 +1,90 @@
+unit UFrmRptFacturaR;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  quickrpt, Db, DBTables, ExtCtrls, Qrctrls, Grids, DBGrids, StdCtrls,
+  DBCtrls;
+
+type
+  TFrmRptFacturaR = class(TForm)
+    Query1: TQuery;
+    Table1: TTable;
+    DataSource1: TDataSource;
+    Table1Id_Conf: TAutoIncField;
+    Table1Rut: TStringField;
+    Table1Nombre: TStringField;
+    Table1Direccion: TStringField;
+    Table1Telefono: TStringField;
+    Table1Fax: TStringField;
+    Table1Email: TStringField;
+    Table1Logo: TGraphicField;
+    Table1RutContacto: TStringField;
+    Table1Contacto: TStringField;
+    Table1Tel_contacto: TStringField;
+    Table1Observacion: TStringField;
+    Table1DiaFiscal: TDateField;
+    QuickRep1: TQuickRep;
+    QRBand1: TQRBand;
+    QRLabel1: TQRLabel;
+    QRDBImage1: TQRDBImage;
+    QRDBText11: TQRDBText;
+    QRDBText12: TQRDBText;
+    QRDBText13: TQRDBText;
+    QRDBText14: TQRDBText;
+    QRGroup1: TQRGroup;
+    QRGroup2: TQRGroup;
+    QRBand4: TQRBand;
+    fecha: TQRLabel;
+    QRBand5: TQRBand;
+    QRSysData1: TQRSysData;
+    QRLabel17: TQRLabel;
+    QRSysData2: TQRSysData;
+    QRLabel12: TQRLabel;
+    QRSysData3: TQRSysData;
+    QRLabel3: TQRLabel;
+    QRLabel15: TQRLabel;
+    RProveedor: TQRBand;
+    QRTotal: TQRBand;
+    QRExpr3: TQRExpr;
+    Total: TQRLabel;
+    QRDBText6: TQRDBText;
+    QRDBText7: TQRDBText;
+    QRLabel6: TQRLabel;
+    QRDBText8: TQRDBText;
+    QRExpr2: TQRExpr;
+    QRBand2: TQRBand;
+    QRDBText3: TQRDBText;
+    QRDBText10: TQRDBText;
+    QRDBText2: TQRDBText;
+    QRDBText4: TQRDBText;
+    QRDBText5: TQRDBText;
+    QRExpr1: TQRExpr;
+    QRExpr4: TQRExpr;
+    QRExpr5: TQRExpr;
+    QRLabel11: TQRLabel;
+    Cl_compra: TQRLabel;
+    QRLabel4: TQRLabel;
+    QRLabel7: TQRLabel;
+    QRLabel8: TQRLabel;
+    QRLabel9: TQRLabel;
+    QRLabel10: TQRLabel;
+    QRLabel13: TQRLabel;
+    QRLabel2: TQRLabel;
+    QRLabel5: TQRLabel;
+    QRDBText1: TQRDBText;
+    QRLabel14: TQRLabel;
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmRptFacturaR: TFrmRptFacturaR;
+  total: longint;
+implementation
+{$R *.DFM}
+
+end.

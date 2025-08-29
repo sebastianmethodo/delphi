@@ -1,0 +1,150 @@
+object frmConfigProductosAsociados: TfrmConfigProductosAsociados
+  Left = 549
+  Top = 166
+  BorderIcons = [biSystemMenu, biMinimize]
+  BorderStyle = bsSingle
+  Caption = 'Configuración de Productos Asociados'
+  ClientHeight = 437
+  ClientWidth = 448
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'MS Sans Serif'
+  Font.Style = []
+  OldCreateOrder = False
+  Position = poScreenCenter
+  OnActivate = FormActivate
+  PixelsPerInch = 96
+  TextHeight = 13
+  object lbl_Item: TLabel
+    Left = 8
+    Top = 48
+    Width = 153
+    Height = 14
+    Caption = 'Para editar seleccione item:'
+    Font.Charset = ANSI_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -11
+    Font.Name = 'Arial'
+    Font.Style = [fsBold]
+    ParentFont = False
+  end
+  object G: TStringAlignGrid
+    Left = 8
+    Top = 64
+    Width = 433
+    Height = 329
+    ColCount = 4
+    Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRowSelect]
+    TabOrder = 1
+    OnDblClick = GDblClick
+    Editable = False
+    ColWidths = (
+      64
+      64
+      64
+      64)
+    RowHeights = (
+      24
+      26
+      25
+      24
+      24)
+    PropCell = ()
+    PropCol = ()
+    PropRow = ()
+    PropFixedCol = ()
+    PropFixedRow = ()
+  end
+  object btnEliminar: TBitBtn
+    Left = 288
+    Top = 404
+    Width = 75
+    Height = 25
+    Cancel = True
+    Caption = 'Eliminar'
+    TabOrder = 2
+    OnClick = btnEliminarClick
+    Glyph.Data = {
+      DE010000424DDE01000000000000760000002800000024000000120000000100
+      0400000000006801000000000000000000001000000000000000000000000000
+      80000080000000808000800000008000800080800000C0C0C000808080000000
+      FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00333333333333
+      333333333333333333333333000033338833333333333333333F333333333333
+      0000333911833333983333333388F333333F3333000033391118333911833333
+      38F38F333F88F33300003339111183911118333338F338F3F8338F3300003333
+      911118111118333338F3338F833338F3000033333911111111833333338F3338
+      3333F8330000333333911111183333333338F333333F83330000333333311111
+      8333333333338F3333383333000033333339111183333333333338F333833333
+      00003333339111118333333333333833338F3333000033333911181118333333
+      33338333338F333300003333911183911183333333383338F338F33300003333
+      9118333911183333338F33838F338F33000033333913333391113333338FF833
+      38F338F300003333333333333919333333388333338FFF830000333333333333
+      3333333333333333333888330000333333333333333333333333333333333333
+      0000}
+    NumGlyphs = 2
+  end
+  object btnCancelar: TBitBtn
+    Left = 368
+    Top = 404
+    Width = 75
+    Height = 25
+    Cancel = True
+    Caption = 'Cerrar'
+    TabOrder = 3
+    OnClick = btnCancelarClick
+    Glyph.Data = {
+      DE010000424DDE01000000000000760000002800000024000000120000000100
+      0400000000006801000000000000000000001000000000000000000000000000
+      80000080000000808000800000008000800080800000C0C0C000808080000000
+      FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00333333333333
+      3333333333333FFFFF333333000033333388888833333333333F888888FFF333
+      000033338811111188333333338833FFF388FF33000033381119999111833333
+      38F338888F338FF30000339119933331111833338F388333383338F300003391
+      13333381111833338F8F3333833F38F3000039118333381119118338F38F3338
+      33F8F38F000039183333811193918338F8F333833F838F8F0000391833381119
+      33918338F8F33833F8338F8F000039183381119333918338F8F3833F83338F8F
+      000039183811193333918338F8F833F83333838F000039118111933339118338
+      F3833F83333833830000339111193333391833338F33F8333FF838F300003391
+      11833338111833338F338FFFF883F83300003339111888811183333338FF3888
+      83FF83330000333399111111993333333388FFFFFF8833330000333333999999
+      3333333333338888883333330000333333333333333333333333333333333333
+      0000}
+    NumGlyphs = 2
+  end
+  object grpSeleccion: TGroupBox
+    Left = 8
+    Top = 8
+    Width = 433
+    Height = 33
+    TabOrder = 0
+    TabStop = True
+    object optAsociados: TRadioButton
+      Left = 8
+      Top = 12
+      Width = 161
+      Height = 17
+      Caption = 'Ver sólo productos asociados'
+      Checked = True
+      TabOrder = 0
+      TabStop = True
+      OnClick = optAsociadosClick
+    end
+    object optTodos: TRadioButton
+      Left = 288
+      Top = 12
+      Width = 137
+      Height = 17
+      Caption = 'Ver todos los productos'
+      TabOrder = 1
+      TabStop = True
+      OnClick = optTodosClick
+    end
+  end
+  object QProductos: TQuery
+    DatabaseName = 'bdpos'
+    Left = 408
+    Top = 360
+  end
+end

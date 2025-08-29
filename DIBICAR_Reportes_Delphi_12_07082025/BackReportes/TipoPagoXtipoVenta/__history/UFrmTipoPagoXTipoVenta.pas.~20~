@@ -1,0 +1,135 @@
+unit UFrmTipoPagoXTipoVenta;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.StdCtrls, Vcl.ComCtrls, Vcl.ExtCtrls,
+  Vcl.DBCtrls, Data.DB, Bde.DBTables, Shared;
+
+type
+  TFrmTipoPagoXTipoVenta = class(TForm)
+    Panel3: TPanel;
+    Label1: TLabel;
+    Label2: TLabel;
+    Label5: TLabel;
+    Desde: TDateTimePicker;
+    hasta: TDateTimePicker;
+    chk_fecha: TCheckBox;
+    Panel1: TPanel;
+    chk_FormaPago: TCheckBox;
+    cbx_FormaPago: TDBLookupComboBox;
+    Panel2: TPanel;
+    chk_TipoVenta: TCheckBox;
+    Label3: TLabel;
+    Label4: TLabel;
+    Button1: TButton;
+    cbx_TipoVenta: TComboBox;
+    Query1: TQuery;
+    DataSource1: TDataSource;
+    Button2: TButton;
+    Query2: TQuery;
+    Query3: TQuery;
+    procedure Button2Click(Sender: TObject);
+    procedure FormCreate(Sender: TObject);
+    procedure chk_FormaPagoClick(Sender: TObject);
+    procedure chk_TipoVentaClick(Sender: TObject);
+    procedure Button1Click(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmTipoPagoXTipoVenta: TFrmTipoPagoXTipoVenta;
+
+implementation
+
+{$R *.dfm}
+
+procedure TFrmTipoPagoXTipoVenta.Button1Click(Sender: TObject);
+VAR
+  s:string;
+  FiltroFecha,FiltroFormaPago,FiltroTipoVenta:string;
+begin
+   FiltroFecha:='';
+   FiltroFormaPago:='';
+   FiltroTipoVenta:='';
+   FormatSettings.DateSeparator:='-';
+   FormatSettings.ShortDateFormat:='yyyy-mm-dd';
+
+   if chk_fecha.Checked then begin
+       FiltroFecha:=' and fecha>="'+DateToStr(desde.DateTime)+'" and fecha<="'+DateToStr(hasta.DateTime)+'" ';
+
+   end;
+
+   if chk_FormaPago.Checked then
+       FiltroFormaPago:=' and id_tipopago='+IntToStr(cbx_FormaPago.KeyValue);
+
+   if chk_TipoVenta.Checked then begin
+       case cbx_TipoVenta.ItemIndex of
+          1: FiltroTipoVenta:=' and m.numero = 9999 ';
+          2: FiltroTipoVenta:=' and m.numero = 99999 ';
+          3: FiltroTipoVenta:=' and m.numero <> 999 and m.numero <> 9999 and m.numero <> 99999 ';
+          4: FiltroTipoVenta:=' and m.numero <> 999 ';
+       end;
+   end;
+
+   s:='delete from rpttipopagoxtipoventa';
+   PQuery(Query2,s,'e','');
+
+   s:='select distinct(id_tipopago) as ID, tipo_pago from fpago_mesahist where  id_tipopago < 6000 '
+        +FiltroFecha
+        +FiltroFormaPago
+        +' order by id_tipopago';
+   PQuery(Query2,s,'o','');
+   while Not(Query2.Eof) do begin
+      s:='insert into rpttipopagoxtipoventa (id_tipopago, tipo_pago) values ('
+            +Query2.FieldByName('id').AsString+','
+            +'"'+Query2.FieldByName('tipo_pago').AsString+'")';
+      PQuery(Query3,s,'e','');
+
+
+      Query2.Next;
+   end;
+
+
+   {DELIVERY}
+   s:='select m.id_mesa, m.numero, SUM(f.monto) as Total, r.id_tipopago '
+        +'from mesahist m, fpago_mesahist f, rpttipopagoxtipoventa r '
+        +'where m.id_mesa=f.id_mesa and f.id_tipopago=r.id_tipopago and m.numero = 99999 '
+
+        +' GROUP BY r.id_tipopago';
+
+
+end;
+
+procedure TFrmTipoPagoXTipoVenta.Button2Click(Sender: TObject);
+begin
+    Close;
+end;
+
+procedure TFrmTipoPagoXTipoVenta.chk_FormaPagoClick(Sender: TObject);
+begin
+    if chk_FormaPago.Checked then
+        cbx_FormaPago.Enabled:=True
+    else
+        cbx_FormaPago.Enabled:=False;
+end;
+
+procedure TFrmTipoPagoXTipoVenta.chk_TipoVentaClick(Sender: TObject);
+begin
+    if chk_TipoVenta.Checked then
+        cbx_TipoVenta.Enabled:=True
+    else
+        cbx_TipoVenta.Enabled:=False;
+end;
+
+procedure TFrmTipoPagoXTipoVenta.FormCreate(Sender: TObject);
+begin
+    Desde.DateTime:=Date;
+    Hasta.DateTime:=Date;
+end;
+
+end.

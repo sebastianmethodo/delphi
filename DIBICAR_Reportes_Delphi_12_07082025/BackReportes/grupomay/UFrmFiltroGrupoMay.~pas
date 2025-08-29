@@ -1,0 +1,324 @@
+unit UFrmFiltroGrupoMay;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  StdCtrls, Grids, DBGrids, Db, DBTables,UfrmFiltroVtaGrupo, ExtCtrls, DBCtrls, Calendar,
+  Mask, ComCtrls,UfrmGrafVtagrupo,decgral;
+
+type
+  TFrmFiltroGrupoMay = class(TForm)
+    Button1: TButton;
+    Panel1: TPanel;
+    Panel3: TPanel;
+    Button2: TButton;
+    Grupo: TTable;
+    DataSource1: TDataSource;
+    grupos: TDBLookupComboBox;
+    Label1: TLabel;
+    Label2: TLabel;
+    Label3: TLabel;
+    Label5: TLabel;
+    Panel4: TPanel;
+    Label6: TLabel;
+    Desde: TDateTimePicker;
+    hasta: TDateTimePicker;
+    GrupoId_GrupoMayor: TIntegerField;
+    GrupoNombre: TStringField;
+    GrupoDescripcion: TStringField;
+    CheckBox1: TCheckBox;
+    CheckBox3: TCheckBox;
+    CheckBox4: TCheckBox;
+    GroupBox1: TGroupBox;
+    RadioButton1: TRadioButton;
+    RadioButton2: TRadioButton;
+    GroupBox2: TGroupBox;
+    RadioButton3: TRadioButton;
+    RadioButton4: TRadioButton;
+    Hola: TButton;
+    Q1: TQuery;
+    Q2: TQuery;
+    procedure Button1Click(Sender: TObject);
+    procedure Button2Click(Sender: TObject);
+    procedure checkbox1Click(Sender: TObject);
+    procedure checkbox3Click(Sender: TObject);
+    procedure checkbox4Click(Sender: TObject);
+    procedure FormActivate(Sender: TObject);
+    procedure CheckBox4MouseDown(Sender: TObject; Button: TMouseButton;
+      Shift: TShiftState; X, Y: Integer);
+    procedure CheckBox1MouseDown(Sender: TObject; Button: TMouseButton;
+      Shift: TShiftState; X, Y: Integer);
+    procedure CheckBox2MouseDown(Sender: TObject; Button: TMouseButton;
+      Shift: TShiftState; X, Y: Integer);
+    procedure CheckBox3MouseDown(Sender: TObject; Button: TMouseButton;
+      Shift: TShiftState; X, Y: Integer);
+    procedure FormCreate(Sender: TObject);
+    procedure FormClose(Sender: TObject; var Action: TCloseAction);
+    procedure HolaClick(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmFiltroGrupoMay: TFrmFiltroGrupoMay;
+  d:integer;
+implementation
+
+uses
+  UFrmAyuda,Shared;
+
+{$R *.DFM}
+
+procedure TFrmFiltroGrupoMay.Button1Click(Sender: TObject);
+var
+    check1,check2,check3,check3aux: string;
+    s,Orden,IdMesas:string;
+begin
+  check1:='';
+  check2:='';
+  check3:='';
+  check3aux:='';
+  FrmRptVtaGrupo.fecha.caption:='';
+  if (checkbox1.checked=true) then
+       check1:=' and g.id_grupomayor='+inttostr(grupoid_grupomayor.value);
+
+  if (checkbox3.checked=true) then begin
+       check3:='fecha>="'+FechaBD(desde.date)+'" and fecha<="'+FechaBD(hasta.date)+'" ';
+       ShortDateFormat:='DD/MM/YYYY';
+       FrmRptVtaGrupo.fecha.caption:='Desde:'+FechaCH(desde.date)+' - Hasta:'+FechaCH(hasta.date);
+       ShortDateFormat:='MM/DD/YYYY';
+       check3aux:=' fecha>="'+fechaBD(desde.date)+'" and fecha<="'+fechaBD(hasta.date)+'" ';
+       FrmRptVtaGrupo.Query2.SQL.clear;
+       FrmRptVtaGrupo.Query2.SQL.Add('select sum(preciounit*cantidad) as total '+
+       'from ventahist where '+check3aux);
+       FrmRptVtaGrupo.Query2.SQL.Text;
+       s:=FrmRptVtaGrupo.Query2.SQL.Text;
+  end;
+
+  if (checkbox4.checked=true) then
+       FrmRptVtagrupo.Query1.Filtered:=false
+  else
+     if (checkbox3.checked) then
+         check3aux:=' and '+check3aux;
+
+  if RadioButton3.Checked then begin
+      if radioButton1.Checked then
+         Orden:=' ORDER BY g.id_grupomayor'
+      else
+         Orden:=' ORDER BY g.nombre';
+
+      {
+        Obtenemos TODOS los id_mesa que no tengan documentos
+        y el consumo=0
+      }
+      s:='select id_mesa from mesahist where '+check3+' and tipo_docto = "S/D" and consumo=0';
+      PQuery(Q1,s,'o','');
+      IdMesas:='(0,';
+      while Not(Q1.Eof) do begin
+         IdMesas:=IdMesas + Q1.FieldByName('id_mesa').AsString + ',';
+
+         Q1.Next;
+      end;
+      IdMesas:=Copy(IdMesas,1,length(IdMesas)-1)+') ';
+
+      {
+        Insertamos los grupos en la tabla del reporte,
+        previamente borramos la tabla
+      }
+      s:='delete from rptgrpmayor';
+      PQuery(Q1,s,'e','');
+
+      s:='select g.id_grupomayor, g.nombre, SUM(cantidad) as TotalCant '
+           +'from familia f, ventahist v, grupomayor g  '
+           +'WHERE v.id_familia=f.id_familia and(f.id_grupomayor=g.id_grupomayor) '
+           +'and '
+           +check3
+           +'GROUP BY g.id_grupomayor '
+           +Orden;
+      PQuery(Q1,s,'o','');
+      While Not(Q1.Eof) do begin
+          s:='INSERT INTO rptgrpmayor (id_grupo,nombre_grupo,unidades_vendidas) values ('
+                +Q1.FieldByName('id_grupomayor').AsString+','
+                +'"'+Q1.FieldByName('nombre').AsString+'",'
+                +Q1.FieldByName('TotalCant').AsString+')';
+          PQuery(Q2,s,'e','');
+                              
+          Q1.Next;
+      end;
+
+      s:='select g.id_grupomayor, SUM(preciounit*cantidad) as TotalGrupo '
+           +'from familia f, ventahist v, grupomayor g  '
+           +'WHERE v.id_familia=f.id_familia and(f.id_grupomayor=g.id_grupomayor) '
+           +'and '
+           +check3
+           +' and id_mesa NOT IN '+IdMesas
+           +' GROUP BY g.id_grupomayor '
+           +Orden;
+      PQuery(Q1,s,'o','');
+      While Not(Q1.Eof) do begin
+          s:='UPDATE rptgrpmayor set venta_total_cd='+Q1.FieldByName('TotalGrupo').AsString
+                +' where id_grupo='+Q1.FieldByName('id_grupomayor').AsString;
+          PQuery(Q2,s,'e','');
+
+          Q1.Next;
+      end;
+
+      s:='select g.id_grupomayor, SUM(preciounit*cantidad) as TotalGrupo '
+           +'from familia f, ventahist v, grupomayor g  '
+           +'WHERE v.id_familia=f.id_familia and(f.id_grupomayor=g.id_grupomayor) '
+           +'and '
+           +check3
+           +' and id_mesa IN '+IdMesas
+           +' GROUP BY g.id_grupomayor '
+           +Orden;
+      PQuery(Q1,s,'o','');
+      While Not(Q1.Eof) do begin
+          s:='UPDATE rptgrpmayor set venta_total_sd='+Q1.FieldByName('TotalGrupo').AsString
+                +' where id_grupo='+Q1.FieldByName('id_grupomayor').AsString;
+          PQuery(Q2,s,'e','');
+
+          Q1.Next;
+      end;
+
+      EXIT;
+
+      FrmRptVtaGrupo.Query1.open;
+      FrmRptVtaGrupo.Query2.Open;
+      FrmRptvtagrupo.Table1.open;
+      ShortDateFormat:='DD/MM/YYYY';
+      if  not FrmRptVtaGrupo.Query1.EOF then
+         FrmRptvtagrupo.quickrep1.preview
+      else
+         showmessage('No hay Datos Disponibles');
+
+      ShortDateFormat:='MM/DD/YYYY';
+
+      FrmRptVtaGrupo.Query1.close;
+      FrmRptVtaGrupo.Query2.close;
+      FrmRptVtaGrupo.Table1.close;
+  end
+  else begin //GRAFICO
+          Application.CreateForm(TFrmGrafVtaGrupo,FrmGrafVtaGrupo);
+          if check3aux<>'' then begin
+               FrmGrafVtaGrupo.Query1.sql.clear;
+               FrmGrafVtaGrupo.Query1.sql.Add('select g.id_grupomayor,g.nombre,sum(v.preciounit*v.cantidad) as totalmas '+
+                                                 'from ventahist v,familia f,grupomayor g,producto p '+
+                                                 'where ( f.Id_familia = p.id_Familia ) '+
+                                                 '  AND ( p.Id_producto = v.Id_producto ) '+
+                                                 '  AND (f.id_grupomayor=g.id_grupomayor) '+check3Aux+
+                                                 ' group by g.id_grupomayor,g.nombre '+
+                                                 'order by g.nombre ');
+          end;
+
+          FrmGrafVtaGrupo.Query1.Open;
+          FrmGrafVtaGrupo.ShowModal;
+          FrmGrafVtaGrupo.Query1.close;
+  end;
+end;
+
+ procedure TFrmFiltroGrupoMay.Button2Click(Sender: TObject);
+begin
+close;
+end;
+
+procedure TFrmFiltroGrupoMay.checkbox1Click(Sender: TObject);
+begin
+if d=0 then begin
+if checkbox1.checked=true then
+   grupos.Enabled:=true else grupos.Enabled:=false;
+checkbox4.checked:=false;
+end;
+end;
+
+procedure TFrmFiltroGrupoMay.checkbox3Click(Sender: TObject);
+begin
+if d=0 then begin
+if checkbox3.checked=true then
+   begin
+     desde.enabled:=true;
+      hasta.enabled:=true;
+   end else
+   begin
+     desde.enabled:=false;
+     hasta.enabled:=false;
+   end;
+   checkbox4.checked:=false;
+end;
+end;
+
+procedure TFrmFiltroGrupoMay.checkbox4Click(Sender: TObject);
+begin
+if d=4 then begin
+grupos.Enabled:=false;
+desde.enabled:=false;
+hasta.enabled:=false;
+checkbox1.checked:=false;
+checkbox3.checked:=false;
+end;
+end;
+
+procedure TFrmFiltroGrupoMay.FormActivate(Sender: TObject);
+begin
+d:=4;
+FrmRptVtaGrupo.Table1.open;
+ShortDateFormat:='MM/DD/YYYY';
+{desde.date:=FrmRptVtaGrupo.Table1diafiscal.value;
+hasta.date:=FrmRptVtaGrupo.Table1diafiscal.value;}
+desde.date:=date;
+hasta.date:=date;
+
+Grupo.open;
+FrmRptVtaGrupo.Query2.SQL.clear;
+FrmRptVtaGrupo.Query2.SQL.Add('select sum(preciounit*cantidad) as total '+
+'from ventahist');
+end;
+
+procedure TFrmFiltroGrupoMay.CheckBox4MouseDown(Sender: TObject;
+  Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
+begin
+d:=4;
+end;
+
+procedure TFrmFiltroGrupoMay.CheckBox1MouseDown(Sender: TObject;
+  Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
+begin
+d:=0;
+end;
+
+procedure TFrmFiltroGrupoMay.CheckBox2MouseDown(Sender: TObject;
+  Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
+begin
+d:=0;
+end;
+
+procedure TFrmFiltroGrupoMay.CheckBox3MouseDown(Sender: TObject;
+  Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
+begin
+d:=0;
+end;
+
+procedure TFrmFiltroGrupoMay.FormCreate(Sender: TObject);
+begin
+Application.CreateForm(TFrmRptVtaGrupo,FrmRptVtaGrupo);
+end;
+
+procedure TFrmFiltroGrupoMay.FormClose(Sender: TObject;
+  var Action: TCloseAction);
+begin
+Grupo.close;
+
+end;
+
+
+procedure TFrmFiltroGrupoMay.HolaClick(Sender: TObject);
+begin
+//Application.HelpJump('venta_grupo_mayor');
+  Application.CreateForm(TFrmAyuda,FrmAyuda);
+  FrmAyuda.ShowModal;
+  FrmAyuda.Destroy;
+end;
+
+end.

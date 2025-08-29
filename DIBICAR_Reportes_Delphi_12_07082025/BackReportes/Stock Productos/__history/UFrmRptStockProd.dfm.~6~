@@ -1,0 +1,1444 @@
+object FrmRptStockProd: TFrmRptStockProd
+  Left = 720
+  Top = 186
+  Caption = 'FrmRptStockProd'
+  ClientHeight = 744
+  ClientWidth = 710
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'MS Sans Serif'
+  Font.Style = []
+  OldCreateOrder = False
+  Scaled = False
+  PixelsPerInch = 96
+  TextHeight = 13
+  object QuickRep1: TQuickRep
+    Left = 8
+    Top = 12
+    Width = 653
+    Height = 845
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -13
+    Font.Name = 'Arial'
+    Font.Style = []
+    Functions.Strings = (
+      'PAGENUMBER'
+      'COLUMNNUMBER'
+      'REPORTTITLE'
+      'VTOTAL')
+    Functions.DATA = (
+      '0'
+      '0'
+      #39#39
+      '20')
+    Options = [FirstPageHeader, LastPageFooter]
+    Page.Columns = 1
+    Page.Orientation = poPortrait
+    Page.PaperSize = Letter
+    Page.Continuous = False
+    Page.Values = (
+      100.012500000000000000
+      2794.000000000000000000
+      100.012500000000000000
+      2159.000000000000000000
+      100.012500000000000000
+      100.012500000000000000
+      0.000000000000000000)
+    PrinterSettings.Copies = 1
+    PrinterSettings.OutputBin = First
+    PrinterSettings.Duplex = False
+    PrinterSettings.FirstPage = 0
+    PrinterSettings.LastPage = 0
+    PrinterSettings.UseStandardprinter = False
+    PrinterSettings.UseCustomBinCode = False
+    PrinterSettings.CustomBinCode = 0
+    PrinterSettings.ExtendedDuplex = 0
+    PrinterSettings.UseCustomPaperCode = False
+    PrinterSettings.CustomPaperCode = 0
+    PrinterSettings.PrintMetaFile = False
+    PrinterSettings.MemoryLimit = 1000000
+    PrinterSettings.PrintQuality = 0
+    PrinterSettings.Collate = 0
+    PrinterSettings.ColorOption = 0
+    PrintIfEmpty = False
+    SnapToGrid = True
+    Units = Pixels
+    Zoom = 80
+    PrevFormStyle = fsNormal
+    PreviewInitialState = wsNormal
+    PrevInitialZoom = qrZoomToFit
+    PreviewDefaultSaveType = stQRP
+    PreviewLeft = 0
+    PreviewTop = 0
+    object QRBand1: TQRBand
+      Left = 30
+      Top = 30
+      Width = 593
+      Height = 73
+      Frame.DrawTop = True
+      Frame.DrawBottom = True
+      Frame.DrawLeft = True
+      Frame.DrawRight = True
+      AlignToBottom = False
+      Color = clWhite
+      TransparentBand = False
+      ForceNewColumn = False
+      ForceNewPage = False
+      Size.Values = (
+        241.432291666666700000
+        1961.223958333333000000)
+      PreCaluculateBandHeight = False
+      KeepOnOnePage = False
+      BandType = rbPageHeader
+      object QRLabel1: TQRLabel
+        Left = 364
+        Top = 3
+        Width = 222
+        Height = 24
+        Size.Values = (
+          79.375000000000000000
+          1203.854166666667000000
+          9.921875000000000000
+          734.218750000000000000)
+        XLColumn = 0
+        XLNumFormat = nfGeneral
+        Alignment = taRightJustify
+        AlignToBand = False
+        Caption = 'Stock de Productos de Venta'
+        Color = clInactiveCaptionText
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -20
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = True
+        ExportAs = exptText
+        WrapStyle = BreakOnSpaces
+        FontSize = 15
+      end
+      object QRDBImage1: TQRDBImage
+        Left = 7
+        Top = 1
+        Width = 81
+        Height = 59
+        Size.Values = (
+          195.130208333333400000
+          23.151041666666670000
+          3.307291666666667000
+          267.890625000000000000)
+        XLColumn = 0
+        XLNumFormat = nfGeneral
+        DataField = 'Logo'
+        DataSet = ADOTable1
+        Stretch = True
+      end
+      object QRDBText7: TQRDBText
+        Left = 109
+        Top = 13
+        Width = 50
+        Height = 16
+        Size.Values = (
+          52.916666666666670000
+          360.494791666666700000
+          42.994791666666670000
+          165.364583333333300000)
+        XLColumn = 0
+        XLNumFormat = nfGeneral
+        Alignment = taLeftJustify
+        AlignToBand = False
+        Color = clWhite
+        DataSet = ADOTable1
+        DataField = 'Nombre'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -16
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = True
+        ExportAs = exptText
+        WrapStyle = BreakOnSpaces
+        FullJustify = False
+        MaxBreakChars = 0
+        FontSize = 12
+      end
+      object QRDBText8: TQRDBText
+        Left = 109
+        Top = 32
+        Width = 42
+        Height = 13
+        Size.Values = (
+          42.994791666666670000
+          360.494791666666700000
+          105.833333333333300000
+          138.906250000000000000)
+        XLColumn = 0
+        XLNumFormat = nfGeneral
+        Alignment = taLeftJustify
+        AlignToBand = False
+        Color = clWhite
+        DataSet = ADOTable1
+        DataField = 'Direccion'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -12
+        Font.Name = 'Arial'
+        Font.Style = []
+        ParentFont = False
+        Transparent = True
+        ExportAs = exptText
+        WrapStyle = BreakOnSpaces
+        FullJustify = False
+        MaxBreakChars = 0
+        FontSize = 9
+      end
+      object QRDBText9: TQRDBText
+        Left = 109
+        Top = 45
+        Width = 39
+        Height = 13
+        Size.Values = (
+          42.994791666666670000
+          360.494791666666700000
+          148.828125000000000000
+          128.984375000000000000)
+        XLColumn = 0
+        XLNumFormat = nfGeneral
+        Alignment = taLeftJustify
+        AlignToBand = False
+        Color = clWhite
+        DataSet = ADOTable1
+        DataField = 'Telefono'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -12
+        Font.Name = 'Arial'
+        Font.Style = []
+        ParentFont = False
+        Transparent = True
+        ExportAs = exptText
+        WrapStyle = BreakOnSpaces
+        FullJustify = False
+        MaxBreakChars = 0
+        FontSize = 9
+      end
+      object QRDBText10: TQRDBText
+        Left = 178
+        Top = 45
+        Width = 16
+        Height = 13
+        Size.Values = (
+          42.994791666666670000
+          588.697916666666700000
+          148.828125000000000000
+          52.916666666666670000)
+        XLColumn = 0
+        XLNumFormat = nfGeneral
+        Alignment = taLeftJustify
+        AlignToBand = False
+        Color = clWhite
+        DataSet = ADOTable1
+        DataField = 'Fax'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -12
+        Font.Name = 'Arial'
+        Font.Style = []
+        ParentFont = False
+        Transparent = True
+        ExportAs = exptText
+        WrapStyle = BreakOnSpaces
+        FullJustify = False
+        MaxBreakChars = 0
+        FontSize = 9
+      end
+      object filtro: TQRLabel
+        Left = 232
+        Top = 30
+        Width = 355
+        Height = 24
+        Size.Values = (
+          79.375000000000000000
+          767.291666666666700000
+          99.218750000000000000
+          1174.088541666667000000)
+        XLColumn = 0
+        XLNumFormat = nfGeneral
+        Alignment = taRightJustify
+        AlignToBand = False
+        AutoSize = False
+        Caption = 'filtro'
+        Color = clWhite
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -12
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = False
+        ExportAs = exptText
+        WrapStyle = BreakOnSpaces
+        FontSize = 9
+      end
+    end
+    object QRGroup1: TQRGroup
+      Left = 30
+      Top = 129
+      Width = 593
+      Height = 47
+      Frame.Style = psDash
+      Frame.Width = 2
+      AlignToBottom = False
+      Color = clSilver
+      TransparentBand = False
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -13
+      Font.Name = 'Arial'
+      Font.Style = []
+      ForceNewColumn = False
+      ForceNewPage = False
+      ParentFont = False
+      Size.Values = (
+        155.442708333333300000
+        1961.223958333333000000)
+      PreCaluculateBandHeight = False
+      KeepOnOnePage = False
+      Expression = 'Query1.id_Familia'
+      FooterBand = QRBand5
+      Master = QuickRep1
+      ReprintOnNewPage = False
+      object QRDBText6: TQRDBText
+        Left = 46
+        Top = 6
+        Width = 94
+        Height = 14
+        Size.Values = (
+          46.302083333333330000
+          152.135416666666700000
+          19.843750000000000000
+          310.885416666666700000)
+        XLColumn = 0
+        XLNumFormat = nfGeneral
+        Alignment = taLeftJustify
+        AlignToBand = False
+        Color = clWhite
+        DataField = 'NOMBRE_FAMILIA'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = True
+        ExportAs = exptText
+        WrapStyle = BreakOnSpaces
+        FullJustify = False
+        MaxBreakChars = 0
+        FontSize = 10
+      end
+      object QRLabel9: TQRLabel
+        Left = 39
+        Top = 26
+        Width = 42
+        Height = 14
+        Size.Values = (
+          46.302083333333330000
+          128.984375000000000000
+          85.989583333333330000
+          138.906250000000000000)
+        XLColumn = 0
+        XLNumFormat = nfGeneral
+        Alignment = taLeftJustify
+        AlignToBand = False
+        Caption = 'Producto'
+        Color = clWhite
+        Transparent = True
+        ExportAs = exptText
+        WrapStyle = BreakOnSpaces
+        FontSize = 10
+      end
+      object QRLabel3: TQRLabel
+        Left = 11
+        Top = 26
+        Width = 19
+        Height = 14
+        Size.Values = (
+          46.302083333333330000
+          36.380208333333330000
+          85.989583333333330000
+          62.838541666666670000)
+        XLColumn = 0
+        XLNumFormat = nfGeneral
+        Alignment = taLeftJustify
+        AlignToBand = False
+        Caption = 'Cod'
+        Color = clWhite
+        Transparent = True
+        ExportAs = exptText
+        WrapStyle = BreakOnSpaces
+        FontSize = 10
+      end
+      object QRDBText1: TQRDBText
+        Left = 2
+        Top = 6
+        Width = 31
+        Height = 14
+        Size.Values = (
+          44.979166666666670000
+          5.291666666666667000
+          21.166666666666670000
+          103.187500000000000000)
+        XLColumn = 0
+        XLNumFormat = nfGeneral
+        Alignment = taRightJustify
+        AlignToBand = False
+        AutoSize = False
+        Color = clWhite
+        DataField = 'ID_FAMILIA'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = True
+        ExportAs = exptText
+        WrapStyle = BreakOnSpaces
+        FullJustify = False
+        MaxBreakChars = 0
+        FontSize = 10
+      end
+      object QRLabel2: TQRLabel
+        Left = 536
+        Top = 13
+        Width = 49
+        Height = 32
+        Size.Values = (
+          105.833333333333300000
+          1772.708333333333000000
+          42.994791666666670000
+          162.057291666666700000)
+        XLColumn = 0
+        XLNumFormat = nfGeneral
+        Alignment = taRightJustify
+        AlignToBand = False
+        AutoSize = False
+        Caption = 'Stock Actual'
+        Color = clWhite
+        Transparent = True
+        ExportAs = exptText
+        WrapStyle = BreakOnSpaces
+        FontSize = 10
+      end
+      object QRLabel7: TQRLabel
+        Left = 224
+        Top = 13
+        Width = 41
+        Height = 32
+        Size.Values = (
+          105.833333333333300000
+          740.833333333333300000
+          42.994791666666670000
+          135.598958333333300000)
+        XLColumn = 0
+        XLNumFormat = nfGeneral
+        Alignment = taRightJustify
+        AlignToBand = False
+        AutoSize = False
+        Caption = 'Stock Inicial'
+        Color = clWhite
+        Transparent = True
+        ExportAs = exptText
+        WrapStyle = BreakOnSpaces
+        FontSize = 10
+      end
+      object QRLabel4: TQRLabel
+        Left = 273
+        Top = 13
+        Width = 49
+        Height = 32
+        Size.Values = (
+          105.833333333333300000
+          902.890625000000000000
+          42.994791666666670000
+          162.057291666666700000)
+        XLColumn = 0
+        XLNumFormat = nfGeneral
+        Alignment = taRightJustify
+        AlignToBand = False
+        AutoSize = False
+        Caption = 'Stock Minimo'
+        Color = clWhite
+        Transparent = True
+        ExportAs = exptText
+        WrapStyle = BreakOnSpaces
+        FontSize = 10
+      end
+      object QRLabel5: TQRLabel
+        Left = 331
+        Top = 13
+        Width = 49
+        Height = 32
+        Size.Values = (
+          105.833333333333300000
+          1094.713541666667000000
+          42.994791666666670000
+          162.057291666666700000)
+        XLColumn = 0
+        XLNumFormat = nfGeneral
+        Alignment = taRightJustify
+        AlignToBand = False
+        AutoSize = False
+        Caption = 'Aumento Stock'
+        Color = clWhite
+        Transparent = True
+        ExportAs = exptText
+        WrapStyle = BreakOnSpaces
+        FontSize = 10
+      end
+      object QRLabel6: TQRLabel
+        Left = 389
+        Top = 13
+        Width = 65
+        Height = 32
+        Size.Values = (
+          105.833333333333300000
+          1286.536458333333000000
+          42.994791666666670000
+          214.973958333333300000)
+        XLColumn = 0
+        XLNumFormat = nfGeneral
+        Alignment = taRightJustify
+        AlignToBand = False
+        AutoSize = False
+        Caption = 'Disminuci'#243'n por Venta'
+        Color = clWhite
+        Transparent = True
+        ExportAs = exptText
+        WrapStyle = BreakOnSpaces
+        FontSize = 10
+      end
+      object QRLabel10: TQRLabel
+        Left = 462
+        Top = 13
+        Width = 65
+        Height = 32
+        Size.Values = (
+          105.833333333333300000
+          1527.968750000000000000
+          42.994791666666670000
+          214.973958333333300000)
+        XLColumn = 0
+        XLNumFormat = nfGeneral
+        Alignment = taRightJustify
+        AlignToBand = False
+        AutoSize = False
+        Caption = 'Disminuci'#243'n por Stock'
+        Color = clWhite
+        Transparent = True
+        ExportAs = exptText
+        WrapStyle = BreakOnSpaces
+        FontSize = 10
+      end
+    end
+    object QRBand5: TQRBand
+      Left = 30
+      Top = 192
+      Width = 593
+      Height = 15
+      Frame.DrawTop = True
+      AlignToBottom = False
+      Color = clWhite
+      TransparentBand = False
+      ForceNewColumn = False
+      ForceNewPage = False
+      Size.Values = (
+        49.609375000000000000
+        1961.223958333333000000)
+      PreCaluculateBandHeight = False
+      KeepOnOnePage = False
+      BandType = rbGroupFooter
+      object QRLabel8: TQRLabel
+        Left = 70
+        Top = 0
+        Width = 94
+        Height = 14
+        Size.Values = (
+          46.302083333333330000
+          231.510416666666700000
+          0.000000000000000000
+          310.885416666666700000)
+        XLColumn = 0
+        XLNumFormat = nfGeneral
+        Alignment = taLeftJustify
+        AlignToBand = False
+        Caption = 'Stock por Familia:'
+        Color = clWhite
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = False
+        ExportAs = exptText
+        WrapStyle = BreakOnSpaces
+        FontSize = 10
+      end
+      object QRExpr9: TQRExpr
+        Left = 224
+        Top = 0
+        Width = 41
+        Height = 14
+        Size.Values = (
+          46.302083333333330000
+          740.833333333333300000
+          0.000000000000000000
+          135.598958333333300000)
+        XLColumn = 0
+        XLNumFormat = nfGeneral
+        Alignment = taRightJustify
+        AlignToBand = False
+        AutoSize = False
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        Color = clWhite
+        ParentFont = False
+        ResetAfterPrint = True
+        Transparent = False
+        Expression = 'SUM(Query1.STOCK_INI)'
+        Mask = '#,0'
+        ExportAs = exptNumeric
+        WrapStyle = BreakOnSpaces
+        FontSize = 10
+      end
+      object QRExpr1: TQRExpr
+        Left = 273
+        Top = 0
+        Width = 49
+        Height = 13
+        Size.Values = (
+          42.994791666666670000
+          902.890625000000000000
+          0.000000000000000000
+          162.057291666666700000)
+        XLColumn = 0
+        XLNumFormat = nfGeneral
+        Alignment = taRightJustify
+        AlignToBand = False
+        AutoSize = False
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        Color = clWhite
+        ParentFont = False
+        ResetAfterPrint = True
+        Transparent = False
+        Expression = 'SUM(Query1.STOCK_MIN)'
+        Mask = '#,0'
+        ExportAs = exptNumeric
+        WrapStyle = BreakOnSpaces
+        FontSize = 10
+      end
+      object QRExpr2: TQRExpr
+        Left = 536
+        Top = 0
+        Width = 49
+        Height = 14
+        Size.Values = (
+          46.302083333333330000
+          1772.708333333333000000
+          0.000000000000000000
+          162.057291666666700000)
+        XLColumn = 0
+        XLNumFormat = nfGeneral
+        Alignment = taRightJustify
+        AlignToBand = False
+        AutoSize = False
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        Color = clWhite
+        ParentFont = False
+        ResetAfterPrint = True
+        Transparent = False
+        Expression = 'SUM(Query1.STOCK_ACTUAL)'
+        Mask = '#,0'
+        ExportAs = exptNumeric
+        WrapStyle = BreakOnSpaces
+        FontSize = 10
+      end
+      object QRExpr5: TQRExpr
+        Left = 331
+        Top = 0
+        Width = 49
+        Height = 13
+        Size.Values = (
+          42.994791666666670000
+          1094.713541666667000000
+          0.000000000000000000
+          162.057291666666700000)
+        XLColumn = 0
+        XLNumFormat = nfGeneral
+        Alignment = taRightJustify
+        AlignToBand = False
+        AutoSize = False
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        Color = clWhite
+        ParentFont = False
+        ResetAfterPrint = True
+        Transparent = False
+        Expression = 'SUM(Query1.AUMENTA_STOCK)'
+        Mask = '#,0'
+        ExportAs = exptNumeric
+        WrapStyle = BreakOnSpaces
+        FontSize = 10
+      end
+      object QRExpr6: TQRExpr
+        Left = 389
+        Top = 0
+        Width = 65
+        Height = 13
+        Size.Values = (
+          42.994791666666670000
+          1286.536458333333000000
+          0.000000000000000000
+          214.973958333333300000)
+        XLColumn = 0
+        XLNumFormat = nfGeneral
+        Alignment = taRightJustify
+        AlignToBand = False
+        AutoSize = False
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        Color = clWhite
+        ParentFont = False
+        ResetAfterPrint = True
+        Transparent = False
+        Expression = 'SUM(Query1.UNIDADES_VENDIDAS)'
+        Mask = '#,0'
+        ExportAs = exptNumeric
+        WrapStyle = BreakOnSpaces
+        FontSize = 10
+      end
+      object QRExpr7: TQRExpr
+        Left = 462
+        Top = 0
+        Width = 65
+        Height = 13
+        Size.Values = (
+          42.994791666666670000
+          1527.968750000000000000
+          0.000000000000000000
+          214.973958333333300000)
+        XLColumn = 0
+        XLNumFormat = nfGeneral
+        Alignment = taRightJustify
+        AlignToBand = False
+        AutoSize = False
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        Color = clWhite
+        ParentFont = False
+        ResetAfterPrint = True
+        Transparent = False
+        Expression = 'SUM(Query1.DISMINUYE_STOCK)'
+        Mask = '#,0'
+        ExportAs = exptNumeric
+        WrapStyle = BreakOnSpaces
+        FontSize = 10
+      end
+    end
+    object GProd: TQRGroup
+      Left = 30
+      Top = 176
+      Width = 593
+      Height = 0
+      AlignToBottom = False
+      Color = clWhite
+      TransparentBand = False
+      ForceNewColumn = False
+      ForceNewPage = False
+      Size.Values = (
+        0.000000000000000000
+        1961.223958333333000000)
+      PreCaluculateBandHeight = False
+      KeepOnOnePage = False
+      Expression = 'Query1.Id_producto'
+      Master = QuickRep1
+      ReprintOnNewPage = False
+    end
+    object QRBand4: TQRBand
+      Left = 30
+      Top = 103
+      Width = 593
+      Height = 26
+      Frame.DrawTop = True
+      AlignToBottom = False
+      Color = clWhite
+      TransparentBand = False
+      ForceNewColumn = False
+      ForceNewPage = False
+      Size.Values = (
+        85.989583333333330000
+        1961.223958333333000000)
+      PreCaluculateBandHeight = False
+      KeepOnOnePage = False
+      BandType = rbColumnHeader
+    end
+    object QRBand6: TQRBand
+      Left = 30
+      Top = 207
+      Width = 593
+      Height = 29
+      Frame.DrawTop = True
+      Frame.DrawBottom = True
+      Frame.DrawLeft = True
+      Frame.DrawRight = True
+      AlignToBottom = False
+      Color = clWhite
+      TransparentBand = False
+      ForceNewColumn = False
+      ForceNewPage = False
+      Size.Values = (
+        95.911458333333330000
+        1961.223958333333000000)
+      PreCaluculateBandHeight = False
+      KeepOnOnePage = False
+      BandType = rbSummary
+      object QRLabel13: TQRLabel
+        Left = 70
+        Top = 10
+        Width = 102
+        Height = 16
+        Size.Values = (
+          52.916666666666670000
+          231.510416666666700000
+          33.072916666666670000
+          337.343750000000000000)
+        XLColumn = 0
+        XLNumFormat = nfGeneral
+        Alignment = taLeftJustify
+        AlignToBand = False
+        Caption = 'Total Stock Final'
+        Color = clWhite
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -16
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = True
+        ExportAs = exptText
+        WrapStyle = BreakOnSpaces
+        FontSize = 12
+      end
+      object QRExpr8: TQRExpr
+        Left = 224
+        Top = 10
+        Width = 41
+        Height = 14
+        Size.Values = (
+          46.302083333333330000
+          740.833333333333300000
+          33.072916666666670000
+          135.598958333333300000)
+        XLColumn = 0
+        XLNumFormat = nfGeneral
+        Alignment = taRightJustify
+        AlignToBand = False
+        AutoSize = False
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        Color = clWhite
+        ParentFont = False
+        ResetAfterPrint = True
+        Transparent = True
+        Expression = 'SUM(Query1.STOCK_INI)'
+        Mask = '#,0'
+        ExportAs = exptNumeric
+        WrapStyle = BreakOnSpaces
+        FontSize = 10
+      end
+      object QRExpr3: TQRExpr
+        Left = 273
+        Top = 10
+        Width = 49
+        Height = 14
+        Size.Values = (
+          46.302083333333330000
+          902.890625000000000000
+          33.072916666666670000
+          162.057291666666700000)
+        XLColumn = 0
+        XLNumFormat = nfGeneral
+        Alignment = taRightJustify
+        AlignToBand = False
+        AutoSize = False
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        Color = clWhite
+        ParentFont = False
+        ResetAfterPrint = True
+        Transparent = True
+        Expression = 'SUM(Query1.STOCK_MIN)'
+        Mask = '#,0'
+        ExportAs = exptNumeric
+        WrapStyle = BreakOnSpaces
+        FontSize = 10
+      end
+      object QRExpr4: TQRExpr
+        Left = 536
+        Top = 10
+        Width = 49
+        Height = 14
+        Size.Values = (
+          46.302083333333330000
+          1772.708333333333000000
+          33.072916666666670000
+          162.057291666666700000)
+        XLColumn = 0
+        XLNumFormat = nfGeneral
+        Alignment = taRightJustify
+        AlignToBand = False
+        AutoSize = False
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        Color = clWhite
+        ParentFont = False
+        ResetAfterPrint = True
+        Transparent = True
+        Expression = 'SUM(Query1.STOCK_ACTUAL)'
+        Mask = '#,0'
+        ExportAs = exptNumeric
+        WrapStyle = BreakOnSpaces
+        FontSize = 10
+      end
+      object QRExpr10: TQRExpr
+        Left = 331
+        Top = 10
+        Width = 49
+        Height = 13
+        Size.Values = (
+          42.994791666666670000
+          1094.713541666667000000
+          33.072916666666670000
+          162.057291666666700000)
+        XLColumn = 0
+        XLNumFormat = nfGeneral
+        Alignment = taRightJustify
+        AlignToBand = False
+        AutoSize = False
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        Color = clWhite
+        ParentFont = False
+        ResetAfterPrint = True
+        Transparent = False
+        Expression = 'SUM(Query1.AUMENTA_STOCK)'
+        Mask = '#,0'
+        ExportAs = exptNumeric
+        WrapStyle = BreakOnSpaces
+        FontSize = 10
+      end
+      object QRExpr11: TQRExpr
+        Left = 389
+        Top = 10
+        Width = 65
+        Height = 13
+        Size.Values = (
+          42.994791666666670000
+          1286.536458333333000000
+          33.072916666666670000
+          214.973958333333300000)
+        XLColumn = 0
+        XLNumFormat = nfGeneral
+        Alignment = taRightJustify
+        AlignToBand = False
+        AutoSize = False
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        Color = clWhite
+        ParentFont = False
+        ResetAfterPrint = True
+        Transparent = False
+        Expression = 'SUM(Query1.UNIDADES_VENDIDAS)'
+        Mask = '#,0'
+        ExportAs = exptNumeric
+        WrapStyle = BreakOnSpaces
+        FontSize = 10
+      end
+      object QRExpr12: TQRExpr
+        Left = 462
+        Top = 10
+        Width = 65
+        Height = 13
+        Size.Values = (
+          42.994791666666670000
+          1527.968750000000000000
+          33.072916666666670000
+          214.973958333333300000)
+        XLColumn = 0
+        XLNumFormat = nfGeneral
+        Alignment = taRightJustify
+        AlignToBand = False
+        AutoSize = False
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        Color = clWhite
+        ParentFont = False
+        ResetAfterPrint = True
+        Transparent = False
+        Expression = 'SUM(Query1.DISMINUYE_STOCK)'
+        Mask = '#,0'
+        ExportAs = exptNumeric
+        WrapStyle = BreakOnSpaces
+        FontSize = 10
+      end
+    end
+    object QRBand2: TQRBand
+      Left = 30
+      Top = 236
+      Width = 593
+      Height = 20
+      AlignToBottom = True
+      Color = clWhite
+      TransparentBand = False
+      ForceNewColumn = False
+      ForceNewPage = False
+      Size.Values = (
+        66.145833333333330000
+        1961.223958333333000000)
+      PreCaluculateBandHeight = False
+      KeepOnOnePage = False
+      BandType = rbPageFooter
+      object QRSysData2: TQRSysData
+        Left = 84
+        Top = 4
+        Width = 54
+        Height = 14
+        Size.Values = (
+          46.302083333333330000
+          277.812500000000000000
+          13.229166666666670000
+          178.593750000000000000)
+        XLColumn = 0
+        XLNumFormat = nfGeneral
+        Alignment = taLeftJustify
+        AlignToBand = False
+        Color = clSilver
+        Data = qrsDateTime
+        Text = ''
+        Transparent = True
+        ExportAs = exptText
+        FontSize = 10
+      end
+      object QRLabel20: TQRLabel
+        Left = 2
+        Top = 4
+        Width = 81
+        Height = 14
+        Size.Values = (
+          46.302083333333330000
+          6.614583333333333000
+          13.229166666666670000
+          267.890625000000000000)
+        XLColumn = 0
+        XLNumFormat = nfGeneral
+        Alignment = taLeftJustify
+        AlignToBand = False
+        Caption = 'Fecha Impresi'#243'n:'
+        Color = clSilver
+        Transparent = True
+        ExportAs = exptText
+        WrapStyle = BreakOnSpaces
+        FontSize = 10
+      end
+      object QRSysData3: TQRSysData
+        Left = 548
+        Top = 4
+        Width = 37
+        Height = 14
+        Size.Values = (
+          46.302083333333330000
+          1812.395833333333000000
+          13.229166666666670000
+          122.369791666666700000)
+        XLColumn = 0
+        XLNumFormat = nfGeneral
+        Alignment = taRightJustify
+        AlignToBand = False
+        AutoSize = False
+        Color = clWhite
+        Data = qrsPageNumber
+        Text = ''
+        Transparent = False
+        ExportAs = exptText
+        FontSize = 10
+      end
+      object QRLabel21: TQRLabel
+        Left = 524
+        Top = 4
+        Width = 22
+        Height = 14
+        Size.Values = (
+          46.302083333333330000
+          1733.020833333333000000
+          13.229166666666670000
+          72.760416666666670000)
+        XLColumn = 0
+        XLNumFormat = nfGeneral
+        Alignment = taLeftJustify
+        AlignToBand = False
+        Caption = 'Pag:'
+        Color = clWhite
+        Transparent = False
+        ExportAs = exptText
+        WrapStyle = BreakOnSpaces
+        FontSize = 10
+      end
+      object QRSysData4: TQRSysData
+        Left = 267
+        Top = 4
+        Width = 58
+        Height = 14
+        Size.Values = (
+          46.302083333333330000
+          883.046875000000000000
+          13.229166666666670000
+          191.822916666666700000)
+        XLColumn = 0
+        XLNumFormat = nfGeneral
+        Alignment = taCenter
+        AlignToBand = True
+        Color = clWhite
+        Data = qrsReportTitle
+        Text = ''
+        Transparent = False
+        ExportAs = exptText
+        FontSize = 10
+      end
+    end
+    object Detail: TQRBand
+      Left = 30
+      Top = 176
+      Width = 593
+      Height = 16
+      AlignToBottom = False
+      Color = clWhite
+      TransparentBand = False
+      ForceNewColumn = False
+      ForceNewPage = False
+      Size.Values = (
+        52.916666666666670000
+        1961.223958333333000000)
+      PreCaluculateBandHeight = False
+      KeepOnOnePage = False
+      BandType = rbDetail
+      object QRDBText2: TQRDBText
+        Left = 0
+        Top = 1
+        Width = 33
+        Height = 14
+        Size.Values = (
+          46.302083333333330000
+          0.000000000000000000
+          3.307291666666667000
+          109.140625000000000000)
+        XLColumn = 0
+        XLNumFormat = nfGeneral
+        Alignment = taRightJustify
+        AlignToBand = False
+        AutoSize = False
+        Color = clWhite
+        DataField = 'ID_PRODUCTO'
+        Transparent = False
+        ExportAs = exptText
+        WrapStyle = BreakOnSpaces
+        FullJustify = False
+        MaxBreakChars = 0
+        FontSize = 10
+      end
+      object QRDBText3: TQRDBText
+        Left = 39
+        Top = 1
+        Width = 170
+        Height = 14
+        Size.Values = (
+          46.302083333333330000
+          128.984375000000000000
+          3.307291666666667000
+          562.239583333333300000)
+        XLColumn = 0
+        XLNumFormat = nfGeneral
+        Alignment = taLeftJustify
+        AlignToBand = False
+        AutoSize = False
+        Color = clWhite
+        DataField = 'NOMBRE_PRODUCTO'
+        Transparent = False
+        ExportAs = exptText
+        WrapStyle = BreakOnSpaces
+        FullJustify = False
+        MaxBreakChars = 0
+        FontSize = 10
+      end
+      object QRDBText5: TQRDBText
+        Left = 224
+        Top = 1
+        Width = 41
+        Height = 14
+        Size.Values = (
+          46.302083333333330000
+          740.833333333333300000
+          3.307291666666667000
+          135.598958333333300000)
+        XLColumn = 0
+        XLNumFormat = nfGeneral
+        Alignment = taRightJustify
+        AlignToBand = False
+        AutoSize = False
+        Color = clWhite
+        DataField = 'STOCK_INI'
+        Mask = ' #,#0'
+        Transparent = False
+        ExportAs = exptNumeric
+        WrapStyle = BreakOnSpaces
+        FullJustify = False
+        MaxBreakChars = 0
+        FontSize = 10
+      end
+      object QRDBText4: TQRDBText
+        Left = 273
+        Top = 1
+        Width = 49
+        Height = 14
+        Size.Values = (
+          46.302083333333330000
+          902.890625000000000000
+          3.307291666666667000
+          162.057291666666700000)
+        XLColumn = 0
+        XLNumFormat = nfGeneral
+        Alignment = taRightJustify
+        AlignToBand = False
+        AutoSize = False
+        Color = clWhite
+        DataField = 'STOCK_MIN'
+        Mask = ' #,#0'
+        Transparent = False
+        ExportAs = exptNumeric
+        WrapStyle = BreakOnSpaces
+        FullJustify = False
+        MaxBreakChars = 0
+        FontSize = 10
+      end
+      object QRDBText11: TQRDBText
+        Left = 536
+        Top = 1
+        Width = 49
+        Height = 14
+        Size.Values = (
+          46.302083333333330000
+          1772.708333333333000000
+          3.307291666666667000
+          162.057291666666700000)
+        XLColumn = 0
+        XLNumFormat = nfGeneral
+        Alignment = taRightJustify
+        AlignToBand = False
+        AutoSize = False
+        Color = clWhite
+        DataField = 'STOCK_ACTUAL'
+        Mask = ' #,#0'
+        Transparent = False
+        ExportAs = exptNumeric
+        WrapStyle = BreakOnSpaces
+        FullJustify = False
+        MaxBreakChars = 0
+        FontSize = 10
+      end
+      object QRDBText12: TQRDBText
+        Left = 331
+        Top = 1
+        Width = 49
+        Height = 14
+        Size.Values = (
+          46.302083333333330000
+          1094.713541666667000000
+          3.307291666666667000
+          162.057291666666700000)
+        XLColumn = 0
+        XLNumFormat = nfGeneral
+        Alignment = taRightJustify
+        AlignToBand = False
+        AutoSize = False
+        Color = clWhite
+        DataField = 'AUMENTA_STOCK'
+        Mask = ' #,#0'
+        Transparent = False
+        ExportAs = exptNumeric
+        WrapStyle = BreakOnSpaces
+        FullJustify = False
+        MaxBreakChars = 0
+        FontSize = 10
+      end
+      object QRDBText13: TQRDBText
+        Left = 389
+        Top = 1
+        Width = 65
+        Height = 14
+        Size.Values = (
+          46.302083333333330000
+          1286.536458333333000000
+          3.307291666666667000
+          214.973958333333300000)
+        XLColumn = 0
+        XLNumFormat = nfGeneral
+        Alignment = taRightJustify
+        AlignToBand = False
+        AutoSize = False
+        Color = clWhite
+        DataField = 'UNIDADES_VENDIDAS'
+        Mask = ' #,#0'
+        Transparent = False
+        ExportAs = exptNumeric
+        WrapStyle = BreakOnSpaces
+        FullJustify = False
+        MaxBreakChars = 0
+        FontSize = 10
+      end
+      object QRDBText14: TQRDBText
+        Left = 462
+        Top = 1
+        Width = 65
+        Height = 14
+        Size.Values = (
+          46.302083333333330000
+          1527.968750000000000000
+          3.307291666666667000
+          214.973958333333300000)
+        XLColumn = 0
+        XLNumFormat = nfGeneral
+        Alignment = taRightJustify
+        AlignToBand = False
+        AutoSize = False
+        Color = clWhite
+        DataField = 'DISMINUYE_STOCK'
+        Mask = ' #,#0'
+        Transparent = False
+        ExportAs = exptNumeric
+        WrapStyle = BreakOnSpaces
+        FullJustify = False
+        MaxBreakChars = 0
+        FontSize = 10
+      end
+    end
+  end
+  object Query1: TADOQuery
+    Active = True
+    Connection = ModuloBD.bd_sqlserver
+    CursorType = ctStatic
+    Parameters = <>
+    SQL.Strings = (
+      'select * from rptstockproducto')
+    Left = 280
+    Top = 8
+  end
+  object ADOTable1: TADOTable
+    Active = True
+    Connection = ModuloBD.bd_sqlserver
+    CursorType = ctStatic
+    TableName = 'conf_sistema'
+    Left = 216
+    Top = 8
+    object ADOTable1ID_CONF: TAutoIncField
+      FieldName = 'ID_CONF'
+      ReadOnly = True
+    end
+    object ADOTable1RUT: TWideStringField
+      FieldName = 'RUT'
+      Size = 12
+    end
+    object ADOTable1NOMBRE: TWideStringField
+      FieldName = 'NOMBRE'
+      Size = 50
+    end
+    object ADOTable1DIRECCION: TWideStringField
+      FieldName = 'DIRECCION'
+      Size = 200
+    end
+    object ADOTable1TELEFONO: TWideStringField
+      FieldName = 'TELEFONO'
+    end
+    object ADOTable1FAX: TWideStringField
+      FieldName = 'FAX'
+    end
+    object ADOTable1email: TWideStringField
+      FieldName = 'email'
+      Size = 250
+    end
+    object ADOTable1LOGO: TBlobField
+      FieldName = 'LOGO'
+    end
+    object ADOTable1RUTCONTACTO: TWideStringField
+      FieldName = 'RUTCONTACTO'
+      Size = 12
+    end
+    object ADOTable1CONTACTO: TWideStringField
+      FieldName = 'CONTACTO'
+      Size = 50
+    end
+    object ADOTable1TEL_CONTACTO: TWideStringField
+      FieldName = 'TEL_CONTACTO'
+      Size = 15
+    end
+    object ADOTable1OBSERVACION: TWideStringField
+      FieldName = 'OBSERVACION'
+      Size = 200
+    end
+    object ADOTable1DIAFISCAL: TDateField
+      FieldName = 'DIAFISCAL'
+    end
+  end
+end

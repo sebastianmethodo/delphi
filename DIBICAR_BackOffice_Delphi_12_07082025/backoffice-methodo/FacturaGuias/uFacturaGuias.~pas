@@ -1,0 +1,789 @@
+unit uFacturaGuias;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  StdCtrls, ExtCtrls, Grids, Aligrid, Db, DBTables, shared, ComCtrls;
+
+type
+  TfrmFacturaGuias = class(TForm)
+    GB_cliente: TGroupBox;
+    txt_nombre: TEdit;
+    Label1: TLabel;
+    Label2: TLabel;
+    txt_apellidos: TEdit;
+    txt_rut: TEdit;
+    Label3: TLabel;
+    ID: TLabel;
+    Label4: TLabel;
+    txt_direccion: TEdit;
+    txt_comuna: TEdit;
+    Label5: TLabel;
+    txt_giro: TEdit;
+    Label6: TLabel;
+    txt_fono: TEdit;
+    Label7: TLabel;
+    txt_ciudad: TEdit;
+    Label8: TLabel;
+    btn_busca: TButton;
+    pnl_sombra: TPanel;
+    pnl_clientes: TPanel;
+    GB_guias: TGroupBox;
+    btn_muestra_guias: TButton;
+    btn_muestra_facturas: TButton;
+    sg_clientes: TStringAlignGrid;
+    Q1: TQuery;
+    Label9: TLabel;
+    sg_docs: TStringAlignGrid;
+    btn_accion: TButton;
+    lbl_docs: TLabel;
+    Button4: TButton;
+    chk_modo: TCheckBox;
+    btn_salir: TButton;
+    btn_cambio: TButton;
+    pnl_factura: TPanel;
+    Label10: TLabel;
+    txt_nfactura: TEdit;
+    sg_facturar: TStringAlignGrid;
+    Label11: TLabel;
+    lbl_neto: TLabel;
+    Button2: TButton;
+    Label12: TLabel;
+    lbl_iva: TLabel;
+    Label14: TLabel;
+    Label15: TLabel;
+    Label16: TLabel;
+    lbl_total: TLabel;
+    btn_facturar: TButton;
+    cbx_fecha: TDateTimePicker;
+    Label13: TLabel;
+    txt_busca: TEdit;
+    Label17: TLabel;
+    procedure FormShow(Sender: TObject);
+    procedure btn_buscaClick(Sender: TObject);
+    procedure btn_muestra_guiasClick(Sender: TObject);
+    procedure sg_docsClick(Sender: TObject);
+    procedure btn_accionClick(Sender: TObject);
+    procedure Button4Click(Sender: TObject);
+    procedure btn_muestra_facturasClick(Sender: TObject);
+    procedure chk_modoClick(Sender: TObject);
+    procedure btn_cambioClick(Sender: TObject);
+    procedure btn_salirClick(Sender: TObject);
+    procedure Button2Click(Sender: TObject);
+    procedure btn_facturarClick(Sender: TObject);
+    procedure txt_buscaChange(Sender: TObject);
+  private
+    { Private declarations }
+    procedure LimpiaDatos;
+    Procedure OcultarPanel(panel:TPanel);
+    Procedure MostrarPanel(panel:TPanel);
+    procedure LlenaGrid(grilla:TStringAlignGrid; Query:TQuery;  medidas:array of integer; cols_derecha: array of integer);
+  public
+    { Public declarations }
+  end;
+
+var
+  frmFacturaGuias: TfrmFacturaGuias;
+
+implementation
+
+uses Main;
+
+{$R *.DFM}
+
+procedure TfrmFacturaGuias.FormShow(Sender: TObject);
+begin
+  LimpiaDatos;
+  OcultarPanel(pnl_clientes);
+  OcultarPanel(pnl_Factura);
+  sg_facturar.ColWidths[6]:=-1;
+end;
+
+procedure TfrmFacturaGuias.LimpiaDatos;
+begin
+    ID.caption:='';
+    txt_nfactura.text:='';
+    txt_nombre.text:='';
+    txt_apellidos.text:='';
+    txt_rut.text:='';
+    txt_direccion.text:='';
+    txt_comuna.text:='';
+    txt_giro.text:='';
+    txt_fono.text:='';
+    txt_ciudad.text:='';
+    btn_accion.Caption:='Facturar Guías Seleccionadas';
+    lbl_docs.Caption:='Seleccione Cliente';
+    btn_cambio.caption:='Listar Guías';
+
+    txt_busca.text:='';
+
+    Q1.SQL.clear;
+    Q1.SQL.add('select " ","  ","   ","    ","     ","      "');
+    Q1.open;
+    LlenaGrid(sg_docs,Q1,[80,80,80,80,80,80],[]);
+end;
+
+Procedure TfrmFacturaGuias.OcultarPanel(panel:TPanel);
+var i: integer;
+begin
+  panel.visible:=false;
+  pnl_sombra.visible:=false;
+
+  for i:=0 to panel.parent.ControlCount-1 do
+    panel.parent.Controls[i].enabled:=true;
+end;
+
+
+Procedure TfrmFacturaGuias.MostrarPanel(panel:TPanel);
+var i:integer;
+begin
+
+  for i:=0 to panel.parent.ControlCount-1 do
+    panel.parent.Controls[i].enabled:=false;
+
+  panel.Enabled:=true;
+
+  //-----------------------------------
+
+  panel.BevelInner:=bvLowered;
+  panel.BevelOuter:=bvRaised;
+  panel.BevelWidth:=1;
+  panel.BorderStyle:=bsNone;
+  panel.BorderWidth:=3;
+
+  pnl_sombra.left:=panel.left+6;
+  pnl_sombra.top:=panel.top+6;
+  pnl_sombra.Width:=panel.width;
+  pnl_sombra.Height:=panel.height;
+
+  pnl_sombra.visible:=true;
+  panel.visible:=true;
+
+  pnl_sombra.BringToFront;
+  panel.BringToFront;
+end;
+
+procedure TfrmFacturaGuias.btn_buscaClick(Sender: TObject);
+var i:integer;
+    filtro_cli:string;
+begin
+  if trim(txt_busca.text)<>'' then
+    filtro_cli:=' and nombre like "'+txt_busca.text+'%" '
+  else
+    filtro_cli:='';
+
+  Q1.Close;
+  Q1.SQL.clear;
+  Q1.sql.add('SELECT distinct(clientes.id_cliente) as ID, concat(rut,"-",dv) as RUT, UPPER(nombre) as Nombre, tipo as Tipo, apellidos, telefono_casa, direccion, comuna, actividad, ciudad  '
+            +' from docto_cliente, clientes '
+            +' where docto_cliente.id_cliente=clientes.id_cliente and (docto_cliente.facturada=0 or docto_cliente.pagada=0)'
+            + filtro_cli
+            +' order by nombre');
+  try
+    Q1.open;
+    LlenaGrid(sg_clientes,Q1,[50,80,340,100,-1,-1,-1,-1,-1,-1],[0,1]);
+    if (id.caption <> '') then begin  // posicionarse en el cliente actual
+      for i:=1 to sg_clientes.rowcount -1 do begin
+        If sg_clientes.cells[0,i]=id.caption then
+          sg_clientes.row:=i;
+      end;
+    end;
+  except
+    showmessage('Problema al abrir listado de clientes.');
+  end;
+
+  MostrarPanel(pnl_clientes);
+  txt_busca.SetFocus;
+  txt_busca.SelStart:=length(txt_busca.text);
+end;
+
+procedure TfrmFacturaGuias.btn_muestra_guiasClick(Sender: TObject);
+var s:string;
+    i:integer;
+begin
+  If (sg_clientes.Cells[0,sg_clientes.Row] <> '') and (sg_clientes.Cells[0,sg_clientes.Row] <> 'ID') then begin
+    ID.caption:=sg_clientes.Cells[0,sg_clientes.Row];
+    txt_nombre.text:=sg_clientes.Cells[2,sg_clientes.Row];
+    txt_apellidos.text:=sg_clientes.Cells[4,sg_clientes.Row];
+    txt_rut.text:=sg_clientes.Cells[1,sg_clientes.Row];
+    txt_direccion.text:=sg_clientes.Cells[6,sg_clientes.Row];
+    txt_comuna.text:=sg_clientes.Cells[7,sg_clientes.Row];
+    txt_giro.text:=sg_clientes.Cells[8,sg_clientes.Row];
+    txt_fono.text:=sg_clientes.Cells[5,sg_clientes.Row];
+    txt_ciudad.text:=sg_clientes.Cells[9,sg_clientes.Row];
+
+    if chk_modo.checked then
+      s:=' SELECT DC.ID_MESA as Cuenta, DC.NDOCTO as "NºGuía", DC.MONTO as Monto, DC.FECHA as Fecha, '
+        +' case DC.FACTURADA when 1 then "SI" else "NO" end as Facturada, '
+        +' case DC.PAGADA when 1 then "SI" else "NO" end as Pagada, DC.NFACTURA as Factura, DC.id_tipodocto '
+        +' FROM docto_cliente DC, tipo_docto TD '
+        +' WHERE DC.id_cliente='+ID.caption+' and DC.id_tipodocto = TD.id_tipodocto and TD.factor = 3 and DC.estado = "V"'
+    else
+      s:=' SELECT DC.ID_MESA as Cuenta, DC.NDOCTO as "NºGuía", DC.MONTO as Monto, DC.FECHA as Fecha, '
+        +' case DC.FACTURADA when 1 then "SI" else "NO" end as Facturada, '
+        +' case DC.PAGADA when 1 then "SI" else "NO" end as Pagada, DC.NFACTURA as Factura, '
+        +' DC.id_tipodocto FROM docto_cliente DC, tipo_docto TD '
+        +' WHERE DC.id_cliente='+ID.caption+' and DC.id_tipodocto = TD.id_tipodocto and DC.facturada <> 1 '
+        +' and TD.factor = 3 and DC.estado = "V"'; //Factor 3:Guias; Estado "V":Boletas Validas
+
+    Q1.Close;
+    Q1.SQL.clear;
+    Q1.sql.add(s);
+    Q1.open;
+
+    LLenaGrid(sg_docs,Q1,[70,70,70,70,70,-1,70,-1],[0,1,2]);
+    lbl_docs.Caption:='Guías';
+    chk_modo.caption:='También mostrar Facturadas';
+    btn_accion.Caption:='Facturar Guías Seleccionadas';
+    btn_cambio.Caption:='Listar Facturas';
+
+
+    for i:=1 to sg_docs.rowcount-1 do
+      sg_docs.ColorRow[i]:=clwhite;
+  end;
+  gb_guias.Visible:=True;
+  OcultarPanel(pnl_clientes);
+end;
+
+
+
+procedure TfrmFacturaGuias.LlenaGrid(grilla:TStringAlignGrid; Query:TQuery;  medidas:array of integer; cols_derecha: array of integer);
+var i, j: integer;
+    agregar:boolean;
+begin
+  for i:= 0 to grilla.RowCount do begin
+    grilla.Rows[i].Clear;
+  end;
+  grilla.RowCount:=2;
+  grilla.ColCount:=Query.FieldCount;
+  grilla.FixedRows:=1;
+  grilla.Fixedcols:=0;
+
+  //----
+  for i:=0 to grilla.ColCount-1 do begin
+    grilla.ColWidths[i]:=50;
+    grilla.CellFont[i,0].Style:=[fsBold];
+  end;
+  for i:=0 to high(medidas) do begin
+    grilla.ColWidths[i]:=medidas[i];
+  end;
+  //----
+
+  for i := 0 to Query.FieldCount - 1 do begin
+    grilla.Cells[i,0]:=uppercase(copy(Query.Fields[i].FieldName,1,1))+lowercase(copy(Query.Fields[i].FieldName,2,length(Query.Fields[i].FieldName)));
+    grilla.AlignCol[i]:=alLeft;
+  end;
+
+  for i:=0 to high(cols_derecha) do begin
+    grilla.AlignCol[cols_derecha[i]]:=alRight;
+    grilla.AlignCell[cols_derecha[i],0]:=alRight;
+  end;
+
+  agregar:=false;
+  j:=1;
+  While not Query.eof do begin
+    for i:=0 to query.FieldCount-1 do begin
+      grilla.Cells[i,j]:=query.Fields[i].asstring;
+      grilla.CellFont[i,j].Style:=[];
+    end;
+    query.Next;
+    if agregar then
+      grilla.RowCount:=grilla.RowCount+1;
+    j:=j+1;
+    agregar:=true;
+  end;
+end;
+
+procedure TfrmFacturaGuias.sg_docsClick(Sender: TObject);
+begin
+  If lbl_docs.Caption='Guías' then begin
+    If (sg_docs.ColorRow[sg_docs.Row]= clwhite) and (sg_docs.cells[4,sg_docs.row]='NO') then
+      sg_docs.ColorRow[sg_docs.Row]:=clYellow
+    else
+      sg_docs.ColorRow[sg_docs.Row]:=clwhite;
+  end;
+
+  If lbl_docs.Caption='Facturas' then begin
+    If (sg_docs.ColorRow[sg_docs.Row]= clwhite) and (sg_docs.cells[5,sg_docs.row]='NO') then
+      sg_docs.ColorRow[sg_docs.Row]:=clYellow
+    else
+      sg_docs.ColorRow[sg_docs.Row]:=clwhite;
+  end;
+end;
+
+procedure TfrmFacturaGuias.btn_accionClick(Sender: TObject);
+var s:string;
+    i,j:integer;
+    total_factura:real;
+    sqlOK:boolean;
+begin
+  If lbl_docs.Caption='Guías' then begin
+  
+    For i:=1 to sg_facturar.rowcount do begin
+      sg_facturar.RemoveRow(1);
+    end;
+    sg_facturar.rowcount:=2;
+    sg_facturar.fixedrows:=1;
+
+    total_factura:=0;
+    j:=1;
+    for i:=1 to sg_docs.rowcount-1 do begin
+      If sg_docs.colorrow[i]=clYellow then begin
+        total_factura:= total_factura + StrToFloat(sg_docs.cells[2,i]);
+
+        sg_facturar.Cells[0,j]:=sg_docs.Cells[0,i];
+        sg_facturar.Cells[1,j]:=sg_docs.Cells[1,i];
+        sg_facturar.Cells[2,j]:='Detalle según Guía '+sg_docs.Cells[1,i];
+        sg_facturar.Cells[3,j]:=Format('%12.2m',[StrToFloat(sg_docs.Cells[2,i])/((gIVA/100)+1)]);
+        sg_facturar.Cells[4,j]:=Format('%12.2m',[StrToFloat(sg_docs.Cells[2,i]) - StrToFloat(sg_docs.Cells[2,i])/((gIVA/100)+1)]);
+        sg_facturar.Cells[5,j]:=Format('%12.2m',[StrToFloat(sg_docs.Cells[2,i])]);
+        sg_facturar.Cells[6,j]:=Format('%12.2m',[StrToFloat(sg_docs.Cells[7,i])]);
+
+        sg_facturar.RowCount:=sg_facturar.RowCount+1;
+        inc(j);
+      end;
+    end;
+
+    If total_factura > 0 then begin
+      Q1.Close;
+      Q1.SQL.clear;
+      Q1.SQL.add('select max(cast(ndocto as signed))+1 as proxima from docto_cliente where id_tipodocto=2');
+      Q1.open;
+      txt_nfactura.text:=Q1.fieldbyname('proxima').asstring;
+
+      lbl_neto.caption:=Format('%12.2m',[total_factura/((gIVA/100)+1)]);
+      lbl_iva.caption:=Format('%12.2m',[total_factura - total_factura/((gIVA/100)+1)]);
+      lbl_total.caption:=Format('%12.2m',[total_factura]);
+
+      MostrarPanel(pnl_factura);
+      btn_facturar.Enabled:=true;
+    end;
+
+
+  end;
+
+  If lbl_docs.Caption='Facturas' then begin
+    for i:=1 to sg_docs.rowcount-1 do begin
+      If (sg_docs.cells[1,i]<> '') and (sg_docs.ColorRow[i]=clyellow) then begin
+        s:='UPDATE docto_cliente SET pagada=1 WHERE id_cliente='+id.Caption+' and ndocto='+sg_docs.cells[1,i]+' and id_tipodocto='+sg_docs.cells[7,i];
+        Q1.Close;
+        Q1.SQL.clear;
+        Q1.sql.add(s);
+        try
+          Q1.execsql;
+          sg_docs.ColorRow[i]:=clWhite;
+          sg_docs.cells[5,i]:='SI';
+        except
+          showmessage('No se pudo pagar la Factura '+sg_docs.cells[1,i]);
+          exit;
+        end;
+      end;
+    end;
+
+  end;
+
+
+end;
+
+procedure TfrmFacturaGuias.Button4Click(Sender: TObject);
+begin
+  OcultarPanel(pnl_clientes);
+end;
+
+procedure TfrmFacturaGuias.btn_muestra_facturasClick(Sender: TObject);
+var s:string;
+    i:integer;
+begin
+  If (sg_clientes.Cells[0,sg_clientes.Row] <> '') and (sg_clientes.Cells[0,sg_clientes.Row] <> 'ID') then begin
+    ID.caption:=sg_clientes.Cells[0,sg_clientes.Row];
+    txt_nombre.text:=sg_clientes.Cells[2,sg_clientes.Row];
+    txt_apellidos.text:=sg_clientes.Cells[4,sg_clientes.Row];
+    txt_rut.text:=sg_clientes.Cells[1,sg_clientes.Row];
+    txt_direccion.text:=sg_clientes.Cells[6,sg_clientes.Row];
+    txt_comuna.text:=sg_clientes.Cells[7,sg_clientes.Row];
+    txt_giro.text:=sg_clientes.Cells[8,sg_clientes.Row];
+    txt_fono.text:=sg_clientes.Cells[5,sg_clientes.Row];
+    txt_ciudad.text:=sg_clientes.Cells[9,sg_clientes.Row];
+
+    if chk_modo.checked then
+      s:=' SELECT ID_MESA as Cuenta, NDOCTO as "NºFactura", MONTO as Monto, FECHA as Fecha, '
+        +' case FACTURADA when 1 then "SI" else "NO" end as Facturada, case PAGADA when 1 then "SI" else "NO" end as Pagada, NFACTURA as Factura, id_tipodocto'
+        +' FROM docto_cliente'
+        +' WHERE id_cliente='+ID.caption+' and ID_TIPODOCTO in (2,5,8,11);'   // documentos tipo factura
+    else
+      s:=' SELECT ID_MESA as Cuenta, NDOCTO as "NºFactura", MONTO as Monto, FECHA as Fecha, '
+        +' case FACTURADA when 1 then "SI" else "NO" end as Facturada, case PAGADA when 1 then "SI" else "NO" end as Pagada, NFACTURA as Factura, id_tipodocto'
+        +' FROM docto_cliente'
+        +' WHERE id_cliente='+ID.caption+' and ID_TIPODOCTO in (2,5,8,11) and pagada <> 1;';   // documentos tipo factura
+
+    Q1.Close;
+    Q1.SQL.clear;
+    Q1.sql.add(s);
+    Q1.open;
+
+    LLenaGrid(sg_docs,Q1,[-1,70,70,70,-1,80,-1,-1],[0,1,2]);
+    lbl_docs.Caption:='Facturas';
+    chk_modo.caption:='También mostrar Pagadas';
+    btn_accion.Caption:='Pagar Facturas Seleccionadas';
+    btn_cambio.Caption:='Listar Guías';
+
+
+    for i:=1 to sg_docs.rowcount-1 do
+      sg_docs.ColorRow[i]:=clwhite;
+  end;
+
+  gb_guias.Visible:=True;
+  OcultarPanel(pnl_clientes);
+
+end;
+
+procedure TfrmFacturaGuias.chk_modoClick(Sender: TObject);
+begin
+  if lbl_docs.caption='Guías' then
+    btn_muestra_guiasClick(sender);
+
+  if lbl_docs.caption='Facturas' then
+    btn_muestra_FacturasClick(sender);
+
+end;
+
+procedure TfrmFacturaGuias.btn_cambioClick(Sender: TObject);
+begin
+  If lbl_docs.Caption='Facturas' then
+    btn_muestra_guiasclick(sender)
+  else If lbl_docs.Caption='Guías' then
+    btn_muestra_facturasClick(sender);
+
+end;
+
+procedure TfrmFacturaGuias.btn_salirClick(Sender: TObject);
+begin
+  close;
+end;
+
+procedure TfrmFacturaGuias.Button2Click(Sender: TObject);
+begin
+  OcultarPanel(pnl_Factura);
+  btn_muestra_guiasClick(sender);
+end;
+
+procedure TfrmFacturaGuias.btn_facturarClick(Sender: TObject);
+var i, respuesta, code:integer;
+    s,id_operador,id_mesa, id_centroingreso:string;
+    rollback:boolean;
+    id_turno:integer;
+label fin , update_numero;
+begin
+
+
+  if trim(txt_nfactura.text) = '' then begin
+    showmessage('FALTA NÚMERO DE FACTURA');
+    txt_nfactura.setfocus;
+    exit;
+  end;
+
+  Q1.Close;
+  Q1.sql.clear;
+  Q1.sql.add('select * from docto_cliente where ndocto = "'+txt_nfactura.text+'" and id_tipodocto in (2,5,8)');
+  Q1.Open;
+
+  If not Q1.eof then begin
+    showmessage('YA EXISTE UNA FACTURA CON ESE NUMERO');
+    txt_nfactura.setfocus;
+    exit;
+  end;
+
+  Q1.Close;
+  Q1.SQL.clear;
+  Q1.sql.add('begin');
+  Q1.execsql;
+
+  rollback:=false;
+
+  respuesta:= application.MessageBox(pchar('¿ CONFIRMA IMPRIMIR LA FACTURA Nº '+txt_nfactura.text+' ?'),'',MB_YESNO);
+  if respuesta = IDNO then begin
+    rollback:=true;
+    goto fin;
+  end;
+
+  s:='SELECT id_operador, id_centroingreso from operador where login = "'+mainform.login+'"';
+  Q1.Close;
+  Q1.SQL.clear;
+  Q1.sql.add(s);
+  Q1.open;
+  If not Q1.eof then begin
+    id_operador:=Q1.fieldbyname('id_operador').asstring;
+    id_centroingreso:=Q1.fieldbyname('id_centroingreso').asstring;
+  end else begin
+    id_operador:='1';
+    id_centroingreso:='1';
+  end;
+
+
+  //--- mesa ------------------
+  id_mesa:='';
+  s:='SELECT max(id_mesa)+1 as proximo FROM mesa';
+  Q1.Close;
+  Q1.SQL.clear;
+  Q1.sql.add(s);
+  try
+    Q1.open;
+    if not Q1.eof then begin
+      id_mesa:=Q1.fieldbyname('proximo').asstring;
+    end;
+    if trim(id_mesa)='' then begin
+      s:='SELECT max(id_mesa)+1 as proximo FROM mesahist';
+      Q1.Close;
+      Q1.SQL.clear;
+      Q1.sql.add(s);
+      try
+        Q1.open;
+        if not Q1.eof then begin
+          id_mesa:=Q1.fieldbyname('proximo').asstring;
+        end;
+      except
+        showmessage('PROBLEMA AL BUSCAR EL PROXIMO ID DE MESA');
+        rollback:=true;
+      end;
+    end;
+    if trim(id_mesa)='' then
+      id_mesa:='1';
+  except
+    showmessage('PROBLEMA AL BUSCAR EL PROXIMO ID DE MESA');
+    rollback:=true;
+  end;
+
+  if rollback then goto fin;
+
+  Q1.Close;
+  Q1.SQL.clear;
+  Q1.sql.add(' INSERT INTO mesa (ID_MESA, CREADOR, ABIERTA, CERRADA, NUMERO, INVITADOS, CONSUMO, DESCUENTO, PROPINA, TIPO_DOCTO, NDOC, ESTADO, ID_CLIENTE, ID_TIPOVENTA, TDOCTO, ID_CENTROINGRESO, ctaImpresa) VALUES ('
+            +' '+id_mesa+','
+            +' '+id_operador+','
+            +'"'+TimeTostr(now) + '",'
+            +'"'+TimeTostr(now) + '",'
+            + '"0",'
+            + '"0",'
+            + '"0",'
+            + '"0",'
+            + '"0",'
+            + '"FACTURA VENTA Nº '+txt_nfactura.text+'",'
+            + '"'+txt_nfactura.text+'",'
+            + '"A",'
+            + '"'+id.caption+'",'
+            + '"1",'
+            + '"' + stringreplace(lbl_total.caption,',','',[rfReplaceall]) + '",'
+            + '"'+id_centroingreso+'",'
+            + '"0")');
+  try
+    Q1.execsql;
+  except
+    showmessage('PROBLEMA AL GRABAR EL ENCABEZADO DE FACTURA');
+    rollback:=true;
+  end;
+
+  if rollback then goto fin;
+
+
+  //---encabezado--------
+
+ { Q1.SQL.clear;
+  Q1.sql.add(' INSERT INTO docto_cliente (ID_MESA, ID_TIPODOCTO, NDOCTO, MONTO, FECHA, id_cliente, id_turno, FACTURADA, PAGADA, NFACTURA) VALUES ('
+            +' '+id_mesa+','
+            +' 2,'
+            + txt_nfactura.text + ','
+            + '"' + stringreplace(lbl_total.caption,',','',[rfReplaceall]) + '",'
+            + '"' + DateTostr(cbx_fecha.date) + '",'
+            + id.caption + ','
+            + '1,'
+            + '0,'
+            + '0,'
+            + 'null)');
+  try
+    Q1.execsql;
+  except
+    showmessage('PROBLEMA AL GRABAR EL ENCABEZADO DE FACTURA');
+    rollback:=true;
+  end;
+
+  if rollback then goto fin;   }
+
+  //--- detalle ----
+
+  for i:=1 to sg_facturar.RowCount-1 do begin
+    If (trim(sg_facturar.cells[0,i])<> '') then begin
+      Q1.Close;
+      Q1.sql.clear;
+      s:=' INSERT INTO detalle_docto_cliente (ID_MESA, ID_TIPODOCTO, NDOC, DESC_PROD, PRECIOUNIT, CANTIDAD) VALUES ('
+        +' '+id_mesa+','
+        +' 2,'
+        + txt_nfactura.text + ','
+        + '"'+ sg_facturar.cells[2,i] + '",'
+        + '"'+ stringreplace(sg_facturar.cells[3,i],',','',[rfReplaceall]) + '",'
+        + '1)';
+      Q1.sql.add(s);
+      try
+        Q1.execsql;
+      except
+        showmessage('PROBLEMA AL GRABAR EL DETALLE DE FACTURA');
+        rollback:=true;
+      end;
+      if rollback then goto fin;
+    end;
+  end;
+
+  if rollback then goto fin;
+
+  id_turno:=FnSelectTurno;
+  LogTransaccion(StrToInt(id_operador),25,'Crea Factura nº '+txt_nfactura.text+' con guías de venta.',StrToInt(id_mesa),0,id_turno);
+
+update_numero:
+
+  for i:=1 to sg_facturar.rowcount-1 do begin
+    If (trim(sg_facturar.cells[0,i])<> '') then begin
+      s:='UPDATE docto_cliente SET facturada=1, nfactura="'+txt_nfactura.text+'"  WHERE id_cliente='+id.Caption+' and id_mesa='+sg_facturar.cells[0,i]+' and ndocto='+sg_facturar.cells[1,i]+' and id_tipodocto='+sg_facturar.cells[6,i];
+      Q1.Close;
+      Q1.SQL.clear;
+      Q1.sql.add(s);
+      try
+        Q1.execsql;
+      except
+        showmessage('Problema al facturar. Guía '+sg_facturar.cells[1,i]);
+        rollback:=true;
+      end;
+      if rollback then goto fin;
+    end;
+  end;
+
+  if rollback then goto fin;
+
+
+  s:='UPDATE docto_cliente SET '
+  +' ndocto="'+txt_nfactura.text+'"  '
+  +' WHERE '
+  +' id_mesa='+id_mesa;
+
+  Q1.Close;
+  Q1.SQL.clear;
+  Q1.sql.add(s);
+  try
+    Q1.execsql;
+  except
+    showmessage('Problema al actualizar encabezado');
+    rollback:=true;
+  end;
+
+  if rollback then goto fin;
+
+  s:='UPDATE detalle_docto_cliente SET '
+  +' ndoc="'+txt_nfactura.text+'"  '
+  +' WHERE '
+  +' id_mesa='+id_mesa;
+
+  Q1.Close;
+  Q1.SQL.clear;
+  Q1.sql.add(s);
+  try
+    Q1.execsql;
+  except
+    showmessage('Problema al actualizar detalle de factura.');
+    rollback:=true;
+  end;
+
+  if rollback then goto fin;
+
+  s:='delete from docto_cliente where id_mesa= ' + id_mesa;
+  Q1.Close;
+  Q1.SQL.clear;
+  Q1.sql.add(s);
+  try
+    Q1.execsql;
+  except
+    showmessage('Problema al limpiar documento.');
+    rollback:=true;
+  end;
+
+  if rollback then goto fin;
+
+  s:='update mesa set tipo_docto="FACTURA VENTA Nº '+txt_nfactura.text+'", ndoc="'+txt_nfactura.text+'" where id_mesa= ' + id_mesa;
+  Q1.Close;
+  Q1.SQL.clear;
+  Q1.sql.add(s);
+  try
+    Q1.execsql;
+  except
+    showmessage('Problema al limpiar documento.');
+    rollback:=true;
+  end;
+
+  if rollback then goto fin;
+
+  //Function ImprimeDocto(id_cliente,id_docto,Ndoc,NRows,invitados,Id_mesa,Nmesa:integer;
+  //         Consumo:real;Comentario:string):Boolean;
+
+  respuesta:=IDNO;
+
+  While respuesta = IDNO do begin
+    application.ProcessMessages;
+    ImprimeDocto(StrToInt(id.caption),2,StrToInt(txt_nfactura.text),30,0,StrToInt(Id_mesa),0,0,'Impresion de factura Venta '+txt_nfactura.text);
+    application.ProcessMessages;
+    respuesta:= application.MessageBox(pchar('¿SE IMPRIMIÓ BIEN LA FACTURA?'+#13#13+'Presione "NO" para imprimirla denuevo. '+#13+'Presione "CANCEL" para cancelar.'),'',MB_YESNOCANCEL);
+    if respuesta=IDNO then begin
+      code:=1;
+      While code <> 0 do begin
+        s:=inputbox('','INGRESE NUEVO CORRELATIVO DE FACTURA:',txt_nfactura.text);
+        val(s,i,code);
+
+        if code=0 then begin
+          txt_nfactura.text:=s;
+
+          Q1.Close;
+          Q1.sql.clear;
+          Q1.sql.add('select * from docto_cliente where ndocto = "'+txt_nfactura.text+'" and id_tipodocto in (2,5,8)');
+          Q1.Open;
+
+          If not Q1.eof then begin
+            respuesta:= application.MessageBox(pchar('YA EXISTE ESA FACTURA EN SISTEMA.'+#13#13+'¿ INTENTAR CON OTRO NÚMERO ?'),'',MB_YESNO);
+            if respuesta = IDYES then
+              code:=1;
+            if respuesta = IDNO then begin
+              respuesta:=IDCANCEL;
+              rollback:=true;
+            end;
+          end else
+            goto update_numero;
+        end;
+      end;
+
+    end;
+  end;
+
+  if respuesta=IDCANCEL then
+    rollback:=true;
+
+fin:
+
+  If rollback then begin
+    Q1.Close;
+    Q1.SQL.clear;
+    Q1.sql.add('rollback');
+    Q1.execsql;
+  end else begin
+    Q1.Close;
+    Q1.SQL.clear;
+    Q1.sql.add('commit');
+    Q1.execsql;
+    showmessage('DATOS GUARDADOS');
+    btn_facturar.Enabled:=false;
+  end;
+
+end;
+
+procedure TfrmFacturaGuias.txt_buscaChange(Sender: TObject);
+begin
+//  frmAdminClientes_v2.BuscarTextoGrilla(sg_clientes,2,txt_busca.Text);
+  btn_buscaClick(Sender);
+end;
+
+end.

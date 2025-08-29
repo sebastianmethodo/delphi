@@ -1,0 +1,46 @@
+package properties_run;
+
+{$R *.res}
+{$R '..\..\source\properties\PropertiesView.dcr'}
+{$ALIGN 8}
+{$ASSERTIONS ON}
+{$BOOLEVAL OFF}
+{$DEBUGINFO ON}
+{$EXTENDEDSYNTAX ON}
+{$IMPORTEDDATA ON}
+{$IOCHECKS ON}
+{$LOCALSYMBOLS ON}
+{$LONGSTRINGS ON}
+{$OPENSTRINGS ON}
+{$OPTIMIZATION ON}
+{$OVERFLOWCHECKS OFF}
+{$RANGECHECKS OFF}
+{$REFERENCEINFO ON}
+{$SAFEDIVIDE OFF}
+{$STACKFRAMES OFF}
+{$TYPEDADDRESS OFF}
+{$VARSTRINGCHECKS ON}
+{$WRITEABLECONST OFF}
+{$MINENUMSIZE 1}
+{$IMAGEBASE $400000}
+{$DESCRIPTION 'BergSoftware PropertiesView (Run)'}
+{$IMPLICITBUILD OFF}
+
+requires
+  vcl,
+  rtl,
+  common_run,
+  vcldb,
+  dbrtl;
+
+contains
+  PropertiesView in '..\..\source\properties\PropertiesView.pas',
+  PropertyItems in '..\..\source\properties\PropertyItems.pas',
+  PropertyItemClasses in '..\..\source\properties\PropertyItemClasses.pas',
+  PropertyUtils in '..\..\source\properties\PropertyUtils.pas',
+  PropertyItemDisplay in '..\..\source\properties\PropertyItemDisplay.pas',
+  PropertiesCommon in '..\..\source\properties\PropertiesCommon.pas',
+  DBPropertiesView in '..\..\source\properties\DBPropertiesView.pas',
+  DBPropertyItems in '..\..\source\properties\DBPropertyItems.pas';
+
+end.

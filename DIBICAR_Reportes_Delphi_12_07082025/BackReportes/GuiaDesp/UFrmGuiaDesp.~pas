@@ -1,0 +1,412 @@
+unit UFrmGuiaDesp;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  StdCtrls, Grids, DBGrids, Db, DBTables,UFrmRptGuia, ExtCtrls, DBCtrls, Calendar,
+  Mask, ComCtrls,DECGRAL;
+
+type
+  TFrmGuiaDesp = class(TForm)
+    Button1: TButton;
+    Panel1: TPanel;
+    Panel2: TPanel;
+    Panel3: TPanel;
+    Button2: TButton;
+    guia: TTable;
+    DataSource1: TDataSource;
+    articulo: TTable;
+    DataSource2: TDataSource;
+    guias: TDBLookupComboBox;
+    articulos: TDBLookupComboBox;
+    Label1: TLabel;
+    Label2: TLabel;
+    Label3: TLabel;
+    Label4: TLabel;
+    Panel4: TPanel;
+    Label6: TLabel;
+    Desde: TDateTimePicker;
+    hasta: TDateTimePicker;
+    CheckBox1: TCheckBox;
+    CheckBox2: TCheckBox;
+    CheckBox3: TCheckBox;
+    CheckBox4: TCheckBox;
+    Panel5: TPanel;
+    CheckBox5: TCheckBox;
+    Label7: TLabel;
+    proveedores: TDBLookupComboBox;
+    Proveedor: TTable;
+    DataSource3: TDataSource;
+    ProveedorID_Proveedor: TAutoIncField;
+    ProveedorGiro: TStringField;
+    ProveedorDireccion: TStringField;
+    ProveedorComuna: TStringField;
+    ProveedorCiudad: TStringField;
+    ProveedorTelefono_Op1: TStringField;
+    ProveedorTelefono_Op2: TStringField;
+    ProveedorFecha_ingreso: TStringField;
+    ProveedorFecha_mod: TDateField;
+    guiaId_guia: TIntegerField;
+    guiaNGuia: TStringField;
+    guiaId_orden: TIntegerField;
+    guiaFecha: TDateField;
+    guiaEstado: TStringField;
+    guiaId_factura: TIntegerField;
+    ProveedorNombre: TStringField;
+    GroupBox1: TGroupBox;
+    rbact: TRadioButton;
+    rbhist: TRadioButton;
+    ProveedorRut: TIntegerField;
+    ProveedorDv: TStringField;
+    Hola: TButton;
+    articuloId_articulo: TAutoIncField;
+    articuloNombre: TStringField;
+    articuloPrecio: TCurrencyField;
+    articuloSinicial: TFloatField;
+    articuloSmin: TFloatField;
+    articuloSmax: TFloatField;
+    articuloId_bodega: TIntegerField;
+    articuloId_grupo: TIntegerField;
+    articuloDescripcion: TStringField;
+    articuloSfinal: TFloatField;
+    articuloPeriodo: TIntegerField;
+    articuloMarca: TIntegerField;
+    articuloImpuesto1: TFloatField;
+    articuloImpuesto2: TFloatField;
+    rb_guia: TRadioButton;
+    rb_creacion: TRadioButton;
+    procedure Button1Click(Sender: TObject);
+    procedure Button2Click(Sender: TObject);
+    procedure checkbox1Click(Sender: TObject);
+    procedure checkbox2Click(Sender: TObject);
+    procedure checkbox3Click(Sender: TObject);
+    procedure checkbox4Click(Sender: TObject);
+    procedure CheckBox5Click(Sender: TObject);
+    procedure FormActivate(Sender: TObject);
+    procedure CheckBox4MouseDown(Sender: TObject; Button: TMouseButton;
+      Shift: TShiftState; X, Y: Integer);
+    procedure CheckBox1MouseDown(Sender: TObject; Button: TMouseButton;
+      Shift: TShiftState; X, Y: Integer);
+    procedure CheckBox2MouseDown(Sender: TObject; Button: TMouseButton;
+      Shift: TShiftState; X, Y: Integer);
+    procedure CheckBox5MouseDown(Sender: TObject; Button: TMouseButton;
+      Shift: TShiftState; X, Y: Integer);
+    procedure CheckBox3MouseDown(Sender: TObject; Button: TMouseButton;
+      Shift: TShiftState; X, Y: Integer);
+    procedure FormCreate(Sender: TObject);
+    procedure rbactClick(Sender: TObject);
+    procedure rbhistClick(Sender: TObject);
+    procedure FormClose(Sender: TObject; var Action: TCloseAction);
+    procedure HolaClick(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmGuiaDesp: TFrmGuiaDesp;
+  d:integer;
+implementation
+
+ uses ufrmRptGuiasDetalle,UFrmAyuda;
+
+
+
+{$R *.DFM}
+
+procedure TFrmGuiaDesp.Button1Click(Sender: TObject);
+var
+s,check1,check2,check3,check5,Filtro: string;
+begin
+check1:='';
+check2:='';
+check3:='';
+check5:='';
+Filtro:='Filtro: ';
+
+
+FrmRptGuia.fecha.caption:='';
+if (checkbox1.checked=true) then begin
+  check1:=' and (g.Nguia="'+guianguia.value+'")';
+  Filtro:=Filtro + ' Guia nº '+guianguia.value+'.   ';
+end;
+
+if (checkbox2.checked=true) then begin
+  check2:=' and (a.id_articulo='+inttostr(articuloid_articulo.value)+')';
+  Filtro:=Filtro + ' Articulo nº '+inttostr(articuloid_articulo.value)+'.   ';
+end;
+
+if (checkbox3.checked=true) then begin
+  If rb_guia.Checked then
+    check3:=' and (g.fecha between '+chr(39)+FECHABD(desde.date)+chr(39)+' and '+chr(39)+FECHABD(hasta.date)+chr(39)+')'
+  else
+    check3:=' and (g.fecha_sistema between '+chr(39)+FECHABD(desde.date)+chr(39)+' and '+chr(39)+FECHABD(hasta.date)+chr(39)+')';
+
+  Filtro:=Filtro + ' Fecha Desde:'+FECHAch(desde.date)+' - Hasta:'+FECHAch(hasta.date)+'.   ';
+end;
+
+if (checkbox5.checked=true) then begin
+  check5:=' and (p.id_proveedor='+inttostr(proveedorid_proveedor.value)+')';
+  Filtro:=Filtro + ' Prov: '+proveedornombre.value+'.   ';
+end;
+
+{if (rbact.checked) then
+s:='SELECT * '+
+'FROM  Orden o,  Proveedor p, '+
+'  Articulo a,  Detalle_orden d, guia  g'+
+' WHERE ( p.id_proveedor = o.id_proveedor ) '+
+'  AND ( d.Id_orden = o.Id_orden ) '+
+'  AND ( a.Id_articulo = d.Id_articulo ) '+
+'  AND ( g.Id_orden = o.Id_orden ) '
++ check1+' '
++ check2+' '
++ check3+' '
++ check5+' '
++'order by p.id_proveedor,g.id_guia '
+else
+s:='SELECT * '+
+'FROM  Ordenhist o,  Proveedor p, '+
+'  Articulo a,  Detalle_ordenhist d, guiahist  g'+
+' WHERE ( p.id_proveedor = o.id_proveedor ) '+
+'  AND ( d.Id_orden = o.Id_orden ) '+
+'  AND ( a.Id_articulo = d.Id_articulo ) '+
+'  AND ( g.Id_orden = o.Id_orden ) '
++ check1+' '
++ check2+' '
++ check3+' '
++ check5+' '
++'order by p.id_proveedor,g.id_guia ';
+
+
+FrmRptGuia.Query1.sql.clear;
+FrmRptGuia.Query1.sql.add(s);
+FrmRptGuia.Query1.Open;
+FrmRptGuia.Table1.open;
+if not frmRptGuia.Query1.EOF then
+FrmRptGuia.quickrep1.preview else
+showmessage('No Hay Datos Disponibles!!!');
+FrmRptGuia.Query1.close;
+FrmRptGuia.Table1.close;
+}
+
+If rbact.Checked then
+ s:=' select'
+   +' g.id_guia, g.nguia, g.fecha, g.estado, g.id_proveedor, p.nombre,'
+   +' d.id_articulo, d.cantidad, d.precio, d.cantidad2, d.precio2,'
+   +' a.nombre'
+   +' from'
+   +' guia g, detalle_guia d, articulo a, proveedor p'
+   +' where'
+   +' (g.id_guia=d.id_guia) and'
+   +' (d.id_articulo=a.id_articulo) and'
+   +' (g.id_proveedor=p.id_proveedor)'
+   +' ' + check1
+   +' ' + check2
+   +' ' + check3
+   +' ' + check5
+   +' order by p.id_proveedor,g.id_guia '
+else
+ s:=' select'
+   +' g.id_guia, g.nguia, g.fecha, g.estado, g.id_proveedor, p.nombre,'
+   +' d.id_articulo, d.cantidad, d.precio, d.cantidad2, d.precio2,'
+   +' a.nombre'
+   +' from'
+   +' guiahist g, detalle_guiahist d, articulo a, proveedor p'
+   +' where'
+   +' (g.id_guia=d.id_guia) and'
+   +' (d.id_articulo=a.id_articulo) and'
+   +' (g.id_proveedor=p.id_proveedor)'
+   +' ' + check1
+   +' ' + check2
+   +' ' + check3
+   +' ' + check5
+   +' order by p.id_proveedor,g.id_guia ';
+
+
+
+Application.CreateForm(TfrmRptGuiaDetalle,frmRptGuiaDetalle);
+frmRptGuiaDetalle.Q1.sql.clear;
+frmRptGuiaDetalle.Q1.sql.add(s);
+frmRptGuiaDetalle.Q1.Open;
+
+frmRptGuiaDetalle.Filtro.caption:=Filtro;
+
+
+
+if not frmRptGuiaDetalle.Q1.EOF then
+  frmRptGuiaDetalle.RPT1.preview
+else
+  showmessage('No Hay Datos Disponibles!!!');
+
+frmRptGuiaDetalle.Q1.close;
+frmRptGuiaDetalle.Destroy;
+
+
+end;
+
+ procedure TFrmGuiaDesp.Button2Click(Sender: TObject);
+begin
+close;
+end;
+
+procedure TFrmGuiaDesp.checkbox1Click(Sender: TObject);
+begin
+if d=0 then begin
+if checkbox1.checked=true then
+   guias.Enabled:=true else guias.Enabled:=false;
+checkbox4.checked:=false;
+end;
+end;
+
+procedure TFrmGuiaDesp.checkbox2Click(Sender: TObject);
+begin
+if d=0 then begin
+if checkbox2.checked=true then
+   articulos.Enabled:=true else articulos.Enabled:=false;
+checkbox4.checked:=false;
+end;
+end;
+
+procedure TFrmGuiaDesp.checkbox3Click(Sender: TObject);
+begin
+if d=0 then begin
+if checkbox3.checked=true then
+   begin
+     desde.enabled:=true;
+      hasta.enabled:=true;
+   end else
+   begin
+     desde.enabled:=false;
+     hasta.enabled:=false;
+   end;
+   checkbox4.checked:=false;
+end;
+end;
+
+procedure TFrmGuiaDesp.checkbox4Click(Sender: TObject);
+begin
+if d=4 then begin
+guias.Enabled:=false;
+proveedores.Enabled:=false;
+articulos.Enabled:=false;
+desde.enabled:=false;
+hasta.enabled:=false;
+checkbox1.checked:=false;
+checkbox2.checked:=false;
+checkbox3.checked:=false;
+checkbox5.checked:=false;
+end;
+end;
+
+procedure TFrmGuiaDesp.CheckBox5Click(Sender: TObject);
+begin
+if d=0 then begin
+if checkbox5.checked=true then
+   proveedores.Enabled:=true else proveedores.Enabled:=false;
+checkbox4.checked:=false;
+end;
+end;
+
+procedure TFrmGuiaDesp.FormActivate(Sender: TObject);
+begin
+d:=4;
+FrmRptGuia.Table1.open;
+//desde.date:=FrmRptGuia.Table1diafiscal.value;
+//hasta.date:=FrmRptGuia.Table1diafiscal.value;
+guia.open;
+Proveedor.open;
+articulo.open;
+end;
+
+procedure TFrmGuiaDesp.CheckBox4MouseDown(Sender: TObject;
+  Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
+begin
+d:=4;
+end;
+
+procedure TFrmGuiaDesp.CheckBox1MouseDown(Sender: TObject;
+  Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
+begin
+d:=0;
+end;
+
+procedure TFrmGuiaDesp.CheckBox2MouseDown(Sender: TObject;
+  Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
+begin
+d:=0;
+end;
+
+procedure TFrmGuiaDesp.CheckBox5MouseDown(Sender: TObject;
+  Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
+begin
+d:=0;
+end;
+
+procedure TFrmGuiaDesp.CheckBox3MouseDown(Sender: TObject;
+  Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
+begin
+d:=0;
+end;
+
+procedure TFrmGuiaDesp.FormCreate(Sender: TObject);
+begin
+Application.CreateForm(TFrmRptGuia,FrmRptGuia);
+desde.date:=Date;
+hasta.date:=date;
+end;
+
+
+procedure TFrmGuiaDesp.rbactClick(Sender: TObject);
+begin
+guia.close;
+guia.TableName:='guia';
+guia.open;
+FrmRptGuia.Query1.SQL.Clear;
+FrmRptGuia.Query1.SQL.add('SELECT * '+
+'FROM  Orden ,  Proveedor , '+
+'  Articulo ,  Detalle_orden, guia '+
+'WHERE ( Proveedor.id_proveedor = Orden.id_proveedor ) '+
+'  AND ( Detalle_orden.Id_orden = Orden.Id_orden ) '+
+'  AND ( Articulo.Id_articulo = Detalle_orden.Id_articulo ) '+
+'  AND ( guia.Id_orden = Orden.Id_orden ) '+
+'order by Proveedor.id_proveedor,guia.id_guia ');
+FrmRptGuia.Query1.open;   
+end;
+
+procedure TFrmGuiaDesp.rbhistClick(Sender: TObject);
+begin
+guia.close;
+guia.TableName:='guiahist';
+guia.open;
+FrmRptGuia.Query1.SQL.Clear;
+FrmRptGuia.Query1.SQL.add('SELECT * '+
+'FROM  Orden , Proveedor , '+
+'  Articulo , Detalle_orden, guia '+
+'WHERE ( Proveedor.id_proveedor = Orden.id_proveedor ) '+
+'  AND ( Detalle_orden.Id_orden = Orden.Id_orden ) '+
+'  AND ( Articulo.Id_articulo = Detalle_orden.Id_articulo ) '+
+'  AND ( guia.Id_orden = Orden.Id_orden ) '+
+'order by Proveedor.id_proveedor,guia.id_guia ');
+FrmRptGuia.Query1.open;
+end;
+
+procedure TFrmGuiaDesp.FormClose(Sender: TObject;
+  var Action: TCloseAction);
+begin
+guia.close;
+Proveedor.close;
+articulo.close;
+end;
+
+
+procedure TFrmGuiaDesp.HolaClick(Sender: TObject);
+begin
+//Application.HelpJump('reporte_guia_despacho');
+  Application.CreateForm(TFrmAyuda,FrmAyuda);
+  FrmAyuda.ShowModal;
+  FrmAyuda.Destroy;
+end;
+
+end.

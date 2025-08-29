@@ -1,0 +1,60 @@
+#------------------------------------------------------------------------------
+VERSION = BWS.01
+#------------------------------------------------------------------------------
+!ifndef ROOT
+ROOT = $(MAKEDIR)\..
+!endif
+#------------------------------------------------------------------------------
+MAKE = $(ROOT)\bin\make.exe -$(MAKEFLAGS) -f$**
+DCC = $(ROOT)\bin\dcc32.exe $**
+BRCC = $(ROOT)\bin\brcc32.exe $**
+#------------------------------------------------------------------------------
+PROJECTS = cbcommon_run.bpl cbgridview_run.bpl cbgridview_dsgn.bpl \
+  cbgridother_run.bpl cbdbgridview_run.bpl cbdbgridview_dsgn.bpl \
+  cbcollection_run.bpl cbcollection_dsgn.bpl cbproperties_run.bpl \
+  cbproperties_dsgn.bpl
+#------------------------------------------------------------------------------
+default: $(PROJECTS)
+#------------------------------------------------------------------------------
+
+cbcommon_run.bpl: packages\cbcommon_run.bpk
+  $(ROOT)\bin\bpr2mak $**
+  $(ROOT)\bin\make -$(MAKEFLAGS) -f$*.mak
+
+cbgridview_run.bpl: packages\gridview\cbgridview_run.bpk
+  $(ROOT)\bin\bpr2mak $**
+  $(ROOT)\bin\make -$(MAKEFLAGS) -f$*.mak
+
+cbgridview_dsgn.bpl: packages\gridview\cbgridview_dsgn.bpk
+  $(ROOT)\bin\bpr2mak $**
+  $(ROOT)\bin\make -$(MAKEFLAGS) -f$*.mak
+
+cbgridother_run.bpl: packages\gridview\cbgridother_run.bpk
+  $(ROOT)\bin\bpr2mak $**
+  $(ROOT)\bin\make -$(MAKEFLAGS) -f$*.mak
+
+cbdbgridview_run.bpl: packages\dbgridview\cbdbgridview_run.bpk
+  $(ROOT)\bin\bpr2mak $**
+  $(ROOT)\bin\make -$(MAKEFLAGS) -f$*.mak
+
+cbdbgridview_dsgn.bpl: packages\dbgridview\cbdbgridview_dsgn.bpk
+  $(ROOT)\bin\bpr2mak $**
+  $(ROOT)\bin\make -$(MAKEFLAGS) -f$*.mak
+
+cbproperties_run.bpl: packages\properties\cbproperties_run.bpk
+  $(ROOT)\bin\bpr2mak $**
+  $(ROOT)\bin\make -$(MAKEFLAGS) -f$*.mak
+
+cbcollection_dsgn.bpl: packages\collection\cbcollection_dsgn.bpk
+  $(ROOT)\bin\bpr2mak $**
+  $(ROOT)\bin\make -$(MAKEFLAGS) -f$*.mak
+
+cbcollection_run.bpl: packages\collection\cbcollection_run.bpk
+  $(ROOT)\bin\bpr2mak $**
+  $(ROOT)\bin\make -$(MAKEFLAGS) -f$*.mak
+
+cbproperties_dsgn.bpl: packages\properties\cbproperties_dsgn.bpk
+  $(ROOT)\bin\bpr2mak $**
+  $(ROOT)\bin\make -$(MAKEFLAGS) -f$*.mak
+
+

@@ -1,0 +1,383 @@
+unit UFrmFiltroConsumoMesa;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  StdCtrls, ExtCtrls, Db, DBTables, DBCtrls, ComCtrls, Grids, DBGrids,Ufrmrptconsumomesa,shared,decgral,variants;
+
+type
+  TFrmFiltroConsumoMesa = class(TForm)
+    Button1: TButton;
+    Button2: TButton;
+    mesa: TTable;
+    Panel4: TPanel;
+    Label4: TLabel;
+    CheckBox4: TCheckBox;
+    Label5: TLabel;
+    Query1: TQuery;
+    tmp: TTable;
+    Query2: TQuery;
+    Query2nmesa: TIntegerField;
+    Query2id_mesa: TIntegerField;
+    Query2fecha: TDateField;
+    Query2ndoc: TStringField;
+    Query2tipo_docto: TStringField;
+    fpago1: TTable;
+    pBAR: TProgressBar;
+    Panel1: TPanel;
+    RadioButton1: TRadioButton;
+    RadioButton2: TRadioButton;
+    mesaon: TTable;
+    fpagoon: TTable;
+    fecha: TDateTimePicker;
+    CBNCuenta: TCheckBox;
+    ENCuenta: TEdit;
+    cbFecha: TCheckBox;
+    ndoc: TEdit;
+    mesaonId_Mesa: TIntegerField;
+    mesaonCreador: TIntegerField;
+    mesaonAbierta: TTimeField;
+    mesaonCerrada: TTimeField;
+    mesaonNumero: TIntegerField;
+    mesaonInvitados: TIntegerField;
+    mesaonConsumo: TIntegerField;
+    mesaonDescuento: TFloatField;
+    mesaonPropina: TIntegerField;
+    mesaonTipo_Docto: TMemoField;
+    mesaonNDoc: TMemoField;
+    mesaonEstado: TMemoField;
+    mesaonid_cliente: TIntegerField;
+    mesaonid_Tipoventa: TIntegerField;
+    mesaontdocto: TFloatField;
+    fpagoonId_mesa: TIntegerField;
+    fpagoonTipo_Pago: TStringField;
+    fpagoonMonto: TCurrencyField;
+    fpagoonId_tipopago: TIntegerField;
+    fpagoonInfoPago: TStringField;
+    fpagoonid_centroIngreso: TIntegerField;
+    mesaId_Mesa: TIntegerField;
+    mesaCreador: TIntegerField;
+    mesaAbierta: TTimeField;
+    mesaCerrada: TTimeField;
+    mesaNumero: TIntegerField;
+    mesaInvitados: TIntegerField;
+    mesaConsumo: TIntegerField;
+    mesaPropina: TIntegerField;
+    mesaFecha: TDateField;
+    mesaDescuento: TFloatField;
+    mesaTipo_Docto: TStringField;
+    mesaNdoc: TStringField;
+    mesaid_centroIngreso: TIntegerField;
+    mesaid_Tipoventa: TIntegerField;
+    mesaid_turno: TIntegerField;
+    mesaId_cliente: TIntegerField;
+    mesatDocto: TFloatField;
+    fpago1Id_mesa: TIntegerField;
+    fpago1Tipo_Pago: TStringField;
+    fpago1Monto: TCurrencyField;
+    fpago1Fecha: TDateField;
+    fpago1Id_tipopago: TIntegerField;
+    fpago1infopago: TStringField;
+    fpago1id_centroIngreso: TIntegerField;
+    fpago1id_turno: TIntegerField;
+    fpago1Id_cliente: TIntegerField;
+    tmpCodigo: TStringField;
+    tmpCant: TStringField;
+    tmpDescripcion: TStringField;
+    tmpPreciounit: TIntegerField;
+    tmpPrecioTOTAL: TIntegerField;
+    tmpId_mesa: TIntegerField;
+    tmpInvitados: TIntegerField;
+    tmpOperador: TStringField;
+    tmpFecha: TDateField;
+    tmpNmesa: TIntegerField;
+    tmpHora: TTimeField;
+    tmpApertura: TTimeField;
+    tmpCierre: TTimeField;
+    tmpTipo_docto: TStringField;
+    tmpN_docto: TStringField;
+    fpago: TQuery;
+    otrans: TQuery;
+    fechafin: TDateTimePicker;
+    Label1: TLabel;
+    cbDocto: TDBLookupComboBox;
+    Qdocto: TQuery;
+    DSdocto: TDataSource;
+    Qdoctoid_tipodocto: TIntegerField;
+    Qdoctodocumento: TStringField;
+    chk_Operador: TCheckBox;
+    DSope: TDataSource;
+    Qope: TQuery;
+    cbx_ope: TDBLookupComboBox;
+    chk_turno: TCheckBox;
+    cbx_turno: TComboBox;
+    procedure Button2Click(Sender: TObject);
+    procedure CheckBox4Click(Sender: TObject);
+    procedure DBLookupComboBox2CloseUp(Sender: TObject);
+    procedure FormActivate(Sender: TObject);
+    procedure Button1Click(Sender: TObject);
+    procedure RadioButton1Click(Sender: TObject);
+    procedure RadioButton2Click(Sender: TObject);
+    procedure FormCreate(Sender: TObject);
+    procedure FormShow(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmFiltroConsumoMesa: TFrmFiltroConsumoMesa;
+
+implementation
+
+uses DmBD;
+
+{$R *.DFM}
+
+procedure TFrmFiltroConsumoMesa.Button2Click(Sender: TObject);
+begin
+close;
+end;
+
+procedure TFrmFiltroConsumoMesa.CheckBox4Click(Sender: TObject);
+begin
+if CheckBox4.Checked then
+   CBDOCTO.Enabled:=true
+else
+begin
+   CBDOCTO.Enabled:=false;
+   query2.close;
+   query2.sql.clear;
+   query2.sql.add('select  distinct(numero) as nmesa,tipo_docto,id_mesa, fecha,ndoc'
+    +' from mesahist'
+    +' where fecha>="'+ fechabd(fecha.date)+'" and fecha<="'+fechabd(fechafin.date)+'"');
+    query2.open;
+
+end;
+end;
+
+procedure TFrmFiltroConsumoMesa.DBLookupComboBox2CloseUp(Sender: TObject);
+begin
+{if DBLookupComboBox2.Text<>'' then
+begin
+        DBLookupComboBox3.Enabled:=true;
+        mesa.Filtered:=false;
+        mesa.Filter:='fecha='''+datetostr(fecha.date)+''' and tipo_docto='''+DBLookupComboBox2.text+'''';
+//        ShowMessage(mesa.Filter);
+        mesa.Filtered:=true;
+end;}
+end;
+
+procedure TFrmFiltroConsumoMesa.FormActivate(Sender: TObject);
+begin
+//llenarcombo(cbdocto,'tipo_docto order by documento','documento');
+ShortDateFormat:='dd/mm/yyyy';
+query2.close;
+query2.sql.clear;
+query2.sql.add('select  distinct(numero) as nmesa,tipo_docto,id_mesa, fecha,ndoc'
++' from mesahist'
++' where fecha>="'+ fechabd(fecha.date)+'" and fecha<="'+fechabd(fechafin.date)+'"');
+query2.open;
+end;
+
+procedure TFrmFiltroConsumoMesa.Button1Click(Sender: TObject);
+var
+code,id:integer;
+vVenta,vMesa,votrans,vtfpago,vfpago,S,aux,sql,sfecha,
+idmesa,sId_mesa,total,creador,sOperador, filtro_turno:string;
+begin
+  if (ENCuenta.text<>'') then begin
+    val(ENCuenta.text,id,code);
+    if (Code<>0) then begin
+      MessageDlg('Debe ingresar un número de cuenta válido', mtWarning,[mbOk], 0);
+      ENCuenta.text:='';
+      exit;
+    end;
+  end;
+
+  sfecha:='';
+  sid_mesa:='';
+
+  sOperador:='';
+
+  If (chk_turno.Checked) and (radiobutton2.Checked) then
+    filtro_turno:=' AND m.id_turno='+inttostr(cbx_turno.itemindex + 1) + ' '
+  else
+    filtro_turno:='';
+
+
+  If chk_Operador.Checked then
+    sOperador:=' AND m.creador='+IntToStr(cbx_Ope.keyvalue)+' ';
+
+  if (cbFecha.checked) then
+    sfecha:='and v.fecha>="'+fechaBD(fecha.date)+'" and v.fecha<="'+fechaBD(fechafin.date)+'"';
+    if (RadioButton2.Checked) then begin
+      vMesa:=' MesaHist ';
+      vVenta:=' VentaHist ';
+      vtFpago:=' Fpago_mesahist ' ;
+      sql:='select * from '+vMesa+' m, '+vVenta+' v, operador o '+
+           'where m.id_mesa=v.id_mesa and o.id_operador=m.creador ' +sfecha+ ' ' + sOperador+' '+ filtro_turno+ ' ' ;
+    end
+    else begin
+      vMesa:=' Mesa ';
+      vVenta:=' Pedido ';
+      vtFpago:=' Fpago_mesa ';
+      sfecha:='';
+      sql:='select * from '+vMesa+' m, '+vVenta+' v, operador o, producto p '+
+           'where m.cerrada is not null and p.id_producto=v.id_producto and '
+          +' m.id_mesa=v.id_mesa and o.id_operador=m.creador ' +sfecha + ' ' +sOperador+' '+ filtro_turno+ ' ' ;
+    end;
+
+    if (ndoc.Text='') and (CheckBox4.Checked) then begin
+      showmessage('Debe seleccionar Nro de Docto.');
+      ndoc.SetFocus;
+      exit;
+    end
+    else begin
+      query1.sql.Clear;
+      ShortDateFormat:='mm/dd/yyyy';
+      aux:='';
+      if (CheckBox4.Checked) then aux:='and m.tipo_docto="'+CBDOCTO.Text+'" and ndoc="'+ndoc.text+'" ';
+      if (CBNCuenta.Checked) then aux:='and m.id_mesa='+ENCuenta.text+' ';
+
+      query1.sql.add(sql+aux+'order by m.id_mesa');
+      query1.open;
+      if (query1.Eof) then begin
+        showmessage('NO HAY REGISTROS PARA EL CRITERIO SELECCIONADO');
+        exit;
+      end;
+
+      s:='delete from tmpconsumoMesa';
+      PQuery(ModuloBD.qVacia1,S,'e','Consumo Hist: limpia temporal');
+
+      Query1.First;
+      while not query1.Eof do begin
+        Pbar.stepit;
+        idmesa:=Query1.fieldbyname('id_mesa').asString;
+        creador:=Query1.fieldbyname('creador').asString;
+        total:=Query1.fieldbyname('consumo').asString;
+        //consumo
+        while (idmesa=Query1.fieldbyname('id_mesa').asString) and (not query1.Eof) do begin
+          Pbar.stepit;
+          if (RadioButton2.Checked) then
+            s:='insert into tmpConsumoMesa (codigo,cant,descripcion,'
+            +' preciounit,PrecioTotal,Operador,Fecha,Nmesa,Invitados,Id_mesa,'
+            +' Apertura,Cierre,Tipo_docto,n_docto) values ("'
+            +Query1.fieldbyname('id_producto').asString+'","'
+            +Query1.fieldbyname('cantidad').asString+'","'
+            +Query1.fieldbyname('desc_prod').asString+'",'
+            +Query1.fieldbyname('preciounit').asString+','
+            +n2bd(Query1.fieldbyname('cantidad').asFloat*Query1.fieldbyname('preciounit').asfloat)+',"'
+            +Query1.fieldbyname('nombre').asString+'","'
+            +fechabd(Query1.fieldbyname('fecha').asDatetime)+'",'
+            +Query1.fieldbyname('numero').asString+','
+            +Query1.fieldbyname('invitados').asString+','
+            +Query1.fieldbyname('id_mesa').asString+',"'
+            +Query1.fieldbyname('abierta').asString+'","'
+            +Query1.fieldbyname('cerrada').asString+'","'
+            +Query1.fieldbyname('tipo_docto').asString+'","'
+            +Query1.fieldbyname('ndoc').asString+'")'
+          else
+            s:='insert into tmpConsumoMesa (codigo,cant,descripcion,'
+            +' preciounit,PrecioTotal,Operador,Fecha,Nmesa,Invitados,Id_mesa,'
+            +' Apertura,Cierre,Tipo_docto,n_docto) values ("'
+            +Query1.fieldbyname('id_producto').asString+'","'
+            +Query1.fieldbyname('cantidad').asString+'","'
+            +Query1.fieldbyname('descripcion').asString+'",'
+            +Query1.fieldbyname('preciounit').asString+','
+            +n2bd(Query1.fieldbyname('cantidad').asFloat*Query1.fieldbyname('preciounit').asfloat)+',"'
+            +Query1.fieldbyname('nombre').asString+'","'
+            +fechaBD(date)+'",'
+            +Query1.fieldbyname('numero').asString+','
+            +Query1.fieldbyname('invitados').asString+','
+            +Query1.fieldbyname('id_mesa').asString+',"'
+            +Query1.fieldbyname('abierta').asString+'","'
+            +Query1.fieldbyname('cerrada').asString+'","'
+            +Query1.fieldbyname('tipo_docto').asString+'","'
+            +Query1.fieldbyname('ndoc').asString+'")';
+
+          PQuery(ModuloBD.qVacia1,S,'e','Consumo Hist: limpia temporal');
+          query1.next;
+        end;
+
+          // ingreso total
+        s:='insert into TmpConsumoMesa (descripcion,PrecioTotal,id_mesa) values ('
+            +'"TOTAL"'+','
+            +TOTAL+','
+            +IDMESA+')';
+//        showmessage(s);
+        PQuery(ModuloBD.qVacia1,S,'e','Consumo Hist: limpia temporal');
+        vfpago:=' where id_mesa='+idmesa;;
+        if (cbfecha.checked) then vfpago:=vfpago+' and fecha>="'+fechaBD(fecha.date)+'" and fecha<="'+fechaBD(fechafin.date)+'"';
+        if (CBNCuenta.Checked) then vfpago:=' where id_mesa='+ENCuenta.text+' ';
+
+        s:='select * from '+ vtfpago +' '+vfpago;
+        PQuery(fpago,S,'o','Consumo Hist: limpia temporal');
+
+        while not fpago.Eof do begin
+          Pbar.stepit;
+          s:='insert into TmpConsumoMesa (descripcion,PrecioTotal,Id_mesa) values ("'
+           + Fpago.fieldbyname('tipo_pago').asString+'",'
+           + Fpago.fieldbyname('Monto').asString+','
+           + idmesa+')';
+//         showmessage(s);
+          PQuery(ModuloBD.qVacia1,S,'e','Consumo Hist: limpia temporal');
+          fpago.next;
+        end;
+        //eliminaciones
+        if (cbfecha.checked) then
+            votrans:=' where fecha>="'+fechabd(fecha.date)+'" and fecha<="'
+             + Fechabd(fechafin.date)+'"'
+             +' and id_mesa='+vartostr(idmesa);
+        if (CBNCuenta.Checked) then votrans:=' where id_mesa='+ENCuenta.text+' ';
+        if (CheckBox4.Checked) then votrans:=' where id_mesa='+idmesa;
+
+        s:='select * from Operador_transaccion '+votrans;
+        PQuery(fpago,S,'o','Consumo Hist: limpia temporal');
+        while not otrans.Eof do begin
+          Pbar.stepit;
+          s:='insert into TmpConsumoMesa (id_mesa,descripcion) values ('
+             + idmesa+',"'
+             + otrans.fieldbyname('Observacion').asString+'")';
+//          showmessage(s);
+          PQuery(ModuloBD.qVacia1,S,'e','Consumo Hist: limpia temporal');
+          otrans.next;
+        end;
+//ShowMessage('termine');
+      end;
+    end;
+
+  Application.CreateForm(TFrmRptConsumoMesa,FrmRptConsumoMesa);
+  FrmRptConsumoMesa.QuickRep1.Preview;
+  pbar.position:=0;
+end;
+
+
+procedure TFrmFiltroConsumoMesa.RadioButton1Click(Sender: TObject);
+begin
+fecha.enabled:=false;
+cbfecha.enabled:=false;
+end;
+
+procedure TFrmFiltroConsumoMesa.RadioButton2Click(Sender: TObject);
+begin
+fecha.enabled:=true;
+cbfecha.enabled:=true;
+
+end;
+
+procedure TFrmFiltroConsumoMesa.FormCreate(Sender: TObject);
+begin
+fecha.Date:=date;
+fechafin.Date:=date;
+
+end;
+
+procedure TFrmFiltroConsumoMesa.FormShow(Sender: TObject);
+begin
+  cbx_turno.ItemIndex:=0;
+end;
+
+end.

@@ -1,0 +1,33 @@
+[DSP upload]
+Filename=dzdllsr1.zip
+Replacements=dzdllsrc.zip
+Version=1.10
+FileURL=
+Description=Update to the freeware ZIP/UNZIP package for Delphi. This file contains the updated C source code for the 2 DLLs: ZIPDLL.DLL and UNZDLL.DLL.
+Delphi 1.0=N
+Delphi 2.0=Y
+Delphi 3.0=N
+C++Builder 1.0=N
+File Status=Freeware
+Full Source=Included
+Category=Miscellaneous
+Note=
+Additional info=dzdllsr1.txt
+
+[DSP Support]
+DSP Support=Y
+
+[Versions available]
+Delphi 1.0=
+Delphi 2.0=dzdllsr1.zip
+Delphi 3.0=
+C++Builder 1.0=
+
+[NetSales]
+ID=
+Info=
+
+[Uploader]
+Author name=Eric W. Engler
+Author E-mail=englere@swcp.com
+Author URL=

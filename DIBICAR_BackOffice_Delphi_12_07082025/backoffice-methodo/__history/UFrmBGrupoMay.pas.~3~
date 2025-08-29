@@ -1,0 +1,111 @@
+unit UFrmBGrupoMay;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  StdCtrls, DBCtrls, Mask, Db, DBTables, DmBD, Data.Win.ADODB;
+
+type
+  TFrmBgrupmay = class(TForm)
+    GroupBox1: TGroupBox;
+    GroupBox2: TGroupBox;
+    Borrar: TButton;
+    Cancelar: TButton;
+    Label1: TLabel;
+    Label2: TLabel;
+    Label3: TLabel;
+    Label4: TLabel;
+    Label5: TLabel;
+    Label6: TLabel;
+    DBEdit1: TDBEdit;
+    DBEdit2: TDBEdit;
+    DBLookupComboBox1: TDBLookupComboBox;
+    Edit1: TEdit;
+    Edit2: TEdit;
+    Edit3: TEdit;
+    DataSource1: TDataSource;
+    Button2: TButton;
+    tSSfamilia: TADOTable;
+    familiaId_Familia: TIntegerField;
+    familiaNombre: TStringField;
+    familiaDescripcion: TStringField;
+    familiaClase: TIntegerField;
+    familiaFamBase: TIntegerField;
+    familiaFamReq: TIntegerField;
+    familiaId_GrupoMayor: TIntegerField;
+    procedure BorrarClick(Sender: TObject);
+    procedure CancelarClick(Sender: TObject);
+    procedure FormActivate(Sender: TObject);
+    procedure FormClose(Sender: TObject; var Action: TCloseAction);
+    procedure Button2Click(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmBgrupmay: TFrmBgrupmay;
+
+implementation
+uses UfrmMGrupomay;
+{$R *.DFM}
+
+procedure TFrmBgrupmay.BorrarClick(Sender: TObject);
+begin
+familia.first;
+while (not familia.eof) do
+  begin
+  familia.edit;
+  if familiaid_grupomayor.value=strtoint(edit1.text)then familiaid_grupomayor.value:=strtoint(dbedit1.text);
+  familia.next;
+  end;
+close;
+end;
+
+procedure TFrmBgrupmay.CancelarClick(Sender: TObject);
+begin
+frmmgrupomay.grupmay.Append;
+frmmgrupomay.grupmayid_grupomayor.value:=strtoint(edit1.text);
+frmmgrupomay.grupmaynombre.value:=edit2.text;
+frmmgrupomay.grupmaydescripcion.value:=edit3.text;
+frmmgrupomay.grupmay.post;
+close;
+end;
+
+procedure TFrmBgrupmay.FormActivate(Sender: TObject);
+begin
+familia.open;
+ familia.first;
+while (not familia.eof)do
+begin
+ if familiaid_grupomayor.value=strtoint(edit1.text) then
+   begin
+   GroupBox2.visible:=true;
+   dbedit1.Visible:=true;
+   dbedit2.visible:=true;
+   dblookupCombobox1.visible:=true;
+   label4.visible:=true;
+   label5.visible:=true;
+   label6.visible:=true;
+   end;
+ familia.Next;
+end;
+ familia.first;
+
+end;
+
+procedure TFrmBgrupmay.FormClose(Sender: TObject;
+  var Action: TCloseAction);
+begin
+familia.close;
+end;
+
+
+procedure TFrmBgrupmay.Button2Click(Sender: TObject);
+begin
+Application.HelpJump('grupos_mayores');
+end;
+
+end.

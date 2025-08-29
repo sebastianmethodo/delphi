@@ -1,0 +1,477 @@
+unit UFrmFiltroVtaOp;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  StdCtrls, Grids, DBGrids, Db, DBTables,UfrmRptVtaOp, ExtCtrls, DBCtrls, Calendar,
+  Mask, ComCtrls,Ufrmgrafvtaop,decgral;
+
+type
+  TFrmFiltroVtaOp = class(TForm)
+    Button1: TButton;
+    Panel1: TPanel;
+    Panel2: TPanel;
+    Panel3: TPanel;
+    Button2: TButton;
+    perfiles: TTable;
+    DataSource1: TDataSource;
+    DataSource2: TDataSource;
+    perfil: TDBLookupComboBox;
+    Label1: TLabel;
+    Label2: TLabel;
+    Label3: TLabel;
+    Label4: TLabel;
+    Label5: TLabel;
+    Panel4: TPanel;
+    Label6: TLabel;
+    Desde: TDateTimePicker;
+    hasta: TDateTimePicker;
+    CheckBox1: TCheckBox;
+    CheckBox2: TCheckBox;
+    CheckBox3: TCheckBox;
+    CheckBox4: TCheckBox;
+    perfilesID_Perfil: TIntegerField;
+    perfilesNombre: TStringField;
+    perfilesDescripcion: TStringField;
+    GroupBox1: TGroupBox;
+    RadioButton1: TRadioButton;
+    RadioButton2: TRadioButton;
+    operador: TDBLookupComboBox;
+    GroupBox2: TGroupBox;
+    Rb_listado: TRadioButton;
+    rb_torta: TRadioButton;
+    Hola: TButton;
+    qPropina: TQuery;
+    rb_barra: TRadioButton;
+    RadioButton3: TRadioButton;
+    operadores: TQuery;
+    operadoresid_operador: TIntegerField;
+    operadoresnombre: TStringField;
+    Panel5: TPanel;
+    chk_turno: TCheckBox;
+    cbx_Turno: TComboBox;
+    Panel6: TPanel;
+    chk_caja: TCheckBox;
+    DataSource3: TDataSource;
+    cbx_nombre_caja: TDBLookupComboBox;
+    Query1: TQuery;
+    procedure Button1Click(Sender: TObject);
+    procedure Button2Click(Sender: TObject);
+    procedure checkbox1Click(Sender: TObject);
+    procedure checkbox2Click(Sender: TObject);
+    procedure checkbox3Click(Sender: TObject);
+    procedure checkbox4Click(Sender: TObject);
+    procedure FormActivate(Sender: TObject);
+    procedure CheckBox4MouseDown(Sender: TObject; Button: TMouseButton;
+      Shift: TShiftState; X, Y: Integer);
+    procedure CheckBox1MouseDown(Sender: TObject; Button: TMouseButton;
+      Shift: TShiftState; X, Y: Integer);
+    procedure CheckBox2MouseDown(Sender: TObject; Button: TMouseButton;
+      Shift: TShiftState; X, Y: Integer);
+    procedure CheckBox3MouseDown(Sender: TObject; Button: TMouseButton;
+      Shift: TShiftState; X, Y: Integer);
+    procedure FormClose(Sender: TObject; var Action: TCloseAction);
+    procedure HolaClick(Sender: TObject);
+    procedure FormCreate(Sender: TObject);
+    procedure chk_cajaClick(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmFiltroVtaOp: TFrmFiltroVtaOp;
+  d:integer;
+implementation
+
+uses DmBD, UFrmGrafVtaOpBarra,UFrmAyuda;
+
+
+
+{$R *.DFM}
+
+
+
+procedure TFrmFiltroVtaOp.Button1Click(Sender: TObject);
+var
+    orden,check1,check2,check3,check3aux, sTurno, label1, label2, label3: string;
+    comision:real;
+    s, FiltroNombreCaja, NomCaja:string;
+    AgrupaCaja,TxtNombreCaja:string;
+begin
+  ShortDateFormat:='MM/DD/YYYY';
+  check1:='';
+  check2:='';
+  check3:='';
+  check3aux:='';
+  orden:='';
+  label1:='';
+  label2:='';
+  label3:='';
+
+  FiltroNombreCaja:='';
+  AgrupaCaja:='';
+
+
+  Application.CreateForm(TFrmRptVtaOperador,FrmRptVtaOperador);
+  FrmRptVtaOperador.fecha.caption:='';
+  if radiobutton1.Checked=true then
+       orden:=' order by nombre_caja,id_turno,o.id_operador';
+  if radiobutton2.Checked=true then
+       orden:=' order by nombre_caja,id_turno,o.nombre';
+  if radiobutton3.Checked=true then
+       orden:=' order by nombre_caja,id_turno,venta desc';
+
+  sTurno:='';
+  If chk_Turno.Checked then begin
+      sTurno:=' AND mh.id_turno='+cbx_turno.text+' ';
+      Label1:='TURNO: '+cbx_turno.text+'  ';
+  end;
+
+  if (checkbox1.checked=true) then begin
+      check1:='id_perfil='+inttostr(perfilesid_perfil.value);
+      Label1:=Label1 + 'PERFIL: '+perfil.Text+'  ';
+  end;
+
+  if (checkbox2.checked=true) then begin
+      check2:='id_operador='+inttostr(operadoresid_operador.value);
+      Label2:='OPERADOR: '+ operador.text+'  ';
+  end;
+
+  if (checkbox3.checked=true) then begin
+       check3:='mh.fecha>='+chr(39)+fechaBD(desde.date)+chr(39)+' and '+'mh.fecha<='+chr(39)+fechaBD(hasta.date)+chr(39);
+       check3aux:=check3;
+       ShortDateFormat:='DD/MM/YYYY';
+       FrmRptVtaOperador.fecha.caption:='Desde:'+FechaCh(desde.date)+' - Hasta:'+FechaCh(hasta.date);
+       ShortDateFormat:='MM/DD/YYYY';
+       FrmRptVtaOperador.Query2.SQL.Clear;
+       Label3:='Desde:'+FechaCh(desde.date)+' - Hasta:'+FechaCh(hasta.date);
+  end;
+
+  if (checkbox4.checked=false) then  begin
+      if (not(check1='') and not(check2=''))then
+         check2:=' and '+check2;
+      if (not(check2='') and not(check3=''))then
+         check2:=check2+' and ';
+      if (not(check1='') and (check2='') and not(check3=''))then
+         check1:=check1+' and ';
+      if (not(check1='') or not(check2='') or not(check3=''))then
+         check1:=' and '+check1;
+  end;
+
+  if chk_caja.Checked then begin
+      NomCaja:=copy(cbx_nombre_caja.Text,8,Length(cbx_nombre_caja.Text)-7);
+      FiltroNombreCaja:=' and mh.nombre_caja="'+NomCaja+'"';
+      AgrupaCaja:=', nombre_caja ';
+  end
+  else begin
+        AgrupaCaja:='';
+        FrmRptVtaOperador.QTxt_NombreCaja.Font.Color:=clWhite;
+        FrmRptVtaOperador.QLbl_NombreCaja.Caption:='NOMBRE CAJA: TODAS';
+        TxtNombreCaja:='TODAS';
+  end;
+
+  //REPORTE DE VENTA CON PROPINAS
+  with Modulobd.qvacia do begin
+     //COMISION
+     sql.clear;
+     sql.add('select comision from conf_sistema');
+     open;
+     comision:=fieldbyname('comision').asFloat;
+     close;
+     //VENTAS POR GARZON
+     sql.clear;
+     sql.add('delete from RptPropOperador');
+     execsql;
+     sql.clear;
+     sql.add('Select creador,sum(consumo) as Venta,sum(descuento) as Descuento,sum(invitados) as invitados, count(id_mesa) as cuentas, id_turno, nombre_caja '
+             +' from MesaHist mh, operador o  '
+             +'  where  mh.creador=o.id_operador '
+             +  check1+check2+check3+sTurno+FiltroNombreCaja
+             +' group  by creador, id_turno'
+             +AgrupaCaja
+             +' having sum(consumo)>0 order by id_turno,nombre_caja,creador ');
+     open;
+     s:=sql.Text;
+
+     while (not eof) and (FieldByName('creador').AsString<>'') do begin
+            if AgrupaCaja <> '' then
+                TxtNombreCaja:=fieldbyname('nombre_caja').asString;
+
+            qPropina.sql.clear;
+            qPropina.sql.add('Insert into RptPropOperador (id_operador,venta,descuento,invitados,cuentas,id_turno,nombre_caja)'
+            +' values ('+fieldbyname('creador').asString+','
+            +fieldbyname('venta').asString+','
+            +fieldbyname('descuento').asString+','
+            +fieldbyname('invitados').asString+','
+            +fieldbyname('cuentas').asString+','
+            +fieldbyname('id_turno').asString+','
+            +'"'+TxtNombreCaja+'"'
+            +')');
+            qPropina.execsql;
+            //showmessage(qpropina.sql.text);
+            next;
+     end;
+     close;
+     sql.clear;
+     sql.add('Select Creador, sum(propina*valor/100) as Propina, fp.id_turno, mh.nombre_caja from Fpago_mesaHist fp, '
+             +' Tipo_pago tp, MesaHist mh,operador o where '
+             + ' o.id_operador=creador and tp.factor=6 and mh.id_mesa=fp.id_mesa '
+             +' and fp.id_tipoPago=tp.id_tipoPago and mh.fecha=fp.fecha'+check1+check2+check3+sTurno+FiltroNombreCaja
+             +' group by creador, fp.id_turno'
+             +AgrupaCaja);
+     open;
+     s:=sql.Text;
+
+     while ((fieldbyname('Creador').asString<>'')  and (not eof)) do begin
+         if AgrupaCaja <> '' then
+            TxtNombreCaja:=fieldbyname('nombre_caja').asString;
+
+         if FieldByName('propina').AsString<>'' then begin
+              qPropina.sql.clear;
+              qPropina.sql.add('update RptPropOperador set propina='
+              +fieldbyname('propina').asString+' where id_operador='
+              +fieldbyname('Creador').asString
+              +' and id_turno = '+fieldbyname('id_turno').asString
+              +' and nombre_caja="'+TxtNombreCaja+'"');
+              qPropina.execsql;
+         end;
+         ModuloBD.qVacia.next;
+     end;
+     close;
+
+     //relleno los null con 0
+     qPropina.sql.clear;
+     qPropina.sql.add('update RptPropOperador set propina=0'
+     +' where propina is null');
+     qPropina.execsql;
+  end;
+
+  FrmRptVtaOperador.Query1.SQL.clear;
+  FrmRptVtaOperador.Query1.SQL.Add('select o.id_operador,o.nombre,'
+        +'  Venta, p.propina,p.descuento,p.invitados,p.cuentas,o.comision, (Venta+descuento)*Comision/100 tComision,id_turno,nombre_caja'
+        +' from Operador o,rptPropOperador p where p.id_operador=o.id_operador '
+        + orden );
+  s:=FrmRptVtaOperador.Query1.SQL.Text;
+  FrmRptVtaOperador.Query1.open;
+
+  FrmRptVtaOperador.Query2.sql.clear;
+  FrmRptVtaOperador.Query2.SQL.Add('select sum(consumo) as Total , sum(Invitados) as Inv,'+
+        '  count(id_mesa) as Nctas '+
+        'from MesaHist mh,operador o '+
+        'where o.id_operador=creador '
+        +check1+check2+check3+sTurno);
+  s:=FrmRptVtaOperador.Query2.SQL.Text;
+  FrmRptVtaOperador.Query2.open;
+
+  FrmRptVtaOperador.Query3.sql.clear;
+  FrmRptVtaOperador.Query3.SQL.Add('select sum(consumo+descuento) as Total , sum(Invitados) as Inv,'+
+        '  count(id_mesa) as Nctas '+
+        'from MesaHist mh,operador o '+
+        'where o.id_operador=creador '
+         +check1+check2+check3+sTurno);
+  s:=FrmRptVtaOperador.Query3.SQL.Text;
+  FrmRptVtaOperador.Query3.open;
+
+  if (CheckBox4.Checked=true)then begin
+  end;
+
+  //ELECCION TIPO REPORTE: TORTA O TEXTO
+  if Rb_listado.Checked then begin
+       frmrptvtaoperador.Table1.open;
+       frmrptvtaoperador.query1.open;
+       frmrptvtaoperador.query2.open;
+       if frmrptvtaoperador.query1.EOF then
+          showmessage('No hay Datos Disponibles!!!')
+       else
+          FrmRptVtaoperador.quickrep1.preview;
+
+  end
+  else if rb_torta.checked then begin
+      Application.CreateForm(TFrmGrafVtaop,FrmGrafVtaop);
+      FrmGrafVtaop.Label1.caption:=Label1;
+      FrmGrafVtaop.Label2.caption:=Label2;
+      FrmGrafVtaop.Label3.caption:=Label3;
+
+      if check3aux<>'' then  begin
+          check3aux:=' and ('+check3aux+') ';
+          FrmGrafVtaop.Query1.sql.Clear;
+          FrmGrafVtaop.Query1.sql.Add('select o.id_operador,nombre,sum(preciounit*cantidad) as totalmas '+
+                                    'from ventahist mh,operador o '+
+                                    'where mh.id_operador=o.id_operador '+check3aux+ sTurno +
+                                    'group by o.id_operador,o.nombre');
+      end;
+      //showmessage(FrmGrafVtaop.Query1.text);
+      FrmGrafVtaop.Query1.Open;
+
+      if FrmGrafVtaop.Query1.EOF then begin
+          showmessage('No hay Datos Disponibles!!!');
+          exit;
+      end;
+
+      FrmGrafVtaop.QRope.Preview;
+      FrmGrafVtaop.Query1.close;
+  end
+  else if rb_barra.Checked then begin
+        Application.CreateForm(TFrmGrafVtaopBarra,FrmGrafVtaopBarra);
+        FrmGrafVtaopBarra.Label1.caption:=Label1;
+        FrmGrafVtaopBarra.Label2.caption:=Label2;
+        FrmGrafVtaopBarra.Label3.caption:=Label3;
+
+        if check3aux<>'' then  begin
+            check3aux:=' and ('+check3aux+') ';
+            FrmGrafVtaopBarra.Q1.sql.Clear;
+
+        if radiobutton3.Checked=true then
+              orden:=' order by totalmas desc';
+
+        If checkBox2.Checked then
+            FrmGrafVtaopBarra.Q1.sql.Add('select rpt.id_operador,o.nombre,rpt.venta as totalmas '
+                                 +'from rptpropoperador rpt,operador o '
+                                 +'where rpt.id_operador=o.id_operador '
+                                 +'and rpt.id_operador='+IntToStr(operador.keyvalue)+ ' '
+                                 +'order by rpt.id_turno')
+        else
+            FrmGrafVtaopBarra.Q1.sql.Add('select rpt.id_operador,o.nombre,sum(rpt.venta) as totalmas '
+                                 +'from rptpropoperador rpt,operador o '
+                                 +'where rpt.id_operador=o.id_operador '
+                                 +'group by id_operador,o.nombre '
+                                 + orden)
+  end;
+  //showmessage(FrmGrafVtaop.Query1.text);
+  FrmGrafVtaopBarra.Q1.Open;
+
+  if FrmGrafVtaopBarra.Q1.EOF then begin
+    showmessage('No hay Datos Disponibles!!!');
+    exit;
+  end;
+
+  //FrmGrafVtaopBarra.ShowModal;
+  FrmGrafVtaopBarra.QRopebarra.Preview;
+  FrmGrafVtaopBarra.Q1.close;
+end;
+
+end;
+
+procedure TFrmFiltroVtaOp.Button2Click(Sender: TObject);
+begin
+close;
+end;
+
+procedure TFrmFiltroVtaOp.checkbox1Click(Sender: TObject);
+begin
+if d=0 then begin
+if checkbox1.checked=true then
+   perfil.Enabled:=true else perfil.Enabled:=false;
+checkbox4.checked:=false;
+end;
+end;
+
+procedure TFrmFiltroVtaOp.checkbox2Click(Sender: TObject);
+begin
+if d=0 then begin
+if checkbox2.checked=true then
+   operador.Enabled:=true else operador.Enabled:=false;
+checkbox4.checked:=false;
+end;
+end;
+
+procedure TFrmFiltroVtaOp.checkbox3Click(Sender: TObject);
+begin
+if d=0 then begin
+if checkbox3.checked=true then
+   begin
+     desde.enabled:=true;
+      hasta.enabled:=true;
+   end else
+   begin
+     desde.enabled:=false;
+     hasta.enabled:=false;
+   end;
+   checkbox4.checked:=false;
+end;
+end;
+
+procedure TFrmFiltroVtaOp.checkbox4Click(Sender: TObject);
+begin
+if d=4 then begin
+perfil.Enabled:=false;
+operador.Enabled:=false;
+desde.enabled:=false;
+hasta.enabled:=false;
+checkbox1.checked:=false;
+checkbox2.checked:=false;
+checkbox3.checked:=false;
+end;
+end;
+
+procedure TFrmFiltroVtaOp.FormActivate(Sender: TObject);
+begin
+Application.CreateForm(TFrmRptVtaOperador,FrmRptVtaOperador);
+d:=4;
+FrmRptVtaOperador.Table1.open;
+ShortDateFormat:='DD/MM/YYYY';
+desde.date:=FrmRptVtaOperador.Table1DiaFiscal.Value;
+hasta.date:=FrmRptVtaOperador.Table1DiaFiscal.Value;
+perfiles.open;
+operadores.open;
+end;
+
+procedure TFrmFiltroVtaOp.CheckBox4MouseDown(Sender: TObject;
+  Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
+begin
+d:=4;
+end;
+
+procedure TFrmFiltroVtaOp.CheckBox1MouseDown(Sender: TObject;
+  Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
+begin
+d:=0;
+end;
+
+procedure TFrmFiltroVtaOp.CheckBox2MouseDown(Sender: TObject;
+  Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
+begin
+d:=0;
+end;
+
+procedure TFrmFiltroVtaOp.CheckBox3MouseDown(Sender: TObject;
+  Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
+begin
+d:=0;
+end;
+
+
+
+procedure TFrmFiltroVtaOp.FormClose(Sender: TObject;
+  var Action: TCloseAction);
+begin
+perfiles.close;
+operadores.close;
+end;
+
+
+procedure TFrmFiltroVtaOp.HolaClick(Sender: TObject);
+begin
+//Application.HelpJump('venta_operador');
+  Application.CreateForm(TFrmAyuda,FrmAyuda);
+  FrmAyuda.ShowModal;
+  FrmAyuda.Destroy;
+end;
+
+procedure TFrmFiltroVtaOp.FormCreate(Sender: TObject);
+begin
+  cbx_Turno.ItemIndex:=0;
+end;
+
+procedure TFrmFiltroVtaOp.chk_cajaClick(Sender: TObject);
+begin
+  if chk_caja.Checked then
+      cbx_nombre_caja.Enabled:=True
+  else
+      cbx_nombre_caja.Enabled:=False;
+end;
+
+end.

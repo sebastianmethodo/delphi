@@ -1,0 +1,92 @@
+unit UFrmRptRecetas;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  Qrctrls, quickrpt, Db, DBTables, ExtCtrls, StdCtrls,shared;
+
+type
+  TFrmRptRecetas = class(TForm)
+    Table1: TTable;
+    Table1Id_Conf: TAutoIncField;
+    Table1Rut: TStringField;
+    Table1Nombre: TStringField;
+    Table1Direccion: TStringField;
+    Table1Telefono: TStringField;
+    Table1Fax: TStringField;
+    Table1Email: TStringField;
+    Table1Logo: TGraphicField;
+    Table1RutContacto: TStringField;
+    Table1Contacto: TStringField;
+    Table1Tel_contacto: TStringField;
+    Table1Observacion: TStringField;
+    Table1DiaFiscal: TDateField;
+    QuickRep1: TQuickRep;
+    QRBand1: TQRBand;
+    QRLabel2: TQRLabel;
+    QRDBImage1: TQRDBImage;
+    QRDBText6: TQRDBText;
+    QRDBText7: TQRDBText;
+    QRDBText8: TQRDBText;
+    QRDBText9: TQRDBText;
+    QRBand3: TQRBand;
+    QRDBText1: TQRDBText;
+    QRDBText4: TQRDBText;
+    QRBand4: TQRBand;
+    QRGroup1: TQRGroup;
+    QRDBText10: TQRDBText;
+    QRLabel12: TQRLabel;
+    QRLabel13: TQRLabel;
+    QRLabel16: TQRLabel;
+    QRDBText2: TQRDBText;
+    QRBand2: TQRBand;
+    QRLabel4: TQRLabel;
+    QRDBText13: TQRDBText;
+    QRDBText12: TQRDBText;
+    QRBand5: TQRBand;
+    QRLabel8: TQRLabel;
+    QRSysData2: TQRSysData;
+    QRSysData3: TQRSysData;
+    QRSysData4: TQRSysData;
+    Pag: TQRLabel;
+    QRDBText14: TQRDBText;
+    QRDBText15: TQRDBText;
+    TReceta: TTable;
+    QRLabel1: TQRLabel;
+    QRDBText16: TQRDBText;
+    Query1: TQuery;
+    QRLabel5: TQRLabel;
+    QRExpr1: TQRExpr;
+    QRLabel6: TQRLabel;
+    QRExpr2: TQRExpr;
+    QRDBText18: TQRDBText;
+    QRLabel7: TQRLabel;
+    QRLabel3: TQRLabel;
+    QRDBText3: TQRDBText;
+    QRLabel9: TQRLabel;
+    QRDBText5: TQRDBText;
+    procedure QRLabel7Print(sender: TObject; var Value: String);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmRptRecetas: TFrmRptRecetas;
+
+implementation
+
+{$R *.DFM}
+
+procedure TFrmRptRecetas.QRLabel7Print(sender: TObject; var Value: String);
+begin
+if (MotorBD=BDMYSQL) then
+  value:=query1.fieldbyname('Desc1').asString
+else
+  value:=query1.fieldbyname('Desc').asString;
+
+end;
+
+end.

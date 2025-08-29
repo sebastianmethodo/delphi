@@ -1,0 +1,637 @@
+object FrmAdminComidaChina: TFrmAdminComidaChina
+  Left = 224
+  Top = 115
+  Caption = 'Configuraci'#243'n Menu'
+  ClientHeight = 498
+  ClientWidth = 587
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'MS Sans Serif'
+  Font.Style = []
+  Position = poMainFormCenter
+  OnActivate = FormActivate
+  OnCreate = FormCreate
+  TextHeight = 13
+  object GroupBox1: TGroupBox
+    Left = 0
+    Top = 0
+    Width = 587
+    Height = 121
+    Align = alTop
+    Caption = ' Datos Menu '
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -11
+    Font.Name = 'MS Sans Serif'
+    Font.Style = [fsBold]
+    ParentFont = False
+    TabOrder = 0
+    object Label1: TLabel
+      Left = 16
+      Top = 24
+      Width = 33
+      Height = 13
+      Caption = 'C'#243'digo'
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'MS Sans Serif'
+      Font.Style = []
+      ParentFont = False
+    end
+    object Label2: TLabel
+      Left = 104
+      Top = 24
+      Width = 37
+      Height = 13
+      Caption = 'Nombre'
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'MS Sans Serif'
+      Font.Style = []
+      ParentFont = False
+    end
+    object Label3: TLabel
+      Left = 400
+      Top = 24
+      Width = 61
+      Height = 13
+      Caption = 'Grupo Mayor'
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'MS Sans Serif'
+      Font.Style = []
+      ParentFont = False
+    end
+    object Label4: TLabel
+      Left = 16
+      Top = 72
+      Width = 91
+      Height = 13
+      Caption = 'M'#225'ximo Descuento'
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'MS Sans Serif'
+      Font.Style = []
+      ParentFont = False
+    end
+    object Label5: TLabel
+      Left = 136
+      Top = 72
+      Width = 54
+      Height = 13
+      Caption = 'Valor Menu'
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'MS Sans Serif'
+      Font.Style = []
+      ParentFont = False
+    end
+    object Label7: TLabel
+      Left = 224
+      Top = 72
+      Width = 87
+      Height = 13
+      Caption = 'Clase de Producto'
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'MS Sans Serif'
+      Font.Style = []
+      ParentFont = False
+    end
+    object Txt_Id: TEdit
+      Left = 16
+      Top = 40
+      Width = 73
+      Height = 21
+      Enabled = False
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'MS Sans Serif'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 0
+    end
+    object Txt_Nombre: TEdit
+      Left = 104
+      Top = 40
+      Width = 281
+      Height = 21
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'MS Sans Serif'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 1
+    end
+    object cbx_gm: TDBLookupComboBox
+      Left = 400
+      Top = 40
+      Width = 177
+      Height = 21
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'MS Sans Serif'
+      Font.Style = []
+      KeyField = 'id_grupomayor'
+      ListField = 'nombre'
+      ListSource = DS_gm
+      ParentFont = False
+      TabOrder = 2
+    end
+    object Txt_MaxDescto: TEdit
+      Left = 16
+      Top = 88
+      Width = 65
+      Height = 21
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'MS Sans Serif'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 3
+      Text = '100'
+      OnExit = Txt_MaxDesctoExit
+      OnKeyPress = Txt_MaxDesctoKeyPress
+    end
+    object Txt_Precio: TEdit
+      Left = 136
+      Top = 88
+      Width = 65
+      Height = 21
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'MS Sans Serif'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 4
+      OnExit = Txt_PrecioExit
+      OnKeyPress = Txt_PrecioKeyPress
+    end
+    object chk_activo: TCheckBox
+      Left = 480
+      Top = 88
+      Width = 81
+      Height = 17
+      Caption = 'Activo'
+      Checked = True
+      State = cbChecked
+      TabOrder = 6
+    end
+    object cbx_claseprod: TDBLookupComboBox
+      Left = 224
+      Top = 88
+      Width = 161
+      Height = 21
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'MS Sans Serif'
+      Font.Style = []
+      KeyField = 'id_Claseproducto'
+      ListField = 'nombre'
+      ListSource = DS_ClProd
+      ParentFont = False
+      TabOrder = 5
+    end
+  end
+  object GroupBox2: TGroupBox
+    Left = 0
+    Top = 121
+    Width = 587
+    Height = 316
+    Align = alClient
+    Caption = ' Composici'#243'n del Menu '
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -11
+    Font.Name = 'MS Sans Serif'
+    Font.Style = [fsBold]
+    ParentFont = False
+    TabOrder = 1
+    object bt_agregar: TcxButton
+      Left = 472
+      Top = 24
+      Width = 105
+      Height = 33
+      Caption = 'Agregar'
+      OptionsImage.Glyph.SourceDPI = 96
+      OptionsImage.Glyph.Data = {
+        424DFA0900000000000036000000280000001900000019000000010020000000
+        000000000000C40E0000C40E00000000000000000000FFFFFF00FFFFFF00F8FE
+        FFFFE3ECFFFFCAD8F0FFB8CEEAFFBCD5F2FFB9D1F5FFB1CDF1FFAACFF3FFAACF
+        F3FFAACFF3FFAACFF3FFAACFF3FFA9CDF2FFA9CDF2FFA9CDF2FFA9CDF2FFA9CD
+        F2FFA5C9F1FFB2D6F5FFD9F5FFFFF8FEFFFFFFFFF8FFFFFFF8FFF8FEFFFFF1F8
+        FFFFC5D8F4FF9CB5E6FF94B3DBFF8AAECFFF8EB8DFFF8FBCE7FF8FBCDEFF93C5
+        E5FF93C5E5FF93C5E5FF93C5E5FF93C5E5FF93C5E5FF94C2E1FF94C2E1FF94C2
+        E1FF94C2E1FF94C2E1FF8EB8DFFF93C1EDFFC5DEF7FFF8FEFFFFF8FEFFFFF5F8
+        FFFFD1E0FAFF92B0D9FFB8D9F1FFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFF
+        FFFFD6FFFFFFD6FFFFFFD6FFFFFFD6FFFFFFD6FFFFFFD6FFFFFFD6FFFFFFD6FF
+        FFFFD6FFFFFFD6FFFFFFD6FFFFFFBFFBFFFF94C8EFFF87B3D8FFDCF1FBFFF8FE
+        FFFFDFF9FBFF95BAD3FFA8D9EAFFCCFFFFFFBEF1FFFFBEF1FFFFC7F7FFFFD7FF
+        F8FFD7FFF8FFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFC5FF
+        FFFFC5FFFFFFC5FFFFFFC5FFFFFFC5FFFFFFC5FFFFFFC5FFFFFF83B4DBFFA1C5
+        E3FFEEFFFFFFBEE9F8FF8FBCDEFFC4F6F7FFCCFFFFFFCCFFFFFFCCFFFFFFD7FF
+        F8FFD7FFF8FFD7FFF8FFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFF
+        FFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFB5E8
+        F5FF8EB8E6FFCAF5FFFFADD0F1FF8FBCDEFFD6FFFFFFCCFFFFFFCCFFFFFFCCFF
+        FFFFD7FFF8FFCCFFFFFFCCFFFFFFC4F6F7FFD6FFFFFFE6FFFFFFE6FFFFFFE6FF
+        FFFFDEFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFF
+        FFFFC5F0FFFF8EB8E6FFBEE9F8FFB0D3F4FF8FBCDEFFCCFFFFFFCCFFFFFFCCFF
+        FFFFCCFFFFFFD7FFF8FFCCFFFFFFCCFFFFFFCCFFFFFFC4F0F0FF99BEBEFF9CB8
+        B9FFA3C3C3FFD6F6F7FFD6FFFFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFF
+        FFFFCCFFFFFFC4EDFBFF8EB8E6FFBEE9F8FFB0D3F4FF8FBCDEFFCCFFFFFFCCFF
+        FFFFCCFFFFFFCCFFFFFFD7FFF8FFD7FFF8FFCCFFFFFFD6FFFFFFA2CDCCFF0011
+        14FF000000FF274243FFD6F6F7FFD6FFFFFFCCFFFFFFC5FFFFFFC5FFFFFFC5FF
+        FFFFC5FFFFFFC5FFFFFFC4EDFBFF8EB8E6FFBEE9F8FFB0D3F4FF8FBCDEFFCCFF
+        FFFFCCFFFFFFCCFFFFFFCCFFFFFFDDFFF8FFD6FFFFFFCCFFFFFFDFF9FBFFABC9
+        CAFF070F14FF000000FF2B3D43FFD6F6F7FFD6FFFFFFCCFFFFFFCCFFFFFFCCFF
+        FFFFCCFFFFFFCCFFFFFFCCFFFFFFC4EDFBFF8EB8E6FFBEE9F8FFB0D3F4FF8FBC
+        DEFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFDDFFF8FFDDFFF8FFD6FFFFFFDFF9
+        FBFFBCD0D2FF070F14FF000000FF333D41FFE6F9FFFFE6F9FFFFD6FFFFFFCCFF
+        FFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFC5F0FFFF8EB8E6FFCBEDF6FFB0D3
+        F4FF93C5E5FFCCFFFFFFCCFFFFFFC4F6F7FFC4F6F7FFDAF5F1FFBEE6E6FFC7E8
+        EEFFD7E3E5FFA5ADB1FF030309FF000000FF424248FFD4DCE0FFCDE2E4FFC2E0
+        E0FFBEE6E6FFD6FFFFFFCEF8F8FFCCFFFFFFCCFFFFFFC5F0FFFF8EB8E6FFC4E9
+        F7FFB0D3F4FF93C5E5FFD6FFFFFFCCFFFFFFCCFFFFFFCCFFFFFF9DBBB5FF0A1A
+        20FF0B1118FF0B1118FF07090EFF030309FF030309FF07090EFF0F0E15FF0F0E
+        15FF07090EFF2A4649FFBEE6E6FFD6F6F7FFCCFFFFFFCCFFFFFFC5F0FFFF8EB8
+        E6FFC4E9F7FFB0D3F4FF93C5E5FFCCFFFFFFC7F7FFFFC7F7FFFFDEFFFFFFA5C4
+        BEFF000000FF000000FF000000FF000000FF050508FF0A0005FF0A0005FF0000
+        00FF000000FF000000FF162829FFBEE6E6FFD6FFFFFFCCFFFFFFCCFFFFFFCAF5
+        FFFF8EB8E6FFC4E9F7FFB0D3F4FF93C5E5FFCCFFFFFFCCFFFFFFBDFCF8FFD6FF
+        FFFFB8D0CBFF2B3D43FF11252FFF233538FF202C30FF030309FF030309FF110E
+        14FF2C2F34FF212929FF0F1E1FFF3B5B5BFFCBF1F0FFCEF8F8FFCCFFFFFFCCFF
+        FFFFC7F7FFFF8EB8E6FFC4E9F7FFB0D3F4FF8FC5E5FFCCFFFFFFCCFFFFFFBDFC
+        F8FFCDFFF8FFEEFFFFFFE6F9FFFFD5F2FFFFDEFFFFFFABC9CAFF041317FF0000
+        00FF494D52FFEAF6F9FFEAF6F9FFD6F6F7FFCEF8F8FFD6FFFFFFCCFFFFFFCCFF
+        FFFFCCFFFFFFC7F7FFFF8EB8E6FFC4E9F7FFB0D3F4FF93C5E5FFCCFFFFFFC7F7
+        FFFFC7F7FFFFCCFFFFFFDAF5F1FFEEFFFFFFD9F5FFFFD9F5FFFFA3C3C3FF0413
+        17FF000000FF2B3D43FFD6ECEEFFD6F6F7FFD6F6F7FFCCFFFFFFC0F7F7FFCCFF
+        FFFFBDFCF8FFCCFFFFFFC7F7FFFF8EB8E6FFC4E9F7FFB8D9F1FF9AC0E0FFC7F7
+        FFFFC7F7FFFFC5FFFFFFC5FFFFFFD6FFFFFFDEFFFFFFDFF5FFFFE6FFFFFFABCC
+        D1FF000B10FF000000FF1B363BFFD6F6F7FFD6FFFFFFD6FFFFFFCCFFFFFFCCFF
+        FFFFCCFFFFFFCCFFFFFFCCFFFFFFC4F6F7FF95BAD3FFCBEDF6FFBCD5F2FF9AC0
+        E0FFCAF5FFFFC5FFFFFFC5FFFFFFC5FFFFFFC5FFFFFFD6FFFFFFD6FFFFFFE6FF
+        FFFFAED0D2FF2B3D43FF243433FF426666FFCBF4EFFFD6FFFFFFCCFFFFFFCCFF
+        FFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFC4F6F7FF9CBDD0FFD6F6F7FFC5D8
+        F4FFA2C5E1FFCCFFFFFFCCFFFFFFCCFFFFFFC5FFF5FFC5FFF5FFCDFFF8FFCDFF
+        F8FFCDFFF8FFDEFFFFFFCBF4EFFFCBF4EFFFC4F0F0FFD6FFFFFFD6FFFFFFCDFF
+        F8FFCDFFF8FFCDFFF8FFCDFFF8FFC5FFFFFFC5FFFFFFC5F0FFFF9CBDD0FFCFE7
+        F4FFCDDFF2FFA1C5E3FFCCFFFFFFBFF9FFFFC5FFF5FFC5FFF5FFC5FFF5FFC5FF
+        F5FFCDFFF8FFD6FFFFFFD6F6F7FFD6FFFFFFD6FFFFFFD6FFFFFFCDFFF8FFCDFF
+        F8FFCDFFF8FFCDFFF8FFCDFFF8FFCDFFF8FFBFFBFFFFBFFBFFFFC4EDFBFFA5C3
+        D9FFCFE7F4FFDDECFEFFA6BEE0FFBEE9F8FFCCFFFFFFC5FFFFFFC5FFFFFFC5FF
+        FFFFC5FFFFFFC5FFFFFFCEF8F8FFCEF8F8FFD6FFFFFFD6FFFFFFD6FFFFFFC5FF
+        F5FFC5FFFFFFC5FFFFFFC5FFFFFFC5FFFFFFC5FFFFFFBFFBFFFFBFFBFFFFA9D8
+        F0FFADC9DDFFDFF5FFFFDFF5FFFFA4BAD9FFA9CFDEFFD6FFFFFFCCFFFFFFCCFF
+        FFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFC4F6F7FFCCFF
+        FFFFCCFFFFFFC5FFFFFFC5FFFFFFC5FFFFFFC5FFFFFFC5FFFFFFC5FFFFFFB8EF
+        FCFF8FB4D8FFB7D2E0FFF8FEFFFFF8FEFFFFD6E6F9FF95AFCEFFA2C5E1FFAAD3
+        E8FFB7E7F0FFBEEFF9FFC5F0FFFFC5F0FFFFC5F0FFFFC5F0FFFFC5F0FFFFC5F0
+        FFFFC5F0FFFFC5F0FFFFC5F0FFFFBEF1FFFFBEF1FFFFB5E8F5FFB5E8F5FFAADF
+        EDFF87B3D8FF9ABAD5FFE6F9FFFFF8FEFFFFF8FEFFFFF8FEFFFFDDECFEFFB1C6
+        E0FFA6BEE0FF9DB7DEFF9DB7DEFF9DB7DEFFA1BDE8FF9CBEE4FF96BEDEFF96BE
+        DEFF96BEDEFF96BEDEFF9AC0E0FF9AC0E0FF9AC0E0FF9AC0E0FF96BEDEFF96BE
+        DEFF90B6D9FFB8D9F1FFE6FFFFFFE6FFFFFFF8FEFFFFF8FEFFFFF8FEFFFFF8FE
+        FFFFF8FEFFFFF1F8FFFFDDECFEFFD6E6F9FFD6E6F9FFD6E6F9FFCFE7F4FFCFE7
+        F4FFCFE7F4FFCFE7F4FFCFE7F4FFCFE7F4FFCFE7F4FFCFE7F4FFD6EFFBFFD6EF
+        FBFFD6EFFBFFD6EFFBFFE6FFFFFFEEFFFFFFEEFFFFFFF8FEFFFF}
+      TabOrder = 0
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'MS Sans Serif'
+      Font.Style = []
+      ParentFont = False
+      OnClick = bt_agregarClick
+    end
+    object bt_eliminar: TcxButton
+      Left = 472
+      Top = 64
+      Width = 105
+      Height = 33
+      Caption = 'Eliminar'
+      OptionsImage.Glyph.SourceDPI = 96
+      OptionsImage.Glyph.Data = {
+        424DFA0900000000000036000000280000001900000019000000010020000000
+        000000000000C40E0000C40E00000000000000000000F2F5F900F7FEFFFFF7FE
+        FFFFE0ECF8FFBDD8E9FFB2D4F3FFA8CCF2FFA8CCF2FFA8CCF2FFA8CCF2FFA8CC
+        F2FFACD0F4FFACD0F4FFACD0F4FFACD0F4FFACD0F4FFACD0F4FFBBCEF1FFBEC8
+        FAFFB0C3F5FFBFD7ECFFD7F0FCFFF0FFFFFFFFFFFFFFF6F6F1FFFAF8FCFFF2FA
+        FEFFB1CBE0FF8BB7CDFF83AECCFF96C6E4FF94C3E1FF94C3E1FF94C3E1FF94C3
+        E1FF94C3E1FF96C6E4FF96C6E4FF96C6E4FF96C6E4FF96C6E4FF96C6E4FF8CB2
+        DEFF9BBDF3FF94BAEAFF82ACD6FF94B5DEFFBFDBF7FFF2FAFEFFFAF8FCFFF2F5
+        F900BFD7ECFF8BB7D9FFABE7F5FFCCFFFFFFCCFFFFFFD6FFFFFFD6FFFFFFD6FF
+        FFFFD6FFFFFFD6FFFFFFD6FFFFFFD6FFFFFFD6FFFFFFD6FFFFFFD6FFFFFFD6FF
+        FFFFD6FFFFFFCCFFFFFFCCFFFFFFCCFFFFFFA9DCF4FF769ED2FFB3CAEDFFF7FE
+        FFFFD7E8FCFF8BB7D9FFA3DDF7FFBFFEFFFFCFFDF7FFC5F9F6FFC4F8FFFFC4F8
+        FFFFC4F8FFFFC4F8FFFFC4F8FFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFF
+        FFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFBFFEFFFFABE7F5FF8BB7
+        CDFFCFF2F3FFACC6E4FF96C6E4FFBFFEFFFFC1F7FEFFD6FFFFFFCCFFFFFFCCFF
+        FFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFD6FFFFFFD6FF
+        FFFFD6FFFFFFD6FFFFFFD6FFFFFFCFF8F8FFCFF8F8FFCFF8F8FFC5FFFFFFC5FF
+        FFFF82B9CCFFA6D6EFFF9BBCDEFF95CEEEFFC5FFFFFFC5FFFFFFC5FFFFFFCCFF
+        FFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFD6FF
+        FFFFD6FFFFFFD6FFFFFFD6FFFFFFCCFFFFFFCCFFFFFFDEFFF7FFCFFDF7FFCCFF
+        FFFFD6FFFFFF94C7EEFF9BC4F7FF9BBCDEFF95CEEEFFC5FFFFFFC5FFFFFFC5FF
+        FFFFC5FFFFFFC5FFFFFFC5FFFFFFC5FFFFFFC5FFFFFFC5FFFFFFCCFFFFFFCCFF
+        FFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFDEFFF7FFD6FF
+        FFFFCCFFFFFFCCFFFFFF94C7EEFF9BC4F7FF9BBCDEFF95CEEEFFC5FFFFFFC5FF
+        FFFFC5FFFFFFC5FFFFFFC5FFFFFFC5FFFFFFC5FFFFFFC5FFFFFFC5FFFFFFC5FF
+        FFFFC5FFFFFFC5FFFFFFC5FFFFFFC5FFFFFFC5FFFFFFC5FFFFFFC5FFFFFFDEFF
+        F7FFD6FFFFFFCCFFFFFFCCFFFFFF94C7EEFF9BC4F7FF9BBCDEFF95CEEEFFC5FF
+        FFFFC5FFFFFFC5FFFFFFC5FFFFFFC5FFFFFFC5FFFFFFC5FFFFFFC5FFFFFFC5FF
+        FFFFC5FFFFFFC5FFFFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFF
+        FFFFDEFFF7FFD6FFFFFFCCFFFFFFCCFFFFFF94C7EEFF9BC4F7FF9BBCDEFF95CE
+        EEFFC5FFFFFFC5FFFFFFC5FFFFFFCEF8FFFFD6FFFFFFD6FFFFFFD6FFFFFFD6FF
+        FFFFD6FFFFFFD6FFFFFFDEFFFFFFDEFFFFFFDEFFFFFFDEFFFFFFDEFFFFFFD6FF
+        FFFFCCFFFFFFDEFFF7FFD6FFFFFFCCFFFFFFCCFFFFFF94C7EEFF9BC4F7FF9BBC
+        DEFF9BD0EEFFC5FFFFFFC5FFFFFFCEF8FFFFCEF8FFFFD4EFF6FFC9E6E7FFC9E6
+        E7FFC2DFE0FFC9E6E7FFCFE4E9FFCEDEE6FFCEDEE6FFCEDEE6FFCEDEE6FFCEDE
+        E6FFB9E3E5FFC5F9F6FFDEFFFFFFCCFFFFFFCCFFFFFFCCFFFFFF94C7EEFF9BC4
+        F7FF9BBCDEFF9BD0EEFFC5FFFFFFC5FFFFFFCEF8FFFFDEFFFFFF95A3A6FF0B0C
+        0DFF0F1619FF091113FF0D1417FF091113FF091113FF091113FF091113FF0911
+        13FF091113FF091113FFA2CECEFFE5FEFDFFC4EEEDFFC4F8FFFFCCFFFFFF94C7
+        EEFF9BC4F7FF9BBCDEFF9BD0EEFFC5FFFFFFC5FFFFFFCEF8FFFFE5FEFDFF9DA8
+        A9FF000000FF000000FF000000FF000000FF000000FF000000FF000000FF0000
+        00FF000000FF000000FF000709FFADDEDDFFDEFFFFFFDEFFFFFFC5F9F6FFCCFF
+        FFFF94C7EEFF9BC4F7FF9BBCDEFF9BD0EEFFC5FFFFFFC5FFFFFFCEF8FFFFE5FE
+        FDFFA1B8B7FF142828FF1B2C2EFF172A2BFF142828FF1B2C2EFF1B2C2EFF1B2C
+        2EFF1B2C2EFF1B2C2EFF1B2C2EFF0F2E2FFFA2D3D3FFDEFFFFFFCFF5F1FFCCFF
+        FFFFCCFFFFFF94C7EEFF9BC4F7FF9BBCDEFF9BD0EEFFC5FFFFFFC5FFFFFFCEF8
+        FFFFCEF8FFFFD6FFFFFFCFF8F8FFD6FFFFFFCFF5F1FFCFF5F1FFDEFFFFFFDEFF
+        FFFFDBFAF6FFDBFAF6FFDBFAF6FFDBFAF6FFC5F9F6FFC5F9F6FFDBFAF6FFDBFA
+        F6FFCCFFFFFFCCFFFFFF94C7EEFF9BC4F7FF9BBCDEFF9BD0EEFFC5FFFFFFC5FF
+        FFFFC5FFFFFFC5FFFFFFC5FFFFFFCFF8F8FFCFF8F8FFCFF8F8FFCFF8F8FFCFF8
+        F8FFCFF8F8FFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFDBFA
+        F6FFCFFDF7FFC5FFFFFFD6FFFFFF96C6E4FF9BC4F7FF9BBFE4FFA6D6EFFFC5FF
+        FFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFF
+        FFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFD8FD
+        F5FFD8FDF5FFCFFDF7FFCEF8FFFFD6FFFFFFA3CEE6FFA1C4E8FF95BADEFFA6D6
+        EFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFF
+        FFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFCFFD
+        F7FFD4FEECFFD4FEECFFCCFFFFFFCCFFFFFFCCFFFFFFA3CADFFFB5D6EFFF95BA
+        DEFFA8D4E6FFD6FFFFFFC4F8FFFFC4F8FFFFC5FFFFFFCFFDF7FFCFFDF7FFCFFD
+        F7FFCFFDF7FFCFFDF7FFCFFDF7FFCFFDF7FFCFFDF7FFCFFDF7FFCFFDF7FFCFFD
+        F7FFCFFDF7FFCFFDF7FFCFFDF7FFCCFFFFFFCCFFFFFFCCFFFFFFA3CADFFFB2CD
+        E8FFACC6E4FFACC6E4FFD6FFFFFFC1F7FEFFC5FFFFFFC5FFFFFFC5FFFFFFCFFD
+        F7FFCFFDF7FFCFFDF7FFCFFDF7FFCFFDF7FFCFFDF7FFCFFDF7FFCFFDF7FFCFFD
+        F7FFCFFDF7FFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFC1F7FEFFD6FFFFFFA2C6
+        D8FFACC6E4FFC6DEEEFF9ABED8FFC4F2FFFFC4F8FFFFC4F8FFFFC4F8FFFFCCFF
+        FFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFF
+        FFFFCCFFFFFFCCFFFFFFC1F7FEFFC1F7FEFFC1F7FEFFC1F7FEFFCCFFFFFFCCFF
+        FFFF9ABED8FFC6DEEEFFD4EFF6FF95B5CCFFB1DDF2FFCCFFFFFFCCFFFFFFC4F8
+        FFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFCCFFFFFFC4F8FFFFC4F8
+        FFFFC4F8FFFFC4F8FFFFC4F8FFFFC4F8FFFFC5FFFFFFC5FFFFFFCEF8FFFFCEF8
+        FFFFA3CEE6FF9BB8D2FFE1F8FDFFF0FFFFFFC6DEEEFF87A9C5FF9BC3E0FFB1DD
+        F2FFB7E5F9FFBCEEF7FFC2ECF9FFC2ECF9FFC2ECF9FFC2ECF9FFC1F0FDFFC1F0
+        FDFFC1F0FDFFC1F0FDFFC1F0FDFFC1F0FDFFBCEEF7FFBCEEF7FFBCEEF7FFB9E3
+        E5FFA2C6D8FF8CABCAFFCDE4EDFFF0FFFFFFE6F6FFFFE6F6FFFFD7F0FCFFABC6
+        DEFFABC6DEFFABC6DEFF9BBCDEFF9BBCDEFF9BBCDEFF9BBCDEFF9BBCDEFF9BC3
+        E0FF9BC3E0FF9BC3E0FF9BC3E0FF9BC3E0FF9BC3E0FF9BC3E0FF99C2D3FF99C2
+        D3FFA8C5DDFFB2CDE8FFD6E9F9FFF0FFFFFFF0FFFFFFF2FAFEFFF0FFFFFFF0FF
+        FFFFF0FFFFFFE6F6FFFFD6E9F9FFD6E9F9FFD6E9F9FFD6E9F9FFD6E9F9FFD6E9
+        F9FFCFE9F6FFCFE9F6FFCFE9F6FFCFE9F6FFCFE9F6FFCFE9F6FFCFE9F6FFCFE9
+        F6FFD4EFF6FFF0FFFFFFF0FFFFFFF7FEFFFFF7FEFFFFF7FEFFFF}
+      TabOrder = 2
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'MS Sans Serif'
+      Font.Style = []
+      ParentFont = False
+      OnClick = bt_eliminarClick
+    end
+    object GroupBox4: TGroupBox
+      Left = 472
+      Top = 112
+      Width = 105
+      Height = 161
+      TabOrder = 1
+      object Label6: TLabel
+        Left = 8
+        Top = 16
+        Width = 37
+        Height = 26
+        Caption = 'Precio Venta'
+        Color = clBtnFace
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clNavy
+        Font.Height = -11
+        Font.Name = 'MS Sans Serif'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+        WordWrap = True
+      end
+      object Lbl_TotalRef: TLabel
+        Left = 8
+        Top = 56
+        Width = 19
+        Height = 13
+        Caption = '$ 0'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clMaroon
+        Font.Height = -11
+        Font.Name = 'MS Sans Serif'
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+    end
+    object grilla_productos: TAdvStringGrid
+      Left = 9
+      Top = 23
+      Width = 457
+      Height = 250
+      ColCount = 4
+      DrawingStyle = gdsClassic
+      FixedCols = 0
+      RowCount = 3
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'Tahoma'
+      Font.Style = []
+      Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goEditing]
+      ParentFont = False
+      TabOrder = 3
+      GridLineColor = 14474202
+      GridFixedLineColor = 14474202
+      ActiveCellFont.Charset = DEFAULT_CHARSET
+      ActiveCellFont.Color = clWindowText
+      ActiveCellFont.Height = -11
+      ActiveCellFont.Name = 'Tahoma'
+      ActiveCellFont.Style = [fsBold]
+      ActiveCellColor = 10344697
+      ActiveCellColorTo = 6210033
+      ColumnHeaders.Strings = (
+        'C'#243'digo'
+        'Cantidad'
+        'Producto')
+      ControlLook.FixedGradientFrom = 16250613
+      ControlLook.FixedGradientTo = 16250613
+      ControlLook.FixedGradientMirrorFrom = 16250613
+      ControlLook.FixedGradientMirrorTo = 16250613
+      ControlLook.FixedGradientHoverFrom = 15000287
+      ControlLook.FixedGradientHoverTo = 14406605
+      ControlLook.FixedGradientHoverMirrorFrom = 14406605
+      ControlLook.FixedGradientHoverMirrorTo = 13813180
+      ControlLook.FixedGradientHoverBorder = 12033927
+      ControlLook.FixedGradientDownFrom = 14991773
+      ControlLook.FixedGradientDownTo = 14991773
+      ControlLook.FixedGradientDownMirrorFrom = 14991773
+      ControlLook.FixedGradientDownMirrorTo = 14991773
+      ControlLook.FixedGradientDownBorder = 14991773
+      ControlLook.DropDownHeader.Font.Charset = DEFAULT_CHARSET
+      ControlLook.DropDownHeader.Font.Color = clWindowText
+      ControlLook.DropDownHeader.Font.Height = -11
+      ControlLook.DropDownHeader.Font.Name = 'Tahoma'
+      ControlLook.DropDownHeader.Font.Style = []
+      ControlLook.DropDownHeader.Visible = True
+      ControlLook.DropDownHeader.Buttons = <>
+      ControlLook.DropDownFooter.Font.Charset = DEFAULT_CHARSET
+      ControlLook.DropDownFooter.Font.Color = clWindowText
+      ControlLook.DropDownFooter.Font.Height = -11
+      ControlLook.DropDownFooter.Font.Name = 'Tahoma'
+      ControlLook.DropDownFooter.Font.Style = []
+      ControlLook.DropDownFooter.Visible = True
+      ControlLook.DropDownFooter.Buttons = <>
+      ControlLook.ToggleSwitch.BackgroundBorderWidth = 1.000000000000000000
+      ControlLook.ToggleSwitch.ButtonBorderWidth = 1.000000000000000000
+      ControlLook.ToggleSwitch.CaptionFont.Charset = DEFAULT_CHARSET
+      ControlLook.ToggleSwitch.CaptionFont.Color = clWindowText
+      ControlLook.ToggleSwitch.CaptionFont.Height = -12
+      ControlLook.ToggleSwitch.CaptionFont.Name = 'Segoe UI'
+      ControlLook.ToggleSwitch.CaptionFont.Style = []
+      ControlLook.ToggleSwitch.Shadow = False
+      Filter = <>
+      FilterDropDown.Font.Charset = DEFAULT_CHARSET
+      FilterDropDown.Font.Color = clWindowText
+      FilterDropDown.Font.Height = -11
+      FilterDropDown.Font.Name = 'Tahoma'
+      FilterDropDown.Font.Style = []
+      FilterDropDown.TextChecked = 'Checked'
+      FilterDropDown.TextUnChecked = 'Unchecked'
+      FilterDropDownClear = '(All)'
+      FilterEdit.TypeNames.Strings = (
+        'Starts with'
+        'Ends with'
+        'Contains'
+        'Not contains'
+        'Equal'
+        'Not equal'
+        'Larger than'
+        'Smaller than'
+        'Clear')
+      FixedColWidth = 66
+      FixedRowHeight = 22
+      FixedFont.Charset = DEFAULT_CHARSET
+      FixedFont.Color = clWindowText
+      FixedFont.Height = -11
+      FixedFont.Name = 'Tahoma'
+      FixedFont.Style = [fsBold]
+      FloatFormat = '%.2f'
+      HoverButtons.Buttons = <>
+      HTMLSettings.ImageFolder = 'images'
+      HTMLSettings.ImageBaseName = 'img'
+      Look = glCustom
+      PrintSettings.DateFormat = 'dd/mm/yyyy'
+      PrintSettings.Font.Charset = DEFAULT_CHARSET
+      PrintSettings.Font.Color = clWindowText
+      PrintSettings.Font.Height = -11
+      PrintSettings.Font.Name = 'Tahoma'
+      PrintSettings.Font.Style = []
+      PrintSettings.FixedFont.Charset = DEFAULT_CHARSET
+      PrintSettings.FixedFont.Color = clWindowText
+      PrintSettings.FixedFont.Height = -11
+      PrintSettings.FixedFont.Name = 'Tahoma'
+      PrintSettings.FixedFont.Style = []
+      PrintSettings.HeaderFont.Charset = DEFAULT_CHARSET
+      PrintSettings.HeaderFont.Color = clWindowText
+      PrintSettings.HeaderFont.Height = -11
+      PrintSettings.HeaderFont.Name = 'Tahoma'
+      PrintSettings.HeaderFont.Style = []
+      PrintSettings.FooterFont.Charset = DEFAULT_CHARSET
+      PrintSettings.FooterFont.Color = clWindowText
+      PrintSettings.FooterFont.Height = -11
+      PrintSettings.FooterFont.Name = 'Tahoma'
+      PrintSettings.FooterFont.Style = []
+      PrintSettings.PageNumSep = '/'
+      SearchFooter.Color = 16250613
+      SearchFooter.ColorTo = 16250613
+      SearchFooter.FindNextCaption = 'Find &next'
+      SearchFooter.FindPrevCaption = 'Find &previous'
+      SearchFooter.Font.Charset = DEFAULT_CHARSET
+      SearchFooter.Font.Color = clWindowText
+      SearchFooter.Font.Height = -11
+      SearchFooter.Font.Name = 'Tahoma'
+      SearchFooter.Font.Style = []
+      SearchFooter.HighLightCaption = 'Highlight'
+      SearchFooter.HintClose = 'Close'
+      SearchFooter.HintFindNext = 'Find next occurrence'
+      SearchFooter.HintFindPrev = 'Find previous occurrence'
+      SearchFooter.HintHighlight = 'Highlight occurrences'
+      SearchFooter.MatchCaseCaption = 'Match case'
+      SearchFooter.ResultFormat = '(%d of %d)'
+      SelectionColor = 14327846
+      SelectionTextColor = clWhite
+      Version = '9.1.2.0'
+      ColWidths = (
+        66
+        77
+        296
+        64)
+      RowHeights = (
+        22
+        22
+        22)
+    end
+  end
+  object GroupBox3: TGroupBox
+    Left = 0
+    Top = 437
+    Width = 587
+    Height = 61
+    Align = alBottom
+    TabOrder = 2
+    object bt_acepta: TcxButton
+      Left = 176
+      Top = 16
+      Width = 97
+      Height = 33
+      Caption = 'Aceptar'
+      TabOrder = 0
+      OnClick = bt_aceptaClick
+    end
+    object bt_cancelar: TcxButton
+      Left = 312
+      Top = 16
+      Width = 97
+      Height = 33
+      Caption = 'Cancelar'
+      TabOrder = 1
+      OnClick = bt_cancelarClick
+    end
+  end
+  object DS_gm: TDataSource
+    Left = 504
+    Top = 16
+  end
+  object DS_ClProd: TDataSource
+    Left = 536
+    Top = 72
+  end
+end

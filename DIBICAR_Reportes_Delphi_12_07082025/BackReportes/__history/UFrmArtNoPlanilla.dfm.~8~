@@ -1,0 +1,62 @@
+object FrmArtNoPlanilla: TFrmArtNoPlanilla
+  Left = 0
+  Top = 0
+  Caption = 'Art'#237'culos que no estaban en el archivo de carga de inventario'
+  ClientHeight = 510
+  ClientWidth = 849
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  OldCreateOrder = False
+  Position = poMainFormCenter
+  OnCreate = FormCreate
+  PixelsPerInch = 96
+  TextHeight = 13
+  object titulo: TDRLabel
+    Left = 88
+    Top = 24
+    Width = 665
+    Height = 73
+    AutoSize = False
+    Caption = 
+      'Art'#237'culos que no se encontraban en la planilla de stock, para ca' +
+      'rgar el inventario de Cierre de Periodo'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clNavy
+    Font.Height = -19
+    Font.Name = 'MS Sans Serif'
+    Font.Style = [fsBold]
+    ParentFont = False
+    Transparent = True
+    WordWrap = True
+    HiColor = clBlue
+    LoColor = clNavy
+    Border = boNone
+    Ctl3D = True
+    BlinkInterval = 300
+    Blink = blNone
+    Deep = 1
+  end
+  object GrillaArt: TStringGrid
+    Left = 40
+    Top = 112
+    Width = 777
+    Height = 297
+    ColCount = 4
+    FixedCols = 0
+    RowCount = 2
+    TabOrder = 0
+  end
+  object Button1: TButton
+    Left = 344
+    Top = 440
+    Width = 145
+    Height = 41
+    Caption = 'Aceptar'
+    TabOrder = 1
+    OnClick = Button1Click
+  end
+end

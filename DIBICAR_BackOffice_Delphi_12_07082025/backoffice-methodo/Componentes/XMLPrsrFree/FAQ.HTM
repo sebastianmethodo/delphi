@@ -1,0 +1,766 @@
+<html>
+<head>
+<title>Frequently asked questions</title>
+<!--link rel="stylesheet" href="sc.css"-->
+<!--link rel="stylesheet" href="ph.css"-->
+<!--link rel="stylesheet" href="default.css"-->
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<style type="text/css">
+<!--
+body,p,td,ol {font-family: Verdana, Arial, Helvetica, sans-serif;}
+td{font-family: garamond, serif}
+P, TD, OL{font-size: 10pt; font-style: normal; line-height: 12pt}
+A{text-decoration: none; color: #0000CC}
+h2 {font-family: Verdana, Arial, Helvetica, sans-serif; color: #000000; font-weight: bold;}
+hr{color: #000066}
+.PageFooter {	font-family: Verdana;
+		font-size: 7pt;
+		border: solid;
+		border-width: 2px 0px 0px 0px; 
+		padding-top: 10px; 
+		border-color: #000066 solid
+}
+-->
+</style>
+</head>
+
+<body bgcolor="#FFFFFF">
+<h2>XMLParser FAQ</h2>
+<p>&nbsp;</p>
+<h3><a href="#installation">Installation</a></h3>
+<h3><a href="#use">Use</a></h3>
+<h3><a href="#environment">Environment</a></h3>
+<h3><a href="#license">License</a></h3>
+<hr>
+
+
+<p>&nbsp;</p>
+<a name=installation><h3>Installation</h3></a>
+
+<a name=installation_q1></a>
+<p><b>1  </b>
+<table width="100%" border="0">
+  <tr>
+    <td width="2%" valign="top" bgcolor="E1E1E1">Q.</td>
+    <td width="98%" bgcolor="E1E1E1"><p>How to install XMLParser component?</p>
+</td>
+  </tr>
+  <tr>
+    <td width="2%" valign="top">A.</td>
+    <td width="98%"><ol>Installation steps:
+<li>Select menu Component/Install packages</li>
+<li>Press Add button and select file parsdpk.bpl</li>
+<li>Press Ok button</li>
+<li>Modify LibraryPath: menu Tools/Environment options/Library</li>
+</ol>
+</td>
+</tr>
+</table>
+
+
+
+<p>&nbsp;</p>
+<a name=use><h3>Use</h3></a>
+
+<a name=use_q1></a>
+<p><b>1  </b>
+<table width="100%" border="0">
+  <tr>
+    <td width="2%" valign="top" bgcolor="E1E1E1">Q.</td>
+    <td width="98%" bgcolor="E1E1E1"><p>How to create XMLParser component at runtime?</p></td>
+  </tr>
+  <tr>
+    <td width="2%" valign="top">A.</td>
+    <td width="98%"><p>Here is a sample:</p>
+<pre>
+var parser : TIcXMLParser;
+begin
+  parser := TIcXMLParser.Create(nil);
+  try
+    ... // do something
+  finally
+    parser.Free;
+  end;
+end;</pre>
+<p>Constuctor has one parameter. This is component's owner. If component is created at runtime and owner 
+is not specified, then it must be disposed manually.</p>
+</td>
+</tr>
+</table>
+
+<a name=use_q2></a>
+<p><b>2  </b>
+<table width="100%" border="0">
+  <tr>
+    <td width="2%" valign="top" bgcolor="E1E1E1">Q.</td>
+    <td width="98%" bgcolor="E1E1E1"><p>How to create xml document from xml file?</p></td>
+  </tr>
+  <tr>
+    <td width="2%" valign="top">A.</td>
+    <td width="98%"><p>You shold use one of two Parse methods. Parsing gets xml data from input and generates xml 
+	document in memory. Source of xml data can be file or stream. 
+<pre>
+function Parse(FileName : string; var doc : TIcXMLDocument) : boolean;
+function Parse(Stream : TStream; var doc : TIcXMLDocument) : boolean; 
+</pre>
+<pre>
+var 
+  doc : TIcXMLDocument;
+  fileName : string; 
+begin
+  try
+    XMLParser.Parse(fileName,doc);
+  finally
+    doc.Free;
+  end;
+end;
+</pre>
+<p>If parsing was successful, then new document is created and it should be disposed manually at the end of program. 
+If existing document is passed to parse method, then it is cleared first (all nodes are removed). 
+When parsing failed empty document is returned.</p>
+<p><b>Caution:</b> XMLDocument does not heave to be created before parsing, but it must be disposed at the end of program.
+</td>
+</tr>
+</table>
+
+<a name=use_q3></a>
+<p><b>3  </b>
+<table width="100%" border="0">
+  <tr>
+    <td width="2%" valign="top" bgcolor="E1E1E1">Q.</td>
+    <td width="98%" bgcolor="E1E1E1"><p>What returns <i>TIcXMLParser.Parse</i> function?</p>
+</td>
+  </tr>
+  <tr>
+    <td width="2%" valign="top">A.</td>
+    <td width="98%"><p>Result of <i>Parse</i> function has meaning only if validation occurs after parsing 
+	(when <i>ValidateDocument</i> property is set ot true). These two source fragments are equivalent:</p>
+<pre>
+XMLParser.ValidateDocument := true;
+result := XMLParser.Parse('file.xml',doc); 
+</pre>
+<pre>
+XMLParser.ValidateDocument := false;
+XMLParser.Parse('file.xml',doc);
+result := XMLParser.Validate(doc); 
+</pre>
+</td>
+</tr>
+</table>
+
+<a name=use_q4></a>
+<p><b>4  </b>
+<table width="100%" border="0">
+  <tr>
+    <td width="2%" valign="top" bgcolor="E1E1E1">Q.</td>
+    <td width="98%" bgcolor="E1E1E1"><p>How to parse data stored in a String (not StringList)? How can I do this 
+	with your component?</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="2%" valign="top">A.</td>
+    <td width="98%"><p>XMLParser component accepts data from two inputs: file and stream. You can create TStringStream 
+	and use method Parse(Stream : TStream; doc : TIcXMLDocument). Here is a sample<p>
+<pre>
+var stream : TStringStream;
+    xmlParser : TIcXMLParser;
+    doc : TIcXMLDocument;
+    input : string;
+begin
+  ...
+  stream := TStringStream.Create(input);
+  try
+    xmlParser.Parse(stream,doc);
+  finally
+    stream.Free;
+  end;
+end;</pre>
+</td>
+</tr>
+</table>
+
+<a name=use_q5></a>
+<p><b>5  </b>
+<table width="100%" border="0">
+  <tr>
+    <td width="2%" valign="top" bgcolor="E1E1E1">Q.</td>
+    <td width="98%" bgcolor="E1E1E1"><p>How to validate xml document?</p></td>
+  </tr>
+  <tr>
+    <td width="2%" valign="top">A.</td>
+    <td width="98%"><p>You should use <i>TIcXMLParser.Validate</i> function with XMLDocument or
+	automatically validate document after parsing by setting <i>TIcXMLParser.ValidateDocument</i> property to true.<p>
+<p>See <a href="#use_q3">question 3</a></p>
+</td>
+</tr>
+</table>
+
+<a name=use_q6></a>
+<p><b>6  </b>
+<table width="100%" border="0">
+  <tr>
+    <td width="2%" valign="top" bgcolor="E1E1E1">Q.</td>
+    <td width="98%" bgcolor="E1E1E1"><p>How to obtain list of validation errors?</p></td>
+  </tr>
+  <tr>
+    <td width="2%" valign="top">A.</td>
+    <td width="98%"><p>If document is not valid, then property <i>ValidationErrors</i> contains all errors. 
+	ValidationErrors is a list of TIcError objects. Single error object contains error message and reference to node, 
+	which returned this error. You can simply display list of error messages in a list box and access node, 
+	on which occured error, by clicking on some message in list.<br>
+	Below is a sample:</p> 
+<pre>
+var 
+  doc : TIcXMLDocument;
+  isValid : boolean;
+  lbErrors : TListBox;
+begin
+  ...
+  isValid := XMLParser.Validate(doc);
+  if isValid
+    then ShowMessage('Document is valid')
+    else begin
+	  XMLParser.ValidationErrors.CreateMessagesList(lbErrors.Items);
+      ShowMessage('Document is not valid');
+    end;
+end;
+</pre>
+<p>Method <i>CreateMessagesList</i> copies messages from <i>ValidationErrors</i> into specified string list.</p>
+<p>If you want to assign error objects to items in string list you should scan <i>ValidationErrors</i> list manually.
+Then you can access node which returns error.<p>
+<pre>
+var failedNode : TIcXMLNode;
+begin
+  failedNode := TIcError(XMLParser.ValidationErrors[lbErrors.ItemIndex]).Node;
+end;
+</pre> 
+</td>
+</tr>
+</table>
+
+<a name=use_q7></a>
+<p><b>7  </b>
+<table width="100%" border="0">
+  <tr>
+    <td width="2%" valign="top" bgcolor="E1E1E1">Q.</td>
+    <td width="98%" bgcolor="E1E1E1"><p>How can I access the 2nd or 3rd node (in sample below) 
+      directly without recursive functions? I would like a function that returns TIcXMLNode as 
+      result so I can do what I want with it later!</p>
+<pre>
+&lt;r2setup&gt;
+  &lt;users&gt;
+    &lt;user&gt;...&lt;/user&gt;
+    &lt;user&gt;...&lt;/user&gt;
+    &lt;user&gt;...&lt;/user&gt;
+  &lt;/users&gt;
+&lt;/r2setup&gt;
+</pre>
+</td>
+  </tr>
+  <tr>
+    <td width="2%" valign="top">A.</td>
+    <td width="98%"><p>There is solution for this problem, but accessing elements 
+      by index is slower than recursive accessing (every element has pointer to 
+      its next element). First you should use <i>GetChildern</i> method of TIcXMLElement class. 
+      It returns list of child elements for calling element.</P> 
+<pre>procedure TIcXMLElement.GetChildren(nl : TIcNodeList);</pre>
+      <p>Node list should be created before and disposed after using, because elements in 
+      list are copies, not references. Then you can access every element in the 
+      list with method <i>Item</i>.</p>
+<pre>function TIcNodeList.Item(Index : integer; NodeType : byte) : TIcXMLNode;</pre>
+      <p>Node type for TIcXMLElement is <i>ntElement</i>. First node in list has index 1.<br>
+      There is sample solution of this problem.</p>
+<pre>
+var doc : TIcXMLDocument;
+    nl : TIcNodeList;
+    e,c1,c2,c3 : TIcXMLelement;
+begin
+  e := doc.GetDocumentElement.GetFirstChild; // returns 'users' el element
+  nl := TIcNodeList.Create;
+  try
+    e.GetChildren(nl); // returns list of 'users' children
+        
+    c1 := nl.Item(1,ntElement); // first child in the list
+    c2 := nl.Item(2,ntElement); // second child in the list
+    c3 := nl.Item(3,ntElement); // third child in the list
+    ...
+  finally
+    nl.Free; // finally free nodelist
+  end;
+end;</pre> 
+    </td>
+  </tr>
+</table>
+
+<a name=use_q8></a>
+<p><b>8  </b>
+<table width="100%" border="0">
+  <tr>
+    <td width="2%" valign="top" bgcolor="E1E1E1">Q.</td>
+    <td width="98%" bgcolor="E1E1E1"><p>Am I right that the function to retrieve 
+      the value between &lt;TAG&gt; and &lt;/TAG&gt; is <i>GetValue</i>?! If so, what 
+      does TAG1.GetValue return in the following case?</p>
+<pre>
+&lt;TAG1&gt;
+  This is a test
+  &lt;TAG2&gt;
+    Another Test
+  &lt;/TAG2&gt;
+  ... the second part
+&lt;/TAG1&gt;</pre>
+    </td>
+  </tr>
+  <tr>
+    <td width="2%" valign="top">A.</td>
+    <td width="98%"><p>No, it isn't true. Every node of XML document inherits from 
+      TIcXMLNode and has two properties: name and value. Some nodes (like element) 
+      has valid only name property and value is undefined; some has valid only 
+      value property (like character data) and attributes nodes have both properties 
+      (attribute has name and value). So, character data (data between two tags) 
+      aren't value of element node. This is independent node. You can access this 
+      value by calling element node's method <i>GetFirstCharData</i> or <i>GetCharData(index)</i>. 
+      Element can have more than one data nodes like in this sample:</p>
+<pre>
+&lt;e&gt;
+  char data1
+  &lt;child1/&gt;
+    char data2
+  &lt;child2/&gt;
+&lt;/e&gt;</pre>
+      <p>In your sample <i>GetValue</i> for element returns empty string, because elements 
+      hasn't value.<br>
+      Below is sample code how to obtain all nodes in your sample xml document:</p>
+<pre>
+var text1, text2 : TIcXMLText;
+    el1,el2,el3 : TIcXMLElement;
+begin
+  el1 := doc.GetDocumentElement; // returns root element "e"
+  text1 := el1.GetFirstCharData; // returns character data node
+  text1.GetValue; 		 // returns "char data1" string
+  el2 := el1.GetFirstChild;      // returns element "child1" (child of "e")
+  text2 := el2.GetFirstCharData; // returns character data node
+  text2.GetValue;		 // returns "char data2"
+  el3 := el2.NextSibling;        // returns element "child2" 
+end;</pre>
+      
+    </td>
+  </tr>
+</table>
+
+<a name=use_q9></a>
+<p><b>9   </b> 
+<table width="100%" border="0">
+  <tr>
+    <td width="2%" valign="top" bgcolor="E1E1E1">Q.</td>
+    <td width="98%" bgcolor="E1E1E1"><p>How to access all elements from content model?
+      Method TContent Model.GetChildList.Item(x,0) does not return all elements, some are ignored.</p></td>
+  </tr>
+  <tr>
+    <td width="2%" valign="top">A.</td>
+    <td width="98%"><p>Accessing nodes from content model in this way may give unexpected 
+      result. More effective way to access nodes from Nodelist (especially when 
+      you iterate whole list) is moving from one node to next. It is sole safe way (at this time) to access 
+      nodes from content model. Below is example how to use this:</p>
+<pre>
+var
+  nl : TIcNodeList;
+  node : TIcXMLNode;
+
+begin
+  nl := doc.GetDocumentType.GetElementDecl('some_element').GetContentModel.GetChildList;
+
+  node := nl.GetFirst;
+  while node <> nil do
+    begin
+      node.GetName; // name of element in content model
+      node := node.Next;
+    end;
+end;</pre>
+      <p> You can access nodes with specified type using methods GetRoot(nodeType) 
+        and NextSibling instead of GetFirst and Next.</p>
+    </td>
+  </tr>
+</table>
+
+<a name=use_q10></a>
+<p><b>10  </b>
+<table width="100%" border="0">
+  <tr>
+    <td width="2%" valign="top" bgcolor="E1E1E1">Q.</td>
+    <td width="98%" bgcolor="E1E1E1"><p>How to specify an external DTD for XML document? The 
+      only function I found that looked like it might be what I need is SetDocumentType, 
+      but it takes an TIcDocumentType object which has no way of referring to an external DTD.</p></td>
+  </tr>
+  <tr>
+    <td width="2%" valign="top">A.</td>
+    <td width="98%"><p>You can assign external DTD by specifying system literal for 
+      DTD. TIcDocumentType uses method SetSystemLiteral derived from TIcExternalNode 
+      to do this. Assigned external DTD is immediately parsed.<br>
+      <b>Caution:</b> You should assign dtd to xml document before setting system literal.</p>
+<pre> 
+doc := TIcXMLDocument.Create;
+dtd := TIcDocumentType.Create('root',doc);
+// assigns dtd to document
+doc.SetDocumentType(dtd);
+// specifies external dtd and parses it
+dtd.SetSystemLiteral('external.dtd');
+</pre>
+      </td>
+  </tr>
+</table>
+
+<a name=use_q11></a>
+<p><b>11  </b>
+<table width="100%" border="0">
+  <tr>
+    <td width="2%" valign="top" bgcolor="E1E1E1">Q.</td>
+    <td width="98%" bgcolor="E1E1E1"><p>Is there any property I can set to leave spaces 
+	before and after the equal sign in attribute definition?<br>
+	I would like to write attribute like: &lt;anelement attribute="value"/&gt;</p></td>
+  </tr>
+  <tr>
+    <td width="2%" valign="top">A.</td>
+    <td width="98%"><p>Formatting of xml attributes is hardcoded in component and 
+      there is no possibility to change it.</p></td>
+  </tr>
+</table>
+
+<a name=use_q12></a>
+<p><b>12  </b>
+<table width="100%" border="0">
+  <tr>
+    <td width="2%" valign="top" bgcolor="E1E1E1">Q.</td>
+    <td width="98%" bgcolor="E1E1E1"><p>I get Access Violation error, when I'm trying to 
+set system literal for DTD.</p></td>
+  </tr>
+  <tr>
+    <td width="2%" valign="top">A.</td>
+    <td width="98%"><p>When method SetSystemLiteral assigns system literal do DTD, linked 
+DTD content is immediately parsed and attached to xml document. These operations require
+existing document. Therefore DTD node should be attached to xml document first, then system
+literal can be set.</p>
+<p>See <a href="#use_q10">question 10</a></p>
+</td>
+</tr>
+</table
+
+<a name=use_q13></a>
+<p><b>13  </b>
+<table width="100%" border="0">
+  <tr>
+    <td width="2%" valign="top" bgcolor="E1E1E1">Q.</td>
+    <td width="98%" bgcolor="E1E1E1"><p>What is necessary to add another encoding schema 
+to the xml parser</p></td>
+  </tr>
+  <tr>
+    <td width="2%" valign="top">A.</td>
+    <td width="98%"><p>To add new encoding schema to XMLParser it is necessary to widen
+enumerated type and two tables in IcCodePages.pas file.</p>
+<p><b>TEncoding</b> - enumerated type of all supported encodings. New item has
+          to be added after US_ASCII and before UTF_8 encoding (because two
+          last items UTF_8 and UTF_16 aren't in conversion table).</p>     
+<p><b>cps</b> - array containing names for encodings</p>
+<p><b>iso</b> - array containing conversion tables for every encoding. There are
+    proper unicode chars for every char from given encoding (from #00
+    to #FF).</p>
+</td>
+</tr>
+</table>
+
+<a name=use_q14></a>
+<p><b>14  </b>
+<table width="100%" border="0">
+  <tr>
+    <td width="2%" valign="top" bgcolor="E1E1E1">Q.</td>
+    <td width="98%" bgcolor="E1E1E1"><p>How to get element value? I used TIcXMLElement.GetValue 
+method, but it doesn't work. I have such xml document:</p>
+<pre>&lt;element&gt;
+  element value
+&lt;/element&gt;</pre>
+</td>
+  </tr>
+  <tr>
+    <td width="2%" valign="top">A.</td>
+    <td width="98%"><p>Text between opening and closing tags isn't value of xml element.
+It is another xml node - character data. Character data are represented by TIcXMLText node. 
+In xml document structure this node is child of element containig it. So, to get value of character
+data you should use method TIcXMLText.GetValue. First you have to get XMLText node with 
+TIcXMLElement.GetFirstCharData method.</p>
+<p>XMLElement nodes don't have value, only name. XMLText nodes have valid only value, don't have name.</p>
+<p>See <a href="#use_q8">question 8</a></p>
+</td>
+</tr>
+</table>
+
+<a name=use_q15></a>
+<p><b>15  </b>
+<table width="100%" border="0">
+  <tr>
+    <td width="2%" valign="top" bgcolor="E1E1E1">Q.</td>
+    <td width="98%" bgcolor="E1E1E1"><p>Is it possible to validate XML documents versus schema (XSD) with
+XMLParser component?</p>
+</td>
+  </tr>
+  <tr>
+    <td width="2%" valign="top">A.</td>
+    <td width="98%"><p> It isn't possible to validate XML documents versus XSD schema using
+  our XMLParser component. We don't plan to support this validation schema.
+<p>
+</td>
+</tr>
+</table>
+
+<a name=use_q16></a>
+<p><b>16  </b>
+<table width="100%" border="0">
+  <tr>
+    <td width="2%" valign="top" bgcolor="E1E1E1">Q.</td>
+    <td width="98%" bgcolor="E1E1E1"><p>Is it possible to include the reference to a stylesheet file
+(&lt;?xml:stylesheet ...&gt; ) and the reference to a DTD file ( &lt;!DOCTYPE ....&gt;) in the header of an XML file
+produced with the IcXMLDocument object ?
+</p>
+</td>
+  </tr>
+  <tr>
+    <td width="2%" valign="top">A.</td>
+    <td width="98%"><p> Stylesheets are not supported with XMLParser. Reference to DTD file can be included in xml file.<p>
+      <p>See <a href="#use_q10">question 10</a></p>
+</td>
+</tr>
+</table>
+
+<a name=use_q17></a>
+<p><b>17  </b>
+<table width="100%" border="0">
+  <tr>
+    <td width="2%" valign="top" bgcolor="E1E1E1">Q.</td>
+    <td width="98%" bgcolor="E1E1E1"><p>How to create XMLDocument from scratch and write it back out?
+</p>
+</td>
+  </tr>
+  <tr>
+    <td width="2%" valign="top">A.</td>
+    <td width="98%"><p>Below is a sample code, explaining how to create XMLDocument.</p>
+<pre>
+var doc : TIcXMLDocument;
+    test,item : TIcXMLElement;
+    parser : TIcXMLParser;
+begin
+  parser := TIcXLMParser.Create(nil);			// create XMLParser component if it wasn't created at design-time
+
+  doc := TIcXMLDocument.Create;				// create XMLDocument
+  doc.AssignParser(parser);                   		// associate XMLDocument with XMLParser component
+  test := doc.CreateElement('test');			// create element 'test'
+  doc.SetDocumentElement(test);				// set element 'test' as root element of XMLDocument
+  item := doc.CreateElement('item');			// create element 'item'
+  test.AppendChild(item);     				// set element 'item' as child of 'test'
+  item.SetAttribute('attribute','value');		// set attribute for element 'item'
+  item.SetCharData(doc.CreateTextNode('sample text'));  // create character data and appends it to 'item'
+
+  doc.Write('file.xml');				// write XMLDocument to file
+
+  doc.Free;
+  parser.Free;
+end;
+</pre>
+<p>This sample creates file 'file.xml' with the following content:</p>
+<pre>
+&lt;?xml version = "1.0"?&gt;
+
+&lt;test&gt;
+   &lt;item attribute = "value"&gt;sample text&lt;/item&gt;
+&lt;/test&gt;
+</pre>
+</td>
+</tr>
+</table>
+
+<a name=use_q18></a>
+<p><b>18  </b>
+<table width="100%" border="0">
+  <tr>
+    <td width="2%" valign="top" bgcolor="E1E1E1">Q.</td>
+    <td width="98%" bgcolor="E1E1E1"><p>How to add new XMLElement as a sibling of another one?
+</p>
+</td>
+  </tr>
+  <tr>
+    <td width="2%" valign="top">A.</td>
+    <td width="98%"><p>You have to use AppendChild method for parent of XMLElement, which is on the same level like new.</p>
+<pre>
+  TIcXMLElement(e1.GetParent).AppendChild(e2);
+</pre>
+<p>Element e2 will be sibling of element e1.</p>
+</td>
+</tr>
+</table>
+
+<a name=use_q19></a>
+<p><b>19  </b>
+<table width="100%" border="0">
+  <tr>
+    <td width="2%" valign="top" bgcolor="E1E1E1">Q.</td>
+    <td width="98%" bgcolor="E1E1E1"><p>Why I get an access violation when I try to write XMLDocument to file?
+</p>
+</td>
+  </tr>
+  <tr>
+    <td width="2%" valign="top">A.</td>
+    <td width="98%"><p> XMLDocuments needs XMLParser component for some operations (like writting to file, setting system literal, 
+etc.). Method TIcXMLDocument.AssignParser associates xmlDocument with xmlParser. When document is creatd by parsing file it is 
+associated automatically with xmlParser, but manually created documents need to call this method.</p>
+<pre>
+  doc := TIcXMLDocument.Create;
+  doc.AssignParser(XMLParser);
+  // now we can write to file
+  doc.Write('file');
+</pre>
+<p>In the verion 2.4.11 you get message box with information about this instead of exception information.</p>
+</td>
+</tr>
+</table>
+
+<a name=use_q20></a>
+<p><b>20  </b>
+<table width="100%" border="0">
+  <tr>
+    <td width="2%" valign="top" bgcolor="E1E1E1">Q.</td>
+    <td width="98%" bgcolor="E1E1E1"><p>Does destructor of XMLDocument dispose memory of all document's elements?
+</p>
+</td>
+  </tr>
+  <tr>
+    <td width="2%" valign="top">A.</td>
+    <td width="98%"><p>XMLDocument disposes memory of all nodes (elements, comments, attributes) wich are attached to it. 
+If you create xmlelement and append to document (with method AppendChild), then you don't need to dispose it (because 
+xmldocument do this).</p>
+<pre>
+var doc : TIcXMLDocument;
+    e : TIcXMLElement;
+begin
+  xmlParser.Parse('file.xml',doc);
+  e := doc.GetDocumentElement;
+
+  // do something
+
+  doc.Free;
+end;  
+</pre>
+<p>In sample above element <i>e</i> can't be disposed manually, because it is contained in xmldocument and will be disposed by 
+this document</p>
+<p><b>Caution:</b> XMLDocument is created by XMLParser in this sample and should be disposed.</p>
+</td>
+</tr>
+</table>
+
+<a name=use_q21></a>
+<p><b>21  </b>
+<table width="100%" border="0">
+  <tr>
+    <td width="2%" valign="top" bgcolor="E1E1E1">Q.</td>
+    <td width="98%" bgcolor="E1E1E1"><p>Does the parser support nested CDATA sections?</p>
+</td>
+  </tr>
+  <tr>
+    <td width="2%" valign="top">A.</td>
+    <td width="98%"><p>In conformity with <a href="http://www.w3.org/TR/2000/REC-xml-20001006">W3C recomendation for XML 1.0</a>
+ (point 2.7) CDAta sections cannot nest. <i>"CDATA sections may occur anywhere character data may occur; they are used 
+to escape blocks of text containing characters which would otherwise be recognized as markup."</i> CDATA section cannot contain
+markup ']]>'.</p>
+</td>
+</tr>
+</table>
+
+
+<p>&nbsp;</p>
+<a name=environment><h3>Environment</h3></a>
+
+<a name=environment_q1></a>
+<p><b>1  </b>
+<table width="100%" border="0">
+  <tr>
+    <td width="2%" valign="top" bgcolor="E1E1E1">Q.</td>
+    <td width="98%" bgcolor="E1E1E1"><p>I'm using Your free XMLParser version 2.4.x.0 
+      for Delphi 5.0 and it doesn't work under Windows 95 second edition.</p></td>
+  </tr>
+  <tr>
+    <td width="2%" valign="top">A.</td>
+    <td width="98%"><p>This problems occurs, when you want to use 16-bit parser under 
+      Windows 95. XMLParser working in this mode uses internally unicode characters, 
+      but Windows 95 doesn't support unicode. If you want to use XMLParser under 
+      Windows 95, you should use 8-bit version. Under Windows 98 or NT you can 
+      use both versions.</p> </td>
+  </tr>
+</table>
+
+
+
+<p>&nbsp;</p>
+<a name=license><h3>License</h3></a>
+
+<a name=license_q1></a>
+<p><b>1  </b>
+<table width="100%" border="0">
+  <tr>
+    <td width="2%" valign="top" bgcolor="E1E1E1">Q.</td>
+    <td width="98%" bgcolor="E1E1E1"><p>I downloaded XMLParser component from internet, but there isn't 
+source code. Why?</p>
+</td>
+  </tr>
+  <tr>
+    <td width="2%" valign="top">A.</td>
+    <td width="98%"><p>Source code is available only for registered users, who bought XMLParser component.<p>
+</td>
+</tr>
+</table>
+
+<a name=license_q2></a>
+<p><b>2  </b>
+<table width="100%" border="0">
+  <tr>
+    <td width="2%" valign="top" bgcolor="E1E1E1">Q.</td>
+    <td width="98%" bgcolor="E1E1E1"><p>Are there any limitations in free version of XMLParser component?</p>
+</td>
+  </tr>
+  <tr>
+    <td width="2%" valign="top">A.</td>
+    <td width="98%"><p>Free version is fully functional. It doesn't contain source code.<p>
+</td>
+</tr>
+</table>
+
+<a name=license_q3></a>
+<p><b>3  </b>
+<table width="100%" border="0">
+  <tr>
+    <td width="2%" valign="top" bgcolor="E1E1E1">Q.</td>
+    <td width="98%" bgcolor="E1E1E1"><p>How can I buy XMLParser component?</p>
+</td>
+  </tr>
+  <tr>
+    <td width="2%" valign="top">A.</td>
+    <td width="98%"><p>Please visit our web page at address: <a href="http://www.icom-dv.de">www.icom-dv.de</a><p>
+</td>
+</tr>
+</table>
+
+<a name=license_q4></a>
+<p><b>4  </b>
+<table width="100%" border="0">
+  <tr>
+    <td width="2%" valign="top" bgcolor="E1E1E1">Q.</td>
+    <td width="98%" bgcolor="E1E1E1"><p>Are future upgrades included in the price or there will be a 
+	special upgrade price from one version to the other?</p>
+</td>
+  </tr>
+  <tr>
+    <td width="2%" valign="top">A.</td>
+    <td width="98%"><p>All upgrades are included in the buy price.<p>
+</td>
+</tr>
+</table>
+
+
+<p class=PageFooter>2000 Icom Datenverarbeitungs GmbH</p>
+</body>
+</html>

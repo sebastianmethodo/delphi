@@ -1,0 +1,365 @@
+object FrmPeriodicidadArticulos: TFrmPeriodicidadArticulos
+  Left = 369
+  Top = 161
+  Width = 701
+  Height = 526
+  Caption = 'Periodicidad de Inventario para Art'#237'culos'
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'MS Sans Serif'
+  Font.Style = []
+  OldCreateOrder = False
+  Position = poMainFormCenter
+  PixelsPerInch = 96
+  TextHeight = 13
+  object Button1: TButton
+    Left = 208
+    Top = 448
+    Width = 97
+    Height = 33
+    Caption = 'Aceptar'
+    TabOrder = 0
+    OnClick = Button1Click
+  end
+  object Button2: TButton
+    Left = 360
+    Top = 448
+    Width = 89
+    Height = 33
+    Caption = 'Cancelar'
+    TabOrder = 1
+    OnClick = Button2Click
+  end
+  object GroupBox1: TGroupBox
+    Left = 8
+    Top = 8
+    Width = 321
+    Height = 289
+    Caption = ' Origen '
+    TabOrder = 2
+    object Label1: TLabel
+      Left = 16
+      Top = 196
+      Width = 36
+      Height = 13
+      Caption = 'Buscar:'
+    end
+    object rdb_AllArt: TRadioButton
+      Left = 16
+      Top = 22
+      Width = 185
+      Height = 17
+      Caption = 'Traspasar por Art'#237'culos'
+      TabOrder = 0
+      OnClick = rdb_AllArtClick
+    end
+    object rdb_GrpArt: TRadioButton
+      Left = 16
+      Top = 232
+      Width = 241
+      Height = 17
+      Caption = 'Traspasar por Grupo Art'#237'culo'
+      TabOrder = 1
+      OnClick = rdb_GrpArtClick
+    end
+    object Txt_busca: TEdit
+      Left = 56
+      Top = 192
+      Width = 145
+      Height = 21
+      TabOrder = 2
+      OnChange = Txt_buscaChange
+    end
+    object cbx_GrpArt: TDBLookupComboBox
+      Left = 32
+      Top = 248
+      Width = 273
+      Height = 21
+      KeyField = 'id_grupo'
+      ListField = 'nombre'
+      ListSource = DataSource2
+      TabOrder = 3
+    end
+    object DBGrid1: TDBGrid
+      Left = 32
+      Top = 40
+      Width = 273
+      Height = 137
+      DataSource = DataSource1
+      Options = [dgTitles, dgIndicator, dgColumnResize, dgColLines, dgRowLines, dgTabs, dgRowSelect, dgConfirmDelete, dgCancelOnExit]
+      TabOrder = 4
+      TitleFont.Charset = DEFAULT_CHARSET
+      TitleFont.Color = clWindowText
+      TitleFont.Height = -11
+      TitleFont.Name = 'MS Sans Serif'
+      TitleFont.Style = []
+      Columns = <
+        item
+          Expanded = False
+          FieldName = 'id_articulo'
+          Visible = False
+        end
+        item
+          Expanded = False
+          FieldName = 'nombre'
+          Title.Caption = 'Nombre'
+          Visible = True
+        end>
+    end
+  end
+  object GroupBox2: TGroupBox
+    Left = 384
+    Top = 8
+    Width = 289
+    Height = 289
+    Caption = ' Destino '
+    TabOrder = 3
+    object gr_art: TStringAlignGrid
+      Left = 8
+      Top = 24
+      Width = 273
+      Height = 257
+      ColCount = 2
+      FixedCols = 0
+      RowCount = 2
+      TabOrder = 0
+      ColWidths = (
+        -1
+        243)
+      Cells = (
+        0
+        0
+        'Codigo'
+        1
+        0
+        'Nombre')
+      PropCell = ()
+      PropCol = ()
+      PropRow = ()
+      PropFixedCol = ()
+      PropFixedRow = ()
+    end
+  end
+  object Button3: TButton
+    Left = 336
+    Top = 128
+    Width = 41
+    Height = 25
+    Caption = '>'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -13
+    Font.Name = 'MS Sans Serif'
+    Font.Style = []
+    ParentFont = False
+    TabOrder = 4
+    OnClick = Button3Click
+  end
+  object Button4: TButton
+    Left = 336
+    Top = 160
+    Width = 41
+    Height = 25
+    Caption = '>>'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -13
+    Font.Name = 'MS Sans Serif'
+    Font.Style = []
+    ParentFont = False
+    TabOrder = 5
+    OnClick = Button4Click
+  end
+  object GroupBox3: TGroupBox
+    Left = 8
+    Top = 304
+    Width = 665
+    Height = 137
+    Caption = ' Seleccione periodicidad para tomar inventario'
+    TabOrder = 6
+    object pnl_mensual: TPanel
+      Left = 136
+      Top = 16
+      Width = 513
+      Height = 113
+      BevelInner = bvLowered
+      TabOrder = 4
+      Visible = False
+      object Label3: TLabel
+        Left = 32
+        Top = 16
+        Width = 114
+        Height = 13
+        Caption = 'Seleccione d'#237'a del mes:'
+      end
+      object cbx_numdia: TComboBox
+        Left = 32
+        Top = 32
+        Width = 49
+        Height = 21
+        Style = csDropDownList
+        ItemHeight = 13
+        TabOrder = 0
+        Items.Strings = (
+          '1'
+          '2'
+          '3'
+          '4'
+          '5'
+          '6'
+          '7'
+          '8'
+          '9'
+          '10'
+          '11'
+          '12'
+          '13'
+          '14'
+          '15'
+          '16'
+          '17'
+          '18'
+          '19'
+          '20'
+          '21'
+          '22'
+          '23'
+          '24'
+          '25'
+          '26'
+          '27'
+          '28'
+          '29'
+          '30'
+          '')
+      end
+    end
+    object pnl_semanal: TPanel
+      Left = 136
+      Top = 16
+      Width = 513
+      Height = 113
+      BevelInner = bvLowered
+      TabOrder = 3
+      Visible = False
+      object Label2: TLabel
+        Left = 16
+        Top = 16
+        Width = 183
+        Height = 13
+        Caption = 'Seleccione los d'#237'as a tomar inventario:'
+      end
+      object chk_lu: TCheckBox
+        Left = 16
+        Top = 54
+        Width = 57
+        Height = 17
+        Caption = 'Lunes'
+        TabOrder = 0
+      end
+      object chk_ma: TCheckBox
+        Left = 85
+        Top = 54
+        Width = 57
+        Height = 17
+        Caption = 'Martes'
+        TabOrder = 1
+      end
+      object chk_mie: TCheckBox
+        Left = 153
+        Top = 54
+        Width = 73
+        Height = 17
+        Caption = 'Mi'#233'rcoles'
+        TabOrder = 2
+      end
+      object chk_jue: TCheckBox
+        Left = 233
+        Top = 54
+        Width = 57
+        Height = 17
+        Caption = 'Jueves'
+        TabOrder = 3
+      end
+      object chk_vie: TCheckBox
+        Left = 301
+        Top = 54
+        Width = 60
+        Height = 17
+        Caption = 'Viernes'
+        TabOrder = 4
+      end
+      object chk_sab: TCheckBox
+        Left = 368
+        Top = 54
+        Width = 65
+        Height = 17
+        Caption = 'S'#225'bado'
+        TabOrder = 5
+      end
+      object chk_dmg: TCheckBox
+        Left = 440
+        Top = 54
+        Width = 62
+        Height = 17
+        Caption = 'Domingo'
+        TabOrder = 6
+      end
+    end
+    object rdb_diario: TRadioButton
+      Left = 16
+      Top = 24
+      Width = 113
+      Height = 17
+      Caption = 'Diario'
+      TabOrder = 0
+      OnClick = rdb_diarioClick
+    end
+    object rdb_semanal: TRadioButton
+      Left = 16
+      Top = 64
+      Width = 113
+      Height = 17
+      Caption = 'Semanal'
+      TabOrder = 1
+      OnClick = rdb_semanalClick
+    end
+    object rdb_mensual: TRadioButton
+      Left = 16
+      Top = 104
+      Width = 113
+      Height = 17
+      Caption = 'Mensual'
+      TabOrder = 2
+      OnClick = rdb_mensualClick
+    end
+  end
+  object Query1: TQuery
+    DatabaseName = 'bdpos'
+    SQL.Strings = (
+      
+        'select id_articulo, nombre from articulo where activo=1 order by' +
+        ' nombre')
+    Left = 216
+    Top = 24
+  end
+  object DataSource1: TDataSource
+    DataSet = Query1
+    Left = 248
+    Top = 24
+  end
+  object DataSource2: TDataSource
+    DataSet = Query2
+    Left = 216
+    Top = 232
+  end
+  object Query2: TQuery
+    DatabaseName = 'bdpos'
+    SQL.Strings = (
+      'select id_grupo, nombre from grupo_articulos order by nombre')
+    Left = 248
+    Top = 232
+  end
+end

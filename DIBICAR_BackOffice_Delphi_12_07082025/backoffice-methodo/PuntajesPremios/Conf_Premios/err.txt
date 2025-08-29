@@ -1,0 +1,1 @@
+[Hint] UfrmCPremio.pas(97): Variable 'q' is declared but never used in 'TfrmCPremio.PQuery'

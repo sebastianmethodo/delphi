@@ -1,0 +1,15 @@
+program asport_proyecto;
+
+uses
+  Forms,
+  asport in 'asport.pas' {Form1},
+  UFrmUtilitarios in '..\Utilitarios\RepairStockB\UFrmUtilitarios.pas' {FrmUtilitarios};
+
+{$R *.RES}
+
+begin
+  Application.Initialize;
+  Application.CreateForm(TForm1, Form1);
+  Application.CreateForm(TFrmUtilitarios, FrmUtilitarios);
+  Application.Run;
+end.

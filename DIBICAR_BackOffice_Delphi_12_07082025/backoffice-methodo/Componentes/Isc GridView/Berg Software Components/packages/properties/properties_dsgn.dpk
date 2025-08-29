@@ -1,0 +1,45 @@
+package properties_dsgn;
+
+{$R *.res}
+{$ALIGN 8}
+{$ASSERTIONS ON}
+{$BOOLEVAL OFF}
+{$DEBUGINFO ON}
+{$EXTENDEDSYNTAX ON}
+{$IMPORTEDDATA ON}
+{$IOCHECKS ON}
+{$LOCALSYMBOLS ON}
+{$LONGSTRINGS ON}
+{$OPENSTRINGS ON}
+{$OPTIMIZATION ON}
+{$OVERFLOWCHECKS OFF}
+{$RANGECHECKS OFF}
+{$REFERENCEINFO ON}
+{$SAFEDIVIDE OFF}
+{$STACKFRAMES OFF}
+{$TYPEDADDRESS OFF}
+{$VARSTRINGCHECKS ON}
+{$WRITEABLECONST OFF}
+{$MINENUMSIZE 1}
+{$IMAGEBASE $400000}
+{$DESCRIPTION 'BergSoftware PropertiesView (Design)'}
+{$IMPLICITBUILD OFF}
+
+requires
+  rtl,
+  vcl,
+  designide,
+  properties_run,
+  dbrtl,
+  common_run,
+  vclx,
+  vcldb;
+
+contains
+  PropertiesView_reg in '..\..\source\properties\PropertiesView_reg.pas',
+  ItemsEditor in '..\..\source\properties\ItemsEditor.pas' {ItemForm},
+  PropertiesView_prop in '..\..\source\properties\PropertiesView_prop.pas',
+  DBPropertiesView_prop in '..\..\source\properties\DBPropertiesView_prop.pas',
+  DBItemsEditor in '..\..\source\properties\DBItemsEditor.pas';
+
+end.

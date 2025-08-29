@@ -1,0 +1,48 @@
+unit UFrmRptAbrirRep;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  Qrctrls, QuickRpt, ExtCtrls, Db, gtCstPlnEng, gtCstPDFEng,
+  gtExPDFEng, gtPDFEng, gtCstDocEng, gtCstSpdEng, gtCstXLSEng, gtExXLSEng,
+  gtXLSEng, gtClasses3, gtXportIntf, gtQRXportIntf, Bde.DBTables;
+
+type
+  TFrmRptAbrirRep = class(TForm)
+    QR: TQuickRep;
+    QRBand2: TQRBand;
+    QRLabel1: TQRLabel;
+    QRDBImage1: TQRDBImage;
+    QRDBText5: TQRDBText;
+    QRDBText6: TQRDBText;
+    QRDBText7: TQRDBText;
+    QRDBText8: TQRDBText;
+    Table1: TTable;
+    Table1Id_Conf: TAutoIncField;
+    Table1Rut: TStringField;
+    Table1Nombre: TStringField;
+    Table1Direccion: TStringField;
+    Table1Telefono: TStringField;
+    Table1Fax: TStringField;
+    Table1Email: TStringField;
+    Table1Logo: TGraphicField;
+    Table1RutContacto: TStringField;
+    Table1Contacto: TStringField;
+    Table1Tel_contacto: TStringField;
+    Table1Observacion: TStringField;
+    Table1DiaFiscal: TDateField;
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmRptAbrirRep: TFrmRptAbrirRep;
+
+implementation
+
+{$R *.DFM}
+
+end.

@@ -1,0 +1,135 @@
+unit UFrmListadoInvParcial;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
+  Dialogs, StdCtrls, DBCtrls, DB, DBTables;
+
+type
+  TFrmListadoInvParcial = class(TForm)
+    GroupBox1: TGroupBox;
+    rdb_diario: TRadioButton;
+    rdb_semanal: TRadioButton;
+    rdb_mensual: TRadioButton;
+    rdb_todos: TRadioButton;
+    Button1: TButton;
+    Button2: TButton;
+    cbx_nombredia: TComboBox;
+    GroupBox2: TGroupBox;
+    Label1: TLabel;
+    Query1: TQuery;
+    DataSource1: TDataSource;
+    cbx_bodega: TDBLookupComboBox;
+    procedure Button2Click(Sender: TObject);
+    procedure Button1Click(Sender: TObject);
+    procedure rdb_semanalClick(Sender: TObject);
+    procedure rdb_diarioClick(Sender: TObject);
+    procedure rdb_mensualClick(Sender: TObject);
+    procedure rdb_todosClick(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmListadoInvParcial: TFrmListadoInvParcial;
+
+implementation
+
+uses UFrmRptListadoArticulos;
+
+{$R *.dfm}
+
+procedure TFrmListadoInvParcial.Button2Click(Sender: TObject);
+begin
+    Close; 
+end;
+
+procedure TFrmListadoInvParcial.Button1Click(Sender: TObject);
+var
+    s,Filtro,FiltroNombreDia:string;
+    FiltroBodega:string;
+begin
+    Application.CreateForm(TFrmRptListadoArticulos,FrmRptListadoArticulos);
+
+    Filtro:='';
+    FiltroNombreDia:='';
+    FiltroBodega:='';
+    if rdb_diario.Checked then
+        Filtro:=' and i.tipo_inventario=1 ';
+
+    if rdb_semanal.Checked then begin
+        Filtro:=' and i.tipo_inventario=2 ';
+        case cbx_NombreDia.ItemIndex of
+             -1: FiltroNombreDia:='';
+              0: FiltroNombreDia:=' and i.lapso=2 ';
+              1: FiltroNombreDia:=' and i.lapso=3 ';
+              2: FiltroNombreDia:=' and i.lapso=4 ';
+              3: FiltroNombreDia:=' and i.lapso=5 ';
+              4: FiltroNombreDia:=' and i.lapso=6 ';
+              5: FiltroNombreDia:=' and i.lapso=7 ';
+              6: FiltroNombreDia:=' and i.lapso=1 ';
+        end;
+    end;
+
+    if rdb_mensual.Checked then
+        Filtro:=' and i.tipo_inventario=3 ';
+
+
+    if cbx_bodega.Text <> '' then
+        FiltroBodega:=' and s.id_bodega='+IntToStr(cbx_bodega.KeyValue);
+
+
+    s:='select i.id_articulo, CASE i.tipo_inventario WHEN 1 THEN "DIARIO"   WHEN 2 THEN "SEMANAL" ELSE "MENSUAL" END AS TipoInv, '
+          +'IF ( i.tipo_inventario=2,CASE i.lapso WHEN 1 THEN "DOMINGO" WHEN 2 THEN "LUNES" WHEN 3 THEN "MARTES" '
+          +'WHEN 4 THEN "MIERCOLES" WHEN 5 THEN "JUEVES" WHEN 6 THEN "VIERNES" WHEN 7 THEN "SABADO" END,"") AS Semana, '
+          +'CAST(IF (i.tipo_inventario=3,i.lapso,"") as CHAR) AS NumDia, a.nombre, u.nombre as "NomUnidad", g.nombre as "NombreGrupo", '
+          +'b.nombre as "NombreBodega" '
+          +'from articulo_inventario i, articulo a, unidad u, conversion_unid c, grupo_articulos g, stock_bodega s, bodega b '
+          +'where i.id_articulo=a.id_articulo and i.id_articulo=c.id_articulo and c.id_unid_inventario=u.id_unidad and g.id_grupo=a.id_grupo '
+          +'and i.id_articulo=s.id_articulo and s.id_bodega=b.id_bodega and b.id_bodega <> 0 and b.merma <> 1 and b.externa = 0 '
+          +Filtro
+          +FiltroNombreDia
+          FiltroBodega
+          +' ORDER BY b.nombre,g.nombre, a.nombre';
+
+    FrmRptListadoArticulos.qArt.Close;
+    FrmRptListadoArticulos.qArt.SQL.Clear;
+    FrmRptListadoArticulos.qArt.SQL.Add(s);
+    FrmRptListadoArticulos.qArt.Open;
+
+    if FrmRptListadoArticulos.qArt.Eof then
+        ShowMessage('No existen datos para listar')
+    else
+        FrmRptListadoArticulos.ListadoClientes.Preview;
+
+        
+end;
+
+procedure TFrmListadoInvParcial.rdb_semanalClick(Sender: TObject);
+begin
+  if rdb_semanal.Checked then
+    cbx_nombredia.Visible:=True
+end;
+
+procedure TFrmListadoInvParcial.rdb_diarioClick(Sender: TObject);
+begin
+  if rdb_diario.Checked then
+    cbx_nombredia.Visible:=False;
+end;
+
+procedure TFrmListadoInvParcial.rdb_mensualClick(Sender: TObject);
+begin
+  if rdb_mensual.Checked then
+    cbx_nombredia.Visible:=False;
+end;
+
+procedure TFrmListadoInvParcial.rdb_todosClick(Sender: TObject);
+begin
+  if rdb_todos.Checked then
+    cbx_nombredia.Visible:=False;
+end;
+
+end.

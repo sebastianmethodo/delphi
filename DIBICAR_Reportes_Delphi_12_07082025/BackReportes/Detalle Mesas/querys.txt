@@ -1,0 +1,11 @@
+SELECT 
+count(m.id_mesa) as cantidad,
+sum(f.monto) as monto
+FROM 
+mesa as m,
+fpago_mesa as f
+where
+m.cerrada is not null and
+m.numero not in ('999','9999','99999') and
+m.id_mesa=f.id_mesa and
+group by m.id_mesa

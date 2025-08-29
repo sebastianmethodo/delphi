@@ -1,0 +1,98 @@
+Steema SL
+
+1) TeeChart v4 VCL STANDARD (Delphi 6)
+2) TroubleShooting
+
+
+
+1) TeeChart v4 VCL STANDARD (Delphi 6)
+-----------------------------------
+Installing QuickReport TQRChart source code
+============================================
+
+Depending on which QuickReport version you have
+installed on your machine, you might need to 
+manually recompile a small package for the QRChart
+component to use the same QuickReport version you have.
+
+This allows you to install TeeChart with any
+past or future QuickReport version.
+
+
+Recompilation is easy.
+----------------------
+
+Warning: 
+ Check first you have QuickReport installed !
+ Visit QuickReport web site at www.qusoft.no for
+ upgrades.
+
+
+Installation Steps:
+====================
+
+1) Open Delphi 6.
+
+2) Go to the "Component->Install packages" and remove the DclQRT60.bpl package 
+   from the list (the "Remove" button).
+
+3) Close Delphi 6.
+
+4) Delete all old TQRChart component files : teeqr.dcp, DclTQR.dcp, TeeQr.dcu, 
+   DclTQR.dcu, qrtee.dcu, qrteereg.dcu, TeeQR.res from the Delphi6\Lib folder.
+   Delete TeeQR60.bpl from Windows \System\ (or \System32\) folder. 
+   Delete DclTQR60.bpl file from Delphi6\Bin\ folder.
+
+5) Open Delphi 6.
+
+6) Next, close all projects. Then go to the "File->Open project" menu and pick 
+   the the TeeQR.dpk package.
+
+7) Now click the "Compile" button. The package should compile fine. If you receive errors, 
+   see "TroubleShooting" below.
+
+8) Open ("File->Open project" menu) the DclTQR.dpk package.
+
+9) Now click the "Compile" button. The package should compile fine. If you receive errors, 
+   see "TroubleShooting" below.
+
+10) Copy the compiled packages (most probably they were compiled to Delphi6\Projects\BPL 
+    directory):
+
+    - TeeQR60.bpl to Windows\System (or WinNT\System32) directory
+    - DclTQR60.bpl to Delphi6\Bin directory
+    - TeeQR.dcp to Delphi6\Lib directory
+    - DclTQR.dcp to Delphi6\Lib directory
+    - QRTeeReg.dcu, QRTee.dcu, TeeQR.dcu and DclTQR.dcu to 
+      Delphi6\Lib directory
+    - all *.res files to Delphi6\Lib directory
+
+11) Go to the "Component->Install packages" press the "Add" button and pick the DclTQR60.bpl 
+   package (located in Delphi6\Bin directory - if you followed previous steps. This should 
+   install the QRChart component at QReport component palette.
+
+12) Remember to check the "Project->Options->Packages" dialog. The new package name should 
+    be listed at the bottom edit-box.
+
+13) IMPORTANT: Don't forget to copy all newly recompiled *.dcu files (from the dirctory where 
+    you keep the files TeeQR.dpk and DclTQR.dpk) to Delphi6\Lib directory.
+
+
+---------------------------------------------------------------
+
+2) TroubleShooting:
+-------------------
+
+  Most common causes for installation problems are:
+
+   -missing files 
+
+     When Delphi compile this package, they try
+     to find the TeeChart Pro 4 and QuickReport units, either
+     in source code (*.pas) or compiled (*.dcu, *.obj, *.lib
+     and *.bpi) format.
+
+     Check you have the correct paths to all units at 
+     "Environment -> Options" dialogs.
+
+-----------------------------------------------------------------    

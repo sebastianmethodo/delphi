@@ -1,0 +1,157 @@
+unit UFormEdGuia;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  StdCtrls, Db, Grids, DBGrids, DBTables, ComCtrls,shared;
+
+type
+  TFormEdGuia = class(TForm)
+    Dguia: TDataSource;
+    Qguia: TQuery;
+    DBguia: TDBGrid;
+    DBMod: TDBGrid;
+    Qmod: TQuery;
+    DMod: TDataSource;
+    Label1: TLabel;
+    Qmodnombre: TStringField;
+    QmodPinicial: TStringField;
+    Qmodpfinal: TStringField;
+    Qmodcinicial: TStringField;
+    Qmodcfinal: TStringField;
+    QmodUnidad: TStringField;
+    GroupBox1: TGroupBox;
+    LOrden: TLabel;
+    Lguia: TLabel;
+    Label2: TLabel;
+    Guia: TEdit;
+    Orden: TEdit;
+    BSalir: TButton;
+    BAceptar: TButton;
+    Prov: TLabel;
+    Provee: TEdit;
+    QguiaId_articulo: TIntegerField;
+    Qguiaid_proveedor: TIntegerField;
+    Qguianombre: TStringField;
+    Qguiaprecio: TFloatField;
+    Qguiacantidad: TFloatField;
+    QguiaUnidad: TStringField;
+    Qguiaid_guia: TIntegerField;
+    Codigo: TEdit;
+    Label3: TLabel;
+    Label9: TLabel;
+    ERut: TEdit;
+    Label6: TLabel;
+    Label7: TLabel;
+    Dv: TEdit;
+    Fecha: TLabel;
+    MFecha: TDateTimePicker;
+    Qlee1: TQuery;
+    Button2: TButton;
+    procedure FormActivate(Sender: TObject);
+    procedure BSalirClick(Sender: TObject);
+    procedure DBguiaDblClick(Sender: TObject);
+    procedure BAceptarClick(Sender: TObject);
+    procedure Button2Click(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FormEdGuia: TFormEdGuia;
+
+implementation
+
+uses UFormMGuia, UFormCambioguia, MAIN;
+
+{$R *.DFM}
+
+procedure TFormEdGuia.FormActivate(Sender: TObject);
+var
+RutAux:String;
+vRut,dvRut:array[0..9] of Char;
+begin
+     Codigo.Text:=FormMGuia.QOrdenid_proveedor.AsString;
+     Codigo.Enabled:=false;
+     MFecha.Date:=FormMGuia.QordenFecha.AsDateTime;
+     ERut.text:=FormMGuia.Qordenrut.AsString;
+     ERut.Enabled:=false;
+     Dv.Text:=FormMGuia.Qordendv.AsString;
+     Dv.Enabled:=false;
+     prov.Caption:='Proveedor';
+     provee.Text:=FormMGuia.QOrdennombre.AsString;
+     provee.Enabled:=false;
+     Lguia.Caption:= 'Guía N°';
+     guia.Text:=FormMGuia.QOrdennguia.AsString;
+     guia.Enabled:=false;
+     Lorden.Caption:='Asociada a Orden N°';
+     orden.Text:=FormMGuia.QOrdenid_orden.AsString;
+     orden.Enabled:=false;
+     Qguia.close;
+     Qguia.Params[0].asinteger:= FormMGuia.QOrdenid_guia.AsInteger;
+     Qguia.open;
+
+     qmod.close;
+     Qmod.Params[0].asinteger:= FormMGuia.QOrdenid_guia.AsInteger;
+     Qmod.Params[1].asinteger:= FormMGuia.QOrdenId_proveedor.AsInteger;
+     qmod.open;
+end;
+
+procedure TFormEdGuia.BSalirClick(Sender: TObject);
+begin
+     modalresult:=1;
+     Qguia.close;
+     Qmod.close;
+end;
+
+procedure TFormEdGuia.DBguiaDblClick(Sender: TObject);
+begin
+     Application.CreateForm(TFormCambioguia, FormCambioguia);
+     FormCambioguia.showmodal;
+     FormCambioguia.Destroy;
+end;
+
+procedure TFormEdGuia.BAceptarClick(Sender: TObject);
+var id_operador:string;
+id_turno:integer;
+begin
+          Qlee1.sql.Clear;
+          Qlee1.sql.Add('select * from operador where login =' + #39 + mainform.login + #39);
+          Qlee1.open;
+          id_operador:=qlee1.fieldbyname('id_operador').asstring;
+          FormatSettings.ShortDateFormat:='YYYY-MM-DD';
+          id_turno:=FnSelectTurno;
+                 if GetIP(Host, IP, Err) then
+                    IP:=IP
+                 ELSE
+                    IP:='';
+          qlee1.sql.Clear;
+          Qlee1.sql.Add('insert into operador_transaccion'
+          + '(id_operador,login,id_tipo_registro,N_registro,fecha,observacion,hora,turno,numero_ip)'
+          + ' values('
+          + id_operador + ','
+          + #39 + MainForm.login + #39 + ','
+          + IntToStr(5) + ','
+          + Guia.Text + ','
+          + #39 + DateToStr(date) + #39 + ','
+          + #39 + ' Modificó la guia N° ' + Guia.Text + ' asociada a orden N° ' + Orden.Text
+          + ' del proveedor ' + Provee.Text + #39
+          + ',' + #39 + TimeToStr(time) + #39 + ','
+          +IntToStr(id_turno)+','
+          +'"'+IP+'")'
+          );
+          Qlee1.ExecSQL;
+          modalresult:=1;
+          Qmod.close;
+          Qguia.close;
+end;
+
+procedure TFormEdGuia.Button2Click(Sender: TObject);
+begin
+Application.HelpJump('guia_despacho');
+end;
+
+end.

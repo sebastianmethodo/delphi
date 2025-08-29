@@ -1,0 +1,89 @@
+unit ufrmRptNC;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  ExtCtrls, QuickRpt, QRCtrls, Db, DBTables, StdCtrls, Data.Win.ADODB;
+
+type
+  TfrmRptNotaCredito = class(TForm)
+    RPT1: TQuickRep;
+    QRBand1: TQRBand;
+    QRLabel1: TQRLabel;
+    Filtro1: TQRLabel;
+    Filtro2: TQRLabel;
+    QRExpr1: TQRExpr;
+    QRLabel2: TQRLabel;
+    QRBand4: TQRBand;
+    QRDBText3: TQRDBText;
+    QRGroup1: TQRGroup;
+    QRDBText1: TQRDBText;
+    QRDBText2: TQRDBText;
+    ChildBand1: TQRChildBand;
+    QRLabel5: TQRLabel;
+    QRLabel6: TQRLabel;
+    QRDBText4: TQRDBText;
+    QRLabel3: TQRLabel;
+    QRLabel4: TQRLabel;
+    QRDBText5: TQRDBText;
+    QRLabel7: TQRLabel;
+    QRLabel8: TQRLabel;
+    QRLabel9: TQRLabel;
+    SubTotal: TQRExpr;
+    QRBand2: TQRBand;
+    QRExpr3: TQRExpr;
+    QRLabel10: TQRLabel;
+    QRDBText7: TQRDBText;
+    QRLabel11: TQRLabel;
+    QRDBImage1: TQRDBImage;
+    QRDBText8: TQRDBText;
+    QRDBText9: TQRDBText;
+    QRDBText10: TQRDBText;
+    QRDBText11: TQRDBText;
+    QRLabel12: TQRLabel;
+    QRDBText12: TQRDBText;
+    ADOQuery1: TADOQuery;
+    ADOTable1: TADOTable;
+    ADOTable1ID_CONF: TAutoIncField;
+    ADOTable1RUT: TWideStringField;
+    ADOTable1NOMBRE: TWideStringField;
+    ADOTable1DIRECCION: TWideStringField;
+    ADOTable1TELEFONO: TWideStringField;
+    ADOTable1FAX: TWideStringField;
+    ADOTable1email: TWideStringField;
+    ADOTable1LOGO: TBlobField;
+    ADOTable1RUTCONTACTO: TWideStringField;
+    ADOTable1CONTACTO: TWideStringField;
+    ADOTable1TEL_CONTACTO: TWideStringField;
+    ADOTable1OBSERVACION: TWideStringField;
+    ADOTable1DIAFISCAL: TDateField;
+    QRBand5: TQRBand;
+    QRExpr4: TQRExpr;
+    QRLabel14: TQRLabel;
+    QRExpr5: TQRExpr;
+    HojaFactura: TQuickRep;
+    QRBand3: TQRBand;
+    QRLabel38: TQRLabel;
+    QRLabel37: TQRLabel;
+    QRLabel27: TQRLabel;
+    QRLabel34: TQRLabel;
+    QRLabel36: TQRLabel;
+    QRLabel35: TQRLabel;
+    QRBand6: TQRBand;
+    Pag: TQRLabel;
+    QRSysData4: TQRSysData;
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  frmRptNotaCredito: TfrmRptNotaCredito;
+
+implementation
+
+{$R *.DFM}
+
+end.

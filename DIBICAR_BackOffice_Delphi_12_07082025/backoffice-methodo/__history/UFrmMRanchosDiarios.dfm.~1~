@@ -1,0 +1,453 @@
+object FrmMRanchosDiarios: TFrmMRanchosDiarios
+  Left = 368
+  Top = 213
+  Caption = 'Asistencia Funcionarios'
+  ClientHeight = 360
+  ClientWidth = 825
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'MS Sans Serif'
+  Font.Style = []
+  OldCreateOrder = False
+  Position = poMainFormCenter
+  OnShow = FormShow
+  PixelsPerInch = 96
+  TextHeight = 13
+  object Panel1: TPanel
+    Left = 8
+    Top = 8
+    Width = 809
+    Height = 49
+    BevelInner = bvLowered
+    BevelOuter = bvNone
+    TabOrder = 0
+    object BtnSalir: TBitBtn
+      Left = 760
+      Top = 8
+      Width = 33
+      Height = 33
+      Hint = 'Haga click para Salir'
+      Glyph.Data = {
+        76010000424D7601000000000000760000002800000020000000100000000100
+        04000000000000010000120B0000120B00001000000000000000000000000000
+        800000800000008080008000000080008000808000007F7F7F00BFBFBF000000
+        FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00330000000000
+        03333377777777777F333301BBBBBBBB033333773F3333337F3333011BBBBBBB
+        0333337F73F333337F33330111BBBBBB0333337F373F33337F333301110BBBBB
+        0333337F337F33337F333301110BBBBB0333337F337F33337F333301110BBBBB
+        0333337F337F33337F333301110BBBBB0333337F337F33337F333301110BBBBB
+        0333337F337F33337F333301110BBBBB0333337F337FF3337F33330111B0BBBB
+        0333337F337733337F333301110BBBBB0333337F337F33337F333301110BBBBB
+        0333337F3F7F33337F333301E10BBBBB0333337F7F7F33337F333301EE0BBBBB
+        0333337F777FFFFF7F3333000000000003333377777777777333}
+      ModalResult = 2
+      NumGlyphs = 2
+      ParentShowHint = False
+      ShowHint = True
+      TabOrder = 0
+    end
+  end
+  object Nuevo: TBitBtn
+    Left = 16
+    Top = 16
+    Width = 35
+    Height = 33
+    Hint = 'Haga click para Ingresar Per'#237'odo de Atenci'#243'n'
+    Enabled = False
+    Glyph.Data = {
+      76010000424D7601000000000000760000002800000020000000100000000100
+      04000000000000010000120B0000120B00001000000000000000000000000000
+      800000800000008080008000000080008000808000007F7F7F00BFBFBF000000
+      FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00555555555555
+      5555555FFFFFFFFFF5555550000000000555557777777777F5555550FFFFFFFF
+      0555557F5FFFF557F5555550F0000FFF0555557F77775557F5555550FFFFFFFF
+      0555557F5FFFFFF7F5555550F000000F0555557F77777757F5555550FFFFFFFF
+      0555557F5FFFFFF7F5555550F000000F0555557F77777757F5555550FFFFFFFF
+      0555557F5FFF5557F5555550F000FFFF0555557F77755FF7F5555550FFFFF000
+      0555557F5FF5777755555550F00FF0F05555557F77557F7555555550FFFFF005
+      5555557FFFFF7755555555500000005555555577777775555555555555555555
+      5555555555555555555555555555555555555555555555555555}
+    NumGlyphs = 2
+    ParentShowHint = False
+    ShowHint = True
+    TabOrder = 1
+    OnClick = NuevoClick
+  end
+  object Editar: TBitBtn
+    Left = 56
+    Top = 16
+    Width = 35
+    Height = 33
+    Hint = 'Haga click para Consulta de Per'#237'odo de Atenci'#243'n'
+    Glyph.Data = {
+      76010000424D7601000000000000760000002800000020000000100000000100
+      04000000000000010000120B0000120B00001000000000000000000000000000
+      800000800000008080008000000080008000808000007F7F7F00BFBFBF000000
+      FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00333333000000
+      000033333377777777773333330FFFFFFFF03FF3FF7FF33F3FF700300000FF0F
+      00F077F777773F737737E00BFBFB0FFFFFF07773333F7F3333F7E0BFBF000FFF
+      F0F077F3337773F3F737E0FBFBFBF0F00FF077F3333FF7F77F37E0BFBF00000B
+      0FF077F3337777737337E0FBFBFBFBF0FFF077F33FFFFFF73337E0BF0000000F
+      FFF077FF777777733FF7000BFB00B0FF00F07773FF77373377373330000B0FFF
+      FFF03337777373333FF7333330B0FFFF00003333373733FF777733330B0FF00F
+      0FF03333737F37737F373330B00FFFFF0F033337F77F33337F733309030FFFFF
+      00333377737FFFFF773333303300000003333337337777777333}
+    NumGlyphs = 2
+    ParentShowHint = False
+    ShowHint = True
+    TabOrder = 2
+    OnClick = EditarClick
+  end
+  object Borrar: TBitBtn
+    Left = 140
+    Top = 16
+    Width = 35
+    Height = 33
+    Hint = 'Haga click para Borrar Per'#237'odo de Atenci'#243'n'
+    Enabled = False
+    Glyph.Data = {
+      76010000424D7601000000000000760000002800000020000000100000000100
+      04000000000000010000120B0000120B00001000000000000000000000000000
+      800000800000008080008000000080008000808000007F7F7F00BFBFBF000000
+      FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00333000000000
+      3333333777777777F3333330F77777703333333733F3F3F73F33330FF0808077
+      0333337F37F7F7F37F33330FF0807077033333733737F73F73F330FF77808707
+      703337F37F37F37F37F330FF08807807703037F37F37F37F37F700FF08808707
+      700377F37337F37F377330FF778078077033373F73F7F3733733330FF0808077
+      0333337F37F7F7F37F33330FF08070770333337FF7F7F7FF7F33330000000000
+      03333377777777777F33330F888777770333337FFFFFFFFF7F33330000000000
+      033333777777777773333333307770333333333337FFF7F33333333330000033
+      3333333337777733333333333333333333333333333333333333}
+    NumGlyphs = 2
+    ParentShowHint = False
+    ShowHint = True
+    TabOrder = 3
+    OnClick = BorrarClick
+  end
+  object DBGrid1: TDBGrid
+    Left = 6
+    Top = 62
+    Width = 811
+    Height = 219
+    Hint = 'Haga doble click para Consulta de Perf'#237'l'
+    DataSource = DataSource1
+    Options = [dgTitles, dgIndicator, dgColumnResize, dgTabs, dgRowSelect, dgConfirmDelete, dgCancelOnExit]
+    ParentShowHint = False
+    ReadOnly = True
+    ShowHint = True
+    TabOrder = 4
+    TitleFont.Charset = DEFAULT_CHARSET
+    TitleFont.Color = clWindowText
+    TitleFont.Height = -11
+    TitleFont.Name = 'MS Sans Serif'
+    TitleFont.Style = []
+    OnDblClick = DBGrid1DblClick
+    Columns = <
+      item
+        Expanded = False
+        FieldName = 'ID_RANCHO_DIAS'
+        Title.Caption = 'ID'
+        Width = 20
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'NOMBRE'
+        Width = 150
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'RUT'
+        Width = 90
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'departamento'
+        Title.Caption = 'DEPARTAMENTO'
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'DOM'
+        Width = 50
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'LUN'
+        Width = 50
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'MAR'
+        Width = 50
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'MIE'
+        Width = 50
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'JUE'
+        Width = 50
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'VIE'
+        Width = 50
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'SAB'
+        Width = 50
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'HIPOCALORICO'
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'NORMAL'
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'ADMINISTRATIVO'
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'OPERATIVO'
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'DERECHO_RANCHO'
+        Visible = False
+      end
+      item
+        Expanded = False
+        FieldName = 'ID_CLIENTE'
+        Visible = False
+      end
+      item
+        Expanded = False
+        FieldName = 'ID_CENTROCOSTO'
+        Visible = False
+      end>
+  end
+  object GroupBox2: TGroupBox
+    Left = 6
+    Top = 292
+    Width = 159
+    Height = 48
+    Caption = 'Buscar por Nombre'
+    TabOrder = 5
+    object EPatron: TEdit
+      Left = 7
+      Top = 17
+      Width = 146
+      Height = 21
+      TabOrder = 0
+      OnChange = EPatronChange
+    end
+  end
+  object GroupBox1: TGroupBox
+    Left = 166
+    Top = 292
+    Width = 395
+    Height = 48
+    Caption = 'Filtro Por'
+    TabOrder = 6
+    object RadioButton1: TRadioButton
+      Left = 10
+      Top = 19
+      Width = 55
+      Height = 17
+      Caption = 'C'#243'digo'
+      Checked = True
+      TabOrder = 0
+      TabStop = True
+    end
+    object RadioButton2: TRadioButton
+      Left = 98
+      Top = 19
+      Width = 63
+      Height = 17
+      Caption = 'Nombre'
+      TabOrder = 1
+    end
+    object RadioButton3: TRadioButton
+      Left = 178
+      Top = 19
+      Width = 63
+      Height = 17
+      Caption = 'RUT'
+      TabOrder = 2
+    end
+    object RadioButton4: TRadioButton
+      Left = 247
+      Top = 19
+      Width = 122
+      Height = 17
+      Caption = 'DEPARTAMENTO'
+      TabOrder = 3
+    end
+  end
+  object btncargamasiva: TBitBtn
+    Left = 99
+    Top = 16
+    Width = 35
+    Height = 33
+    Hint = 'Carga Masiva de Dias por Depto'
+    Glyph.Data = {
+      36030000424D3603000000000000360000002800000010000000100000000100
+      1800000000000003000000000000000000000000000000000000FFFFFFF6E3C1
+      E4B052E4AE5DE0AC63DDA865D89E5AD4984DD09147CC8B42C5843CC37B35BD73
+      2EB6661CBC7F50E3CBBBFFFFFFE7B458FAE8B3FDEDC3FFFBEFFFFFFFFFF4DEF8
+      E5ACF9E08DF9DB83F2CC69EBBC4EE4AB34E6A01CC57713B26C38FFFFFFE8B55D
+      F8E3ADF6DBA4F8E8CDFAEFE3F5DFBEEFD194EFCC79EEC772E7B95CE1AB46DB9D
+      31DB931CC47813B57442FFFFFFE7B75FFBE9BBF9E0ABFBEED9FCF5F0F8E5C8F2
+      D69AF3D17FF1CC76EBBE5EE5AF45DC9E2FDE9519C57914B57442FFFFFFE7B256
+      F4DBA7F5DEB1F5E5C8F7E9D8F2DDBAEED29DEDCC8AECCA81E6BF71E3B660DCAA
+      4DDEA739BD731DB36D3AFFFFFFF7E7CAE5B557E6B964E2B66BE0B776DAAA5DD6
+      9E4BD39844CE903FCA8738C37C32BD712BBA6E23B7784CE8D4C8FFFFFFEDC87F
+      FAE7B5F7E0ACFBEED9FDF6F1F8E4C7F1D69CF3D17FF1CD75EBBE5FE3AD46DD9D
+      2EDC9417C87D12C18349FFFFFFEDC677F8E1A8F7DEAAF9EAD2FBF1E9F6E1C2EF
+      D398F0CE7DEFCA76E8BB5FE2AF48DCA032D9921CC67A14BF7C40FFFFFFEDC678
+      F8E2ABF7DDA2F9EAD0FBF1E7F6E1BFEFD293F0CC75EFC86FE8B958E0AA40DA9A
+      2AD88E14C6770EBF7C3EFFFFFFEECA80FAEBCBF8E5BEFAEDDCFBF5EFF9E8CFF5
+      DCACF3D799F2D58FECCA7CE8BE67E1B150E1AC3ACD8D26C3874CFFFFFFF8E9CC
+      E7BB65E9BF7AE6C285E4C28FDEB371D9A65BD69F54D29B4DCD9045C8893EC37D
+      35C07D2DC18755EAD7C9FFFFFFEABF6CF7E1A4F7DEA4F8E9CFFAF1E7F6E1BDF1
+      D393F1CE78F0C96FE9BA5AE3AB43DD9A2DDA9017C27311B8753AFFFFFFEEC97A
+      F8E3ADF7E0ACFBEBD5FCF3EBF9E3C5F0D59AF0D07FF0CB78EABD60E4AF49DEA0
+      33DB951CC87D14C18041FFFFFFEDC778F8DFA6F7DCA1F8E7CCFAEFE2F7DFBCEF
+      D18FEDCB74EDC66DE6B756E0A83FDA9829D78C14C5760EBF7D40FFFFFFECC575
+      FCF1CFFCEBC6FFF8EEFFFFFFFEF1DFF7E5B7F7E09CF6DC94F1D07DEBC464E6B3
+      4CE6AC34CF8B21BE7939FFFFFFF7E6C5EBC376EAC685E8C387E6C38BE3B97EE0
+      B474DCAE6CD8A969D5A262D29C5CCD9552C89040C7925EE6CEBC}
+    ParentShowHint = False
+    ShowHint = True
+    TabOrder = 7
+    OnClick = btncargamasivaClick
+  end
+  object DataSource1: TDataSource
+    DataSet = qSS_Q1
+    Left = 412
+    Top = 21
+  end
+  object qSS_Q1: TADOQuery
+    Connection = ModuloBD.bd_sqlserver
+    CursorType = ctStatic
+    Parameters = <>
+    SQL.Strings = (
+      'SELECT '
+      '  dbo.rancho_dias.ID_RANCHO_DIAS,'
+      '  dbo.rancho_dias.RUT,'
+      '  dbo.rancho_dias.ID_CLIENTE,'
+      '  dbo.rancho_dias.DOM,'
+      '  dbo.rancho_dias.LUN,'
+      '  dbo.rancho_dias.MAR,'
+      '  dbo.rancho_dias.MIE,'
+      '  dbo.rancho_dias.JUE,'
+      '  dbo.rancho_dias.VIE,'
+      '  dbo.rancho_dias.SAB,'
+      'dbo.rancho_dias.HIPOCALORICO,'
+      ' dbo.rancho_dias.NORMAL,'
+      '  dbo.rancho_dias.ADMINISTRATIVO,'
+      '  dbo.rancho_dias.OPERATIVO,'
+      '  dbo.clientes.NOMBRE,'
+      '  dbo.clientes.APELLIDOS,'
+      '  dbo.clientes.DERECHO_RANCHO,'
+      'dbo.centro_costo.ID_CENTROCOSTO,'
+      '  dbo.centro_costo.NOMBRE AS departamento'
+      'FROM'
+      '  dbo.rancho_dias'
+      
+        '  LEFT OUTER JOIN dbo.clientes ON (dbo.rancho_dias.ID_CLIENTE = ' +
+        'dbo.clientes.id_cliente)'
+      
+        '  LEFT OUTER JOIN dbo.centro_costo ON (dbo.clientes.id_centrocos' +
+        'to = dbo.centro_costo.ID_CENTROCOSTO)'
+      'where'
+      'dbo.clientes.DERECHO_RANCHO=1')
+    Left = 152
+    Top = 120
+    object qSS_Q1ID_RANCHO_DIAS: TAutoIncField
+      FieldName = 'ID_RANCHO_DIAS'
+      ReadOnly = True
+    end
+    object qSS_Q1RUT: TWideStringField
+      FieldName = 'RUT'
+      Size = 9
+    end
+    object qSS_Q1ID_CLIENTE: TIntegerField
+      FieldName = 'ID_CLIENTE'
+    end
+    object qSS_Q1DOM: TIntegerField
+      FieldName = 'DOM'
+    end
+    object qSS_Q1LUN: TIntegerField
+      FieldName = 'LUN'
+    end
+    object qSS_Q1MAR: TIntegerField
+      FieldName = 'MAR'
+    end
+    object qSS_Q1MIE: TIntegerField
+      FieldName = 'MIE'
+    end
+    object qSS_Q1JUE: TIntegerField
+      FieldName = 'JUE'
+    end
+    object qSS_Q1VIE: TIntegerField
+      FieldName = 'VIE'
+    end
+    object qSS_Q1SAB: TIntegerField
+      FieldName = 'SAB'
+    end
+    object qSS_Q1NOMBRE: TWideStringField
+      FieldName = 'NOMBRE'
+      Size = 250
+    end
+    object qSS_Q1APELLIDOS: TWideStringField
+      FieldName = 'APELLIDOS'
+      Size = 18
+    end
+    object qSS_Q1DERECHO_RANCHO: TIntegerField
+      FieldName = 'DERECHO_RANCHO'
+    end
+    object qSS_Q1ID_CENTROCOSTO: TAutoIncField
+      FieldName = 'ID_CENTROCOSTO'
+      ReadOnly = True
+    end
+    object qSS_Q1departamento: TWideStringField
+      FieldName = 'departamento'
+      Size = 50
+    end
+    object qSS_Q1HIPOCALORICO: TIntegerField
+      FieldName = 'HIPOCALORICO'
+    end
+    object qSS_Q1NORMAL: TIntegerField
+      FieldName = 'NORMAL'
+    end
+    object qSS_Q1ADMINISTRATIVO: TIntegerField
+      FieldName = 'ADMINISTRATIVO'
+    end
+    object qSS_Q1OPERATIVO: TIntegerField
+      FieldName = 'OPERATIVO'
+    end
+  end
+end

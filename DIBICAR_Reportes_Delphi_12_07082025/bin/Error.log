@@ -1,0 +1,1344 @@
+2025-08-08 13:11:04  ==> FrmRegistra: I/O error 104
+2025-08-08 14:56:41  ==> FrmRegistra: I/O error 104
+2025-08-08 15:06:29  ==> FrmRegistra: I/O error 104
+2025-08-08 15:07:20  ==> FrmRegistra: I/O error 104
+2025-08-08 15:08:23  ==> FrmRegistra: I/O error 104
+2025-08-08 15:09:36  ==> FrmRegistra: I/O error 104
+2025-08-08 15:10:23  ==> FrmRegistra: I/O error 104
+08-08-2025 15:48:15  ==> MainForm: Access violation at address 007B612B in module 'Reportes.exe' (offset 612B). Read of address 00000000
+2025-08-08 15:49:50  ==> FrmRegistra: I/O error 104
+2025-08-08 15:50:55  ==> FrmRegistra: I/O error 104
+2025-08-08 16:09:18  ==> FrmRegistra: I/O error 104
+2025-08-08 16:40:08  ==> FrmRegistra: I/O error 104
+2025-08-08 16:45:29  ==> FrmRegistra: I/O error 104
+2025-08-08 16:52:37  ==> FrmRegistra: I/O error 104
+2025-08-08 16:57:09  ==> FrmRegistra: I/O error 104
+2025-08-08 17:04:53  ==> FrmRegistra: I/O error 104
+2025-08-08 17:31:20  ==> FrmRegistra: I/O error 104
+2025-08-08 17:33:57  ==> FrmRegistra: I/O error 104
+2025-08-08 17:39:04  ==> FrmRegistra: I/O error 104
+2025-08-08 17:40:01  ==> FrmRegistra: I/O error 104
+2025-08-08 17:41:03  ==> FrmRegistra: I/O error 104
+2025-08-08 17:41:58  ==> FrmRegistra: I/O error 103
+20250809 15:03:07  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+09-08-2025 15:03:09  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+09-08-2025 15:03:15  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+09-08-2025 15:03:26  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+2025-08-09 16:28:02  ==> MainForm: Error reading ChildBand1.BeforePrint: Invalid property value
+2025-08-09 16:28:02  ==> MainForm: Error reading ChildBand1.BeforePrint: Invalid property value
+2025-08-09 16:28:03  ==> MainForm: Error reading ChildBand1.BeforePrint: Invalid property value
+2025-08-09 16:28:03  ==> MainForm: Error reading ChildBand1.BeforePrint: Invalid property value
+2025-08-09 16:28:04  ==> MainForm: Error reading ChildBand1.BeforePrint: Invalid property value
+2025-08-09 16:28:04  ==> MainForm: Error reading ChildBand1.BeforePrint: Invalid property value
+2025-08-09 16:28:07  ==> MainForm: Error reading ChildBand1.BeforePrint: Invalid property value
+2025-08-09 16:28:08  ==> MainForm: Error reading ChildBand1.BeforePrint: Invalid property value
+2025-08-09 16:28:08  ==> MainForm: Error reading ChildBand1.BeforePrint: Invalid property value
+2025-08-09 16:28:08  ==> MainForm: Error reading ChildBand1.BeforePrint: Invalid property value
+2025-08-09 16:28:08  ==> MainForm: Error reading ChildBand1.BeforePrint: Invalid property value
+2025-08-09 16:28:08  ==> MainForm: Error reading ChildBand1.BeforePrint: Invalid property value
+2025-08-09 16:28:09  ==> MainForm: Error reading ChildBand1.BeforePrint: Invalid property value
+2025-08-09 16:28:09  ==> MainForm: Error reading ChildBand1.BeforePrint: Invalid property value
+2025-08-09 16:28:09  ==> MainForm: Error reading ChildBand1.BeforePrint: Invalid property value
+2025-08-09 16:28:09  ==> MainForm: Error reading ChildBand1.BeforePrint: Invalid property value
+2025-08-09 16:28:09  ==> MainForm: Error reading ChildBand1.BeforePrint: Invalid property value
+09-08-2025 16:28:13  ==> MainForm: Error reading ChildBand1.BeforePrint: Invalid property value
+09-08-2025 16:28:13  ==> MainForm: Error reading ChildBand1.BeforePrint: Invalid property value
+09-08-2025 16:28:14  ==> MainForm: Error reading ChildBand1.BeforePrint: Invalid property value
+09-08-2025 16:28:14  ==> MainForm: Error reading ChildBand1.BeforePrint: Invalid property value
+2025-08-11 14:26:56  ==> MainForm: Error reading SummaryBand1.BeforePrint: Invalid property value
+2025-08-11 14:26:56  ==> MainForm: Error reading SummaryBand1.BeforePrint: Invalid property value
+2025-08-11 14:26:58  ==> MainForm: Error reading SummaryBand1.BeforePrint: Invalid property value
+2025-08-11 14:26:58  ==> MainForm: Error reading SummaryBand1.BeforePrint: Invalid property value
+2025-08-11 14:26:59  ==> MainForm: Error reading SummaryBand1.BeforePrint: Invalid property value
+2025-08-11 14:27:00  ==> MainForm: Error reading SummaryBand1.BeforePrint: Invalid property value
+2025-08-11 14:27:00  ==> MainForm: Error reading SummaryBand1.BeforePrint: Invalid property value
+2025-08-11 14:27:00  ==> MainForm: Error reading SummaryBand1.BeforePrint: Invalid property value
+11-08-2025 14:27:03  ==> MainForm: Error reading SummaryBand1.BeforePrint: Invalid property value
+11-08-2025 14:27:03  ==> MainForm: Error reading SummaryBand1.BeforePrint: Invalid property value
+11-08-2025 14:27:04  ==> MainForm: Error reading SummaryBand1.BeforePrint: Invalid property value
+11-08-2025 14:27:04  ==> MainForm: Error reading SummaryBand1.BeforePrint: Invalid property value
+2025-08-11 14:47:21  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+2025-08-11 14:47:40  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+2025-08-11 14:47:51  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+11-08-2025 14:48:01  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+11-08-2025 14:48:05  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+11-08-2025 14:48:09  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+2025-08-11 14:49:58  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+11-08-2025 14:50:19  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+11-08-2025 14:50:42  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+11-08-2025 14:50:43  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+11-08-2025 14:50:43  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+11-08-2025 14:50:44  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+11-08-2025 14:50:45  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+11-08-2025 14:50:46  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+11-08-2025 14:50:47  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+11-08-2025 14:50:47  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+11-08-2025 14:50:51  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+11-08-2025 14:50:52  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+11-08-2025 14:50:53  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+11-08-2025 14:50:56  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+11-08-2025 14:51:04  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+11-08-2025 14:51:31  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+11-08-2025 14:51:51  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+11-08-2025 14:51:58  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+11-08-2025 14:52:04  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+2025-08-11 14:56:43  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+11-08-2025 14:56:45  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+11-08-2025 14:56:51  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+11-08-2025 14:56:57  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+11-08-2025 14:57:03  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+11-08-2025 14:57:05  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+11-08-2025 14:57:11  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+11-08-2025 14:57:18  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+2025-08-11 18:09:52  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+11-08-2025 18:10:05  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+11-08-2025 18:10:07  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+11-08-2025 18:10:08  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+11-08-2025 18:10:08  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+11-08-2025 18:10:25  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+2025-08-12 11:26:28  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+12-08-2025 11:26:41  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+12-08-2025 11:26:44  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+12-08-2025 11:26:48  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+12-08-2025 11:26:53  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+12-08-2025 11:26:53  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+2025-08-12 12:01:17  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+12-08-2025 12:01:31  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+12-08-2025 12:01:33  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+12-08-2025 12:01:41  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+12-08-2025 12:01:47  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+2025-08-12 12:11:29  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+08-13-2025 12:33:14  ==> FrmFiltroFacturaD: Could not convert variant of type (Null) into type (Int64)
+08-13-2025 12:33:26  ==> FrmFiltroFacturaD: Could not convert variant of type (Null) into type (Int64)
+08-13-2025 12:33:30  ==> FrmFiltroFacturaD: Could not convert variant of type (Null) into type (Int64)
+08-13-2025 12:33:36  ==> FrmFiltroFacturaD: Could not convert variant of type (Null) into type (Int64)
+08-13-2025 12:33:36  ==> FrmFiltroFacturaD: Could not convert variant of type (Null) into type (Int64)
+08-13-2025 12:33:36  ==> FrmFiltroFacturaD: Could not convert variant of type (Null) into type (Int64)
+08-13-2025 12:33:37  ==> FrmFiltroFacturaD: Could not convert variant of type (Null) into type (Int64)
+08-13-2025 12:33:37  ==> FrmFiltroFacturaD: Could not convert variant of type (Null) into type (Int64)
+08-13-2025 12:33:43  ==> FrmFiltroFacturaD: Could not convert variant of type (Null) into type (Int64)
+08-13-2025 12:33:43  ==> FrmFiltroFacturaD: Could not convert variant of type (Null) into type (Int64)
+08-13-2025 12:33:43  ==> FrmFiltroFacturaD: Could not convert variant of type (Null) into type (Int64)
+08-13-2025 12:33:45  ==> FrmFiltroFacturaD: Could not convert variant of type (Null) into type (Int64)
+08-13-2025 12:33:45  ==> FrmFiltroFacturaD: Could not convert variant of type (Null) into type (Int64)
+08-13-2025 12:33:45  ==> FrmFiltroFacturaD: Could not convert variant of type (Null) into type (Int64)
+08-13-2025 12:33:45  ==> FrmFiltroFacturaD: Could not convert variant of type (Null) into type (Int64)
+08-13-2025 12:33:47  ==> FrmFiltroFacturaD: Could not convert variant of type (Null) into type (Int64)
+08-13-2025 12:33:50  ==> FrmFiltroFacturaD: Could not convert variant of type (Null) into type (Int64)
+08-13-2025 12:33:50  ==> FrmFiltroFacturaD: Could not convert variant of type (Null) into type (Int64)
+08-13-2025 12:33:51  ==> FrmFiltroFacturaD: Could not convert variant of type (Null) into type (Int64)
+08-13-2025 12:33:51  ==> FrmFiltroFacturaD: Could not convert variant of type (Null) into type (Int64)
+08-13-2025 12:33:51  ==> FrmFiltroFacturaD: Could not convert variant of type (Null) into type (Int64)
+08-13-2025 13:02:31  ==> FrmFiltroFacturaD: Could not convert variant of type (Null) into type (Int64)
+08-13-2025 13:02:32  ==> FrmFiltroFacturaD: Could not convert variant of type (Null) into type (Int64)
+08-13-2025 13:09:30  ==> FrmFiltroFacturaD: Could not convert variant of type (Null) into type (Int64)
+08-13-2025 13:09:30  ==> FrmFiltroFacturaD: Could not convert variant of type (Null) into type (Int64)
+08-13-2025 13:09:30  ==> FrmFiltroFacturaD: Could not convert variant of type (Null) into type (Int64)
+08-13-2025 13:09:30  ==> FrmFiltroFacturaD: Could not convert variant of type (Null) into type (Int64)
+08-13-2025 13:09:40  ==> FrmFiltroFacturaD: Could not convert variant of type (Null) into type (Int64)
+08-13-2025 13:09:42  ==> FrmFiltroFacturaD: Could not convert variant of type (Null) into type (Int64)
+08-13-2025 13:09:43  ==> FrmFiltroFacturaD: Could not convert variant of type (Null) into type (Int64)
+08-13-2025 13:09:43  ==> FrmFiltroFacturaD: Could not convert variant of type (Null) into type (Int64)
+08-13-2025 13:09:43  ==> FrmFiltroFacturaD: Could not convert variant of type (Null) into type (Int64)
+08-13-2025 13:13:27  ==> FrmFiltroFacturaD: Could not convert variant of type (Null) into type (Int64)
+08-13-2025 13:13:27  ==> FrmFiltroFacturaD: Could not convert variant of type (Null) into type (Int64)
+08-13-2025 13:13:27  ==> FrmFiltroFacturaD: Could not convert variant of type (Null) into type (Int64)
+13-08-2025 13:27:10  ==> FrmFiltroNotaCredito: Could not convert variant of type (Null) into type (Int64)
+08-13-2025 13:31:15  ==> MainForm: Access violation at address 00BEA304 in module 'Reportes.exe' (offset A304). Read of address FFFFFFFF
+08-13-2025 13:31:22  ==> MainForm: Access violation at address 00BEA304 in module 'Reportes.exe' (offset A304). Read of address FFFFFFFF
+14-08-2025 12:09:01  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+2025-08-14 12:49:05  ==> FrmFiltroBoletasD: El nombre de columna 'numero' no es válido
+2025-08-14 13:10:02  ==> FrmFiltroBoletasD: El nombre de columna 'numero' no es válido
+2025-08-14 13:12:56  ==> FrmFiltroBoletasD: El nombre de columna 'numero' no es válido
+2025-08-14 13:12:56  ==> FrmFiltroBoletasD: El nombre de columna 'numero' no es válido
+20250817 17:05:05  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+17-08-2025 17:05:25  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+17-08-2025 17:05:28  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+17-08-2025 17:05:34  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+17-08-2025 17:05:37  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+17-08-2025 17:05:43  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+17-08-2025 17:05:47  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+17-08-2025 17:05:52  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+17-08-2025 17:06:11  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+17-08-2025 17:06:31  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+17-08-2025 17:06:33  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+17-08-2025 17:06:35  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+17-08-2025 17:06:37  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+17-08-2025 17:06:39  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+17-08-2025 17:06:41  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+17-08-2025 17:06:49  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+17-08-2025 17:06:56  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+17-08-2025 17:07:05  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+17-08-2025 17:07:24  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+17-08-2025 17:07:34  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+17-08-2025 17:53:28  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+17-08-2025 17:53:29  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+17-08-2025 17:53:34  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+17-08-2025 17:53:40  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+17-08-2025 17:53:47  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+17-08-2025 17:53:55  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+2025-08-17 18:52:08  ==> FrmFiltroArtxRec: Could not convert variant of type (Null) into type (Int64)
+17/08/2025 19:22:28  ==> FrmFiltroRptStockOnLine: Could not convert variant of type (Null) into type (Int64)
+2025-08-17 19:53:17  ==> MainForm: Invalid pointer operation
+2025-08-17 19:53:19  ==> MainForm: Access violation at address 00000000 in module 'Reportes.exe' (offset 0). Execution of address 00000000
+2025-08-17 19:53:20  ==> MainForm: Access violation at address 00000000 in module 'Reportes.exe' (offset 0). Execution of address 00000000
+2025-08-17 19:53:22  ==> MainForm: Access violation at address 00000000 in module 'Reportes.exe' (offset 0). Execution of address 00000000
+2025-08-17 19:53:22  ==> MainForm: Access violation at address 00000000 in module 'Reportes.exe' (offset 0). Execution of address 00000000
+2025-08-17 19:53:22  ==> MainForm: Access violation at address 00000000 in module 'Reportes.exe' (offset 0). Execution of address 00000000
+2025-08-17 19:53:22  ==> MainForm: Access violation at address 00000000 in module 'Reportes.exe' (offset 0). Execution of address 00000000
+2025-08-17 19:53:23  ==> MainForm: Access violation at address 00000000 in module 'Reportes.exe' (offset 0). Execution of address 00000000
+2025-08-17 19:53:23  ==> MainForm: Access violation at address 00000000 in module 'Reportes.exe' (offset 0). Execution of address 00000000
+2025-08-17 19:53:23  ==> MainForm: Access violation at address 00000000 in module 'Reportes.exe' (offset 0). Execution of address 00000000
+2025-08-17 19:53:23  ==> MainForm: Access violation at address 00000000 in module 'Reportes.exe' (offset 0). Execution of address 00000000
+2025-08-17 19:53:23  ==> MainForm: Access violation at address 00000000 in module 'Reportes.exe' (offset 0). Execution of address 00000000
+2025-08-17 19:53:23  ==> MainForm: Access violation at address 00000000 in module 'Reportes.exe' (offset 0). Execution of address 00000000
+2025-08-17 19:53:23  ==> MainForm: Access violation at address 00000000 in module 'Reportes.exe' (offset 0). Execution of address 00000000
+2025-08-17 19:53:23  ==> MainForm: Access violation at address 00000000 in module 'Reportes.exe' (offset 0). Execution of address 00000000
+2025-08-17 19:53:23  ==> MainForm: Access violation at address 00000000 in module 'Reportes.exe' (offset 0). Execution of address 00000000
+2025-08-17 19:53:24  ==> MainForm: Access violation at address 00000000 in module 'Reportes.exe' (offset 0). Execution of address 00000000
+2025-08-17 19:53:24  ==> MainForm: Access violation at address 00000000 in module 'Reportes.exe' (offset 0). Execution of address 00000000
+2025-08-17 19:53:24  ==> MainForm: Access violation at address 00000000 in module 'Reportes.exe' (offset 0). Execution of address 00000000
+2025-08-17 19:53:24  ==> MainForm: Access violation at address 00000000 in module 'Reportes.exe' (offset 0). Execution of address 00000000
+17-08-2025 19:53:35  ==> MainForm: Access violation at address 00000000 in module 'Reportes.exe' (offset 0). Execution of address 00000000
+17-08-2025 19:53:35  ==> MainForm: Access violation at address 00000000 in module 'Reportes.exe' (offset 0). Execution of address 00000000
+17-08-2025 19:53:35  ==> MainForm: Access violation at address 00000000 in module 'Reportes.exe' (offset 0). Execution of address 00000000
+17-08-2025 19:53:35  ==> MainForm: Access violation at address 00000000 in module 'Reportes.exe' (offset 0). Execution of address 00000000
+17-08-2025 19:53:35  ==> MainForm: Access violation at address 00000000 in module 'Reportes.exe' (offset 0). Execution of address 00000000
+17-08-2025 19:53:36  ==> MainForm: Access violation at address 00000000 in module 'Reportes.exe' (offset 0). Execution of address 00000000
+17-08-2025 19:53:36  ==> MainForm: Access violation at address 00000000 in module 'Reportes.exe' (offset 0). Execution of address 00000000
+17-08-2025 19:53:36  ==> MainForm: Access violation at address 00000000 in module 'Reportes.exe' (offset 0). Execution of address 00000000
+17-08-2025 19:53:36  ==> MainForm: Access violation at address 00000000 in module 'Reportes.exe' (offset 0). Execution of address 00000000
+2025-08-18 11:54:56  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+2025-08-18 11:55:03  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+2025-08-18 11:55:03  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+2025-08-18 11:55:04  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+2025-08-18 11:55:04  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+2025-08-18 11:55:04  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+2025-08-18 15:24:35  ==> FrmFiltroBoletasD: El nombre de columna 'pagado' no es válido
+2025-08-18 15:24:36  ==> FrmFiltroBoletasD: El nombre de columna 'pagado' no es válido
+2025-08-18 15:24:38  ==> FrmFiltroBoletasD: El nombre de columna 'pagado' no es válido
+2025-08-18 15:24:39  ==> FrmFiltroBoletasD: El nombre de columna 'pagado' no es válido
+2025-08-18 15:24:41  ==> FrmFiltroBoletasD: El nombre de columna 'pagado' no es válido
+2025-08-18 15:24:41  ==> FrmFiltroBoletasD: El nombre de columna 'pagado' no es válido
+2025-08-18 15:24:44  ==> FrmFiltroBoletasD: El nombre de columna 'pagado' no es válido
+2025-08-18 15:24:45  ==> FrmFiltroBoletasD: El nombre de columna 'pagado' no es válido
+2025-08-18 15:24:45  ==> FrmFiltroBoletasD: El nombre de columna 'pagado' no es válido
+2025-08-18 15:24:45  ==> FrmFiltroBoletasD: El nombre de columna 'pagado' no es válido
+2025-08-18 15:24:45  ==> FrmFiltroBoletasD: El nombre de columna 'pagado' no es válido
+2025-08-18 15:24:53  ==> FrmFiltroBoletasD: El nombre de columna 'pagado' no es válido
+2025-08-18 15:24:53  ==> FrmFiltroBoletasD: El nombre de columna 'pagado' no es válido
+2025-08-18 15:24:53  ==> FrmFiltroBoletasD: El nombre de columna 'pagado' no es válido
+2025-08-18 15:24:53  ==> FrmFiltroBoletasD: El nombre de columna 'pagado' no es válido
+2025-08-18 15:24:54  ==> FrmFiltroBoletasD: El nombre de columna 'pagado' no es válido
+2025-08-18 15:24:54  ==> FrmFiltroBoletasD: El nombre de columna 'pagado' no es válido
+2025-08-18 15:24:54  ==> FrmFiltroBoletasD: El nombre de columna 'pagado' no es válido
+2025-08-18 15:24:54  ==> FrmFiltroBoletasD: El nombre de columna 'pagado' no es válido
+2025-08-18 15:24:55  ==> FrmFiltroBoletasD: El nombre de columna 'pagado' no es válido
+2025-08-18 15:35:03  ==> FrmFiltroBoletasD: Se especificó una expresión no booleana en un contexto donde se esperaba una condición, cerca de ','
+2025-08-18 15:35:04  ==> FrmFiltroBoletasD: Se especificó una expresión no booleana en un contexto donde se esperaba una condición, cerca de ','
+2025-08-18 15:35:04  ==> FrmFiltroBoletasD: Se especificó una expresión no booleana en un contexto donde se esperaba una condición, cerca de ','
+2025-08-18 15:35:04  ==> FrmFiltroBoletasD: Se especificó una expresión no booleana en un contexto donde se esperaba una condición, cerca de ','
+2025-08-18 15:35:04  ==> FrmFiltroBoletasD: Se especificó una expresión no booleana en un contexto donde se esperaba una condición, cerca de ','
+2025-08-18 15:35:05  ==> FrmFiltroBoletasD: Se especificó una expresión no booleana en un contexto donde se esperaba una condición, cerca de ','
+2025-08-18 15:35:05  ==> FrmFiltroBoletasD: Se especificó una expresión no booleana en un contexto donde se esperaba una condición, cerca de ','
+2025-08-18 15:35:08  ==> FrmFiltroBoletasD: Se especificó una expresión no booleana en un contexto donde se esperaba una condición, cerca de ','
+2025-08-18 15:35:10  ==> FrmFiltroBoletasD: Se especificó una expresión no booleana en un contexto donde se esperaba una condición, cerca de ','
+2025-08-18 15:35:11  ==> FrmFiltroBoletasD: Se especificó una expresión no booleana en un contexto donde se esperaba una condición, cerca de ','
+2025-08-18 15:35:13  ==> FrmFiltroBoletasD: Se especificó una expresión no booleana en un contexto donde se esperaba una condición, cerca de ','
+2025-08-18 15:35:13  ==> FrmFiltroBoletasD: Se especificó una expresión no booleana en un contexto donde se esperaba una condición, cerca de ','
+2025-08-18 15:35:13  ==> FrmFiltroBoletasD: Se especificó una expresión no booleana en un contexto donde se esperaba una condición, cerca de ','
+2025-08-18 16:08:31  ==> FrmFiltroBoletasD: El nombre de columna 'nboleta' no es válido
+2025-08-18 16:08:32  ==> FrmFiltroBoletasD: El nombre de columna 'nboleta' no es válido
+2025-08-18 16:08:32  ==> FrmFiltroBoletasD: El nombre de columna 'nboleta' no es válido
+2025-08-18 16:08:32  ==> FrmFiltroBoletasD: El nombre de columna 'nboleta' no es válido
+2025-08-18 16:08:34  ==> FrmFiltroBoletasD: El nombre de columna 'nboleta' no es válido
+2025-08-18 16:08:40  ==> FrmFiltroBoletasD: El nombre de columna 'nboleta' no es válido
+2025-08-18 16:21:34  ==> FrmFiltroBoletasD: El nombre de columna 'nboleta' no es válido
+2025-08-18 16:21:35  ==> FrmFiltroBoletasD: El nombre de columna 'nboleta' no es válido
+2025-08-18 16:21:40  ==> FrmFiltroBoletasD: El nombre de columna 'nboleta' no es válido
+2025-08-18 16:48:41  ==> MainForm: Circular datalinks are not allowed
+2025-08-18 18:39:33  ==> MainForm: Circular datalinks are not allowed
+2025-08-19 10:45:38  ==> MainForm: Circular datalinks are not allowed
+2025-08-19 11:07:04  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'and'
+2025-08-19 11:07:04  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'and'
+2025-08-19 11:07:05  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'and'
+2025-08-19 11:07:05  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'and'
+2025-08-19 11:07:05  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'and'
+2025-08-19 11:07:05  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'and'
+2025-08-19 11:07:06  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'and'
+2025-08-19 11:07:06  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'and'
+2025-08-19 11:07:07  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'and'
+2025-08-19 11:07:07  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'and'
+2025-08-19 11:07:07  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'and'
+2025-08-19 11:07:07  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'and'
+2025-08-19 11:07:08  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'and'
+2025-08-19 11:07:08  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'and'
+2025-08-19 11:07:08  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'and'
+2025-08-19 11:07:08  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'and'
+2025-08-19 11:07:09  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'and'
+2025-08-19 11:07:09  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'and'
+2025-08-19 11:07:17  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'and'
+2025-08-19 11:07:25  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'and'
+2025-08-19 11:07:26  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'and'
+2025-08-19 11:09:58  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+2025-08-19 11:14:30  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+2025-08-19 11:18:29  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+2025-08-19 11:57:14  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+2025-08-19 12:10:13  ==> FrmFiltroBoletasD: Se especificó una expresión no booleana en un contexto donde se esperaba una condición, cerca de ','
+08-19-2025 13:12:54  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-19-2025 13:12:55  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-19-2025 13:12:55  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-19-2025 13:12:58  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-19-2025 13:12:59  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-19-2025 13:12:59  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-19-2025 13:12:59  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-19-2025 13:13:01  ==> FrmFiltroBoletasD: El nombre de objeto 'proveedores' no es válido
+08-19-2025 13:13:01  ==> FrmFiltroBoletasD: El nombre de objeto 'proveedores' no es válido
+08-19-2025 13:13:02  ==> FrmFiltroBoletasD: El nombre de objeto 'proveedores' no es válido
+08-19-2025 13:13:02  ==> FrmFiltroBoletasD: El nombre de objeto 'proveedores' no es válido
+08-19-2025 13:13:02  ==> FrmFiltroBoletasD: El nombre de objeto 'proveedores' no es válido
+2025-08-19 13:20:06  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+2025-08-19 13:20:09  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+2025-08-19 13:20:10  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+2025-08-19 13:20:13  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+2025-08-19 13:20:13  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+2025-08-19 13:30:05  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-19-2025 14:33:29  ==> FrmFiltroBoletasD: El nombre de columna 'fecha' no es válido
+08-19-2025 14:33:30  ==> FrmFiltroBoletasD: El nombre de columna 'fecha' no es válido
+08-19-2025 14:33:30  ==> FrmFiltroBoletasD: El nombre de columna 'fecha' no es válido
+08-19-2025 14:33:31  ==> FrmFiltroBoletasD: El nombre de columna 'fecha' no es válido
+08-19-2025 14:33:31  ==> FrmFiltroBoletasD: El nombre de columna 'fecha' no es válido
+08-19-2025 14:33:31  ==> FrmFiltroBoletasD: El nombre de columna 'fecha' no es válido
+08-19-2025 14:33:32  ==> FrmFiltroBoletasD: El nombre de columna 'fecha' no es válido
+08-19-2025 14:33:32  ==> FrmFiltroBoletasD: El nombre de columna 'fecha' no es válido
+08-19-2025 14:33:32  ==> FrmFiltroBoletasD: El nombre de columna 'fecha' no es válido
+08-19-2025 14:33:32  ==> FrmFiltroBoletasD: El nombre de columna 'fecha' no es válido
+08-19-2025 14:33:33  ==> FrmFiltroBoletasD: El nombre de columna 'fecha' no es válido
+08-19-2025 14:33:33  ==> FrmFiltroBoletasD: El nombre de columna 'fecha' no es válido
+08-19-2025 14:33:33  ==> FrmFiltroBoletasD: El nombre de columna 'fecha' no es válido
+08-19-2025 14:33:33  ==> FrmFiltroBoletasD: El nombre de columna 'fecha' no es válido
+08-19-2025 14:33:33  ==> FrmFiltroBoletasD: El nombre de columna 'fecha' no es válido
+08-19-2025 14:33:33  ==> FrmFiltroBoletasD: El nombre de columna 'fecha' no es válido
+08-19-2025 14:42:07  ==> FrmFiltroBoletasD: El nombre de columna 'fecha' no es válido
+08-19-2025 14:42:08  ==> FrmFiltroBoletasD: El nombre de columna 'fecha' no es válido
+08-19-2025 14:42:08  ==> FrmFiltroBoletasD: El nombre de columna 'fecha' no es válido
+08-19-2025 14:42:09  ==> FrmFiltroBoletasD: El nombre de columna 'fecha' no es válido
+08-19-2025 14:42:09  ==> FrmFiltroBoletasD: El nombre de columna 'fecha' no es válido
+08-19-2025 14:42:09  ==> FrmFiltroBoletasD: El nombre de columna 'fecha' no es válido
+08-19-2025 14:42:09  ==> FrmFiltroBoletasD: El nombre de columna 'fecha' no es válido
+08-19-2025 14:42:09  ==> FrmFiltroBoletasD: El nombre de columna 'fecha' no es válido
+08-19-2025 14:42:10  ==> FrmFiltroBoletasD: El nombre de columna 'fecha' no es válido
+08-19-2025 14:42:10  ==> FrmFiltroBoletasD: El nombre de columna 'fecha' no es válido
+08-19-2025 14:42:10  ==> FrmFiltroBoletasD: El nombre de columna 'fecha' no es válido
+08-19-2025 14:42:17  ==> FrmFiltroBoletasD: El nombre de columna 'fecha' no es válido
+08-19-2025 14:42:18  ==> FrmFiltroBoletasD: El nombre de columna 'fecha' no es válido
+08-19-2025 14:42:18  ==> FrmFiltroBoletasD: El nombre de columna 'fecha' no es válido
+08-19-2025 18:15:55  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-19-2025 18:15:56  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-19-2025 18:15:57  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-19-2025 18:15:57  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-19-2025 18:15:57  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-19-2025 18:16:55  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-19-2025 18:16:55  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-19-2025 18:16:55  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-19-2025 18:16:55  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-19-2025 18:16:55  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-19-2025 19:03:13  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-19-2025 19:03:14  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-19-2025 19:03:16  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:03:17  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:03:19  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:03:19  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:03:19  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:03:19  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:03:20  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:03:20  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:03:21  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:03:35  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:03:42  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:03:42  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:03:42  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:03:42  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:03:43  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:07:50  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:07:51  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:07:52  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:16:16  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:16:17  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:16:17  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:16:17  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:16:18  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:16:18  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:16:21  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:16:21  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:16:21  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:16:22  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:16:22  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:16:28  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:16:29  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:16:29  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:16:29  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:16:29  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:16:31  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:16:31  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:20:41  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:20:41  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:20:42  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:20:42  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:20:42  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:20:42  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:20:42  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:20:42  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:20:43  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:20:43  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:20:43  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:20:43  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:20:43  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:20:44  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:20:44  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:20:44  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:20:44  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:20:44  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:20:45  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:20:45  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:20:45  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:20:45  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:20:45  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:20:46  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:20:46  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:20:46  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:20:46  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:24:53  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:24:53  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:24:53  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:24:54  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:24:54  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:24:55  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:24:55  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:24:55  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:24:55  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:24:55  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:24:56  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:24:56  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:24:56  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:24:56  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:24:56  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:24:56  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:36:31  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:36:31  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:36:32  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:36:32  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:36:32  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:36:32  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:36:32  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:36:32  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:36:33  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:36:33  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:36:33  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:36:36  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:36:37  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:36:37  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:36:37  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:36:37  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:36:37  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:36:37  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:36:38  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:36:42  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:36:42  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:36:43  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:36:43  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:36:44  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:36:44  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:36:45  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:36:45  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:36:45  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:36:45  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:36:45  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:36:45  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:36:45  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:36:46  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:36:46  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:36:46  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:36:46  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:36:46  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:36:46  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:36:47  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:36:47  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:36:47  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 19:38:58  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-19-2025 19:50:10  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de 'ALLSELECT'
+08-19-2025 19:50:10  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de 'ALLSELECT'
+08-19-2025 19:50:10  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de 'ALLSELECT'
+08-19-2025 19:50:10  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de 'ALLSELECT'
+08-19-2025 19:50:11  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de 'ALLSELECT'
+08-19-2025 19:50:11  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de 'ALLSELECT'
+08-19-2025 19:50:11  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de 'ALLSELECT'
+08-19-2025 19:50:11  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de 'ALLSELECT'
+08-19-2025 19:50:11  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de 'ALLSELECT'
+08-19-2025 19:50:11  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de 'ALLSELECT'
+08-19-2025 19:50:12  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de 'ALLSELECT'
+08-19-2025 19:50:12  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de 'ALLSELECT'
+08-19-2025 19:50:12  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de 'ALLSELECT'
+08-19-2025 19:50:12  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de 'ALLSELECT'
+08-19-2025 19:53:29  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de 'ALLSELECT'
+08-19-2025 19:53:29  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de 'ALLSELECT'
+08-19-2025 19:53:30  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de 'ALLSELECT'
+08-19-2025 19:53:30  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de 'ALLSELECT'
+08-19-2025 19:53:30  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de 'ALLSELECT'
+08-19-2025 19:53:30  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de 'ALLSELECT'
+08-19-2025 19:53:30  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de 'ALLSELECT'
+08-19-2025 20:05:19  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 20:05:20  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 20:05:20  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 20:05:20  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 20:05:20  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 20:05:21  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 20:05:21  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 20:05:21  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 20:05:21  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 20:05:21  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 20:05:21  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 20:05:21  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 20:05:22  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 20:05:22  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 20:05:22  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 20:05:22  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 20:05:24  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 20:05:27  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 20:05:27  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 20:05:28  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 20:05:28  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 20:08:07  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 20:08:07  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 20:08:07  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 20:08:07  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 20:08:08  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 20:08:08  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 20:08:11  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 20:08:11  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 20:08:11  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 20:08:11  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 20:08:11  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 20:08:12  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 20:12:17  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-19-2025 20:12:19  ==> FrmFiltroBoletasD: El identificador formado por varias partes 'bc.fecha_compra' no se pudo enlazar
+08-20-2025 2:14:24  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:14:24  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:14:25  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:14:25  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:14:25  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:14:25  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:14:26  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:14:27  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:14:28  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:14:28  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:14:28  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:14:28  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:14:29  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:14:29  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:14:29  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:14:29  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:21:51  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:21:52  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:21:52  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:21:52  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:21:52  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:21:53  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:21:53  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:21:53  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:21:53  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:21:53  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:21:54  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:21:55  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:21:55  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:21:56  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:21:56  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:21:57  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:21:57  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:21:58  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:21:58  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:21:59  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:21:59  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:22:00  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:22:00  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:22:01  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:22:02  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:22:02  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:22:03  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:22:03  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:22:08  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:22:08  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:22:08  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:22:09  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:22:09  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:22:09  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:22:12  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:22:13  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:22:13  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:22:14  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:22:14  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:22:14  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:22:14  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:22:14  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:23:31  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:23:32  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:23:32  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:23:32  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:23:32  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:23:33  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:23:33  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:23:33  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:23:34  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:23:34  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:23:34  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:23:37  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:25:15  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:25:15  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:25:15  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:25:22  ==> FrmFiltroBoletasD: El nombre de columna 'subida_cp' no es válido
+08-20-2025 2:38:55  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'AND'
+08-20-2025 2:38:56  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'AND'
+08-20-2025 2:38:56  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'AND'
+08-20-2025 2:38:56  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'AND'
+08-20-2025 2:38:56  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'AND'
+08-20-2025 2:38:57  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'AND'
+08-20-2025 2:38:57  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'AND'
+08-20-2025 2:38:57  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'AND'
+08-20-2025 2:39:01  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'AND'
+08-20-2025 16:16:29  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:16:30  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:16:35  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:16:37  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:16:38  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:17:30  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:17:30  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:17:30  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:17:30  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:17:31  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:17:32  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:18:44  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:18:45  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:18:45  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:18:45  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:18:45  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:18:47  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:18:48  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:18:51  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:18:51  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:18:51  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:19:56  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:19:56  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:19:56  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:21:13  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:21:13  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:21:13  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:21:13  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:21:14  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:21:15  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:21:15  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:21:27  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-20-2025 16:21:27  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-20-2025 16:21:27  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-20-2025 16:23:32  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:23:32  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:23:32  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:23:32  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:23:32  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:23:33  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:23:33  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:23:33  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:23:33  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:23:33  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:23:33  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:23:34  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:23:34  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:26:34  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:27:40  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:27:41  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:27:41  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:27:41  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:27:41  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:27:42  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:27:42  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:27:42  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:27:42  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:27:42  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:27:42  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:27:43  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:27:43  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:27:43  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:27:43  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:27:43  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:29:35  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:29:35  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:29:35  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:29:35  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:29:35  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:29:36  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:29:36  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:30:27  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:30:27  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:30:27  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:30:27  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:30:27  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:30:31  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-20-2025 16:30:31  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-20-2025 16:30:32  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-20-2025 16:30:32  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-20-2025 16:30:34  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-20-2025 16:30:34  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-20-2025 16:30:34  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-20-2025 16:30:34  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-20-2025 16:30:35  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-20-2025 16:32:07  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:32:07  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:32:07  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:32:08  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:32:08  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:32:08  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-20-2025 16:32:08  ==> FrmFiltroBoletasD: Sintaxis incorrecta cerca de la palabra clave 'ORDER'
+08-21-2025 2:29:22  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-21-2025 2:29:22  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-21-2025 2:29:22  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-21-2025 2:29:22  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-21-2025 2:29:23  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-21-2025 2:29:23  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-21-2025 2:29:23  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-21-2025 2:29:23  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-21-2025 2:29:23  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-21-2025 2:29:24  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-21-2025 2:29:24  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-21-2025 2:29:25  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-21-2025 2:29:25  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-21-2025 2:29:25  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-21-2025 2:29:25  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-21-2025 2:29:25  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-21-2025 2:29:26  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-21-2025 2:29:27  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-21-2025 2:29:27  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-21-2025 2:29:27  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-21-2025 2:29:28  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-21-2025 2:29:29  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-21-2025 2:29:33  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-21-2025 2:29:33  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-21-2025 2:29:33  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-21-2025 2:29:33  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+08-21-2025 2:29:34  ==> FrmFiltroBoletasD: Could not convert variant of type (Null) into type (Int64)
+2025-08-25 10:23:39  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+25-08-2025 10:23:51  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+25-08-2025 10:24:00  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+2025-08-25 10:31:47  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+25-08-2025 12:02:33  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+25-08-2025 12:02:40  ==> Frmfiltrocontrib: Missing Connection or ConnectionString
+2025-08-27 1:01:44  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 1:01:44  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 1:02:17  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 1:03:45  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 1:03:45  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 1:09:04  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 1:09:04  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 1:10:30  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 1:19:33  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 1:19:33  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 1:23:51  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 1:23:52  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 1:28:46  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 1:28:46  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 9:18:27  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 9:18:27  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 9:18:34  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 9:18:34  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 9:19:03  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 9:19:33  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 9:19:40  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 9:19:40  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 9:19:54  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 9:20:16  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 9:26:06  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 9:26:07  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 9:26:56  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 9:33:39  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 9:33:39  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 9:35:01  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 9:35:01  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 9:37:31  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 9:37:31  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 9:40:57  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 9:40:58  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 9:57:31  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 9:57:31  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 9:58:39  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 9:58:39  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 10:21:17  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 10:21:17  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 10:22:40  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 10:22:40  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 10:22:54  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 10:28:42  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 10:28:42  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 10:28:53  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 10:29:07  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 10:29:07  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 10:38:36  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 10:38:36  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 10:38:48  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 10:39:03  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 10:39:03  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 10:39:09  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 10:41:01  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 10:41:01  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 10:42:33  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 10:42:33  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 10:42:38  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 10:43:55  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 10:43:55  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 10:44:01  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 11:07:45  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 11:07:45  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 11:07:54  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 11:08:01  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 11:09:39  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 11:09:39  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 11:09:48  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 11:11:19  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 11:11:19  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 11:11:23  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 11:15:13  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 11:15:13  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 11:15:18  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 11:18:04  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 11:18:04  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 11:18:09  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 11:20:16  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 11:20:16  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 11:20:20  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 11:30:21  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 11:30:21  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 11:30:26  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 11:30:46  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 11:30:46  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 11:30:51  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 11:34:49  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 11:34:49  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 11:36:47  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 11:36:48  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 11:37:15  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 11:37:15  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 11:37:21  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 11:44:03  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 11:44:03  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 11:44:08  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 11:49:54  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 11:49:54  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 11:50:02  ==> Filtronotapedido: Sintaxis incorrecta cerca de 'nota_pedido'
+27-08-2025 11:50:04  ==> Filtronotapedido: Sintaxis incorrecta cerca de 'nota_pedido'
+27-08-2025 11:50:06  ==> Filtronotapedido: Sintaxis incorrecta cerca de 'nota_pedido'
+27-08-2025 11:50:15  ==> Filtronotapedido: Sintaxis incorrecta cerca de 'nota_pedido'
+27-08-2025 11:50:51  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 11:50:51  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 11:50:53  ==> Filtronotapedido: Sintaxis incorrecta cerca de 'nota_pedido'
+27-08-2025 11:50:53  ==> Filtronotapedido: Sintaxis incorrecta cerca de 'nota_pedido'
+27-08-2025 11:50:54  ==> Filtronotapedido: Sintaxis incorrecta cerca de 'nota_pedido'
+27-08-2025 11:50:54  ==> Filtronotapedido: Sintaxis incorrecta cerca de 'nota_pedido'
+27-08-2025 11:50:55  ==> Filtronotapedido: Sintaxis incorrecta cerca de 'nota_pedido'
+27-08-2025 11:50:58  ==> Filtronotapedido: El identificador formado por varias partes 'npd.cantidad' no se pudo enlazar
+27-08-2025 11:50:58  ==> Filtronotapedido: El identificador formado por varias partes 'npd.cantidad' no se pudo enlazar
+27-08-2025 11:50:58  ==> Filtronotapedido: El identificador formado por varias partes 'npd.cantidad' no se pudo enlazar
+2025-08-27 11:51:50  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 11:51:51  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 11:51:54  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 11:52:42  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 11:52:42  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 11:52:52  ==> Filtronotapedido: Could not convert variant of type (Null) into type (Int64)
+27-08-2025 11:52:53  ==> Filtronotapedido: Could not convert variant of type (Null) into type (Int64)
+27-08-2025 11:52:57  ==> Filtronotapedido: Could not convert variant of type (Null) into type (Int64)
+27-08-2025 11:53:04  ==> Filtronotapedido: Could not convert variant of type (Null) into type (Int64)
+27-08-2025 11:53:07  ==> Filtronotapedido: Could not convert variant of type (Null) into type (Int64)
+27-08-2025 11:53:08  ==> Filtronotapedido: Could not convert variant of type (Null) into type (Int64)
+2025-08-27 11:59:02  ==> MainForm: grupo_articulos: Field 'id_articulo' not found
+2025-08-27 12:07:11  ==> MainForm: grupo_articulos: Field 'id_articulo' not found
+2025-08-27 12:09:37  ==> MainForm: grupo_articulos: Field 'id_articulo' not found
+2025-08-27 12:12:52  ==> MainForm: grupo_articulos: Field 'id_articulo' not found
+2025-08-27 12:27:05  ==> MainForm: grupo_articulos: Field 'id_articulo' not found
+2025-08-27 12:27:26  ==> MainForm: grupo_articulos: Field 'id_articulo' not found
+2025-08-27 12:41:13  ==> MainForm: grupo_articulos: Field 'id_articulo' not found
+2025-08-27 12:45:20  ==> MainForm: grupo_articulos: Field 'id_articulo' not found
+2025-08-27 12:46:07  ==> MainForm: grupo_articulos: Field 'id_articulo' not found
+2025-08-27 12:47:43  ==> MainForm: grupo_articulos: Field 'id_articulo' not found
+2025-08-27 12:51:57  ==> MainForm: grupo_articulos: Field 'id_articulo' not found
+2025-08-27 12:54:14  ==> MainForm: grupo_articulos: Field 'id_articulo' not found
+2025-08-27 12:54:58  ==> MainForm: grupo_articulos: Field 'id_articulo' not found
+2025-08-27 12:56:08  ==> MainForm: grupo_articulos: Field 'id_articulo' not found
+2025-08-27 13:04:48  ==> MainForm: grupo_articulos: Field 'id_articulo' not found
+2025-08-27 13:05:10  ==> MainForm: grupo_articulos: Field 'id_articulo' not found
+2025-08-27 13:08:30  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 13:08:30  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 13:08:33  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 13:14:22  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 13:14:22  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 13:14:25  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 13:15:18  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 13:15:18  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 13:15:25  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 13:15:31  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 13:15:31  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 13:15:46  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 13:18:19  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 13:18:20  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 13:18:24  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 13:28:59  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 13:28:59  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 13:29:03  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 14:22:35  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 14:22:35  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 14:22:39  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 14:24:32  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 14:24:32  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 14:24:38  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 14:24:52  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 14:24:52  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 14:25:06  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 14:35:15  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 14:35:15  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 14:35:18  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 14:57:28  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 14:57:28  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 14:57:32  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 14:57:36  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 14:57:36  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 14:57:40  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 14:58:56  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 14:58:56  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 14:59:00  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 15:01:08  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 15:01:08  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 15:01:13  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 15:05:26  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 15:05:26  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 15:05:30  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 15:05:50  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 15:05:50  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 15:05:53  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 15:05:57  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 15:05:58  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 15:06:05  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 15:11:47  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 15:11:47  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 15:11:53  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 16:21:14  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 16:21:14  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 16:21:18  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 16:21:59  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 16:21:59  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 16:22:04  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 16:22:09  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 16:22:09  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 16:26:46  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 16:26:46  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 16:40:06  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 16:40:06  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 16:40:10  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 16:40:35  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 16:40:35  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 16:48:10  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 16:48:10  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 16:55:52  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 16:55:52  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 17:38:18  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 17:38:18  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 17:38:21  ==> Filtronotapedido: Q1: Field 'nombre' not found
+2025-08-27 17:38:23  ==> Filtronotapedido: Q1: Field 'nombre' not found
+2025-08-27 17:38:24  ==> Filtronotapedido: Q1: Field 'nombre' not found
+2025-08-27 17:38:24  ==> Filtronotapedido: Q1: Field 'nombre' not found
+2025-08-27 17:38:24  ==> Filtronotapedido: Q1: Field 'nombre' not found
+2025-08-27 17:38:24  ==> Filtronotapedido: Q1: Field 'nombre' not found
+2025-08-27 17:38:24  ==> Filtronotapedido: Q1: Field 'nombre' not found
+2025-08-27 17:38:25  ==> Filtronotapedido: Q1: Field 'nombre' not found
+2025-08-27 17:38:25  ==> Filtronotapedido: Q1: Field 'nombre' not found
+2025-08-27 17:38:25  ==> Filtronotapedido: Q1: Field 'nombre' not found
+2025-08-27 17:38:25  ==> Filtronotapedido: Q1: Field 'nombre' not found
+2025-08-27 17:38:25  ==> Filtronotapedido: Q1: Field 'nombre' not found
+2025-08-27 17:38:25  ==> Filtronotapedido: Q1: Field 'nombre' not found
+2025-08-27 17:38:26  ==> Filtronotapedido: Q1: Field 'nombre' not found
+2025-08-27 17:38:36  ==> Filtronotapedido: Q1: Field 'nombre' not found
+2025-08-27 17:38:40  ==> Filtronotapedido: Q1: Field 'nombre' not found
+2025-08-27 17:38:41  ==> Filtronotapedido: Q1: Field 'nombre' not found
+2025-08-27 17:38:41  ==> Filtronotapedido: Q1: Field 'nombre' not found
+2025-08-27 17:38:42  ==> Filtronotapedido: Q1: Field 'nombre' not found
+2025-08-27 17:38:42  ==> Filtronotapedido: Q1: Field 'nombre' not found
+2025-08-27 17:38:46  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 17:38:46  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 17:38:51  ==> Filtronotapedido: Q1: Field 'nombre' not found
+2025-08-27 17:38:53  ==> Filtronotapedido: Q1: Field 'nombre' not found
+2025-08-27 17:38:58  ==> Filtronotapedido: Q1: Field 'nombre' not found
+2025-08-27 17:38:58  ==> Filtronotapedido: Q1: Field 'nombre' not found
+2025-08-27 17:38:59  ==> Filtronotapedido: Q1: Field 'nombre' not found
+2025-08-27 17:38:59  ==> Filtronotapedido: Q1: Field 'nombre' not found
+2025-08-27 17:38:59  ==> Filtronotapedido: Q1: Field 'nombre' not found
+2025-08-27 17:38:59  ==> Filtronotapedido: Q1: Field 'nombre' not found
+2025-08-27 17:39:03  ==> Filtronotapedido: Q1: Field 'nombre' not found
+2025-08-27 17:39:04  ==> Filtronotapedido: Q1: Field 'nombre' not found
+2025-08-27 17:39:06  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 17:39:06  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 17:39:14  ==> Filtronotapedido: Q1: Field 'nombre' not found
+2025-08-27 17:39:17  ==> Filtronotapedido: Q1: Field 'nombre' not found
+2025-08-27 17:40:22  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 17:40:22  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 17:43:27  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 17:43:27  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 17:43:37  ==> Filtronotapedido: Q1: Field 'nombre' not found
+2025-08-27 18:00:52  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 18:00:52  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 18:01:02  ==> Filtronotapedido: Sintaxis incorrecta cerca de 'ND'
+2025-08-27 18:01:27  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 18:01:27  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 18:01:45  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 18:01:45  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 18:01:47  ==> Filtronotapedido: Sintaxis incorrecta cerca de 'ND'
+27-08-2025 18:01:50  ==> Filtronotapedido: Sintaxis incorrecta cerca de 'ND'
+27-08-2025 18:01:50  ==> Filtronotapedido: Sintaxis incorrecta cerca de 'ND'
+27-08-2025 18:01:50  ==> Filtronotapedido: Sintaxis incorrecta cerca de 'ND'
+27-08-2025 18:01:50  ==> Filtronotapedido: Sintaxis incorrecta cerca de 'ND'
+27-08-2025 18:01:51  ==> Filtronotapedido: Sintaxis incorrecta cerca de 'ND'
+27-08-2025 18:01:51  ==> Filtronotapedido: Sintaxis incorrecta cerca de 'ND'
+27-08-2025 18:01:51  ==> Filtronotapedido: Sintaxis incorrecta cerca de 'ND'
+27-08-2025 18:01:51  ==> Filtronotapedido: Sintaxis incorrecta cerca de 'ND'
+27-08-2025 18:01:51  ==> Filtronotapedido: Sintaxis incorrecta cerca de 'ND'
+27-08-2025 18:01:51  ==> Filtronotapedido: Sintaxis incorrecta cerca de 'ND'
+27-08-2025 18:01:52  ==> Filtronotapedido: Sintaxis incorrecta cerca de 'ND'
+27-08-2025 18:01:52  ==> Filtronotapedido: Sintaxis incorrecta cerca de 'ND'
+27-08-2025 18:01:52  ==> Filtronotapedido: Sintaxis incorrecta cerca de 'ND'
+27-08-2025 18:01:56  ==> Filtronotapedido: Sintaxis incorrecta cerca de 'ND'
+27-08-2025 18:01:57  ==> Filtronotapedido: Sintaxis incorrecta cerca de 'ND'
+27-08-2025 18:01:57  ==> Filtronotapedido: Sintaxis incorrecta cerca de 'ND'
+27-08-2025 18:01:57  ==> Filtronotapedido: Sintaxis incorrecta cerca de 'ND'
+27-08-2025 18:02:02  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 18:02:07  ==> Filtronotapedido: Sintaxis incorrecta cerca de 'ND'
+27-08-2025 18:02:14  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 18:02:14  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 18:02:16  ==> Filtronotapedido: Sintaxis incorrecta cerca de 'ND'
+27-08-2025 18:02:17  ==> Filtronotapedido: Sintaxis incorrecta cerca de 'ND'
+27-08-2025 18:02:19  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 18:02:20  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 18:02:21  ==> Filtronotapedido: Sintaxis incorrecta cerca de 'ND'
+27-08-2025 18:02:29  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 18:04:47  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 18:04:48  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 18:04:54  ==> Filtronotapedido: Sintaxis incorrecta cerca de 'ND'
+27-08-2025 18:04:55  ==> Filtronotapedido: Sintaxis incorrecta cerca de 'ND'
+27-08-2025 18:04:56  ==> Filtronotapedido: Sintaxis incorrecta cerca de 'ND'
+27-08-2025 18:04:56  ==> Filtronotapedido: Sintaxis incorrecta cerca de 'ND'
+27-08-2025 18:04:56  ==> Filtronotapedido: Sintaxis incorrecta cerca de 'ND'
+27-08-2025 18:04:56  ==> Filtronotapedido: Sintaxis incorrecta cerca de 'ND'
+27-08-2025 18:04:56  ==> Filtronotapedido: Sintaxis incorrecta cerca de 'ND'
+27-08-2025 18:04:56  ==> Filtronotapedido: Sintaxis incorrecta cerca de 'ND'
+27-08-2025 18:04:57  ==> Filtronotapedido: Sintaxis incorrecta cerca de 'ND'
+27-08-2025 18:04:57  ==> Filtronotapedido: Sintaxis incorrecta cerca de 'ND'
+27-08-2025 18:04:57  ==> Filtronotapedido: Sintaxis incorrecta cerca de 'ND'
+27-08-2025 18:04:57  ==> Filtronotapedido: Sintaxis incorrecta cerca de 'ND'
+27-08-2025 18:04:57  ==> Filtronotapedido: Sintaxis incorrecta cerca de 'ND'
+27-08-2025 18:05:03  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 18:05:03  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 18:05:11  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 18:06:14  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 18:06:14  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 18:29:40  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 18:29:40  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 18:32:00  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 18:32:00  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 18:32:03  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 18:32:45  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 18:32:45  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 18:35:58  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 18:35:58  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 18:38:41  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-27 18:48:29  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 18:48:30  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 18:48:36  ==> Filtronotapedido: ADOQuery1: Missing SQL property
+2025-08-27 19:02:36  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 19:02:36  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 19:02:40  ==> Filtronotapedido: ADOQuery1: Missing SQL property
+27-08-2025 19:02:42  ==> Filtronotapedido: ADOQuery1: Missing SQL property
+27-08-2025 19:02:46  ==> Filtronotapedido: ADOQuery1: Missing SQL property
+27-08-2025 19:02:48  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 19:02:48  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 19:02:52  ==> Filtronotapedido: ADOQuery1: Missing SQL property
+2025-08-27 19:03:36  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 19:03:36  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+27-08-2025 19:03:41  ==> Filtronotapedido: ADOQuery1: Missing SQL property
+27-08-2025 19:03:42  ==> Filtronotapedido: ADOQuery1: Missing SQL property
+27-08-2025 19:03:42  ==> Filtronotapedido: ADOQuery1: Missing SQL property
+27-08-2025 19:03:42  ==> Filtronotapedido: ADOQuery1: Missing SQL property
+27-08-2025 19:03:43  ==> Filtronotapedido: ADOQuery1: Missing SQL property
+27-08-2025 19:03:43  ==> Filtronotapedido: ADOQuery1: Missing SQL property
+27-08-2025 19:03:43  ==> Filtronotapedido: ADOQuery1: Missing SQL property
+27-08-2025 19:03:43  ==> Filtronotapedido: ADOQuery1: Missing SQL property
+27-08-2025 19:03:43  ==> Filtronotapedido: ADOQuery1: Missing SQL property
+27-08-2025 19:03:44  ==> Filtronotapedido: ADOQuery1: Missing SQL property
+27-08-2025 19:03:44  ==> Filtronotapedido: ADOQuery1: Missing SQL property
+27-08-2025 19:03:44  ==> Filtronotapedido: ADOQuery1: Missing SQL property
+27-08-2025 19:03:44  ==> Filtronotapedido: ADOQuery1: Missing SQL property
+27-08-2025 19:03:44  ==> Filtronotapedido: ADOQuery1: Missing SQL property
+27-08-2025 19:03:44  ==> Filtronotapedido: ADOQuery1: Missing SQL property
+27-08-2025 19:03:44  ==> Filtronotapedido: ADOQuery1: Missing SQL property
+2025-08-28 1:22:59  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 1:22:59  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 1:23:03  ==> Filtronotapedido: ADOQuery1: Missing SQL property
+28-08-2025 1:23:05  ==> Filtronotapedido: ADOQuery1: Missing SQL property
+28-08-2025 1:23:08  ==> Filtronotapedido: ADOQuery1: Missing SQL property
+28-08-2025 1:23:10  ==> Filtronotapedido: ADOQuery1: Missing SQL property
+28-08-2025 1:23:10  ==> Filtronotapedido: ADOQuery1: Missing SQL property
+28-08-2025 1:23:10  ==> Filtronotapedido: ADOQuery1: Missing SQL property
+28-08-2025 1:23:11  ==> Filtronotapedido: ADOQuery1: Missing SQL property
+2025-08-28 1:23:35  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 1:23:35  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 1:24:25  ==> Filtronotapedido: ADOQuery1: Missing SQL property
+2025-08-28 1:27:16  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 1:27:16  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 1:27:19  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 1:27:49  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 1:27:49  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 1:30:51  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 1:30:51  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 1:31:07  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 1:31:07  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 1:45:55  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 1:45:55  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 2:36:12  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 2:36:12  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 2:40:00  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 2:40:00  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 2:40:05  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 2:40:14  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 2:40:14  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 2:40:20  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 2:44:54  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 2:44:54  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 2:44:57  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 2:45:58  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 2:45:58  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 2:46:01  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 2:46:08  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 2:46:08  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 2:46:13  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 2:47:31  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 2:47:31  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 2:47:33  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 2:53:43  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 2:53:43  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 2:56:17  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 2:56:17  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 2:56:22  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 2:56:39  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 2:56:39  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 2:56:42  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 3:07:28  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 3:08:36  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 3:09:56  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 3:11:56  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 3:14:13  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 3:16:46  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 3:20:28  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 3:35:27  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 11:25:04  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 11:53:57  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 12:29:10  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 12:29:10  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 12:30:28  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 12:30:28  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 12:30:42  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 12:31:00  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 12:31:16  ==> Filtronotapedido: ADOQuery1: CommandText does not return a result set
+2025-08-28 12:51:23  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 12:51:23  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 12:51:54  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 12:53:25  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 12:53:26  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 12:56:10  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 12:56:10  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 13:22:00  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 13:22:00  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 13:32:02  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 13:32:02  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 13:32:07  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 13:39:22  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 13:39:22  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 13:39:32  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 13:47:19  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 13:47:19  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 13:47:31  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+08-28-2025 13:48:02  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 13:48:02  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 13:53:03  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 13:53:03  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 13:55:30  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 13:55:30  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 14:01:18  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 14:01:18  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 14:01:35  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 14:01:35  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 14:01:39  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 14:03:11  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 14:03:11  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 14:03:44  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 14:08:12  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 14:08:12  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 14:08:26  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 14:09:20  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 14:09:20  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 14:09:46  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 14:10:16  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 14:10:31  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 14:14:28  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 14:14:28  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 14:14:31  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 14:15:05  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 14:15:05  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 14:15:27  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 14:16:59  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 14:16:59  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 14:17:28  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 14:18:27  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 14:18:27  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 14:18:30  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 14:23:38  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 14:23:38  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 14:23:41  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 14:25:03  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 14:25:03  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 14:25:06  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 14:58:11  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 14:58:11  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 14:58:29  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 15:02:19  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 15:02:19  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+08-28-2025 15:02:20  ==> Filtronotapedido: Sintaxis incorrecta cerca de la palabra clave 'AND'
+08-28-2025 15:02:24  ==> Filtronotapedido: Sintaxis incorrecta cerca de la palabra clave 'AND'
+08-28-2025 15:02:25  ==> Filtronotapedido: Sintaxis incorrecta cerca de la palabra clave 'AND'
+08-28-2025 15:02:25  ==> Filtronotapedido: Sintaxis incorrecta cerca de la palabra clave 'AND'
+08-28-2025 15:02:25  ==> Filtronotapedido: Sintaxis incorrecta cerca de la palabra clave 'AND'
+08-28-2025 15:02:26  ==> Filtronotapedido: Sintaxis incorrecta cerca de la palabra clave 'AND'
+08-28-2025 15:02:26  ==> Filtronotapedido: Sintaxis incorrecta cerca de la palabra clave 'AND'
+08-28-2025 15:02:28  ==> Filtronotapedido: Sintaxis incorrecta cerca de la palabra clave 'AND'
+08-28-2025 15:02:31  ==> Filtronotapedido: Sintaxis incorrecta cerca de la palabra clave 'AND'
+08-28-2025 15:02:32  ==> Filtronotapedido: Sintaxis incorrecta cerca de la palabra clave 'AND'
+08-28-2025 15:02:32  ==> Filtronotapedido: Sintaxis incorrecta cerca de la palabra clave 'AND'
+08-28-2025 15:02:33  ==> Filtronotapedido: Sintaxis incorrecta cerca de la palabra clave 'AND'
+08-28-2025 15:02:38  ==> Filtronotapedido: Sintaxis incorrecta cerca de la palabra clave 'AND'
+08-28-2025 15:02:40  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 15:02:40  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+08-28-2025 15:02:41  ==> Filtronotapedido: Sintaxis incorrecta cerca de la palabra clave 'AND'
+08-28-2025 15:02:42  ==> Filtronotapedido: Sintaxis incorrecta cerca de la palabra clave 'AND'
+08-28-2025 15:02:42  ==> Filtronotapedido: Sintaxis incorrecta cerca de la palabra clave 'AND'
+08-28-2025 15:02:42  ==> Filtronotapedido: Sintaxis incorrecta cerca de la palabra clave 'AND'
+2025-08-28 15:03:13  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 15:03:13  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+08-28-2025 15:03:15  ==> Filtronotapedido: Sintaxis incorrecta cerca de la palabra clave 'AND'
+08-28-2025 15:03:16  ==> Filtronotapedido: Sintaxis incorrecta cerca de la palabra clave 'AND'
+08-28-2025 15:03:17  ==> Filtronotapedido: Sintaxis incorrecta cerca de la palabra clave 'AND'
+08-28-2025 15:03:17  ==> Filtronotapedido: Sintaxis incorrecta cerca de la palabra clave 'AND'
+08-28-2025 15:03:17  ==> Filtronotapedido: Sintaxis incorrecta cerca de la palabra clave 'AND'
+08-28-2025 15:03:17  ==> Filtronotapedido: Sintaxis incorrecta cerca de la palabra clave 'AND'
+08-28-2025 15:03:17  ==> Filtronotapedido: Sintaxis incorrecta cerca de la palabra clave 'AND'
+08-28-2025 15:03:17  ==> Filtronotapedido: Sintaxis incorrecta cerca de la palabra clave 'AND'
+08-28-2025 15:03:19  ==> Filtronotapedido: Sintaxis incorrecta cerca de la palabra clave 'AND'
+08-28-2025 15:03:19  ==> Filtronotapedido: Sintaxis incorrecta cerca de la palabra clave 'AND'
+2025-08-28 15:04:48  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 15:04:48  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+08-28-2025 15:04:49  ==> Filtronotapedido: Sintaxis incorrecta cerca de la palabra clave 'BY'
+08-28-2025 15:04:51  ==> Filtronotapedido: Sintaxis incorrecta cerca de la palabra clave 'BY'
+08-28-2025 15:04:51  ==> Filtronotapedido: Sintaxis incorrecta cerca de la palabra clave 'BY'
+08-28-2025 15:04:51  ==> Filtronotapedido: Sintaxis incorrecta cerca de la palabra clave 'BY'
+2025-08-28 15:05:47  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 15:05:47  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 15:10:05  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 15:10:05  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 15:10:08  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+08-28-2025 15:10:15  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 15:10:15  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 16:26:45  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 16:26:45  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 16:27:02  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 16:28:00  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 16:28:00  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 16:28:22  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 16:31:46  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 16:31:46  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 16:32:14  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 16:32:14  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 16:33:14  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 16:33:14  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 16:36:16  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 16:36:16  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 16:36:36  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 16:45:15  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 16:45:15  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+08-28-2025 16:45:16  ==> Filtronotapedido: El nombre de columna 'Articulo' no es válido
+08-28-2025 16:45:19  ==> Filtronotapedido: El nombre de columna 'Articulo' no es válido
+08-28-2025 16:45:20  ==> Filtronotapedido: El nombre de columna 'Articulo' no es válido
+08-28-2025 16:45:21  ==> Filtronotapedido: El nombre de columna 'Articulo' no es válido
+08-28-2025 16:45:22  ==> Filtronotapedido: El nombre de columna 'Articulo' no es válido
+08-28-2025 16:45:22  ==> Filtronotapedido: El nombre de columna 'Articulo' no es válido
+08-28-2025 16:45:24  ==> Filtronotapedido: El nombre de columna 'Articulo' no es válido
+2025-08-28 17:00:15  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 17:00:15  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 17:00:43  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 17:05:40  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 17:05:40  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 17:05:50  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 17:06:05  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 17:06:15  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 17:15:47  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 17:15:47  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 17:17:42  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 17:17:42  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 17:20:37  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 17:20:37  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 17:23:23  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 17:23:23  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 17:48:10  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 17:48:10  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 17:51:18  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 17:51:18  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+08-28-2025 17:51:34  ==> Filtronotapedido: ADOQuery1: CommandText does not return a result set
+08-28-2025 17:51:35  ==> Filtronotapedido: ADOQuery1: CommandText does not return a result set
+2025-08-28 17:53:02  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 17:53:02  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 18:03:53  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 18:03:53  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 18:04:03  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 18:04:14  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 18:04:52  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-28 19:27:51  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 19:27:51  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+28-08-2025 19:32:08  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-29 9:33:46  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+29-08-2025 9:33:47  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+29-08-2025 9:34:20  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-29 10:10:38  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-29 10:17:27  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-29 10:21:51  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-29 10:30:19  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-29 10:32:48  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+29-08-2025 10:36:04  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-29 10:36:52  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-29 11:25:12  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-29 13:03:53  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+29-08-2025 13:03:54  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-29 13:25:46  ==> MainForm: El nombre de objeto 'grupo_articulo' no es válido
+29-08-2025 13:25:46  ==> Filtronotapedido: El nombre de objeto 'grupo_articulo' no es válido
+2025-08-29 14:13:29  ==> MainForm: grupo_articulos: Field 'nombre' not found
+2025-08-29 14:17:57  ==> MainForm: grupo_articulos: Field 'nombre' not found
+2025-08-29 14:26:48  ==> MainForm: grupo_articulos: Field 'nombre' not found
+2025-08-29 14:28:26  ==> MainForm: grupo_articulos: Field 'nombre' not found
+2025-08-29 14:31:28  ==> MainForm: grupo_articulos: Field 'nombre' not found
+2025-08-29 14:33:50  ==> MainForm: grupo_articulos: Field 'nombre' not found
+2025-08-29 14:34:36  ==> MainForm: grupo_articulos: Field 'nombre' not found
+2025-08-29 14:39:38  ==> MainForm: grupo_articulos: Field 'nombre' not found
+2025-08-29 14:55:36  ==> MainForm: grupo_articulos: Field 'nombre' not found
+2025-08-29 15:02:47  ==> MainForm: grupo_articulos: Field 'nombre' not found
+2025-08-29 15:04:14  ==> MainForm: grupo_articulos: Field 'nombre' not found
+2025-08-29 15:10:50  ==> MainForm: grupo_articulos: Field 'nombre' not found
+29-08-2025 15:11:00  ==> MainForm: grupo_articulos: Field 'nombre' not found
+2025-08-29 15:18:13  ==> MainForm: grupo_articulos: Field 'nombre' not found
+2025-08-29 15:34:10  ==> MainForm: grupo_articulos: Field 'nombre' not found

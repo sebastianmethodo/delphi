@@ -1,0 +1,16 @@
+program Estadisticas;
+
+uses
+  Forms,
+  FrmEstadistica in 'FrmEstadistica.pas' {Form1},
+  Shared in '..\..\Shared\Shared.pas',
+  DmBD in '..\..\Shared\DmBD.pas' {ModuloBD: TDataModule};
+
+{$R *.RES}
+
+begin
+  Application.Initialize;
+  Application.CreateForm(TForm1, Form1);
+  Application.CreateForm(TModuloBD, ModuloBD);
+  Application.Run;
+end.

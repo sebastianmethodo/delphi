@@ -1,0 +1,228 @@
+unit UFrmFiltroOperadorProducto;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
+  Dialogs, DBCtrls, StdCtrls, ComCtrls, ExtCtrls, DB, DBTables;
+
+type
+  TFrmFiltroOperadorProducto = class(TForm)
+    Panel3: TPanel;
+    Label1: TLabel;
+    Label2: TLabel;
+    Label5: TLabel;
+    Desde: TDateTimePicker;
+    hasta: TDateTimePicker;
+    chk_fecha: TCheckBox;
+    Panel2: TPanel;
+    Label4: TLabel;
+    chk_operador: TCheckBox;
+    operador: TDBLookupComboBox;
+    Panel1: TPanel;
+    Label3: TLabel;
+    chk_producto: TCheckBox;
+    cbx_producto: TDBLookupComboBox;
+    bt_procesar: TButton;
+    bt_salir: TButton;
+    bt_ayuda: TButton;
+    DataSource1: TDataSource;
+    Query1: TQuery;
+    DataSource2: TDataSource;
+    Query2: TQuery;
+    chk_inactivos: TCheckBox;
+    rdb_texto: TRadioButton;
+    rdb_grafico: TRadioButton;
+    procedure bt_ayudaClick(Sender: TObject);
+    procedure bt_salirClick(Sender: TObject);
+    procedure FormCreate(Sender: TObject);
+    procedure chk_productoClick(Sender: TObject);
+    procedure chk_operadorClick(Sender: TObject);
+    procedure chk_inactivosClick(Sender: TObject);
+    procedure bt_procesarClick(Sender: TObject);
+    procedure hastaExit(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmFiltroOperadorProducto: TFrmFiltroOperadorProducto;
+
+implementation
+
+uses UFrmAyuda, UFrmRptOperadorProducto, UFrmRptGraficoOpXProd;
+
+{$R *.dfm}
+
+procedure TFrmFiltroOperadorProducto.bt_ayudaClick(Sender: TObject);
+begin
+  Application.CreateForm(TFrmAyuda,FrmAyuda);
+  FrmAyuda.ShowModal;
+  FrmAyuda.Destroy;
+end;
+
+procedure TFrmFiltroOperadorProducto.bt_salirClick(Sender: TObject);
+begin
+    Close;
+end;
+
+procedure TFrmFiltroOperadorProducto.FormCreate(Sender: TObject);
+begin
+    Desde.DateTime:=date;
+    Hasta.DateTime:=date;
+end;
+
+procedure TFrmFiltroOperadorProducto.chk_productoClick(Sender: TObject);
+var
+  filtro, s: string;
+begin
+   if chk_producto.Checked then begin
+      if chk_inactivos.Checked then
+         filtro:=' where activo in(1,0) '
+      else
+         filtro:=' where activo=1 ';
+
+      s:='select id_producto, descripcion from producto '
+            +filtro
+            +' order by descripcion';
+
+      Query2.Close;
+      Query2.SQL.Clear;
+      Query2.SQL.Add(s);
+      Query2.Open;
+      Query2.Active:=True;
+
+      datasource2.DataSet:=Query2;
+
+      cbx_producto.Enabled:=True;
+
+      rdb_texto.Enabled:=True;
+      rdb_grafico.Enabled:=True;
+   end
+   else begin
+      cbx_producto.Enabled:=False;
+      chk_inactivos.Checked:=False;
+
+      rdb_texto.Enabled:=False;
+      rdb_grafico.Enabled:=False;
+
+   end;
+
+end;
+
+procedure TFrmFiltroOperadorProducto.chk_operadorClick(Sender: TObject);
+begin
+    if chk_operador.Checked then
+        operador.Enabled:=True
+    else
+        operador.Enabled:=False;
+end;
+
+procedure TFrmFiltroOperadorProducto.chk_inactivosClick(Sender: TObject);
+begin
+     if (chk_producto.Checked) and (chk_inactivos.Checked) then  begin
+        showmessage('Debe primero seleccionar el filtro de "inactivos", y luego el de "productos".'+chr(13)
+                     +'Esto para actualizar la consulta.');
+      end;
+
+      cbx_producto.Enabled:=False;
+      chk_producto.Checked:=False;
+end;
+
+procedure TFrmFiltroOperadorProducto.bt_procesarClick(Sender: TObject);
+var
+    s:string;
+    FiltroOperador,FiltroProducto,FiltroFecha:string;
+begin
+   DateSeparator := '-';
+   ShortDateFormat:='yyyy-mm-dd';
+
+   FiltroOperador:='';
+   FiltroProducto:='';
+   FiltroFecha:='';
+
+   Application.CreateForm(TFrmRptOperadorProducto,FrmRptOperadorProducto);
+   Application.CreateForm(TFrmRptGraficoOpXProd,FrmRptGraficoOpXProd);
+
+   if chk_fecha.Checked then begin
+      FiltroFecha:=' and v.fecha>="'+DateToStr(desde.DateTime)+'" '
+                     +' and v.fecha <="'+DateToStr(hasta.DateTime)+'" ';
+      ShortDateFormat:='dd-mm-yyyy';
+      FrmRptOperadorProducto.QRLabel9.Caption:='Fecha: '+DateToStr(desde.DateTime)+' hasta '+DateToStr(hasta.DateTime);
+      FrmRptGraficoOpXProd.QRLabel9.Caption:='Fecha: '+DateToStr(desde.DateTime)+' hasta '+DateToStr(hasta.DateTime);
+   end;
+
+   if chk_operador.Checked then
+      FiltroOperador:=' and v.id_operador='+IntToStr(operador.KeyValue)+' ';
+
+   if chk_producto.Checked then
+      FiltroProducto:=' and v.id_producto='+IntToStr(cbx_producto.KeyValue)+' ';
+
+   s:='select v.id_mesa,v.id_operador, v.id_producto, v.desc_prod, v.preciounit, '
+        +'o.nombre, v.fecha,sum(v.cantidad) as tot_prod, sum(v.cantidad*v.preciounit) as total, '
+        +'f.descripcion '
+        +'from ventahist v, operador o, familia f '
+        +'where v.id_operador=o.id_operador and v.id_familia=f.id_familia '
+        +FiltroFecha
+        +FiltroOperador
+        +FiltroProducto
+        +' group by v.fecha, v.id_operador, v.desc_prod '
+        +' order by v.fecha, v.id_operador, v.desc_prod';
+
+
+   if rdb_texto.Checked then begin
+
+       FrmRptOperadorProducto.Query1.Close;
+       FrmRptOperadorProducto.Query1.SQL.Clear;
+       FrmRptOperadorProducto.Query1.SQL.Add(s);
+       FrmRptOperadorProducto.Query1.Open;
+
+       if not(FrmRptOperadorProducto.Query1.Eof) then
+            FrmRptOperadorProducto.VtaOperador.Preview
+       else
+            ShowMessage('No existe información que procesar');
+   end;
+
+   if rdb_grafico.Checked then begin
+      FrmRptGraficoOpXProd.Query1.Close;
+      FrmRptGraficoOpXProd.Query1.SQL.Clear;
+      FrmRptGraficoOpXProd.Query1.SQL.Add(s);
+      FrmRptGraficoOpXProd.Query1.Open;
+      FrmRptGraficoOpXProd.Query1.Active:=True;
+
+      if Not(FrmRptGraficoOpXProd.Query1.Eof) then begin
+          FrmRptGraficoOpXProd.Producto.Caption:=FrmRptGraficoOpXProd.Query1.FieldByName('desc_prod').AsString;
+          FrmRptGraficoOpXProd.OpXProdGrafico.Preview
+      end
+      else
+          ShowMessage('No existe información que procesar');
+   end;
+
+end;
+
+procedure TFrmFiltroOperadorProducto.hastaExit(Sender: TObject);
+Var
+   fecha1,fecha2:string;
+   dia1,dia2:TDateTime;
+begin
+   DateSeparator := '-';
+   ShortDateFormat:='yyyy-mm-dd';
+
+   Fecha1:=DateToStr(desde.DateTime);
+   Fecha2:=DateToStr(hasta.DateTime);
+   dia1:=EncodeDate(strtoint(copy(Fecha1,1,4)),
+                                    strtoint(copy(Fecha1,6,2)),
+                                    strtoint(copy(Fecha1,9,2)));
+   dia2:=EncodeDate(strtoint(copy(Fecha2,1,4)),
+                                    strtoint(copy(Fecha2,6,2)),
+                                    strtoint(copy(Fecha2,9,2)));
+
+   if dia2<dia1 then begin
+       Showmessage('La fecha "hasta" no puede ser menor que la fecha "desde"');
+       hasta.SetFocus;
+   end;
+end;
+
+end.

@@ -1,0 +1,52 @@
+#------------------------------------------------------------------------------
+VERSION = BWS.01
+#------------------------------------------------------------------------------
+!ifndef ROOT
+ROOT = $(MAKEDIR)\..
+!endif
+#------------------------------------------------------------------------------
+MAKE = $(ROOT)\bin\make.exe -$(MAKEFLAGS) -f$**
+DCC = $(ROOT)\bin\dcc32.exe $**
+BRCC = $(ROOT)\bin\brcc32.exe $**
+#------------------------------------------------------------------------------
+PROJECTS = common_run.bpl gridview_run.bpl gridview_dsgn.bpl gridother_run.bpl \
+  dbgridview_run.bpl dbgridview_dsgn.bpl collection_run.bpl collection_dsgn.bpl \
+  properties_run.bpl properties_dsgn.bpl Project1.exe
+#------------------------------------------------------------------------------
+default: $(PROJECTS)
+#------------------------------------------------------------------------------
+
+common_run.bpl: packages\common_run.dpk
+  $(DCC)
+
+gridview_run.bpl: packages\gridview\gridview_run.dpk
+  $(DCC)
+
+gridview_dsgn.bpl: packages\gridview\gridview_dsgn.dpk
+  $(DCC)
+
+properties_run.bpl: packages\properties\properties_run.dpk
+  $(DCC)
+
+properties_dsgn.bpl: packages\properties\properties_dsgn.dpk
+  $(DCC)
+
+collection_run.bpl: packages\collection\collection_run.dpk
+  $(DCC)
+
+dbgridview_run.bpl: packages\dbgridview\dbgridview_run.dpk
+  $(DCC)
+
+dbgridview_dsgn.bpl: packages\dbgridview\dbgridview_dsgn.dpk
+  $(DCC)
+
+gridother_run.bpl: packages\gridview\gridother_run.dpk
+  $(DCC)
+
+collection_dsgn.bpl: packages\collection\collection_dsgn.dpk
+  $(DCC)
+
+Project1.exe: demos\collection\demo1\Project1.dpr
+  $(DCC)
+
+

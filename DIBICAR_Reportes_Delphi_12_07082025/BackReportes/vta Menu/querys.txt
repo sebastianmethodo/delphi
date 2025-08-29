@@ -1,0 +1,26 @@
+SELECT  v.id_menuespecial,v.id_mesa, v.id_operador, v.preciounit, v.cantidad, o.nombre, m.descripcion,
+v.fecha as "fechita" 
+FROM venta_menuespecial_hist v, operador o, menu_especial m 
+where v.id_operador=o.id_operador and v.id_menuespecial=m.id_menuespecial
+and v.fecha>="2012-06-26" and v.fecha<="2012-06-26"
+order by fechita
+
+
+select v.id_menuespecial,v.id_mesa, v.id_operador, v.preciounit, v.cantidad, o.nombre, m.descripcion,
+ CURDATE() as "fechita" 
+from pedido_menu_especial v, operador o, menu_especial m 
+where v.id_operador=o.id_operador and v.id_menuespecial=m.id_menuespecial
+order by fechita
+
+select * from cambio_productohist  where fecha="2012-06-26"
+
+select * from ventahist where id_mesa=4811
+select * from venta_menuespecial_hist  where id_mesa=4811
+select * from cambio_productohist  where id_mesa=4811
+select * from cambio_producto
+
+
+select diafiscal from conf_sistema
+select * from privilegio where menu=9
+
+select * from menu_especial where id_menuespecial=100

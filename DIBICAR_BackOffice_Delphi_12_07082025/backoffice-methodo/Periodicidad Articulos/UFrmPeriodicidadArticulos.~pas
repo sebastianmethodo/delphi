@@ -1,0 +1,310 @@
+unit UFrmPeriodicidadArticulos;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
+  Dialogs, StdCtrls, DBCtrls, ExtCtrls, DB, DBTables, Grids, DBGrids,
+  Aligrid, Shared;
+
+type
+  TFrmPeriodicidadArticulos = class(TForm)
+    Button1: TButton;
+    Button2: TButton;
+    GroupBox1: TGroupBox;
+    GroupBox2: TGroupBox;
+    rdb_AllArt: TRadioButton;
+    rdb_GrpArt: TRadioButton;
+    Label1: TLabel;
+    Txt_busca: TEdit;
+    Button3: TButton;
+    Button4: TButton;
+    GroupBox3: TGroupBox;
+    rdb_diario: TRadioButton;
+    rdb_semanal: TRadioButton;
+    rdb_mensual: TRadioButton;
+    pnl_semanal: TPanel;
+    Label2: TLabel;
+    pnl_mensual: TPanel;
+    Label3: TLabel;
+    cbx_numdia: TComboBox;
+    Query1: TQuery;
+    DataSource1: TDataSource;
+    DataSource2: TDataSource;
+    Query2: TQuery;
+    cbx_GrpArt: TDBLookupComboBox;
+    DBGrid1: TDBGrid;
+    gr_art: TStringAlignGrid;
+    chk_lu: TCheckBox;
+    chk_ma: TCheckBox;
+    chk_mie: TCheckBox;
+    chk_jue: TCheckBox;
+    chk_vie: TCheckBox;
+    chk_sab: TCheckBox;
+    chk_dmg: TCheckBox;
+    procedure Button2Click(Sender: TObject);
+    procedure rdb_diarioClick(Sender: TObject);
+    procedure rdb_semanalClick(Sender: TObject);
+    procedure rdb_mensualClick(Sender: TObject);
+    procedure rdb_AllArtClick(Sender: TObject);
+    procedure rdb_GrpArtClick(Sender: TObject);
+    procedure Txt_buscaChange(Sender: TObject);
+    procedure Button3Click(Sender: TObject);
+    procedure LimpiaGrilla;
+    procedure Button4Click(Sender: TObject);
+    procedure Button1Click(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmPeriodicidadArticulos: TFrmPeriodicidadArticulos;
+
+implementation
+
+uses DmBD, UFrmMinventarioParcial;
+
+{$R *.dfm}
+
+
+
+
+procedure TFrmPeriodicidadArticulos.LimpiaGrilla;
+var
+  i:integer;
+begin
+  For i:= 1 to gr_art.RowCount do begin
+    gr_art.Rows[i].Clear;
+  end;
+  gr_art .RowCount:=2;
+end;
+
+procedure TFrmPeriodicidadArticulos.Button2Click(Sender: TObject);
+begin
+    close;
+end;
+
+procedure TFrmPeriodicidadArticulos.rdb_diarioClick(Sender: TObject);
+begin
+    if rdb_diario.Checked then begin
+        pnl_semanal.Visible:=False;
+        pnl_mensual.Visible:=False;
+    end;
+
+end;
+
+procedure TFrmPeriodicidadArticulos.rdb_semanalClick(Sender: TObject);
+begin
+    if rdb_semanal.Checked then begin
+        pnl_semanal.Visible:=True;
+        pnl_mensual.Visible:=False;
+    end;
+end;
+
+procedure TFrmPeriodicidadArticulos.rdb_mensualClick(Sender: TObject);
+begin
+    if rdb_mensual.Checked then begin
+        pnl_semanal.Visible:=False;
+        pnl_mensual.Visible:=True;
+    end;
+end;
+
+procedure TFrmPeriodicidadArticulos.rdb_AllArtClick(Sender: TObject);
+begin
+    if rdb_AllArt.Checked then begin
+        Query1.Active:=True;
+        Query2.Active:=False;
+        dbgrid1.Refresh;
+    end;
+end;
+
+procedure TFrmPeriodicidadArticulos.rdb_GrpArtClick(Sender: TObject);
+begin
+    if rdb_GrpArt.Checked then begin
+        Query1.Active:=False;
+        Query2.Active:=True;
+    end;
+
+end;
+
+procedure TFrmPeriodicidadArticulos.Txt_buscaChange(Sender: TObject);
+var
+    s:string;
+begin
+    if Txt_busca.Text <> '' then begin
+        s:='select id_articulo, nombre from articulo '
+            +' where activo=1 and nombre like "%'+Txt_busca.Text+'%" '
+            +' order by nombre';
+        Query1.Active:=True;
+        Query1.Close;
+        Query1.SQL.Clear;
+        Query1.SQL.Add(s);
+        Query1.Open;
+
+        dbgrid1.Refresh;   
+    end;
+end;
+
+procedure TFrmPeriodicidadArticulos.Button3Click(Sender: TObject);
+var
+    fila:TStringList;
+    i:integer;
+    MaxFila:integer;
+    s:string;
+begin
+    if rdb_AllArt.Checked then begin
+        MaxFila:=gr_art.RowCount - 1;
+        fila := TStringList.Create;
+        with fila do begin
+            Add(dbgrid1.Fields[0].AsString);
+            Add(dbgrid1.Fields[1].AsString);
+        end;
+        gr_art.Rows[MaxFila]:=fila;
+        gr_art.RowCount:=gr_art.RowCount+1;
+        fila.Free;
+
+    end;
+
+    if rdb_GrpArt.Checked then begin
+        LimpiaGrilla;
+        s:='select id_articulo, nombre from articulo where activo=1 and id_grupo='+IntToStr(cbx_GrpArt.KeyValue);
+        PQuery(ModuloBD.qVacia,s,'o','');
+        MaxFila:=1;
+        while not ModuloBD.qVacia.Eof do begin
+            fila := TStringList.Create;
+            with fila do begin
+                Add(ModuloBD.qVacia.FieldByName('id_articulo').AsString);
+                Add(ModuloBD.qVacia.FieldByName('nombre').AsString);
+            end;
+            gr_art.Rows[MaxFila]:=fila;
+            gr_art.RowCount:=gr_art.RowCount+1;
+            fila.Free;
+
+            MaxFila:=MaxFila + 1;
+            ModuloBD.qVacia.Next;
+        end;
+
+    end;
+end;
+
+procedure TFrmPeriodicidadArticulos.Button4Click(Sender: TObject);
+var
+    fila:TStringList;
+    i:integer;
+    MaxFila:integer;
+    s:string;
+begin
+        LimpiaGrilla;
+        s:='select id_articulo, nombre from articulo where activo=1';
+        PQuery(ModuloBD.qVacia,s,'o','');
+        MaxFila:=1;
+        while not ModuloBD.qVacia.Eof do begin
+            fila := TStringList.Create;
+            with fila do begin
+                Add(ModuloBD.qVacia.FieldByName('id_articulo').AsString);
+                Add(ModuloBD.qVacia.FieldByName('nombre').AsString);
+            end;
+            gr_art.Rows[MaxFila]:=fila;
+            gr_art.RowCount:=gr_art.RowCount+1;
+            fila.Free;
+
+            MaxFila:=MaxFila + 1;
+            ModuloBD.qVacia.Next;
+        end;
+end;
+
+procedure TFrmPeriodicidadArticulos.Button1Click(Sender: TObject);
+var
+    s:string;
+    tipo_inventario,lapso:string;
+    i,j:integer;
+    ArregloDias:array [0..6] of integer;
+    SeleccionoDias:Boolean;
+begin
+    for i:=0 to 6 do
+      ArregloDias[i]:=0;
+
+    if rdb_diario.Checked then begin
+        tipo_inventario:='1';
+        lapso:='0';
+    end
+    else if rdb_semanal.Checked then begin
+           tipo_inventario:='2';
+
+           SeleccionoDias:=False;
+
+           if chk_lu.Checked then begin
+              ArregloDias[0]:=2;
+              SeleccionoDias:=True;
+           end;
+
+           if chk_ma.Checked then begin
+              ArregloDias[1]:=3;
+              SeleccionoDias:=True;
+           end;
+
+           if chk_mie.Checked then begin
+              ArregloDias[2]:=4;
+              SeleccionoDias:=True;
+           end;
+
+           if chk_jue.Checked then begin
+              ArregloDias[3]:=5;
+              SeleccionoDias:=True;
+           end;
+
+           if chk_vie.Checked then begin
+              ArregloDias[4]:=6;
+              SeleccionoDias:=True;
+           end;
+
+           if chk_sab.Checked then begin
+              ArregloDias[5]:=7;
+              SeleccionoDias:=True;
+           end;
+
+           if chk_dmg.Checked then begin
+              ArregloDias[6]:=1;
+              SeleccionoDias:=True;
+           end;
+    end
+    else if rdb_mensual.Checked then begin
+           tipo_inventario:='3';
+
+           if cbx_numdia.Text = '' then begin
+               ShowMessage('Debe seleccionar el número del día del mes');
+               Exit;
+           end;
+
+           lapso:=cbx_numdia.Text;
+    end;
+
+    for i:=1 to gr_art.RowCount-1 do
+       if gr_art.Rows[i].Strings[0] <> '' then begin
+           if tipo_inventario = '2' then begin
+               for j:=0 to 6 do
+                  if ArregloDias[j] <> 0 then begin
+                       s:='insert into articulo_inventario (id_articulo,tipo_inventario,lapso) values ('
+                              +gr_art.Rows[i].Strings[0]+','
+                              +tipo_inventario+','
+                              +IntToStr(ArregloDias[j])+')';
+                       PQuery(ModuloBD.qVacia,s,'e','');
+                  end;
+           end
+           else begin
+                 s:='insert into articulo_inventario (id_articulo,tipo_inventario,lapso) values ('
+                        +gr_art.Rows[i].Strings[0]+','
+                        +tipo_inventario+','
+                        +lapso+')';
+                 PQuery(ModuloBD.qVacia,s,'e','');
+           end;
+       end;
+
+    FrmMinventarioParcial.qInvParcial.Close;
+    FrmMinventarioParcial.qInvParcial.Open;
+    Close;
+end;
+
+end.

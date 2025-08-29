@@ -1,0 +1,154 @@
+unit UFrmBBodega;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  StdCtrls, DBCtrls, Mask, Db, DBTables;
+
+type
+  TFrmBBodega = class(TForm)
+    GroupBox1: TGroupBox;
+    GroupBox2: TGroupBox;
+    Borrar: TButton;
+    Cancelar: TButton;
+    Label1: TLabel;
+    Label2: TLabel;
+    Label3: TLabel;
+    Label4: TLabel;
+    Label5: TLabel;
+    Label6: TLabel;
+    DBEdit1: TDBEdit;
+    DBEdit2: TDBEdit;
+    Edit1: TEdit;
+    Edit2: TEdit;
+    Edit3: TEdit;
+    stock: TTable;
+    DataSource1: TDataSource;
+    DBLookupComboBox1: TDBLookupComboBox;
+    stockId_bodega: TIntegerField;
+    stockId_articulo: TIntegerField;
+    stockCantidad: TFloatField;
+    stockSecuencia: TIntegerField;
+    Button2: TButton;
+    procedure BorrarClick(Sender: TObject);
+    procedure CancelarClick(Sender: TObject);
+    procedure FormActivate(Sender: TObject);
+    procedure FormClose(Sender: TObject; var Action: TCloseAction);
+    procedure Button2Click(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmBBodega: TFrmBBodega;
+  max:integer;
+implementation
+uses UFrmMBodega,DmBD, shared;
+{$R *.DFM}
+
+procedure TFrmBBodega.BorrarClick(Sender: TObject);
+var
+id:integer;
+s:string;
+begin
+  If trim(DBLookupComboBox1.Text)='' then begin
+    showmessage('Debe seleccionar una bodega.');
+    exit;
+  end;
+
+ // RespaldarTabla('stock_bodega');
+
+  s:='SELECT id_bodega,id_articulo,cantidad,nombre,unid FROM stock_bodega WHERE id_bodega='''+Edit1.text+'''';
+  PQueryADO(ModuloBD.qSS,s,'o','borrando bodega');
+  While not ModuloBD.qSS.eof do begin
+    s:= ' SELECT * FROM stock_bodega '
+       +' WHERE id_bodega='''+DBEdit1.text+''' AND '
+       +' id_articulo='''+ModuloBD.qSS.fieldbyname('id_articulo').asstring+'''';
+    PQueryADO(ModuloBD.qSS2,s,'o','borrando bodega');
+
+    If ModuloBD.qSS2.eof then begin
+      s:= ' INSERT INTO stock_bodega (id_bodega,id_articulo,cantidad,nombre,unid) VALUES ('
+           +''''+Dbedit1.text+''','
+           +''''+ModuloBD.qSS.fieldbyname('id_articulo').asstring+''','
+           +''''+ModuloBD.qSS.fieldbyname('cantidad').asstring+''','
+           +''''+ModuloBD.qSS.fieldbyname('nombre').asstring+''','
+           +''''+ModuloBD.qSS.fieldbyname('unid').asstring+''')';
+      PQueryADO(ModuloBD.qSS2,s,'e','borrando bodega');
+    end else begin
+      s:= ' UPDATE stock_bodega SET subida_cloud=0, '
+           +' cantidad=cantidad+'+ModuloBD.qSS.fieldbyname('cantidad').asstring
+           +' WHERE id_bodega='''+DBEdit1.text+''' AND id_articulo='''+ModuloBD.qSS.fieldbyname('id_articulo').asstring+'''';
+      PQueryADO(ModuloBD.qSS2,s,'e','borrando bodega');
+
+      s:= ' DELETE FROM stock_bodega '
+           +' WHERE id_bodega='''+Edit1.text+''' AND id_articulo='''+ModuloBD.qSS.fieldbyname('id_articulo').asstring+'''';
+      PQueryADO(ModuloBD.qSS2,s,'e','borrando bodega');
+    end;
+
+    ModuloBD.qSS.next;
+  end;
+
+  s:= ' DELETE FROM stock_bodega '
+     +' WHERE id_bodega='''+Edit1.text+'''';
+  PQueryADO(ModuloBD.qSS2,s,'e','borrando bodega');
+  
+  FrmBBodega.close;
+
+
+end;
+
+procedure TFrmBBodega.CancelarClick(Sender: TObject);
+begin
+frmmbodega.bodega.Append;
+frmmbodega.bodegaid_bodega.value:=strtoint(edit1.text);
+frmmbodega.bodeganombre.value:=edit2.text;
+frmmbodega.bodegadescripcion.value:=edit3.text;
+frmmbodega.bodega.post;
+close;
+end;
+procedure TFrmBBodega.FormActivate(Sender: TObject);
+begin
+stock.open;
+
+//dbedit1.Enabled:=true;
+stock.Filter:='id_bodega='+edit1.text;
+stock.Filtered:=true;
+ if ((not stock.eof)and(not UFrmMBodega.FrmMbodega.bodega.eof)) then
+   begin
+   GroupBox2.visible:=true;
+   dbedit1.Visible:=true;
+   dbedit2.visible:=true;
+   dblookupCombobox1.visible:=true;
+   label4.visible:=true;
+   label5.visible:=true;
+   label6.visible:=true;
+   end;
+   max:=0;
+   stock.Filter:='id_bodega='+dbedit1.Text;
+   stock.Filtered:=true;
+   stock.open;
+   stock.First;
+   while not stock.EOF do
+   begin
+   if max<stockSecuencia.Value then max:=stockSecuencia.Value;
+   stock.Next;
+   end;
+end;
+
+
+procedure TFrmBBodega.FormClose(Sender: TObject; var Action: TCloseAction);
+begin
+ModuloBD.qSS_query1.Close;
+stock.close;
+end;
+
+
+procedure TFrmBBodega.Button2Click(Sender: TObject);
+begin
+Application.HelpJump('bodegas');
+end;
+
+end.

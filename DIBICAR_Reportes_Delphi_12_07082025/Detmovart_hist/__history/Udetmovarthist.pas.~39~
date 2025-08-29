@@ -1,0 +1,154 @@
+unit Udetmovarthist;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  Db, DBTables, StdCtrls, ComCtrls, ExtCtrls, Data.Win.ADODB, Shared;
+
+type
+  TfrmDetmovarthist = class(TForm)
+    btn_modo1: TButton;
+    Fecha: TDateTimePicker;
+    Label1: TLabel;
+    Label2: TLabel;
+    Label3: TLabel;
+    Button2: TButton;
+    progreso: TLabel;
+    btn_modo2: TButton;
+    Label4: TLabel;
+    Label5: TLabel;
+    Label6: TLabel;
+    tiempo: TLabel;
+    Label7: TLabel;
+    procedure btn_modo1Click(Sender: TObject);
+    procedure FormCreate(Sender: TObject);
+    procedure Button2Click(Sender: TObject);
+    procedure btn_modo2Click(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  frmDetmovarthist: TfrmDetmovarthist;
+  trabajando:boolean;
+  hora_inicio:Ttime;
+
+implementation
+
+uses DmBD;
+
+{$R *.DFM}
+
+procedure TfrmDetmovarthist.btn_modo1Click(Sender: TObject);
+var s, id_mov:string;
+    existe:boolean;
+    conta:real;
+begin
+  FormatSettings.DateSeparator:='-';
+  FormatSettings.ShortDateFormat:='YYYY-MM-DD';
+  s:='select min(id_mov) as minimo from movart where fecha = '''+DateToStr(Fecha.date)+'''';
+  PQueryADO(ModuloBD.qSS5,s,'o','');
+  If not ModuloBD.qSS5.eof then begin
+    If trim(ModuloBD.qSS5.fieldbyname('minimo').asstring) <> '' then begin
+      id_mov:=ModuloBD.qSS5.fieldbyname('minimo').asstring;
+
+      s:=' select ID_detmovart, ID_mov, id_tipo, nmov, ID_articulo, PrecioUnit, Cant, enStock, ID_bodOrigen, ID_bodDestino, Mov, saldo, debe, haber, Total, CostoUnitAnt, StockAnt, id_bodega, costounit, id_centroingreso, Borigen, BDestino, id_art_producido  '
+        +' from detmovart where id_mov < '''+id_mov+'''';
+      PQueryADO(ModuloBD.qSS5,s,'o','');
+
+      conta:=1;
+      While not ModuloBD.qSS5.eof do begin
+        s:='INSERT INTO detmovart_hist (ID_detmovart, ID_mov, id_tipo, nmov, ID_articulo, PrecioUnit, Cant, '
+        +'enStock, ID_bodOrigen, ID_bodDestino, Mov, saldo, debe, haber, Total, CostoUnitAnt, StockAnt, '
+        +'id_bodega, costounit, id_centroingreso, Borigen, BDestino, id_art_producido) VALUES ('
+        +''''+ModuloBD.qSS5.fieldbyname('ID_detmovart').asstring+''','
+        +''''+ModuloBD.qSS5.fieldbyname('ID_mov').asstring+''','
+        +''''+ModuloBD.qSS5.fieldbyname('id_tipo').asstring+''','
+        +''''+ModuloBD.qSS5.fieldbyname('nmov').asstring+''','
+        +''''+ModuloBD.qSS5.fieldbyname('ID_articulo').asstring+''','
+        +''''+ModuloBD.qSS5.fieldbyname('PrecioUnit').asstring+''','
+        +''''+ModuloBD.qSS5.fieldbyname('Cant').asstring+''','
+        +''''+ModuloBD.qSS5.fieldbyname('enStock').asstring+''','
+        +''''+ModuloBD.qSS5.fieldbyname('ID_bodOrigen').asstring+''','
+        +''''+ModuloBD.qSS5.fieldbyname('ID_bodDestino').asstring+''','
+        +''''+ModuloBD.qSS5.fieldbyname('Mov').asstring+''','
+        +''''+ModuloBD.qSS5.fieldbyname('saldo').asstring+''','
+        +''''+ModuloBD.qSS5.fieldbyname('debe').asstring+''','
+        +''''+ModuloBD.qSS5.fieldbyname('haber').asstring+''','
+        +''''+ModuloBD.qSS5.fieldbyname('Total').asstring+''','
+        +''''+ModuloBD.qSS5.fieldbyname('CostoUnitAnt').asstring+''','
+        +''''+ModuloBD.qSS5.fieldbyname('StockAnt').asstring+''','
+        +''''+ModuloBD.qSS5.fieldbyname('id_bodega').asstring+''','
+        +''''+ModuloBD.qSS5.fieldbyname('costounit').asstring+''','
+        +''''+ModuloBD.qSS5.fieldbyname('id_centroingreso').asstring+''','
+        +''''+ModuloBD.qSS5.fieldbyname('Borigen').asstring+''','
+        +''''+ModuloBD.qSS5.fieldbyname('BDestino').asstring+''','
+        +''''+ModuloBD.qSS5.fieldbyname('id_art_producido').asstring+''')';
+        PQueryADO(ModuloBD.qSS4,s,'e','');
+
+        s:='delete from detmovart where id_detmovart='+ModuloBD.qSS5.fieldbyname('ID_detmovart').asstring;
+        PQueryADO(ModuloBD.qSS4,s,'e','');
+
+        conta:=conta+1;
+        ModuloBD.qSS5.next;
+      end;
+    end;
+  end;
+end;
+
+procedure TfrmDetmovarthist.FormCreate(Sender: TObject);
+begin
+//  Fecha.date := date - 90;
+  trabajando:=false;
+end;
+
+procedure TfrmDetmovarthist.Button2Click(Sender: TObject);
+begin
+  application.terminate;
+end;
+
+procedure TfrmDetmovarthist.btn_modo2Click(Sender: TObject);
+var s, id_mov, id_detmovart:string;
+    existe:boolean;
+    ok:boolean;
+begin
+  hora_inicio:=time;
+
+  FormatSettings.DateSeparator:='-';
+  FormatSettings.ShortDateFormat:='YYYY-MM-DD';
+
+  s:='select max(id_mov) as maximo from movart where fecha <= '''
+        +DateToStr(Fecha.date)+''''
+        +' and tipo = 0';
+  PQueryADO(ModuloBD.qSS5,s,'o','');
+  If not ModuloBD.qSS5.eof then
+        If trim(ModuloBD.qSS5.fieldbyname('maximo').asstring) <> '' then begin
+                id_mov:=ModuloBD.qSS5.fieldbyname('maximo').asstring;
+
+                progreso.Caption:='Transfiriendo a movart_hist';
+
+                s:=' insert into movart_hist select * from movart where id_mov < '''+id_mov+'''';
+                PQueryADO(ModuloBD.qSS5,s,'e','');
+
+                progreso.Caption:='borrando datos en movart';
+
+                s:=' delete from movart where id_mov < '''+id_mov+'''';
+                PQueryADO(ModuloBD.qSS5,s,'e','');
+
+                // detmovart
+
+                s:=' insert into detmovart_hist select * from detmovart where id_mov < '''+id_mov+'''';
+                PQueryADO(ModuloBD.qSS5,s,'e','');
+
+                s:=' delete from detmovart where id_mov < '+id_mov;
+                PQueryADO(ModuloBD.qSS5,s,'e','');
+  end;
+
+  ModuloBD.bd_sqlserver.CommitTrans;
+  progreso.Caption:='Proceso Completado';
+end;
+
+end.

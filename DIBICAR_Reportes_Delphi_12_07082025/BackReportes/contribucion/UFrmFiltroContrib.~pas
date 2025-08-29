@@ -1,0 +1,371 @@
+unit UFrmFiltroContrib;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  Db, DBTables, StdCtrls, checklst, Ufrmrptcon, DBCtrls, ComCtrls,
+  ExtCtrls,decgral,shared;
+
+type
+  TFrmfiltrocontrib = class(TForm)
+    Button1: TButton;
+    Query1: TQuery;
+    tmp: TTable;
+    tmpCosto: TCurrencyField;
+    tmpIngresos: TCurrencyField;
+    tmpMargen: TCurrencyField;
+    tmpId_Producto: TIntegerField;
+    Button2: TButton;
+    Panel3: TPanel;
+    Label1: TLabel;
+    Label2: TLabel;
+    Label5: TLabel;
+    Desde: TDateTimePicker;
+    hasta: TDateTimePicker;
+    CheckBox3: TCheckBox;
+    Panel2: TPanel;
+    Label4: TLabel;
+    CheckBox2: TCheckBox;
+    Panel4: TPanel;
+    Label6: TLabel;
+    CheckBox4: TCheckBox;
+    GroupBox1: TGroupBox;
+    RadioButton1: TRadioButton;
+    RadioButton2: TRadioButton;
+    RadioButton3: TRadioButton;
+    RadioButton4: TRadioButton;
+    tmpUvendidas: TIntegerField;
+    Hola: TButton;
+    cbProducto: TDBLookupComboBox;
+    productos: TQuery;
+    DSprod: TDataSource;
+    productosid_producto: TIntegerField;
+    productosdescripcion: TStringField;
+    procedure Button1Click(Sender: TObject);
+    procedure preparatmp;
+    procedure RadioButton1Click(Sender: TObject);
+    procedure RadioButton2Click(Sender: TObject);
+    procedure FormActivate(Sender: TObject);
+    procedure CheckBox2Click(Sender: TObject);
+    procedure CheckBox3MouseDown(Sender: TObject; Button: TMouseButton;
+      Shift: TShiftState; X, Y: Integer);
+    procedure CheckBox2MouseDown(Sender: TObject; Button: TMouseButton;
+      Shift: TShiftState; X, Y: Integer);
+    procedure Button2Click(Sender: TObject);
+    procedure CheckBox4MouseDown(Sender: TObject; Button: TMouseButton;
+      Shift: TShiftState; X, Y: Integer);
+    procedure CheckBox4Click(Sender: TObject);
+    procedure CheckBox3Click(Sender: TObject);
+    procedure FormCreate(Sender: TObject);
+    procedure RadioButton3Click(Sender: TObject);
+    procedure RadioButton4Click(Sender: TObject);
+    procedure FormClose(Sender: TObject; var Action: TCloseAction);
+    procedure HolaClick(Sender: TObject);
+ 
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  Frmfiltrocontrib: TFrmfiltrocontrib;
+  orden: string;
+  d:integer;
+  check2,check3: string;
+  primeraVez: boolean;
+  implementation
+
+uses DmBD,UFrmAyuda;
+
+{$R *.DFM}
+procedure TFrmfiltrocontrib.preparatmp;
+var
+    i:integer;
+    s:string;
+    IdProducto, IdProdPadre:string;
+    CantVendidas,CostoReq:real;
+begin
+    Query1.sql.Clear;
+    Query1.sql.Add('delete from rptcontribtmp');
+    Query1.ExecSQL;
+    query1.SQL.Clear;
+    query1.SQL.Add(' select p.id_producto,sum(cantidad*preciounitneto) ingreso,sum(cantidad) uvend '+
+                   ' from ventahist v,producto p '+
+                   ' where p.id_producto=v.id_producto '+check2+check3+
+                   ' group by id_producto,p.id_producto '+
+                   ' order by p.id_producto');
+    s:=query1.sql.Text;
+
+
+    Query1.open;
+
+    Query1.First;
+    for i:=1 to Query1.RecordCount do
+    begin
+     if (Query1.fieldbyname('ingreso').asinteger>0) then
+        begin
+             s:='insert into rptcontribtmp (id_producto,ingresos,uvendidas,costo, margen)'
+             + ' values ('
+             +Query1.fieldbyname('id_producto').asstring+','
+             +Query1.fieldbyname('ingreso').asstring+','
+             +Query1.fieldbyname('uvend').asstring+','
+             +'0,0)';
+             //showmessage(s);
+             pquery(ModuloBD.qVacia,s,'e','Reporte contribucion:' );
+
+        end;
+        Query1.Next;
+    end;
+
+  	//Actualizo la venta EXENTA
+    Query1.SQL.Clear;
+    Query1.SQL.Add('select r.id_producto from rptcontribtmp r, producto p, familia f '
+                    +' where r.id_producto=p.id_producto and p.id_familia = f.id_familia '
+                    +' and f.exenta=1');
+    Query1.Open;
+    Query1.First;
+    while not Query1.Eof do begin
+        s:='select sum(cantidad * preciounit) as venta from ventahist '
+            +' where id_producto='+Query1.FieldByName('id_producto').AsString
+            +' '+check3;
+        PQuery(ModuloBD.qVacia,s,'o','');
+
+        s:='update rptcontribtmp set ingresos = '+ModuloBD.qVacia.FieldByName('venta').AsString
+            +' where id_producto = '+Query1.FieldByName('id_producto').AsString;
+        PQuery(ModuloBD.qVacia,s,'e','');
+
+        Query1.Next;
+    end;
+    //-------------------------------------------------------------------------------------------
+
+    Query1.SQL.Clear;
+    //query1.SQL.Add(' select p.id_producto,sum(costoporcion/porciones) costo '+ //linea original cambiada el 16-11-2010
+    query1.SQL.Add(' select p.id_producto,sum(costoporcion) costo '+
+                   ' from producto p,receta r '+
+                   ' where '+
+                   ' r.id_receta=p.id_receta '+
+                   ' group by id_producto,p.id_producto '+
+                   ' order by p.id_producto ');
+
+
+   s:=query1.sql.text;
+
+    Query1.open;
+    Query1.First;
+    while not query1.EOF do
+    begin
+    s:='update rptcontribtmp set costo=uvendidas*'+n2bd(Query1.FieldByName('costo').AsFloat)
+    +', Margen=Ingresos-(uvendidas * '+n2bd(Query1.FieldByName('costo').AsFloat)+') '
+    +' where id_producto='+query1.fieldbyname('id_producto').asstring;
+    pquery(ModuloBD.qVacia,s,'e','Reporte contribucion:' );
+
+    query1.Next;
+    end;
+
+    //Selecciono solo los productos que tienen un padre (rekerido)
+    query1.SQL.Clear;
+    query1.SQL.Add(' select p.id_producto, sum(cantidad) uvend, v.id_productopadre '+
+                   ' from ventahist v,producto p '+
+                   ' where p.id_producto=v.id_producto '+
+                   ' and v.id_productopadre <> 0 '+check2+check3+
+                   ' group by id_producto,p.id_producto '+
+                   ' order by p.id_producto');
+    Query1.Open;
+    while Not Query1.Eof do begin
+        IdProducto:=Query1.FieldByName('id_producto').AsString;
+        IdProdPadre:=Query1.FieldByName('id_productopadre').AsString;
+        CantVendidas:=Query1.FieldByName('uvend').AsFloat;
+
+        //s:='select p.id_producto,sum(costoporcion/porciones) costo  from producto p,receta r ' //Linea ORIGINAL
+        s:='select p.id_producto,sum(costoporcion) costo  from producto p,receta r '
+              +' where r.id_receta=p.id_receta and p.id_producto='+IdProducto
+              +' group by id_producto,p.id_producto';
+        pquery(ModuloBD.qVacia,s,'o','');
+        CostoReq:=ModuloBD.qVacia.FieldByName('costo').AsFloat * CantVendidas;
+
+        s:='update rptcontribtmp set costo = costo + '+FloatToStr(CostoReq)
+             +' where id_producto = '+IdProdPadre;
+        pquery(ModuloBD.qVacia,s,'e','');
+
+        Query1.Next;
+    end;
+    query1.close;
+    s:='update rptcontribtmp set margen = ingresos - costo';
+    pquery(ModuloBD.qVacia,s,'e','');
+end;
+//****************************************************************************//
+procedure TFrmfiltrocontrib.Button1Click(Sender: TObject);
+var s:string;
+begin
+  check2:='';
+  check3:='';
+  frmrptcon.fecha.caption:='';
+
+  if (checkbox2.checked=true) then
+    check2:='and p.descripcion like "'+cbproducto.text+'%"';
+
+  if (checkbox3.checked=true) then begin
+    check3:='fecha>='+chr(39)+fechaBD(desde.date)+chr(39)+' and '+'fecha<='+chr(39)+fechaBD(hasta.date)+chr(39);
+    ShortDateFormat:='DD/MM/YYYY';
+    frmrptcon.fecha.Caption:='Desde: '+fechaCh(desde.date)+' - Hasta: '+fechaCh(hasta.date);
+    ShortDateFormat:='MM/DD/YYYY';
+  end;
+
+  if (checkbox4.checked=true) then begin
+    check2:='';
+    check3:='';
+  end else begin
+     if (check3<>'') then
+       check3:=' and '+check3;
+  end;
+  preparatmp;
+  frmrptcon.Query1.SQL.Clear;
+  frmrptcon.Query1.SQL.add('select * '+
+                           'from producto p,rptcontribtmp c '+
+                           'where p.id_producto=c.id_producto '
+                           + check2
+                           +orden);
+  s:=frmrptcon.Query1.SQL.Text;
+  frmrptcon.Query1.open;
+  frmrptcon.Query2.open;
+  frmrptcon.Table1.open;
+
+  if  not frmrptcon.Query1.EOF then
+    frmrptcon.QuickRep1.Preview
+  else
+    showmessage('No hay Datos Disponibles');
+
+  frmrptcon.Query1.close;
+  frmrptcon.Query2.close;
+end;
+//****************************************************************************//
+procedure TFrmfiltrocontrib.checkbox2Click(Sender: TObject);
+begin
+if d=0 then begin
+if checkbox2.checked=true then
+   cbproducto.Enabled:=true else cbproducto.Enabled:=false;
+checkbox4.checked:=false;
+end;
+end;
+
+
+procedure TFrmfiltrocontrib.RadioButton1Click(Sender: TObject);
+begin
+orden:='order by margen asc';
+end;
+
+procedure TFrmfiltrocontrib.RadioButton2Click(Sender: TObject);
+begin
+orden:='order by margen desc'
+end;
+//****************************************************************************//
+procedure TFrmfiltrocontrib.FormActivate(Sender: TObject);
+begin
+  d:=4;
+  FrmRptCon.table1.active:=true;
+  ShortDateFormat:='MM/DD/YYYY';
+
+   //SOLUCIONA PROBLEMA DE ACTUALIZAR FECHAS AL CERRAR EL REPORTE
+  if primeraVez=True then
+  begin
+    desde.Date:=frmrptcon.Table1DiaFiscal.Value;
+    hasta.Date:=frmrptcon.Table1DiaFiscal.Value;
+    primeraVez:=False;
+  end;
+  
+  tmp.open;
+  //Application.ProcessMessages;
+  //llenarcombo(cbproducto,'producto order by descripcion','descripcion');
+
+end;
+//****************************************************************************//
+procedure TFrmfiltrocontrib.CheckBox3MouseDown(Sender: TObject;
+  Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
+begin
+d:=0;
+end;
+
+procedure TFrmfiltrocontrib.CheckBox2MouseDown(Sender: TObject;
+  Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
+begin
+d:=0;
+end;
+
+procedure TFrmfiltrocontrib.Button2Click(Sender: TObject);
+begin
+FrmRptCon.table1.active:=false;
+close;
+end;
+
+procedure TFrmfiltrocontrib.CheckBox4MouseDown(Sender: TObject; Button: TMouseButton;
+  Shift: TShiftState; X, Y: Integer);
+begin
+d:=4;
+end;
+
+procedure TFrmfiltrocontrib.CheckBox4Click(Sender: TObject);
+begin
+if d=4 then begin
+cbproducto.Enabled:=false;
+desde.enabled:=false;
+hasta.enabled:=false;
+checkbox2.checked:=false;
+checkbox3.checked:=false;
+end;
+
+end;
+
+procedure TFrmfiltrocontrib.CheckBox3Click(Sender: TObject);
+begin
+if d=0 then begin
+if checkbox3.checked=true then
+   begin
+     desde.enabled:=true;
+      hasta.enabled:=true;
+   end else
+   begin
+     desde.enabled:=false;
+     hasta.enabled:=false;
+   end;
+   checkbox4.checked:=false;
+end;
+
+end;
+//****************************************************************************//
+procedure TFrmfiltrocontrib.FormCreate(Sender: TObject);
+begin
+  //INICIALIZA VARIABLE primeraVez PARA CARGAR LA FECHA FISCAL
+  primeraVez:=True;
+  orden:='order by margen desc'      ;
+  Application.CreateForm(Tfrmrptcon,frmrptcon);
+end;
+//****************************************************************************//
+
+procedure TFrmfiltrocontrib.RadioButton3Click(Sender: TObject);
+begin
+orden:='order by p.id_producto';
+end;
+
+procedure TFrmfiltrocontrib.RadioButton4Click(Sender: TObject);
+begin
+orden:='order by p.descripcion';
+end;
+
+procedure TFrmfiltrocontrib.FormClose(Sender: TObject;
+  var Action: TCloseAction);
+begin
+tmp.close;
+end;
+
+
+procedure TFrmfiltrocontrib.HolaClick(Sender: TObject);
+begin
+//Application.HelpJump('contribucion');
+  Application.CreateForm(TFrmAyuda,FrmAyuda);
+  FrmAyuda.ShowModal;
+  FrmAyuda.Destroy;
+end;
+//****************************************************************************//
+end.

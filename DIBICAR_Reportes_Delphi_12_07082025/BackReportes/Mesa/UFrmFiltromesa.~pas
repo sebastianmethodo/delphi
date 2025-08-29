@@ -1,0 +1,282 @@
+unit UFrmFiltromesa;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  StdCtrls, Grids, DBGrids, Db, DBTables,UFrmRptmesa, ExtCtrls, DBCtrls, Calendar,
+  Mask, ComCtrls,DecGral;
+
+type
+  TFrmFiltroMesa = class(TForm)
+    Button1: TButton;
+    Panel3: TPanel;
+    Button2: TButton;
+    Label5: TLabel;
+    Fecha: TDateTimePicker;
+    Hola: TButton;
+    procedure Button1Click(Sender: TObject);
+    procedure Button2Click(Sender: TObject);
+    procedure FormActivate(Sender: TObject);
+    procedure CheckBox4MouseDown(Sender: TObject; Button: TMouseButton;
+      Shift: TShiftState; X, Y: Integer);
+    procedure CheckBox1MouseDown(Sender: TObject; Button: TMouseButton;
+      Shift: TShiftState; X, Y: Integer);
+    procedure CheckBox2MouseDown(Sender: TObject; Button: TMouseButton;
+      Shift: TShiftState; X, Y: Integer);
+    procedure CheckBox3MouseDown(Sender: TObject; Button: TMouseButton;
+      Shift: TShiftState; X, Y: Integer);
+    procedure FormCreate(Sender: TObject);
+    procedure CheckBox1Click(Sender: TObject);
+    procedure preparatablatmp(cond:string);
+    procedure buscar(id:integer);
+    procedure HolaClick(Sender: TObject);
+
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmFiltroMesa: TFrmFiltroMesa;
+  d:integer;
+implementation
+
+uses DmBD,UFrmAyuda;
+
+
+{$R *.DFM}
+
+
+Function Ano(fecha:String):String;
+var
+   aux:String;
+   i: integer;
+begin
+   for i:=1 to 2 do
+   begin
+     while(fecha[1]<>'/')do
+     delete(fecha,1,1);
+     delete(fecha,1,1);
+   end;
+   aux:=copy(fecha,1,length(fecha));
+   Result:=aux;
+end;
+
+Function Mes(fecha:String):String;
+var
+   aux:String;
+begin
+   aux:='';
+   while(fecha[1]<>'/')do
+   delete(fecha,1,1);
+   delete(fecha,1,1);
+   aux:=copy(fecha,1,pos('/',fecha)-1);
+   if length(aux)<2 then aux:='0'+aux;
+   Result:=aux;
+end;
+
+Function Dia(fecha:String):String;
+var
+   aux:String;
+begin
+   aux:='';
+   aux:=copy(fecha,1,pos('/',fecha)-1);
+   if length(aux)<2 then aux:='0'+aux;
+   Result:=aux;
+end;
+
+procedure TFrmFiltroMesa.buscar(id:integer);
+begin
+//buscar en tmp
+// tmp.FindKey([id]);
+end;
+
+procedure TFrmFiltroMesa.preparatablatmp(cond:string);
+begin
+{
+//borro tmp
+tmp.first;
+while not tmp.EOF do
+tmp.delete;
+//saco los id de laS mesas y los meto a tmp
+query1.sql.clear;
+query1.SQL.Add('select distinct id_mesa from mesahist');
+query1.open;
+query1.First;
+while not query1.EOF do
+begin
+tmp.append;
+tmpId_mesa.Value:=query1.fieldbyname('Id_mesa').asinteger;
+tmp.Post;
+query1.next;
+end;
+//showmessage('inserte los id en tmp');
+if (cond<>'') then
+cond:=' and '+cond  else
+cond:='';
+// calculo los totales con los filtros...
+// BUsco los ingresos
+query1.sql.clear;
+query1.SQL.Add('select id_mesa,sum(f.monto)as ingresos '+
+               'from fpago_mesahist f,tipo_pago t '+
+               'where f.id_tipopago=t.id_tipopago and '+
+               't.factor=1 '+cond+' '+
+               'group by id_mesa ');
+query1.open;
+query1.First;
+//inserto ingresos en tmp
+tmp.First;
+while not query1.EOF do
+begin
+buscar(query1.fieldbyname('Id_mesa').asinteger);
+tmp.Edit;
+tmpingresos.Value:=query1.fieldbyname('Ingresos').asinteger;
+tmp.post;
+query1.next;
+end;
+//showmessage('inserte los ingresos');
+// BUsco los descto
+query1.sql.clear;
+query1.SQL.Add('select id_mesa,sum(f.monto) as descto '+
+               'from fpago_mesahist f,tipo_pago t '+
+               'where f.id_tipopago=t.id_tipopago and '+
+               't.factor=-1 '+cond+' '+
+               'group by id_mesa ');
+query1.open;
+query1.First;
+//inserto desco en tmp
+tmp.First;
+while not query1.EOF do
+begin
+buscar(query1.fieldbyname('Id_mesa').asinteger);
+tmp.edit;
+tmpdescto.Value:=query1.fieldbyname('descto').asinteger;
+tmp.Post;
+query1.next;
+end;
+//showmessage('inserte descto en tmp');
+// BUsco las propinas
+query1.sql.clear;
+query1.SQL.Add('select id_mesa,sum(f.monto) as propina '+
+               'from fpago_mesahist f,tipo_pago t '+
+               'where f.id_tipopago=t.id_tipopago and '+
+               't.factor=0 '+cond+' '+
+               'group by id_mesa ');
+query1.open;
+query1.First;
+//inserto propinas en tmp
+tmp.First;
+while not query1.EOF do
+begin
+buscar(query1.fieldbyname('Id_mesa').asinteger);
+tmp.edit;
+tmppropina.Value:=query1.fieldbyname('propina').asinteger;
+tmp.post;
+query1.next;
+end;
+showmessage('inserte las propinas en tmp');}
+end;
+
+procedure TFrmFiltroMesa.Button1Click(Sender: TObject);
+var
+FBD,Frep: string;
+begin
+
+FBD:=FechaBD(Fecha.date);
+FRep:=FechaCh(Fecha.date);
+FrmRptMesa.fecha.caption:='';
+frmrptmesa.Query1.close;
+FrmRptMesa.fecha.caption:='Día Reporte: '+FRep;
+
+//CONSUMO
+with ModuloBD.qVacia do begin
+sql.clear;
+sql.add('SELECT  Sum(Consumo) C,Sum(Descuento) D,Sum(Propina) P'
+  +' FROM mesahist m,operador o'
+    +' where m.creador=o.id_operador and fecha="'+FBD+'"');
+open;
+FrmRptmesa.TConsumo.caption:=Format('%-m',[fieldbyname('C').asFloat]);
+FrmRptmesa.TDescuento.caption:=Format('%-m',[fieldbyname('D').asFloat]);
+FrmRptmesa.TPropina.caption:=Format('%-m',[fieldbyname('P').asFloat]);
+close;
+end;
+//
+FrmRptmesa.Query1.sql.clear;
+FrmRptmesa.Query1.sql.add('SELECT  * FROM mesahist m,operador o,fpago_mesahist f,'
+    +' tipo_pago t where m.creador=o.id_operador and f.id_mesa=m.id_mesa and'
+    +' f.id_tipopago=t.id_tipopago and f.fecha=m.fecha '
+    +' and f.fecha="'+FBD+'" '
+    +' order by m.id_mesa,tipo_docto, t.id_tipopago,ndoc');
+frmrptmesa.Query1.open;
+
+if FrmRptmesa.Query1.EOF then
+   showmessage('No hay Datos Disponibles para la fecha seleccionada')
+else
+  FrmRptmesa.quickrep1.preview;
+frmrptmesa.Query1.close;
+frmrptmesa.Table1.close;
+end;
+
+ procedure TFrmFiltroMesa.Button2Click(Sender: TObject);
+begin
+close;
+end;
+
+procedure TFrmFiltroMesa.FormActivate(Sender: TObject);
+begin
+FrmRptmesa.Table1.open;
+ShortDateFormat:='DD/MM/YYYY';
+Fecha.date:=FrmRptmesa.Table1diafiscal.value;
+end;
+
+procedure TFrmFiltroMesa.CheckBox4MouseDown(Sender: TObject;
+  Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
+begin
+d:=4;
+end;
+
+procedure TFrmFiltroMesa.CheckBox1MouseDown(Sender: TObject;
+  Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
+begin
+d:=0;
+end;
+
+procedure TFrmFiltroMesa.CheckBox2MouseDown(Sender: TObject;
+  Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
+begin
+d:=0;
+end;
+
+procedure TFrmFiltroMesa.CheckBox3MouseDown(Sender: TObject;
+  Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
+begin
+d:=0;
+end;
+
+procedure TFrmFiltroMesa.FormCreate(Sender: TObject);
+begin
+Application.CreateForm(TFrmRptMesa,FrmRptMesa);
+end;
+
+procedure TFrmFiltroMesa.CheckBox1Click(Sender: TObject);
+begin
+{if d=0 then begin
+if checkbox1.checked=true then
+     DBLookupComboBox1.enabled:=true
+ else
+     DBLookupComboBox1.enabled:=false;
+   checkbox4.checked:=false;
+end;}
+end;
+
+procedure TFrmFiltroMesa.HolaClick(Sender: TObject);
+begin
+//Application.HelpJump('mesa');
+  Application.CreateForm(TFrmAyuda,FrmAyuda);
+  FrmAyuda.ShowModal;
+  FrmAyuda.Destroy;
+end;
+
+end.

@@ -1,0 +1,421 @@
+unit UFormActualizaProv;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  StdCtrls, Db, DBTables, Grids, DBGrids, Mask, Menus, Data.Win.ADODB;
+
+type
+  TFormActualizaProv = class(TForm)
+    GroupBox1: TGroupBox;
+    MainMenu1: TMainMenu;
+    Menu1: TMenuItem;
+    Guardar1: TMenuItem;
+    Borrar1: TMenuItem;
+    Rotulo: TLabel;
+    Giro: TLabel;
+    Comuna: TLabel;
+    Ciudad: TLabel;
+    Telefonos: TLabel;
+    Opcion2: TLabel;
+    Enom: TEdit;
+    EGiro: TEdit;
+    ECom: TEdit;
+    MOp1: TMaskEdit;
+    Eciu: TEdit;
+    MOp2: TMaskEdit;
+    GroupBox2: TGroupBox;
+    Label2: TLabel;
+    Label3: TLabel;
+    RutCon: TLabel;
+    Telefono1: TLabel;
+    Telefono2: TLabel;
+    CRut: TMaskEdit;
+    Fono1: TMaskEdit;
+    Fono2: TMaskEdit;
+    Label4: TLabel;
+    DBProductos: TDBGrid;
+    Actualiza: TButton;
+    Cancela: TButton;
+    NuevoPro: TButton;
+    DProductos: TDataSource;
+    DvCon: TLabel;
+    CDv: TMaskEdit;
+    Salir2: TMenuItem;
+    Borrar: TButton;
+    N1: TMenuItem;
+    Borrar2: TMenuItem;
+    Ingreso: TLabel;
+    MIngreso: TMaskEdit;
+    MModifica: TMaskEdit;
+    Modificacion: TLabel;
+    Mrut: TMaskEdit;
+    Rut: TLabel;
+    Label1: TLabel;
+    MDv: TMaskEdit;
+    Direccion: TLabel;
+    Edir: TEdit;
+    Nombre: TLabel;
+    CNom: TEdit;
+    Button1: TButton;
+    txt_proveedor: TEdit;
+    qSS_QProductos: TADOQuery;
+    qSS_QLlena: TADOQuery;
+    qSS_QLlena1: TADOQuery;
+    qSS_QLlenaid_proveedor: TAutoIncField;
+    qSS_QLlenaRUT: TIntegerField;
+    qSS_QLlenaDV: TWideStringField;
+    qSS_QLlenaNOMBRE: TWideStringField;
+    qSS_QLlenaGIRO: TWideStringField;
+    qSS_QLlenaDIRECCION: TWideStringField;
+    qSS_QLlenaCOMUNA: TWideStringField;
+    qSS_QLlenaCIUDAD: TWideStringField;
+    qSS_QLlenaTELEFONO_OP1: TWideStringField;
+    qSS_QLlenaTELEFONO_OP2: TWideStringField;
+    qSS_QLlenaFECHA_INGRESO: TWideStringField;
+    qSS_QLlenaFECHA_MOD: TDateField;
+    qSS_QLlenaid_local: TIntegerField;
+    qSS_QLlenaSUBIDA_CLOUD: TIntegerField;
+    qSS_QLlena1id_contacto: TAutoIncField;
+    qSS_QLlena1ID_PROVEEDOR: TIntegerField;
+    qSS_QLlena1RUT: TWideStringField;
+    qSS_QLlena1NOMBRE: TWideStringField;
+    qSS_QLlena1TELEFONO1: TWideStringField;
+    qSS_QLlena1TELEFONO2: TWideStringField;
+    qSS_QProductosId_proveedor: TAutoIncField;
+    qSS_QProductosid_articulo: TAutoIncField;
+    qSS_QProductosNombre: TWideStringField;
+    qSS_QProductosprecio: TFloatField;
+    qSS_QProductosSinicial: TFloatField;
+    qSS_QProductosSmin: TFloatField;
+    qSS_QProductosSmax: TFloatField;
+    qSS_QProductosDescripcion: TWideStringField;
+    procedure FormActivate(Sender: TObject);
+    procedure NuevoProClick(Sender: TObject);
+    procedure ActualizaClick(Sender: TObject);
+    procedure Borrar1Click(Sender: TObject);
+    procedure Salir2Click(Sender: TObject);
+    procedure BorrarClick(Sender: TObject);
+    procedure CRutExit(Sender: TObject);
+    procedure Button1Click(Sender: TObject);
+    function Text2BD(S:String):String;
+    procedure EnomExit(Sender: TObject);
+    procedure EdirExit(Sender: TObject);
+    procedure EGiroExit(Sender: TObject);
+    procedure EComExit(Sender: TObject);
+    procedure EciuExit(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+    Id:String;
+  end;
+
+var
+  FormActualizaProv: TFormActualizaProv;
+
+implementation
+
+uses UFrmMProv, UFormAGProductos,UFrmAyuda, DmBD;
+
+{$R *.DFM}
+
+procedure TFormActualizaProv.FormActivate(Sender: TObject);
+var
+Dest,dest1:array[0..9] of Char;
+coma,rut:string;
+i,code:integer;
+begin
+      FormatSettings.ShortDateFormat:='YYYY-MM-DD';
+      FormatSettings.DateSeparator := '-';
+
+     coma:=char(39);
+
+     MRut.text:=FormMProv.DBProv.Fields[1].Asstring;
+     //Mrut.Enabled:=false;
+     MDv.Text:=FormMProv.DBProv.Fields[2].Asstring;
+     //Mdv.Enabled:=false;
+     Enom.Text:=FormMProv.DBProv.Fields[0].asstring;
+     Egiro.Text:=FormMProv.DBProv.Fields[3].asstring;
+     Edir.Text:=FormMProv.DBProv.Fields[4].asstring;
+     Ecom.Text:=FormMProv.DBProv.Fields[5].asstring;
+     Eciu.Text:=FormMProv.DBProv.Fields[6].asstring;
+     Mop1.Text:=FormMProv.qSS_QProvTELEFONO_OP1.AsString;
+     Mop2.Text:=FormMProv.qSS_QProvTELEFONO_OP2.AsString;
+     Mingreso.Text:=FormMProv.qSS_QProvFECHA_INGRESO.AsString;
+     Mmodifica.Text:=FormMProv.qSS_QProvFECHA_MOD.AsString;
+
+     qSS_Qllena.sql.Clear;
+     qSS_Qllena.sql.Add('Select * from Proveedor where Rut= '
+     + MRut.text);
+     qSS_QLlena.Open;
+     if qSS_QllenaId_proveedor.AsString = '' then
+     begin
+          id:='0';
+     end
+     else
+     begin
+          Id:=qSS_QllenaId_proveedor.asstring;
+          txt_proveedor.Text:=Id;
+     end;
+
+     qSS_Qllena1.sql.Clear;
+     qSS_Qllena1.sql.Add('Select * from Contacto where ID_proveedor = '
+                                         + coma + Id + coma );
+     qSS_QLlena1.Open;
+     Rut:=qSS_QLlena1Rut.asstring;
+     crut.Clear;
+     cdv.Clear;
+     if rut > '' then
+     begin
+          StrLCopy(Dest, Pchar(rut) , length(qSS_QLlena1Rut.asstring)-1);
+          CRut.text:=dest;
+          StrLCopy(Dest, Pchar(rut) ,length(qSS_QLlena1Rut.asstring) );
+          CDv.Text:=Dest[length(qSS_QLlena1Rut.asstring)-1];
+     end;
+     cnom.Clear;
+     Cnom.Text:= qSS_QLlena1.FieldByName('Nombre').asstring;
+     fono1.Clear;
+     Fono1.Text:=qSS_QLlena1.FieldByName('Telefono1').asstring;
+     fono2.Clear;
+     Fono2.Text:=qSS_QLlena1.FieldByName('Telefono2').asstring;
+     qSS_Qproductos.close;
+     qSS_QProductos.Parameters[0].Value:=strtoint(id);
+     qSS_Qproductos.open;
+end;
+
+
+procedure TFormActualizaProv.NuevoProClick(Sender: TObject);
+var
+id,coma:string;
+begin
+     coma:=char(39);
+     if  qSS_QProductosId_proveedor.AsInteger = 0 then
+     begin
+     end;
+     qSS_QLlena.Close;
+     Formagproductos.qSS_QProd.Close;
+     Formagproductos.qSS_QProd.Parameters[0].Value:=StrToInt(FormActualizaProv.Id);
+     Formagproductos.qSS_QProd.Open;
+     Formagproductos.showmodal;
+     qSS_Qllena.sql.Clear;
+
+     qSS_Qllena.sql.Add('Select * from Proveedor where Rut= '
+     + Mrut.Text);
+
+     qSS_QLlena.Open;
+
+     Id:=qSS_QLlena.FieldByName('Id_proveedor').asstring;
+     qSS_Qproductos.close;
+     qSS_QProductos.Parameters[0].Value:=strtoint(id);
+     qSS_Qproductos.open;
+
+end;
+
+procedure TFormActualizaProv.ActualizaClick(Sender: TObject);
+var
+busca,Coma,id:string;
+begin
+     Busca:= MRut.text;
+     Coma:=char(39);
+      ModuloBD.qSS_QAct.SQL.Clear;
+      ModuloBD.qSS_QAct.SQL.Add('Update Proveedor set '
+      + 'Nombre =' + coma + Enom.Text + coma + ','
+      + 'Giro =' + coma + Egiro.Text +coma + ','
+      + 'Direccion =' + coma + EDir.Text +coma + ','
+      + 'Comuna=' + coma + ECom.Text +coma + ','
+      + 'Ciudad=' + coma + ECiu.Text +coma + ','
+      + 'Telefono_Op1 =' + coma +MOp1.Text +coma + ','
+      + 'Telefono_Op2=' + coma +Mop2.Text +coma + ','
+      + 'Rut = '+ coma + MRut.Text + coma + ','
+      + 'Dv = '+ coma + MDv.Text + coma
+      + ', SUBIDA_CLOUD=0'
+      + ' Where id_proveedor=' + txt_proveedor.Text);
+      //QAct.SQL.Text;
+      ModuloBD.qSS_Qact.ExecSQL;
+      qSS_Qllena.sql.Clear;
+      qSS_Qllena.sql.Add('Select * from Proveedor where id_proveedor= '
+      + txt_proveedor.Text );
+      qSS_QLlena.Open;
+      Id:=qSS_QLlena.FieldByName('Id_proveedor').asstring;
+      if (crut.text<>'') and (cnom.text<>'') then begin
+      ModuloBD.qSS_Qborra.sql.Clear;
+      ModuloBD.qSS_Qborra.sql.Add('Select * from contacto where id_proveedor ='+ id );
+      ModuloBD.qSS_Qborra.open;
+      if ModuloBD.qSS_Qborra.RecordCount = 0 then
+      begin
+           ModuloBD.qSS_QAct.SQL.Clear;
+           ModuloBD.qSS_QAct.SQL.Add('insert into Contacto(id_proveedor,Rut,Nombre,Telefono1,Telefono2)'
+           + ' values('
+           + id + ','
+           + coma + CRut.text+ CDv.Text + coma + ','
+           + coma + CNom.Text + coma + ','
+           + coma +Fono1.Text +coma + ','
+           + coma +Fono2.Text + coma + ')');
+           ModuloBD.qSS_Qact.ExecSQL;
+           FormMprov.qSS_QProv.sql.Clear;
+           FormMProv.qSS_Qprov.sql.Add('Select * from proveedor');
+           FormMProv.qSS_Qprov.open;
+      end
+      else
+      begin
+           ModuloBD.qSS_QAct.SQL.Clear;
+           ModuloBD.qSS_QAct.SQL.Add('Update Contacto set '
+           + 'Rut =' + coma + CRut.text+ CDv.Text + coma + ','
+           + 'Nombre =' + coma + CNom.Text + coma + ','
+           + 'Telefono1 =' + coma +Fono1.Text +coma + ','
+           + 'Telefono2=' + coma +Fono2.Text + coma
+           + 'Where ID_proveedor='  + Id );
+           ModuloBD.qSS_Qact.ExecSQL;
+           FormMProv.qSS_Qprov.close;
+           FormMProv.qSS_Qprov.open;
+      End;
+      end;
+
+      //modalresult:=1;
+      qSS_QProductos.close;
+      qSS_QLlena.close;
+      qSS_QLlena1.close;
+      ModuloBD.qSS_QAct.close;
+      ModuloBD.qSS_Qborra.close;
+      FormActualizaProv.Close;
+      FormMProv.qSS_Qprov.close;
+      FormMProv.qSS_Qprov.open;
+
+end;
+
+procedure TFormActualizaProv.Borrar1Click(Sender: TObject);
+begin
+     Modalresult:=1;
+end;
+
+procedure TFormActualizaProv.Salir2Click(Sender: TObject);
+begin
+      modalresult:=1;
+      qSS_QProductos.close;
+      qSS_QLlena.close;
+      qSS_QLlena1.close;
+      ModuloBD.qSS_QAct.close;
+      ModuloBD.qSS_Qborra.close;
+      //FormMProv.show;
+      FormActualizaProv.Close;
+end;
+
+procedure TFormActualizaProv.BorrarClick(Sender: TObject);
+begin
+     if qSS_qproductos.RecordCount <=0 then
+     begin
+          showmessage('No hay articulos para borrar');
+          exit;
+     end;
+     ModuloBD.qSS_qborra.sql.Clear;
+     ModuloBD.qSS_qborra.sql.Add('delete from artprov where id_articulo='
+     + qSS_QProductosid_articulo.AsString + ' and id_proveedor='
+     + qSS_QProductosid_proveedor.AsString);
+     ModuloBD.qSS_qborra.ExecSQL;
+     qSS_qproductos.close;
+     qSS_qproductos.open;
+end;
+
+procedure TFormActualizaProv.CRutExit(Sender: TObject);
+var
+   coma:string;
+   Dest:array[0..11] of Char;
+   Hola:pchar;
+   j,i,r,code:integer;
+begin
+          Val(crut.Text, I, Code);
+          if code <> 0 then
+          begin
+               showmessage('Rut Contacto invalido');
+               exit;
+          end;
+          dest[1]:='1';
+          dest[2]:='2';
+          dest[3]:='3';
+          dest[4]:='4';
+          dest[5]:='5';
+          dest[6]:='6';
+          dest[7]:='7';
+          dest[8]:='8';
+          dest[9]:='9';
+          dest[10]:='k';
+          dest[11]:='0';
+          j:= (i div 1) mod 10 * 2;
+          j:= j + (i div 10) mod 10 * 3;
+          j:= j + (i div 100) mod 10 * 4;
+          j:= j + (i div 1000) mod 10 * 5;
+          j:= j + (i div 10000) mod 10 * 6;
+          j:= j + (i div 100000) mod 10 * 7;
+          j:= j + (i div 1000000) mod 10 * 2;
+          j:= j + (i div 10000000) mod 10 * 3;
+          r:= 11 - (j mod 11);
+          if dest[r] <> cDv.Text then
+          begin
+               Showmessage('Rut proveedor invalido');
+               CRut.SetFocus;
+          end;
+
+end;
+
+function TFormActualizaProv.Text2BD(S:String):String;
+var
+  I,Largo:Integer;
+  M:Char;
+  Palabra:String;
+begin
+   Palabra:='';
+   I:=1;
+   Largo:=Length(S);
+   while (I <= Largo) do
+    begin
+      M:=S[I];
+      if ((((Ord(M)>=33) and (Ord(M)<=41) and (Ord(M)<>37)) or ((Ord(M)>=58) and (Ord(M)<=64))) or (((Ord(M)>=91) and (Ord(M)<=96)) or ((M='¿') or (M='¡'))) or
+         (((Ord(M)>=123) and (Ord(M)<=163)) or ((Ord(M)>=166) and (Ord(M)<=208)))) or ((((Ord(M)>=210) and (Ord(M)<=240)) or ((Ord(M)>=242) and (Ord(M)<=254)))) then
+        begin
+           Palabra:=M+Palabra;
+           Delete(S,I,1); //Borra del String S, la Posicion I un caracter
+           Dec(Largo);  //Disminuye el Tamaño(Cifra) del String S
+        end
+       else
+        Inc(I);
+    end;
+
+   Text2BD:=S;
+end;
+
+procedure TFormActualizaProv.Button1Click(Sender: TObject);
+begin
+//Application.HelpJump('proveedores');
+  Application.CreateForm(TFrmAyuda,FrmAyuda);
+  FrmAyuda.ShowModal;
+  FrmAyuda.Destroy;
+end;
+
+procedure TFormActualizaProv.EnomExit(Sender: TObject);
+begin
+   Enom.Text:=Trim(Text2BD(Enom.Text));
+end;
+
+procedure TFormActualizaProv.EdirExit(Sender: TObject);
+begin
+    Edir.Text:=Trim(Text2BD(Edir.Text));
+end;
+
+procedure TFormActualizaProv.EGiroExit(Sender: TObject);
+begin
+     EGiro.Text:=Trim(Text2BD(Egiro.Text));
+end;
+
+procedure TFormActualizaProv.EComExit(Sender: TObject);
+begin
+   ECom.Text:=Trim(Text2BD(Ecom.Text));
+end;
+
+procedure TFormActualizaProv.EciuExit(Sender: TObject);
+begin
+   Eciu.Text:=Trim(Text2BD(Eciu.Text));
+end;
+
+end.

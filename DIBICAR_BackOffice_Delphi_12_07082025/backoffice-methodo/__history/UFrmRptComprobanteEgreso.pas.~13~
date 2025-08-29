@@ -1,0 +1,76 @@
+unit UFrmRptComprobanteEgreso;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  Db, DBTables, QuickRpt, QRCtrls, ExtCtrls, DmBD, Data.Win.ADODB;
+
+type
+  TFrmRptComEgreso = class(TForm)
+    RPT1: TQuickRep;
+    QRBand1: TQRBand;
+    QRLabel1: TQRLabel;
+    QRLabel2: TQRLabel;
+    QRDBImage1: TQRDBImage;
+    QRDBText8: TQRDBText;
+    QRDBText9: TQRDBText;
+    QRDBText10: TQRDBText;
+    QRDBText11: TQRDBText;
+    PageFooterBand1: TQRBand;
+    QRBand2: TQRBand;
+    QRDBText1: TQRDBText;
+    QRDBText2: TQRDBText;
+    QRDBText3: TQRDBText;
+    QRDBText4: TQRDBText;
+    QRDBText5: TQRDBText;
+    QRGroup1: TQRGroup;
+    QRLabel3: TQRLabel;
+    QRLabel4: TQRLabel;
+    QRLabel5: TQRLabel;
+    QRLabel6: TQRLabel;
+    QRLabel7: TQRLabel;
+    QRDBText6: TQRDBText;
+    QRShape1: TQRShape;
+    QRBand5: TQRBand;
+    QRLabel9: TQRLabel;
+    QRExpr2: TQRExpr;
+    QRBand3: TQRBand;
+    QRSysData2: TQRSysData;
+    QRLabel20: TQRLabel;
+    QRSysData3: TQRSysData;
+    QRLabel21: TQRLabel;
+    QRSysData4: TQRSysData;
+    QRShape2: TQRShape;
+    QRLabel10: TQRLabel;
+    QRLabel8: TQRLabel;
+    QRShape3: TQRShape;
+    QRLabel11: TQRLabel;
+    QRDBText7: TQRDBText;
+    QRLabel12: TQRLabel;
+    QRLabel13: TQRLabel;
+    QRLabel14: TQRLabel;
+    QRDBText12: TQRDBText;
+    QRDBText13: TQRDBText;
+    QRDBText14: TQRDBText;
+    QRDBText15: TQRDBText;
+    QRLabel15: TQRLabel;
+    QRDBText16: TQRDBText;
+    QRLabel16: TQRLabel;
+    QRDBText17: TQRDBText;
+    qSS_Q1: TADOQuery;
+    tSSTable1: TADOTable;
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmRptComEgreso: TFrmRptComEgreso;
+
+implementation
+
+{$R *.DFM}
+
+end.

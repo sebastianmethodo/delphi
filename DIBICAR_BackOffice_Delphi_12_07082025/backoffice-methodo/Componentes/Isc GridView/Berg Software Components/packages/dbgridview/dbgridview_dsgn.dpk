@@ -1,0 +1,40 @@
+package dbgridview_dsgn;
+
+{$R *.res}
+{$ALIGN 8}
+{$ASSERTIONS ON}
+{$BOOLEVAL OFF}
+{$DEBUGINFO ON}
+{$EXTENDEDSYNTAX ON}
+{$IMPORTEDDATA ON}
+{$IOCHECKS ON}
+{$LOCALSYMBOLS ON}
+{$LONGSTRINGS ON}
+{$OPENSTRINGS ON}
+{$OPTIMIZATION ON}
+{$OVERFLOWCHECKS OFF}
+{$RANGECHECKS OFF}
+{$REFERENCEINFO ON}
+{$SAFEDIVIDE OFF}
+{$STACKFRAMES OFF}
+{$TYPEDADDRESS OFF}
+{$VARSTRINGCHECKS ON}
+{$WRITEABLECONST OFF}
+{$MINENUMSIZE 1}
+{$IMAGEBASE $400000}
+{$DESCRIPTION 'BergSoftware DBGridView (Design)'}
+{$DESIGNONLY}
+{$IMPLICITBUILD OFF}
+
+requires
+  designide,
+  dbgridview_run,
+  gridview_run,
+  gridview_dsgn;
+
+contains
+  DBGridView_reg in '..\..\source\dbgridview\DBGridView_reg.pas',
+  DBGridView_prop in '..\..\source\dbgridview\DBGridView_prop.pas',
+  DBColumnEditor in '..\..\source\dbgridview\DBColumnEditor.pas';
+
+end.

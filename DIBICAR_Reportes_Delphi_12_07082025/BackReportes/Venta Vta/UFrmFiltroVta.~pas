@@ -1,0 +1,618 @@
+unit UFrmFiltroVta;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  StdCtrls, Grids, DBGrids, Db, DBTables,UFrmRptVta, ExtCtrls, DBCtrls, Calendar,
+  Mask, ComCtrls,decgral,shared, QuickRpt;
+
+type
+  TFrmFiltroVta = class(TForm)
+    Button1: TButton;
+    Panel1: TPanel;
+    Panel2: TPanel;
+    Panel3: TPanel;
+    Button2: TButton;
+    Label1: TLabel;
+    Label2: TLabel;
+    Label5: TLabel;
+    Panel4: TPanel;
+    Label6: TLabel;
+    Desde: TDateTimePicker;
+    hasta: TDateTimePicker;
+    CheckBox1: TCheckBox;
+    CheckBox2: TCheckBox;
+    CheckBox3: TCheckBox;
+    CheckBox4: TCheckBox;
+    GroupBox1: TGroupBox;
+    RadioButton1: TRadioButton;
+    RadioButton2: TRadioButton;
+    Hola: TButton;
+    GroupBox2: TGroupBox;
+    rbHistoricos: TRadioButton;
+    rbOnline: TRadioButton;
+    Panel5: TPanel;
+    Label7: TLabel;
+    CheckBox5: TCheckBox;
+    UpDown1: TUpDown;
+    Edit1: TEdit;
+    Panel6: TPanel;
+    Label8: TLabel;
+    ckci: TCheckBox;
+    cbCI: TComboBox;
+    Panel7: TPanel;
+    Label9: TLabel;
+    ckOperador: TCheckBox;
+    rb_venta: TRadioButton;
+    rb_cantidad: TRadioButton;
+    cbOperador: TDBLookupComboBox;
+    Qope: TQuery;
+    DSope: TDataSource;
+    familia: TDBLookupComboBox;
+    QFamilia: TQuery;
+    SourceFamilia: TDataSource;
+    producto: TDBLookupComboBox;
+    SourceProducto: TDataSource;
+    QProducto: TQuery;
+    ope_inactivos: TCheckBox;
+    chk_subfamilia: TCheckBox;
+    GroupBox3: TGroupBox;
+    VtaNormal: TRadioButton;
+    VtaPrepago: TRadioButton;
+    Panel8: TPanel;
+    chk_grupomayor: TCheckBox;
+    qGrupoMayor: TQuery;
+    dsGrupoMayor: TDataSource;
+    cbx_grupomayor: TDBLookupComboBox;
+    Query1: TQuery;
+    Query2: TQuery;
+    procedure Button1Click(Sender: TObject);
+    procedure Button2Click(Sender: TObject);
+    procedure checkbox1Click(Sender: TObject);
+    procedure checkbox2Click(Sender: TObject);
+    procedure checkbox3Click(Sender: TObject);
+    procedure checkbox4Click(Sender: TObject);
+    procedure FormActivate(Sender: TObject);
+    procedure CheckBox4MouseDown(Sender: TObject; Button: TMouseButton;
+      Shift: TShiftState; X, Y: Integer);
+    procedure CheckBox1MouseDown(Sender: TObject; Button: TMouseButton;
+      Shift: TShiftState; X, Y: Integer);
+    procedure CheckBox2MouseDown(Sender: TObject; Button: TMouseButton;
+      Shift: TShiftState; X, Y: Integer);
+    procedure CheckBox3MouseDown(Sender: TObject; Button: TMouseButton;
+      Shift: TShiftState; X, Y: Integer);
+    procedure FormCreate(Sender: TObject);
+    procedure HolaClick(Sender: TObject);
+    procedure CheckBox5MouseDown(Sender: TObject; Button: TMouseButton;
+      Shift: TShiftState; X, Y: Integer);
+    procedure CheckBox5Click(Sender: TObject);
+    procedure rbOnlineMouseDown(Sender: TObject; Button: TMouseButton;
+      Shift: TShiftState; X, Y: Integer);
+    procedure ope_inactivosClick(Sender: TObject);
+    procedure familiaClick(Sender: TObject);
+    procedure chk_grupomayorClick(Sender: TObject);
+
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmFiltroVta: TFrmFiltroVta;
+  d:integer;
+  consulta:string;
+implementation
+
+uses DmBD,UFrmAyuda,ufrmutilitarios;
+
+
+
+{$R *.DFM}
+
+Function Ano(fecha:String):String;
+var
+   aux:String;
+   i: integer;
+begin
+   for i:=1 to 2 do
+   begin
+     while(fecha[1]<>'/')do
+     delete(fecha,1,1);
+     delete(fecha,1,1);
+   end;
+   aux:=copy(fecha,1,length(fecha));
+   Result:=aux;
+end;
+
+Function Mes(fecha:String):String;
+var
+   aux:String;
+begin
+   aux:='';
+   while(fecha[1]<>'/')do
+   delete(fecha,1,1);
+   delete(fecha,1,1);
+   aux:=copy(fecha,1,pos('/',fecha)-1);
+   Result:=aux;
+end;
+
+Function Dia(fecha:String):String;
+var
+   aux:String;
+begin
+   aux:='';
+   aux:=copy(fecha,1,pos('/',fecha)-1);
+   if length(aux)<2 then aux:='0'+aux;
+   Result:=aux;
+end;
+
+procedure TFrmFiltroVta.Button1Click(Sender: TObject);
+var
+   s,scbci,scbOper,StrDesde,StrHasta,vTurno,vCingreso,vOperador,
+   StranoDesde,StranoHasta,check1,check2,check3,check5: string;
+   Tipo_Venta,RespTV:string;
+   FiltroGrupoMayor,VGrupoMayor:string;
+begin
+    scbci:='';
+    scbOper:='';
+    vTurno:='Todos';
+    VCIngreso:='Todos';
+    VOperador:='Todos';
+    check1:='';
+    check2:='';
+    check3:='';
+    check5:='';
+    StrDesde:='';
+    StrHasta:='';
+    StranoDesde:='';
+    StranoHasta:='';
+    Tipo_Venta:='';
+    FrmRptVtaFamilia.fecha.caption:='';
+    FiltroGrupoMayor:='';
+    VGrupoMayor:='TODOS';
+
+    if (ckOperador.checked=true) then begin
+       s:='select id_operador from Operador where nombre="'+cboperador.text+'"';
+       pquery(ModuloBD.qVacia,s,'o','Venta Operador:seleccionano Centro Ingreso');
+       scboper:='and (v.id_operador)='+ModuloBD.qVacia.fieldbyname('id_operador').asString;
+       vOperador:=cbOperador.text;
+    end;
+
+    if (ckci.checked=true) then begin
+       s:='select id_centroIngreso from Centro_ingreso where nombre="'+cbci.text+'"';
+       pquery(ModuloBD.qVacia,s,'o','Venta Operador:seleccionano Centro Ingreso');
+       if rbOnline.Checked then
+         scbci:=' and (v.id_centroingreso)='+ModuloBD.qVacia.fieldbyname('id_centroingreso').asString
+       else
+         scbci:=' and (v.centroingreso)='+ModuloBD.qVacia.fieldbyname('id_centroingreso').asString;
+
+       vCIngreso:=cbci.text;
+    end;
+
+    if (checkbox1.checked=true) then
+      if chk_subfamilia.Checked = true then
+         check1:=' and f.fambase="'+IntToStr(familia.keyvalue)+'"'
+      else
+         check1:=' and f.id_familia="'+IntToStr(familia.keyvalue)+'"';
+
+    if (checkbox2.checked=true) then
+       check2:=' and v.id_producto="'+IntToStr(producto.keyvalue)+'"';
+
+    if (checkbox5.checked=true) then begin
+         check5:=' and v.id_turno='+Edit1.Text;
+         vTurno:=Edit1.Text;
+    end;
+
+    if chk_grupomayor.Checked then begin
+        FiltroGrupoMayor:=' and f.id_grupomayor='+IntToStr(cbx_grupomayor.KeyValue)+' ';
+        VGrupoMayor:=cbx_grupomayor.Text;
+    end;
+
+
+    FrmRptVtaFamilia.filtro.Caption:='Turno: '+vTurno+' - Centro Ingreso: '+vCingreso+' - Operador: '+vOperador+CHR(13)
+                                      +'Grupo Mayor: '+VGrupoMayor;
+
+    if VtaNormal.Checked then begin
+       Tipo_Venta:=' and v.pago_prepago <> 1 ';
+       FrmRptVtaFamilia.QRLabel1.Caption:='Venta Productos Familia';
+    end
+    else begin
+           Tipo_Venta:=' and v.pago_prepago = 1 ';
+           FrmRptVtaFamilia.QRLabel1.Caption:='Venta Productos Familia Modo Prepago';
+    end;
+
+    if (checkbox3.checked=true) then begin  //FECHA
+       if rbOnline.Checked then begin
+         check3:='';
+         FrmRptVtaFamilia.fecha.caption:='Online';
+         FrmRptvtafamilia.Query2.SQL.Clear;
+         FrmRptvtafamilia.Query2.sql.Add(consulta+' where id_pedido>=1 '+Tipo_Venta);
+       end
+       else begin
+         check3:=' and fecha>="'+FechaBD(desde.date)+'" and fecha<="'+ fechaBD(hasta.date)+'"';
+         FrmRptVtaFamilia.fecha.caption:='Desde: '+fechaCh(desde.date)+' - Hasta: '+fechach(hasta.date);
+         FrmRptvtafamilia.Query2.SQL.Clear;
+         FrmRptvtafamilia.Query2.sql.Add(consulta+' where '+'fecha>='+chr(34)+fechaBD(desde.date)+chr(34)+' and '+'fecha<='+chr(34)+fechabd(hasta.date)+chr(34));
+       end;
+    end;
+
+    {
+      Primero limpio y lleno la tabla auxiliar RPTCOSTOPRODUCTO
+    }
+    s:='delete from rptcostoproducto';
+    PQuery(Query1,s,'e','');
+    if (rbOnline.Checked) then
+        s:='select distinct(id_producto) as producto from pedido'
+    else
+        s:='select distinct(id_producto) as producto from ventahist where fecha>="'+FechaBD(desde.date)+'" and fecha<="'+FechaBD(hasta.date)+'"';
+
+    PQuery(Query1,s,'o','');
+    while NOT(Query1.Eof) do begin
+        s:='INSERT INTO rptcostoproducto (id_producto) VALUES ('
+              +Query1.FieldByName('producto').AsString+')';
+        PQuery(Query2,s,'e','');
+
+        Query1.Next;
+    end;
+
+    s:='select r.id_rptcostoproducto, r.id_producto, p.id_receta from rptcostoproducto r LEFT JOIN producto p ON r.id_producto=p.id_producto';
+    PQuery(Query1,s,'o','');
+    while NOT(Query1.Eof) do begin
+        if Query1.FieldByName('id_receta').AsString = '' then begin
+             s:='UPDATE rptcostoproducto SET costo=0 where id_rptcostoproducto='+Query1.FieldByName('id_rptcostoproducto').AsString;
+             PQuery(Query2,s,'e','');
+        end
+        else begin
+              ActualizarCostoReceta(Query1.FieldByName('id_receta').AsString);
+              s:='select costoporcion from receta where id_receta='+Query1.FieldByName('id_receta').AsString;
+              PQuery(Query2,s,'o','');
+              s:='UPDATE rptcostoproducto SET costo='+Query2.FieldByName('costoporcion').AsString
+                    +' where id_rptcostoproducto='+Query1.FieldByName('id_rptcostoproducto').AsString;
+              PQuery(Query2,s,'e','');
+        end;
+
+        Query1.Next;
+    end;
+    {----------------------------------------}
+
+    if (rbOnline.Checked) then begin
+         FrmRptVtaFamilia.fecha.caption:='Venta en línea';
+         FrmRptvtafamilia.Query1.SQL.Clear;
+         FrmRptVtaFamilia.Query1.SQL.add('SELECT f.id_familia,f.descripcion familia,'
+                      +' v.id_producto,p.descripcion producto,'
+                      +' sum(cantidad) cantidad,'
+                      +' PrecioUnit,'
+                      +' sum(PrecioUnit*cantidad) Total, c.costo, SUM(c.costo*cantidad) as TotalCosto  '
+                      +' FROM  Familia  f , Pedido v, Producto p, rptcostoproducto c'
+                      +' WHERE  v.id_producto = p.id_producto and p.id_familia = f.id_familia and v.id_producto = c.id_producto '
+                      + check1+' '
+                      + check2+' '
+                      + scbci+' '
+                      + scboper
+
+                      + Tipo_Venta
+                      +' group by f.id_familia,f.descripcion,v.id_producto,p.descripcion,PrecioUnit order by f.Descripcion,v.id_producto');
+         FrmRptvtafamilia.Query2.SQL.Clear;
+         FrmRptvtafamilia.Query2.sql.Add('Select sum(preciounit*cantidad) as total from pedido');
+
+
+    end
+    else begin
+            if (checkbox4.checked=true) then begin
+                  RespTV:=Tipo_Venta;
+                  RespTV:=copy(RespTV,5,20);
+                  FrmRptvtafamilia.Query1.Filtered:=false;
+                  FrmRptvtafamilia.Query2.SQL.Clear;
+                  FrmRptvtafamilia.Query2.sql.Add(consulta + ' where ' + RespTV);
+            end;
+
+            if radiobutton1.Checked=true then begin
+                 FrmRptVtaFamilia.Query1.SQL.Clear;
+                 FrmRptVtaFamilia.Query1.SQL.add('SELECT f.id_familia,f.descripcion familia,'
+                              +' v.id_producto,desc_prod producto,'
+                              +' sum(cantidad) cantidad,'
+                              +' PrecioUnit,'
+                              +' sum(PrecioUnit*cantidad) Total, c.costo, SUM(c.costo*cantidad) as TotalCosto  '
+                              +' FROM  Familia  f , VentaHist v, rptcostoproducto c'
+                              +' WHERE v.id_familia = f.id_Familia and v.id_producto = c.id_producto '
+                              + check3
+                              + check5
+                              + CHECK1 +' '
+                              + check2+' '
+                              + scbci+' '
+                              + scboper
+                              + Tipo_Venta
+                              + FiltroGrupoMayor
+                              +' group by f.id_familia,f.descripcion,v.id_producto,desc_prod,PrecioUnit order by f.id_familia,v.id_producto');
+            end;
+
+            if radiobutton2.Checked=true then begin
+                   FrmRptVtaFamilia.Query1.SQL.Clear;
+                   FrmRptVtaFamilia.Query1.SQL.add('SELECT f.id_familia,f.descripcion familia,'
+                                +' v.id_producto,desc_prod producto,'
+                                +' sum(cantidad) cantidad,'
+                                +' PrecioUnit,'
+                                +' sum(PrecioUnit*cantidad) Total, c.costo, SUM(c.costo*cantidad) as TotalCosto  '
+                                +' FROM  Familia  f , VentaHist v, rptcostoproducto c '
+                                +' WHERE v.id_familia = f.id_Familia and v.id_producto = c.id_producto '
+                                +check3 +check5
+                                + CHECK1
+                                + check2+' '
+                                + scbci+ ' '
+                                + scboper
+                                + Tipo_venta
+                                + FiltroGrupoMayor
+                                +'  group by f.id_familia,f.descripcion,v.id_producto,desc_prod,PrecioUnit order by f.Descripcion,v.id_producto ');
+            end;
+
+            if rb_Venta.Checked then begin
+                   FrmRptVtaFamilia.Query1.SQL.Clear;
+                   FrmRptVtaFamilia.Query1.SQL.add('SELECT f.id_familia,f.descripcion familia,'
+                                +' v.id_producto,desc_prod producto,'
+                                +' sum(cantidad) cantidad,'
+                                +' PrecioUnit,'
+                                +' sum(PrecioUnit*cantidad) Total, c.costo, SUM(c.costo*cantidad) as TotalCosto  '
+                                +' FROM  Familia  f , VentaHist v '
+                                +' WHERE v.id_familia = f.id_Familia and v.id_producto = c.id_producto '
+                                +check3 +check5
+                                + CHECK1
+                                + check2+' '
+                                + scbci+ ' '
+                                + scboper
+                                + Tipo_Venta
+                                + FiltroGrupoMayor
+                                +'  group by f.id_familia,f.descripcion,v.id_producto,desc_prod,PrecioUnit order by Total desc, cantidad desc');
+            end;
+
+            if rb_Cantidad.Checked then begin
+                   FrmRptVtaFamilia.Query1.SQL.Clear;
+                   FrmRptVtaFamilia.Query1.SQL.add('SELECT f.id_familia,f.descripcion familia,'
+                                +' v.id_producto,desc_prod producto,'
+                                +' sum(cantidad) cantidad,'
+                                +' PrecioUnit,'
+                                +' sum(PrecioUnit*cantidad) Total, c.costo, SUM(c.costo*cantidad) as TotalCosto  '
+                                +' FROM  Familia  f , VentaHist v, rptcostoproducto c '
+                                +' WHERE v.id_familia = f.id_Familia and v.id_producto = c.id_producto '
+                                + check3 + check5
+                                + CHECK1
+                                + check2 + ' '
+                                + scbci + ' '
+                                + scboper
+                                + Tipo_Venta
+                                + FiltroGrupoMayor
+                                + ' group by f.id_familia,f.descripcion,v.id_producto,desc_prod,PrecioUnit order by cantidad desc, Total desc');
+            end;
+
+            {
+              Calculo el Total del costo en general
+            }
+            FrmRptVtaFamilia.Query3.SQL.Clear;
+            s:='select SUM(v.cantidad*cp.costo) AS totalcosto from ventahist v, rptcostoproducto cp '
+                  +'where  v.id_producto=cp.id_producto '
+                  +check3;
+            FrmRptVtaFamilia.Query3.SQL.Add(s);
+    end;
+
+
+
+    s:=FrmRptVtaFamilia.query1.sql.text;
+    FrmRptVtaFamilia.query2.sql.text;
+
+
+
+
+    FrmRptVtaFamilia.query1.open;
+    FrmRptVtaFamilia.query2.open;
+    FrmRptVtaFamilia.Query3.Open;
+
+    if FrmRptVtaFamilia.Query1.EOF then
+        showmessage('No se puede encontrar información para el criterio seleccionado ')
+    else begin
+        FrmRptVtaFamilia.quickrep1.preview;
+    end;
+
+    FrmRptVtaFamilia.query1.close;
+    FrmRptVtaFamilia.query2.close;
+    FrmRptVtaFamilia.Table1.close;
+end;
+
+ procedure TFrmFiltroVta.Button2Click(Sender: TObject);
+begin
+close;
+end;
+
+procedure TFrmFiltroVta.checkbox1Click(Sender: TObject);
+begin
+if d=0 then begin
+  chk_subfamilia.Visible:=false;
+  chk_subfamilia.Checked:=false;
+  if checkbox1.checked=true then
+    familia.Enabled:=true
+  else
+    familia.Enabled:=false;
+
+checkbox4.checked:=false;
+end;
+
+QFamilia.close;
+QFamilia.active:=true;
+
+end;
+
+procedure TFrmFiltroVta.checkbox2Click(Sender: TObject);
+begin
+if d=0 then begin
+if checkbox2.checked=true then
+   producto.Enabled:=true else producto.Enabled:=false;
+checkbox4.checked:=false;
+end;
+end;
+
+procedure TFrmFiltroVta.checkbox3Click(Sender: TObject);
+begin
+if (rbOnline.Checked=true) then begin
+   CheckBox3.Checked:=false;
+   CheckBox5.Checked:=false;
+   exit;
+end;
+if d=0 then begin
+if checkbox3.checked=true then
+   begin
+     desde.enabled:=true;
+      hasta.enabled:=true;
+   end else
+   begin
+     desde.enabled:=false;
+     hasta.enabled:=false;
+   end;
+   checkbox4.checked:=false;
+end;
+end;
+
+procedure TFrmFiltroVta.checkbox4Click(Sender: TObject);
+begin
+if d=4 then begin
+   CheckBox1.Checked:=false;
+   CheckBox2.Checked:=false;
+   CheckBox3.Checked:=false;
+   CheckBox5.Checked:=false;
+   Edit1.Enabled:=false;
+   UpDown1.Enabled:=false;
+   Desde.Enabled:=false;
+   hasta.Enabled:=false;
+   familia.Enabled:=false;
+   producto.Enabled:=false;
+end;
+end;
+
+procedure TFrmFiltroVta.FormActivate(Sender: TObject);
+begin
+d:=4;
+FrmRptVtaFamilia.Table1.Open;
+ShortDateFormat:='DD/MM/YYYY';
+desde.date:=FrmRptVtaFamilia.Table1diafiscal.value;
+hasta.date:=FrmRptVtaFamilia.Table1diafiscal.value;
+consulta:=FrmRptvtafamilia.Query2.sql.Text;
+delete(consulta,pos('where',consulta),length(consulta));
+end;
+
+procedure TFrmFiltroVta.CheckBox4MouseDown(Sender: TObject;
+  Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
+begin
+d:=4;
+end;
+
+procedure TFrmFiltroVta.CheckBox1MouseDown(Sender: TObject;
+  Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
+begin
+d:=0;
+end;
+
+procedure TFrmFiltroVta.CheckBox2MouseDown(Sender: TObject;
+  Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
+begin
+d:=0;
+end;
+
+procedure TFrmFiltroVta.CheckBox3MouseDown(Sender: TObject;
+  Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
+begin
+d:=0;
+end;
+
+procedure TFrmFiltroVta.FormCreate(Sender: TObject);
+begin
+Application.CreateForm(TFrmRptVtaFamilia,FrmRptVtaFamilia);
+llenarCombo(cbci,'Centro_ingreso','nombre');
+//llenarCombo(cbOperador,'Operador where activo=1 order by nombre','nombre');
+end;
+
+procedure TFrmFiltroVta.HolaClick(Sender: TObject);
+begin
+//Application.HelpJump('venta_familia');
+  Application.CreateForm(TFrmAyuda,FrmAyuda);
+  FrmAyuda.ShowModal;
+  FrmAyuda.Destroy;
+end;
+
+
+procedure TFrmFiltroVta.CheckBox5MouseDown(Sender: TObject;
+  Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
+begin
+  d:=0;
+end;
+
+procedure TFrmFiltroVta.CheckBox5Click(Sender: TObject);
+begin
+if (rbOnline.Checked=true) then begin
+   CheckBox3.Checked:=false;
+   CheckBox5.Checked:=false;
+   exit;
+end;
+if d=0 then begin
+if checkbox5.checked=true then
+begin
+   Edit1.Enabled:=true;
+   UpDown1.Enabled:=true;
+end else begin
+   Edit1.Enabled:=false;
+   UpDown1.Enabled:=false;
+end;
+checkbox4.checked:=false;
+end;
+
+end;
+
+procedure TFrmFiltroVta.rbOnlineMouseDown(Sender: TObject;
+  Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
+begin
+checkbox3.checked:=false;
+CheckBox5.Checked:=false;
+end;
+
+procedure TFrmFiltroVta.ope_inactivosClick(Sender: TObject);
+begin
+  If ope_inactivos.checked then begin
+    Qope.SQL.clear;
+    Qope.SQL.add('select id_operador,nombre from operador order by nombre');
+    Qope.open;
+  end else begin
+    Qope.SQL.clear;
+    Qope.SQL.add('select id_operador,nombre from operador where activo=1 order by nombre');
+    Qope.open;
+  end;
+
+
+end;
+
+procedure TFrmFiltroVta.familiaClick(Sender: TObject);
+var
+
+   s:string;
+begin
+
+   s:='select * from familia where fambase = '+IntToStr(familia.keyvalue);
+   PQuery(ModuloBD.qVacia,s,'o','Buscando sub-familias');
+   if not ModuloBD.qVacia.Eof then
+      chk_subfamilia.visible:=true
+   else begin
+      chk_subfamilia.Checked:=false;
+      chk_subfamilia.Visible:=false;
+   end;
+    
+
+end;
+
+
+
+procedure TFrmFiltroVta.chk_grupomayorClick(Sender: TObject);
+begin
+    if chk_grupomayor.Checked then
+        cbx_grupomayor.Enabled:=True
+    else
+        cbx_grupomayor.Enabled:=False;
+end;
+
+end.

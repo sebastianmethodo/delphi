@@ -1,0 +1,71 @@
+unit UFrmNotaCreditoVenta;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.StdCtrls, Vcl.Grids, Vcl.DBGrids,
+  Vcl.ExtCtrls;
+
+type
+  TFrmNotaCreditoVenta = class(TForm)
+    pnl_NC_Docto: TPanel;
+    Label11: TLabel;
+    Label1: TLabel;
+    Label10: TLabel;
+    Label2: TLabel;
+    Label6: TLabel;
+    Label5: TLabel;
+    Label4: TLabel;
+    Label7: TLabel;
+    Label8: TLabel;
+    Label9: TLabel;
+    Label3: TLabel;
+    Label12: TLabel;
+    Label13: TLabel;
+    Label14: TLabel;
+    Txt_Fecha: TEdit;
+    txtcuenta: TEdit;
+    txtnombre: TEdit;
+    txtdireccion: TEdit;
+    txtcomuna: TEdit;
+    txtciudad: TEdit;
+    txtgiro: TEdit;
+    txtfpago: TEdit;
+    txtmotivo: TEdit;
+    txtrut: TEdit;
+    txtdv: TEdit;
+    btnaceptar: TButton;
+    btncancelar: TButton;
+    Txt_NDocto: TEdit;
+    Txt_TipoDocto: TEdit;
+    Txt_EsDoctoElectronico: TEdit;
+    Txt_IdTipoDocto: TEdit;
+    Txt_NMesa: TEdit;
+    Txt_NombreOperador: TEdit;
+    Txt_IdOperador: TEdit;
+    Txt_TotalDocto: TEdit;
+    Txt_Creador: TEdit;
+    Txt_IdCentroIngreso: TEdit;
+    Txt_Abierta: TEdit;
+    Txt_Invitados: TEdit;
+    Txt_IdCliente: TEdit;
+    Txt_FolioNC: TEdit;
+    Txt_IdTipoPago: TEdit;
+    Txt_NumVuelta: TEdit;
+    Txt_EsDely: TEdit;
+    Txt_CIngresoPos: TEdit;
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmNotaCreditoVenta: TFrmNotaCreditoVenta;
+
+implementation
+
+{$R *.dfm}
+
+end.

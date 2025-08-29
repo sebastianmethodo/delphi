@@ -1,0 +1,149 @@
+unit UFrmPrintOC;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  Qrctrls, quickrpt, Db, DBTables, ExtCtrls, StdCtrls, shared, Data.Win.ADODB;
+
+type
+  TFrmPrintOC = class(TForm)
+    QuickRep1: TQuickRep;
+    QRBand1: TQRBand;
+    QRBand2: TQRBand;
+    QRLabel1: TQRLabel;
+    QRDBText2: TQRDBText;
+    QRDBText3: TQRDBText;
+    QRDBText4: TQRDBText;
+    QRLabel3: TQRLabel;
+    QRShape1: TQRShape;
+    QRLabel7: TQRLabel;
+    QRLabel8: TQRLabel;
+    QRDBText10: TQRDBText;
+    QRDBText11: TQRDBText;
+    QRLabel2: TQRLabel;
+    QRLabel9: TQRLabel;
+    QRLabel10: TQRLabel;
+    QRLabel11: TQRLabel;
+    QRLabel12: TQRLabel;
+    QRExpr1: TQRExpr;
+    QRLabel4: TQRLabel;
+    QRLabel5: TQRLabel;
+    QRDBText1: TQRDBText;
+    QRDBText5: TQRDBText;
+    QRLabel15: TQRLabel;
+    QRDBText6: TQRDBText;
+    QRLabel16: TQRLabel;
+    QRDBText7: TQRDBText;
+    QRLabel17: TQRLabel;
+    QRLabel18: TQRLabel;
+    QRLabel19: TQRLabel;
+    QRDBText8: TQRDBText;
+    QRDBText9: TQRDBText;
+    QRDBText12: TQRDBText;
+    QRLabel20: TQRLabel;
+    QRDBText13: TQRDBText;
+    QRDBText14: TQRDBText;
+    QRLabel22: TQRLabel;
+    QRDBText15: TQRDBText;
+    QRBand4: TQRBand;
+    marca: TEdit;
+    QRBand3: TQRBand;
+    QRSysData1: TQRSysData;
+    QRSysData2: TQRSysData;
+    QRSysData3: TQRSysData;
+    QRDBImage1: TQRDBImage;
+    QRDBText22: TQRDBText;
+    QRDBText23: TQRDBText;
+    QRDBText24: TQRDBText;
+    QRDBText25: TQRDBText;
+    QRDBText17: TQRDBText;
+    QRLabel6: TQRLabel;
+    QRLabel24: TQRLabel;
+    QRLabel23: TQRLabel;
+    QRLabel25: TQRLabel;
+    Iv: TQRExpr;
+    QRExpr3: TQRExpr;
+    QRShape2: TQRShape;
+    QRDBText18: TQRDBText;
+    QRLabel13: TQRLabel;
+    QRLabel14: TQRLabel;
+    Im: TQRExpr;
+    QRExpr2: TQRExpr;
+    QRLabel21: TQRLabel;
+    QRDBText16: TQRDBText;
+    QRShape3: TQRShape;
+    QRShape4: TQRShape;
+    QRLabel27: TQRLabel;
+    QRLabel28: TQRLabel;
+    QRDBText19: TQRDBText;
+    QRLabel26: TQRLabel;
+    QRDBText20: TQRDBText;
+    cantidad_pagina: TQRLabel;
+    qSS_QueryOC: TADOQuery;
+    QueryOCId_orden: TIntegerField;
+    QueryOCNorden: TIntegerField;
+    QueryOCEstado: TStringField;
+    QueryOCTotal_Orden: TCurrencyField;
+    QueryOCObservacion: TStringField;
+    QueryOCID_Proveedor_1: TIntegerField;
+    QueryOCNombre: TStringField;
+    QueryOCComuna: TStringField;
+    QueryOCTelefono_Op1: TStringField;
+    QueryOCTelefono_Op2: TStringField;
+    QueryOCId_articulo_1: TIntegerField;
+    QueryOCPrecio_1: TCurrencyField;
+    QueryOCSmin: TFloatField;
+    QueryOCSmax: TFloatField;
+    QueryOCId_bodega: TIntegerField;
+    QueryOCId_grupo: TIntegerField;
+    QueryOCDescripcion: TStringField;
+    QueryOCMarca: TIntegerField;
+    QueryOCImpuesto1: TFloatField;
+    QueryOCImpuesto2: TFloatField;
+    QueryOCId_articulo_2: TIntegerField;
+    QueryOCId_unid_inventario: TIntegerField;
+    QueryOCInvXCompra: TFloatField;
+    QueryOCNombre_2: TStringField;
+    Impues2id_orden: TIntegerField;
+    tSSTable1: TADOTable;
+    tSSTable1NOMBRE: TWideStringField;
+    tSSTable1DIRECCION: TWideStringField;
+    tSSTable1TELEFONO: TWideStringField;
+    tSSTable1FAX: TWideStringField;
+    tSSTable1LOGO: TBlobField;
+    tSSTable1DIAFISCAL: TDateField;
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+   
+  end;
+
+var
+  FrmPrintOC: TFrmPrintOC;
+
+implementation
+
+uses UFormIngreso, DmBD;
+
+{$R *.DFM}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end.

@@ -1,0 +1,40 @@
+unit About;
+
+interface
+
+uses Windows, Classes, Graphics, Forms, Controls, StdCtrls,
+  Buttons, ExtCtrls, jpeg, Vcl.Imaging.pngimage,Main, Vcl.Grids, Vcl.DBGrids,
+  Data.DB, Bde.DBTables, Vcl.DBCtrls;
+
+type
+  TAboutBox = class(TForm)
+    Panel1: TPanel;
+    DBGrid1: TDBGrid;
+    Image1: TImage;
+    DBImage1: TDBImage;
+    Query1: TQuery;
+    DataSource1: TDataSource;
+    Versiones: TQuery;
+    DataVersion: TDataSource;
+    OKButton: TButton;
+    procedure FormActivate(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  AboutBox: TAboutBox;
+
+implementation
+
+{$R *.DFM}
+
+procedure TAboutBox.FormActivate(Sender: TObject);
+begin
+label2.caption:=Main.MainForm.Txt_version.Text;
+end;
+
+end.
+ 

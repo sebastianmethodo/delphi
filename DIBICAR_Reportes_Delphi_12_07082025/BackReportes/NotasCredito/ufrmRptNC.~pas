@@ -1,0 +1,85 @@
+unit ufrmRptNC;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  ExtCtrls, QuickRpt, QRCtrls, Db, DBTables, StdCtrls;
+
+type
+  TfrmRptNotaCredito = class(TForm)
+    RPT1: TQuickRep;
+    QRBand1: TQRBand;
+    QRLabel1: TQRLabel;
+    Filtro1: TQRLabel;
+    Filtro2: TQRLabel;
+    QRExpr1: TQRExpr;
+    QRLabel2: TQRLabel;
+    Q1: TQuery;
+    QRBand4: TQRBand;
+    QRDBText3: TQRDBText;
+    QRGroup1: TQRGroup;
+    QRDBText1: TQRDBText;
+    QRDBText2: TQRDBText;
+    ChildBand1: TQRChildBand;
+    QRLabel5: TQRLabel;
+    QRLabel6: TQRLabel;
+    QRDBText4: TQRDBText;
+    QRLabel3: TQRLabel;
+    QRLabel4: TQRLabel;
+    QRDBText5: TQRDBText;
+    QRLabel7: TQRLabel;
+    QRLabel8: TQRLabel;
+    QRDBText6: TQRDBText;
+    QRLabel9: TQRLabel;
+    SubTotal: TQRExpr;
+    QRBand2: TQRBand;
+    QRExpr3: TQRExpr;
+    QRLabel10: TQRLabel;
+    QRDBText7: TQRDBText;
+    QRLabel11: TQRLabel;
+    QRDBImage1: TQRDBImage;
+    QRDBText8: TQRDBText;
+    QRDBText9: TQRDBText;
+    QRDBText10: TQRDBText;
+    QRDBText11: TQRDBText;
+    Table1: TTable;
+    Table1Id_Conf: TAutoIncField;
+    Table1Rut: TStringField;
+    Table1Nombre: TStringField;
+    Table1Direccion: TStringField;
+    Table1Telefono: TStringField;
+    Table1Fax: TStringField;
+    Table1Email: TStringField;
+    Table1Logo: TGraphicField;
+    Table1RutContacto: TStringField;
+    Table1Contacto: TStringField;
+    Table1Tel_contacto: TStringField;
+    Table1Observacion: TStringField;
+    Table1DiaFiscal: TDateField;
+    Q1id_notacredito: TIntegerField;
+    Q1id_proveedor: TIntegerField;
+    Q1NombreProv: TStringField;
+    Q1nc_ndocto: TIntegerField;
+    Q1nc_fecha: TDateField;
+    Q1id_articulo: TIntegerField;
+    Q1dnc_preciounit: TFloatField;
+    Q1cantidad: TFloatField;
+    Q1nombre: TStringField;
+    Q1abrev: TStringField;
+    QRLabel12: TQRLabel;
+    QRDBText12: TQRDBText;
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  frmRptNotaCredito: TfrmRptNotaCredito;
+
+implementation
+
+{$R *.DFM}
+
+end.

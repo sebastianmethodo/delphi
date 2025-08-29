@@ -1,0 +1,14 @@
+program Pventacompra;
+
+uses
+  Forms,
+  Uventacompra in 'Uventacompra.pas' {Form1},
+  Urptventacompra in 'Urptventacompra.pas' {frmrepventacompra};
+
+{$R *.RES}
+
+begin
+  Application.Initialize;
+  Application.CreateForm(TForm1, Form1);
+  Application.Run;
+end.
